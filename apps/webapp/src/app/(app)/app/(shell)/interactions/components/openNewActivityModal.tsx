@@ -18,7 +18,7 @@ import {
   type InteractionType,
   interactionFormSchema,
 } from "@bondery/schemas";
-import { Avatar, Button, Flex, SimpleGrid, Stack, Text, Textarea, TextInput } from "@mantine/core";
+import { Avatar, Button, Flex, SimpleGrid, Stack, Textarea, TextInput } from "@mantine/core";
 import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -331,7 +331,7 @@ function NewActivityForm({
   };
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
       <Stack gap="md">
         <TextInput
           autoFocus
@@ -339,6 +339,8 @@ function NewActivityForm({
           disabled={isBlocking}
           label={t("Title")}
           placeholder={t("TitlePlaceholder")}
+          required
+          withAsterisk={false}
           {...form.getInputProps("title")}
           ref={titleInputRef}
         />
@@ -391,11 +393,9 @@ function NewActivityForm({
 
         <Flex className={classes["grid"]}>
           <Stack gap="xs" style={{ gridArea: "notes" }}>
-            <Text fw={500} size="sm">
-              {t("Note")}
-            </Text>
             <Textarea
               disabled={isBlocking}
+              label={t("Note")}
               minRows={6}
               placeholder={t("DescriptionPlaceholder")}
               {...form.getInputProps("description")}

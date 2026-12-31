@@ -14,6 +14,7 @@
   "ErrorTitle": "De data konden niet worden opgeslagen",
   "MaxDatesReached": "Maximaal 5 datums toegestaan",
   "NextOccurrence": "Volgende keer: {weekday}, {date}",
+  "NoteLabel": "Notitie",
   "NotePlaceholder": "Optionele notitie",
   "NotifyDayBefore": "Herinner {count} dag van tevoren",
   "NotifyDaysBefore": "Herinner {count} dagen van tevoren",

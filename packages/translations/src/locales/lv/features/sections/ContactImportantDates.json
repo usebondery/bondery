@@ -14,6 +14,7 @@
   "ErrorTitle": "Neizdevās saglabāt datumus",
   "MaxDatesReached": "Atļauti ne vairāk kā 5 datumi",
   "NextOccurrence": "Nākamreiz: {weekday}, {date}",
+  "NoteLabel": "Piezīme",
   "NotePlaceholder": "Izvēles piezīme",
   "NotifyDayBefore": "Paziņot {count} dienu iepriekš",
   "NotifyDaysBefore": "Paziņot {count} dienas iepriekš",

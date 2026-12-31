@@ -261,7 +261,7 @@ function AddGroupForm({
     );
   };
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
       <Stack gap="md">
         <Group align="flex-start" gap="md">
           <Box style={{ width: 80 }}>
@@ -284,7 +284,6 @@ function AddGroupForm({
               label={t("AddGroupModal.LabelInput")}
               placeholder={t("AddGroupModal.LabelPlaceholder")}
               required
-              withAsterisk
               {...form.getInputProps("label")}
               ref={labelInputRef}
             />
@@ -305,7 +304,6 @@ function AddGroupForm({
           placeholder={t("AddGroupModal.ColorPlaceholder")}
           swatches={COLOR_SWATCHES}
           swatchesPerRow={9}
-          withAsterisk
           {...form.getInputProps("color")}
         />
 

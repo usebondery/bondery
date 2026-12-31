@@ -104,7 +104,7 @@ function EditGroupForm({
   };
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
       <Stack gap="md">
         <Group align="flex-start" gap="md">
           <Box style={{ width: 80 }}>
@@ -127,7 +127,6 @@ function EditGroupForm({
               label={t("EditGroupModal.LabelInput")}
               placeholder={t("EditGroupModal.LabelPlaceholder")}
               required
-              withAsterisk
               {...form.getInputProps("label")}
             />
           </Box>
@@ -147,7 +146,6 @@ function EditGroupForm({
           placeholder={t("EditGroupModal.ColorPlaceholder")}
           swatches={COLOR_SWATCHES}
           swatchesPerRow={9}
-          withAsterisk
           {...form.getInputProps("color")}
         />
 

@@ -222,14 +222,14 @@ export function AddContactForm({
   };
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
       <Stack>
         <TextInput
           key={form.key("fullName")}
           label={t("AddContactModal.FullNameInput")}
           maxLength={CONTACT_FIELD_MAX_LENGTHS.fullName}
           placeholder={`${exampleName.firstName} ${exampleName.lastName}`}
-          withAsterisk
+          required
           {...form.getInputProps("fullName")}
           autoFocus
           data-autofocus

@@ -131,7 +131,7 @@ function ImportantDateForm({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form noValidate onSubmit={handleSubmit}>
       <Stack gap="md">
         <SearchableOptionSelect
           ariaLabel={t("TypeLabel")}
@@ -151,11 +151,12 @@ function ImportantDateForm({
             setDate(parsed ? applyYearless(parsed, isYearOmitted) : null);
           }}
           placeholder={t("DatePlaceholder")}
+          required
           value={date}
         />
         <TextInput
           disabled={isSubmitting}
-          label={t("NotePlaceholder")}
+          label={t("NoteLabel")}
           maxLength={CONTACT_FIELD_MAX_LENGTHS.dateNote}
           onChange={(event) => setNote(event.currentTarget.value)}
           value={note}

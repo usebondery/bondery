@@ -500,6 +500,7 @@ export type ContactImportantDatesCatalog = {
   ErrorTitle: string;
   MaxDatesReached: string;
   NextOccurrence: string;
+  NoteLabel: string;
   NotePlaceholder: string;
   NotifyDayBefore: string;
   NotifyDaysBefore: string;

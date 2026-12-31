@@ -14,6 +14,7 @@
   "ErrorTitle": "Couldn't save the dates",
   "MaxDatesReached": "Maximum of 5 dates allowed",
   "NextOccurrence": "Next: {weekday}, {date}",
+  "NoteLabel": "Note",
   "NotePlaceholder": "Optional note",
   "NotifyDayBefore": "Notify {count} day before",
   "NotifyDaysBefore": "Notify {count} days before",

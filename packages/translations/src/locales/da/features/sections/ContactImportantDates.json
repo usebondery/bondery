@@ -14,6 +14,7 @@
   "ErrorTitle": "Det var ikke muligt at gemme datoerne",
   "MaxDatesReached": "Højst 5 datoer",
   "NextOccurrence": "Næste gang: {weekday}, {date}",
+  "NoteLabel": "Bemærkning",
   "NotePlaceholder": "Valgfri bemærkning",
   "NotifyDayBefore": "Giv {count} besked dagen før",
   "NotifyDaysBefore": "Giv besked {count} dage før",

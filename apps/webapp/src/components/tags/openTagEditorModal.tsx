@@ -308,7 +308,7 @@ function TagEditorModalBody({
   };
 
   return (
-    <form onSubmit={form.onSubmit(handleSave)}>
+    <form noValidate onSubmit={form.onSubmit(handleSave)}>
       <Stack gap="md">
         <Group align="flex-start" gap="md" grow>
           <ColorInput
@@ -316,10 +316,8 @@ function TagEditorModalBody({
             format="hex"
             label={t("ColorLabel")}
             placeholder="#A1B2C3"
-            required
             swatches={COLOR_SWATCHES}
             swatchesPerRow={9}
-            withAsterisk
             {...form.getInputProps("color")}
           />
 
@@ -329,7 +327,6 @@ function TagEditorModalBody({
             label={t("LabelLabel")}
             placeholder={t("LabelPlaceholder")}
             required
-            withAsterisk
             {...form.getInputProps("label")}
           />
         </Group>

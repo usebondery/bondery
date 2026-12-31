@@ -26,7 +26,7 @@
   "InvalidEmailError": "Introdu o adresă de e-mail validă.",
   "InvalidEmailsError": "Una sau mai multe adrese de e-mail nu sunt valide.",
   "MaxRecipientsError": "Poți partaja cu maximum 10 destinatari.",
-  "MessageLabel": "Mesaj (opțional)",
+  "MessageLabel": "Mesaj",
   "MessagePlaceholder": "Adaugă un mesaj personal pentru destinatar…",
   "ModalTitle": "Partajează contact",
   "NoFieldsSelectedError": "Selectează cel puțin un câmp de partajat.",

@@ -26,7 +26,7 @@
   "InvalidEmailError": "Įvesk galiojantį el. pašto adresą.",
   "InvalidEmailsError": "Vienas ar keli el. pašto adresai netinkami.",
   "MaxRecipientsError": "Galima pasidalinti daugiausia su 10 gavėjų.",
-  "MessageLabel": "Žinutė (neprivaloma)",
+  "MessageLabel": "Žinutė",
   "MessagePlaceholder": "Pridėk asmeninę žinutę gavėjui…",
   "ModalTitle": "Dalintis kontaktu",
   "NoFieldsSelectedError": "Pasirink bent vieną lauką, kuriuo dalinsiesi.",

@@ -148,8 +148,9 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
             }
           }}
           placeholder={t("NamePlaceholder")}
+          required
           value={name}
-          withAsterisk
+          withAsterisk={false}
         />
         <ModalFooter
           actionDisabled={trimmedName.length === 0 || isBlocking}
