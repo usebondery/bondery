@@ -93,6 +93,9 @@ export const EXAMPLE_IDS_REQUEST = {
 /** DELETE /api/contacts bulk by IDs. */
 export const EXAMPLE_DELETE_CONTACTS_REQUEST = EXAMPLE_IDS_REQUEST;
 
+/** POST /api/contacts/vcard body. */
+export const EXAMPLE_EXPORT_CONTACTS_VCARD_REQUEST = EXAMPLE_IDS_REQUEST;
+
 /** Tag/group membership by person IDs. */
 export const EXAMPLE_TAG_MEMBERSHIP_REQUEST = {
   personIds: [EXAMPLE_CONTACT_ID],

@@ -1,12 +1,13 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { Activity, CreateInteractionInput, UpdateInteractionInput } from "@bondery/schemas";
-import { clientApiJson } from "@/lib/api/client";
+import type { CreateInteractionInput, UpdateInteractionInput } from "@bondery/schemas";
+import { interactionResponseSchema, interactionsListResponseSchema } from "@bondery/schemas";
+import { clientApiJson, clientApiSend } from "@/lib/api/client";
 import {
   buildInteractionDetailPath,
   buildInteractionsListPath,
+  type InteractionDetail,
   type InteractionsListParams,
   type InteractionsListResult,
-  parseInteractionDetail,
   parseInteractionsList,
 } from "@/lib/api/resources/interactions";
 
@@ -18,36 +19,46 @@ export type {
 export async function getInteractionsList(
   params: InteractionsListParams = {},
 ): Promise<InteractionsListResult> {
-  const raw = await clientApiJson<Record<string, unknown>>(buildInteractionsListPath(params));
+  const raw = await clientApiJson(
+    buildInteractionsListPath(params),
+    interactionsListResponseSchema,
+  );
   return parseInteractionsList(raw, params.limit ?? 50);
 }
 
-export async function getInteractionDetail(id: string): Promise<Activity> {
-  const raw = await clientApiJson<{ interaction?: Activity }>(buildInteractionDetailPath(id));
-  return parseInteractionDetail(raw);
+export async function getInteractionDetail(id: string): Promise<InteractionDetail> {
+  const { interaction } = await clientApiJson(
+    buildInteractionDetailPath(id),
+    interactionResponseSchema,
+  );
+  return interaction;
 }
 
-export async function createInteraction(body: CreateInteractionInput): Promise<Activity> {
-  const raw = await clientApiJson<{ interaction?: Activity }>(API_ROUTES.INTERACTIONS, {
+export async function createInteraction(body: CreateInteractionInput): Promise<InteractionDetail> {
+  const { interaction } = await clientApiJson(API_ROUTES.INTERACTIONS, interactionResponseSchema, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "POST",
   });
-  return parseInteractionDetail(raw);
+  return interaction;
 }
 
 export async function updateInteraction(
   id: string,
   body: UpdateInteractionInput,
-): Promise<Activity> {
-  const raw = await clientApiJson<{ interaction?: Activity }>(`${API_ROUTES.INTERACTIONS}/${id}`, {
-    body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
-    method: "PATCH",
-  });
-  return parseInteractionDetail(raw);
+): Promise<InteractionDetail> {
+  const { interaction } = await clientApiJson(
+    `${API_ROUTES.INTERACTIONS}/${id}`,
+    interactionResponseSchema,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "PATCH",
+    },
+  );
+  return interaction;
 }
 
 export async function deleteInteraction(id: string) {
-  await clientApiJson(`${API_ROUTES.INTERACTIONS}/${id}`, { method: "DELETE" });
+  await clientApiSend(`${API_ROUTES.INTERACTIONS}/${id}`, { method: "DELETE" });
 }

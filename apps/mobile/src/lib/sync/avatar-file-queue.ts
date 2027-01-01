@@ -17,9 +17,12 @@ type AvatarFs = {
   fileUri: (personId: string) => string | null;
 };
 
+type SqliteValue = string | number | null;
+
+/** The part of `SQLiteDatabase` that the queue uses, so a test can pass a small double. */
 type AvatarSqlite = {
-  getAllSync: (sql: string, ...params: unknown[]) => AvatarFileRow[];
-  runSync: (sql: string, ...params: unknown[]) => unknown;
+  getAllSync: (sql: string, ...params: SqliteValue[]) => AvatarFileRow[];
+  runSync: (sql: string, ...params: SqliteValue[]) => unknown;
 };
 
 type AvatarRemoteUrlFn = (

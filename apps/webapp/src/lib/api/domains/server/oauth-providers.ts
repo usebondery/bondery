@@ -1,8 +1,8 @@
 import "server-only";
 
-import { parseOAuthProvidersResponse } from "@bondery/helpers/auth/oauth-providers";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import type { OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
+import { oauthProvidersResponseSchema } from "@bondery/schemas/oauth-providers";
 import { serverApiJsonOrNull } from "@/lib/api/server";
 
 /**
@@ -11,9 +11,14 @@ import { serverApiJsonOrNull } from "@/lib/api/server";
  * across visitors; misses stay uncached so a blip cannot stick as "all on".
  */
 export async function getOAuthProvidersServer(): Promise<OAuthProvidersBitmap | null> {
-  const raw = await serverApiJsonOrNull<unknown>(API_ROUTES.OAUTH_PROVIDERS, undefined, {
-    next: { revalidate: 60 },
-    transportPolicy: false,
-  });
-  return parseOAuthProvidersResponse(raw);
+  const raw = await serverApiJsonOrNull(
+    API_ROUTES.OAUTH_PROVIDERS,
+    oauthProvidersResponseSchema,
+    undefined,
+    {
+      next: { revalidate: 60 },
+      transportPolicy: false,
+    },
+  );
+  return raw?.oauthProviders ?? null;
 }

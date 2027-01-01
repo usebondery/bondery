@@ -1,6 +1,8 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { requestSource } from "@bondery/helpers/boundary";
 import { IDEMPOTENCY_KEY_HEADER, toBffApiPath } from "@bondery/helpers/globals/paths";
 import { generateId } from "@bondery/helpers/ids/generate-id";
+import type { z } from "zod";
 import { applyTransportErrorPolicy } from "@/lib/api/applyTransportErrorPolicy";
 import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
 import { isSessionExpiredResponse } from "@/lib/auth/unauthorized";
@@ -12,7 +14,11 @@ import {
   methodSendsIdempotencyKey,
   readIdempotencyErrorCode,
 } from "./idempotencyAttempt";
-import { parseApiJsonResponse, parseApiJsonResponseOrNull } from "./parseResponse";
+import {
+  assertApiResponseOk,
+  parseApiJsonResponse,
+  parseApiJsonResponseOrNull,
+} from "./parseResponse";
 
 interface ClientApiOptions {
   /** Default true. False sends no `Idempotency-Key` and disables automatic retries. */
@@ -20,13 +26,13 @@ interface ClientApiOptions {
 }
 
 /**
- * One `clientApiJson` or `clientApiFetch` call is one attempt.
+ * One `clientApiJson`, `clientApiSend` or `clientApiFetch` call is one attempt.
  * Retries inside that call reuse the same `Idempotency-Key` and the same body.
  * A later call mints a new key.
  *
  * With `idempotency: false` the call sends no key and never retries. Use it only for a route
- * that refuses a key because its response holds a secret, such as a new device password: the
- * API would keep that response for replay, and a blind retry could mint a second secret.
+ * that refuses a key because the API must not keep its response for a replay, such as a new device
+ * password or an export of contacts.
  */
 async function attemptClientApi(
   path: string,
@@ -163,18 +169,24 @@ export {
   applyTransportResponsePolicy,
 } from "./applyTransportErrorPolicy";
 
-export async function clientApiFetch(path: string, init?: RequestInit): Promise<Response> {
-  return attemptClientApi(path, init);
-}
-
-export async function clientApiJson<T>(
+export async function clientApiFetch(
   path: string,
   init?: RequestInit,
   options?: ClientApiOptions,
-): Promise<T> {
+): Promise<Response> {
+  return attemptClientApi(path, init, options);
+}
+
+/** Reads the response against `schema`. Use `clientApiSend` when the caller ignores the body. */
+export async function clientApiJson<S extends z.ZodType>(
+  path: string,
+  schema: S,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<z.output<S>> {
   try {
     const response = await attemptClientApi(path, init, options);
-    return await parseApiJsonResponse<T>(response);
+    return await parseApiJsonResponse(response, schema, requestSource(path, init?.method));
   } catch (error) {
     if (!isAbortError(error)) {
       applyTransportErrorPolicy(error);
@@ -183,15 +195,35 @@ export async function clientApiJson<T>(
   }
 }
 
-/** Returns null on network failure or non-2xx — for prefetch / graceful degradation. */
-export async function clientApiJsonOrNull<T>(path: string, init?: RequestInit): Promise<T | null> {
+/** Sends a request whose response body nobody reads. Throws `ApiError` for a non-2xx response. */
+export async function clientApiSend(
+  path: string,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<void> {
+  try {
+    await assertApiResponseOk(await attemptClientApi(path, init, options));
+  } catch (error) {
+    if (!isAbortError(error)) {
+      applyTransportErrorPolicy(error);
+    }
+    throw error;
+  }
+}
+
+/** Returns null on network failure, non-2xx, or a body of another shape — for prefetch / graceful degradation. */
+export async function clientApiJsonOrNull<S extends z.ZodType>(
+  path: string,
+  schema: S,
+  init?: RequestInit,
+): Promise<z.output<S> | null> {
   try {
     const response = await attemptClientApi(path, init);
     if (await isSessionExpiredResponse(response)) {
       detachPromise(handleUnauthorizedSession());
       return null;
     }
-    return parseApiJsonResponseOrNull<T>(response);
+    return await parseApiJsonResponseOrNull(response, schema, requestSource(path, init?.method));
   } catch (error) {
     if (isAbortError(error)) {
       throw error;

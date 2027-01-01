@@ -2,6 +2,8 @@ const GIS_POINT_RE = /POINT\s*\(\s*(?<group1>[-\d.]+)\s+(?<group2>[-\d.]+)\s*\)/
 export type ShapeOperation = "insert" | "update" | "delete";
 
 export interface ShapeRowMessage {
+  /** The row id. `row-schemas.ts` checks it, so a materializer never skips a row. */
+  id: string;
   operation: ShapeOperation;
   value: Record<string, unknown>;
 }

@@ -67,8 +67,8 @@ function resolveScalarUpdates(
   rightPerson: MergePerson,
   conflictResolutions: MergeResolutions,
 ) {
-  const leftPersonSync = toSyncRow(leftPerson as unknown as Record<string, unknown>);
-  const rightPersonSync = toSyncRow(rightPerson as unknown as Record<string, unknown>);
+  const leftPersonSync = toSyncRow(leftPerson);
+  const rightPersonSync = toSyncRow(rightPerson);
 
   const scalarUpdates: Prisma.PeopleUncheckedUpdateManyInput = {};
 

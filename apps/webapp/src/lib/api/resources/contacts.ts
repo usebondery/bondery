@@ -11,6 +11,7 @@ import type {
   ContactSelectable,
   GroupWithCount,
   ImportantDate,
+  InteractionsListResponse,
   MapPin,
   PaginationMeta,
   RelationshipGraphResponse,
@@ -138,7 +139,7 @@ export function normalizeContactsList(
   fallbackLimit = 50,
 ): ContactsDataResult {
   const { items: contacts, pagination } = normalizePaginatedList<Contact, "contacts">(
-    raw as Record<string, unknown>,
+    raw,
     "contacts",
     fallbackLimit,
   );
@@ -158,7 +159,7 @@ export function normalizeContactsSelectableList(
   fallbackLimit = 50,
 ): ContactsSelectableDataResult {
   const { items: contacts, pagination } = normalizePaginatedList<ContactSelectable, "contacts">(
-    raw as Record<string, unknown>,
+    raw,
     "contacts",
     fallbackLimit,
   );
@@ -223,7 +224,7 @@ export function buildContactInteractionsPath(
 }
 
 export function parseContactInteractions(
-  raw: Record<string, unknown>,
+  raw: InteractionsListResponse,
   fallbackLimit = 50,
 ): Activity[] {
   const { items } = normalizePaginatedList<Activity, "interactions">(

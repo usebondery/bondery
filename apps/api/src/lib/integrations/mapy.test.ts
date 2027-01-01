@@ -15,8 +15,13 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { prisma } from "@bondery/db";
 import { loadTestEnv } from "../../test/load-test-env.js";
-import { cachedGeocodeLinkedInLocation } from "./mapy.js";
+import {
+  cachedGeocodeLinkedInLocation,
+  geocodeLinkedInLocation,
+  getTimezoneForCoordinates,
+} from "./mapy.js";
 import { configureMapsClient } from "./mapy-client.js";
+import { suggestPlaces } from "./mapy-suggest.js";
 
 // The Prisma client is built lazily on first property access and refuses to build without a
 // connection string. Nothing here connects: the delegate's methods are replaced before any call.
@@ -75,18 +80,21 @@ function stubGeocodeCache(cached: unknown = null) {
   };
 }
 
-/** Mapy.com answering "no match": a 200 with an empty item list. */
-function stubEmptyUpstream(): Stub {
+/** Mapy.com answering a 200 with `body`. */
+function stubUpstream(body: unknown): Stub {
   return stub(
     globalThis as unknown as Record<string, unknown>,
     "fetch",
     async () =>
-      new Response(JSON.stringify({ items: [] }), {
+      new Response(JSON.stringify(body), {
         headers: { "content-type": "application/json" },
         status: 200,
       }),
   );
 }
+
+/** Mapy.com answering "no match": a 200 with an empty item list. */
+const stubEmptyUpstream = (): Stub => stubUpstream({ items: [] });
 
 /** A cache row from the days when this deployment still held a key. */
 const cachedPrague = {
@@ -162,5 +170,54 @@ describe("cachedGeocodeLinkedInLocation with a Mapy.com key", () => {
     const [url] = upstream.calls[0] as [string];
     assert.equal(url.startsWith("https://maps.invalid/v1/geocode?"), true);
     assert.equal(new URL(url).searchParams.get("apikey"), "test-key");
+  });
+});
+
+describe("responses of Mapy.com", () => {
+  const configureKey = () =>
+    configureMapsClient({ apiKey: "test-key", baseUrl: "https://maps.invalid" });
+
+  it("reads the place from the regional parts", async () => {
+    configureKey();
+    stubUpstream({
+      items: [
+        {
+          name: "Prague",
+          position: { lat: 50.08, lon: 14.42 },
+          regionalStructure: [
+            { name: "Prague", type: "regional.municipality" },
+            { isoCode: "CZ", name: "Czechia", type: "regional.country" },
+          ],
+          type: "regional.municipality",
+          zip: 11_000,
+        },
+      ],
+    });
+
+    const place = await geocodeLinkedInLocation("Prague, Czechia");
+    assert.deepEqual(
+      [place?.city, place?.countryCode, place?.lat, place?.postalCode],
+      ["Prague", "CZ", 50.08, null],
+    );
+  });
+
+  it("gives no result for a response of another shape", async () => {
+    configureKey();
+    const upstream = stubUpstream({
+      items: [{ position: { lat: "50.08", lon: 14.42 } }],
+      timezone: "Europe/Prague",
+    });
+
+    assert.equal(await geocodeLinkedInLocation("Prague"), null);
+    assert.equal(await getTimezoneForCoordinates(50.08, 14.42), null);
+    assert.equal(upstream.calls.length, 2);
+  });
+
+  it("gives an empty list for suggestions of another shape", async () => {
+    configureKey();
+    const upstream = stubUpstream({ items: "none" });
+
+    assert.deepEqual(await suggestPlaces("Prague", "place"), []);
+    assert.equal(upstream.calls.length, 1);
   });
 });

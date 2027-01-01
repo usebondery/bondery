@@ -1,6 +1,11 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { BoundaryDataError } from "@bondery/helpers/boundary";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { SyncBootstrapResponse, SyncPullResponse, SyncTableKey } from "@bondery/schemas/sync";
+import {
+  type SyncTableKey,
+  syncBootstrapResponseSchema,
+  syncPullResponseSchema,
+} from "@bondery/schemas/sync";
 import { endLocalSession } from "../auth/local-session";
 import { classifyTransportFailure, logLocalSessionMissing } from "../auth/session";
 import { flushAvatarFileJobs } from "./avatar-files";
@@ -142,8 +147,9 @@ async function runBootstrapSync(
   signal: AbortSignal | undefined,
   generation: PullSessionGeneration,
 ): Promise<boolean> {
-  const response = await syncFetch<SyncBootstrapResponse>(
+  const response = await syncFetch(
     API_ROUTES.SYNC_BOOTSTRAP,
+    syncBootstrapResponseSchema,
     generation,
     signal,
   );
@@ -195,8 +201,9 @@ async function runPullOnce(
     waitMs: String(waitMs),
   });
 
-  const response = await syncFetch<SyncPullResponse>(
+  const response = await syncFetch(
     `${API_ROUTES.SYNC_PULL}?${query.toString()}`,
+    syncPullResponseSchema,
     generation,
     signal,
   );
@@ -250,6 +257,15 @@ function isLongPollLoopActive(signal: AbortSignal, generation: PullSessionGenera
   return !signal.aborted && syncSessionGuard.isCurrent(generation) && pullMode === "long_poll";
 }
 
+/** A stopped pull shows nothing on the screen, so the log must name the cause. */
+function logStoppedPull(error: unknown): void {
+  if (classifyTransportFailure(error) === "missing_local_session") {
+    logLocalSessionMissing();
+  } else if (error instanceof BoundaryDataError) {
+    logSyncPullError(error);
+  }
+}
+
 async function pullLoop(
   controller: AbortController,
   generation: PullSessionGeneration,
@@ -271,9 +287,7 @@ async function pullLoop(
       }
 
       if (action === "stop") {
-        if (classifyTransportFailure(error) === "missing_local_session") {
-          logLocalSessionMissing();
-        }
+        logStoppedPull(error);
         break;
       }
 
@@ -342,9 +356,7 @@ async function startPullSync(): Promise<void> {
       if (bootstrapFailure === "sign_out") {
         await endLocalSession({ reason: "session_expired" });
       } else if (bootstrapFailure === "stop") {
-        if (classifyTransportFailure(error) === "missing_local_session") {
-          logLocalSessionMissing();
-        }
+        logStoppedPull(error);
       } else {
         logSyncPullError(error);
       }

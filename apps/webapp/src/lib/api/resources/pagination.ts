@@ -1,21 +1,22 @@
 import type { PaginationMeta } from "@bondery/schemas";
 
-export type { PaginationMeta } from "@bondery/schemas";
+interface PaginatedFields {
+  pagination?: PaginationMeta;
+  totalCount?: unknown;
+}
 
 export function normalizePaginatedList<T, K extends string>(
-  raw: object,
+  raw: PaginatedFields & { [P in K]?: T[] },
   key: K,
   fallbackLimit = 50,
 ): { items: T[]; pagination: PaginationMeta } {
-  const record = raw as Record<string, unknown>;
-  const items = (record[key] as T[] | undefined) ?? [];
-  const pagination = record["pagination"] as PaginationMeta | undefined;
+  const items: T[] = raw[key] ?? [];
+  const { pagination, totalCount: legacyTotalCount } = raw;
 
   if (pagination) {
     return { items, pagination };
   }
 
-  const legacyTotalCount = record["totalCount"];
   const totalCount =
     typeof legacyTotalCount === "number" && Number.isFinite(legacyTotalCount)
       ? legacyTotalCount
@@ -33,3 +34,5 @@ export function normalizePaginatedList<T, K extends string>(
     },
   };
 }
+
+export type { PaginationMeta } from "@bondery/schemas";

@@ -52,9 +52,7 @@ function DataTableRowComponent<TRow>({
   actionsLabel,
 }: DataTableRowInternalProps<TRow>): ReactElement | null {
   return (
-    <TableTr
-      style={isSelected ? { backgroundColor: "var(--mantine-primary-color-light)" } : undefined}
-    >
+    <TableTr className="dataTableRow" data-selected={isSelected || undefined}>
       {showSelection ? (
         <TableTd>
           {isNonSelectable ? (

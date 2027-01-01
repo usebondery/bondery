@@ -1,6 +1,13 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { ChatSession, ChatToolActivity } from "@bondery/schemas";
+import type {
+  ChatMessage,
+  ChatMessagesListResponse,
+  ChatSession,
+  ChatSessionsListResponse,
+  ChatToolActivity,
+} from "@bondery/schemas";
 import type { UIMessage } from "ai";
+import { z } from "zod";
 import { normalizePaginatedList } from "@/lib/api/resources/pagination";
 
 function parseActivities(value: unknown): ChatToolActivity[] {
@@ -32,45 +39,44 @@ function parseActivities(value: unknown): ChatToolActivity[] {
   return activities.slice(0, 20);
 }
 
-export const CHAT_SESSIONS_LIST_PATH = `${API_ROUTES.CHAT_SESSIONS}?limit=50&offset=0`;
+const CHAT_SESSIONS_LIST_PATH = `${API_ROUTES.CHAT_SESSIONS}?limit=50&offset=0`;
 
-export function buildChatSessionMessagesPath(sessionId: string): string {
+function buildChatSessionMessagesPath(sessionId: string): string {
   return `${API_ROUTES.CHAT_SESSIONS}/${sessionId}/messages`;
 }
 
-export interface ChatMessageRow {
-  content?: {
-    activities?: unknown;
-    status?: unknown;
-    text?: string;
-    writeMayHaveLanded?: unknown;
-  } | null;
-  createdAt: string;
-  id: string;
-  role: "user" | "assistant";
-}
+type ChatMessageRow = ChatMessage;
 
-export type ChatSessionsApiResponse = Record<string, unknown>;
+/**
+ * The stored content of a message. The API publishes it as unknown JSON, and old rows have fewer
+ * fields, so each field that does not fit has a default.
+ */
+const storedContentSchema = z
+  .object({
+    activities: z.unknown(),
+    status: z.enum(["complete", "incomplete"]).optional().catch(undefined),
+    text: z.string().catch(""),
+    writeMayHaveLanded: z.boolean().catch(false),
+  })
+  .catch({ activities: undefined, text: "", writeMayHaveLanded: false });
 
-export function parseChatSessions(raw: ChatSessionsApiResponse): ChatSession[] {
+function parseChatSessions(raw: ChatSessionsListResponse): ChatSession[] {
   const { items } = normalizePaginatedList<ChatSession, "sessions">(raw, "sessions", 50);
   return items;
 }
 
-export type ChatSessionMessagesApiResponse = { messages?: ChatMessageRow[] };
-
-export function parseChatSessionMessages(raw: ChatSessionMessagesApiResponse): ChatMessageRow[] {
-  return raw.messages ?? [];
+function parseChatSessionMessages(raw: ChatMessagesListResponse): ChatMessageRow[] {
+  return raw.messages;
 }
 
 /** Activity rows and turn status survive a reload; the text stays a text part. */
-export interface ChatMessageActivityRow {
+interface ChatMessageActivityRow {
   activities: ChatToolActivity[];
   status?: "complete" | "incomplete";
   writeMayHaveLanded: boolean;
 }
 
-export interface ChatHydratedMessage extends UIMessage {
+interface ChatHydratedMessage extends UIMessage {
   activity?: ChatMessageActivityRow;
 }
 
@@ -80,7 +86,7 @@ export interface ChatHydratedMessage extends UIMessage {
  * `UIMessage` has no date field, so the row's `createdAt` rides in metadata.
  * Reading it here keeps the value across a reload instead of guessing `now`.
  */
-export function messageSentAt(message: UIMessage): Date | undefined {
+function messageSentAt(message: UIMessage): Date | undefined {
   const metadata = message.metadata as { createdAt?: unknown } | undefined;
   if (typeof metadata?.createdAt !== "string") {
     return undefined;
@@ -97,14 +103,10 @@ export function messageSentAt(message: UIMessage): Date | undefined {
  * would replay them into the next model call. Short activity labels ride
  * beside the message instead.
  */
-export function mapChatMessageRowsToUI(rows: ChatMessageRow[]): ChatHydratedMessage[] {
+function mapChatMessageRowsToUI(rows: ChatMessageRow[]): ChatHydratedMessage[] {
   return rows.map((msg) => {
-    const text = msg.content?.text ?? "";
-    const activities = parseActivities(msg.content?.activities);
-    const status =
-      msg.content?.status === "incomplete" || msg.content?.status === "complete"
-        ? msg.content.status
-        : undefined;
+    const { status, text, writeMayHaveLanded, ...content } = storedContentSchema.parse(msg.content);
+    const activities = parseActivities(content.activities);
 
     return {
       ...(msg.role === "assistant"
@@ -112,7 +114,7 @@ export function mapChatMessageRowsToUI(rows: ChatMessageRow[]): ChatHydratedMess
             activity: {
               activities,
               ...(status ? { status } : {}),
-              writeMayHaveLanded: msg.content?.writeMayHaveLanded === true,
+              writeMayHaveLanded,
             },
           }
         : {}),
@@ -121,7 +123,17 @@ export function mapChatMessageRowsToUI(rows: ChatMessageRow[]): ChatHydratedMess
       id: msg.id,
       metadata: { createdAt: msg.createdAt },
       parts: [{ text, type: "text" as const }],
-      role: msg.role,
+      role: msg.role === "assistant" ? "assistant" : "user",
     };
   });
 }
+
+export type { ChatHydratedMessage, ChatMessageActivityRow, ChatMessageRow };
+export {
+  buildChatSessionMessagesPath,
+  CHAT_SESSIONS_LIST_PATH,
+  mapChatMessageRowsToUI,
+  messageSentAt,
+  parseChatSessionMessages,
+  parseChatSessions,
+};

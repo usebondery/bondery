@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MAX_TAG_FILTER_IDS } from "#constants/index.js";
+import { MAX_TAG_FILTER_IDS, MAX_VCARD_EXPORT_CONTACTS } from "#constants/index.js";
 import { contactIdSchema } from "#contact-id/schema.js";
 import {
   idsRequestSchema,
@@ -17,6 +17,7 @@ import type {
   ContactsSelectableListResponse,
   DeleteContactsRequest,
   DeleteContactsResponse,
+  ExportContactsVcardRequest,
   MapAddressPinsResponse,
   MapPin,
   MapPinsResponse,
@@ -111,6 +112,14 @@ export const deleteContactsRequestSchema: z.ZodType<DeleteContactsRequest> = z.u
     filter: contactsFilterSchema.describe("Filter that selects contacts to delete"),
   }),
 ]);
+
+export const exportContactsVcardRequestSchema = z.object({
+  ids: z
+    .array(contactIdSchema)
+    .min(1)
+    .max(MAX_VCARD_EXPORT_CONTACTS)
+    .describe("Contact identifiers to export"),
+}) satisfies z.ZodType<ExportContactsVcardRequest>;
 
 export const deleteContactsResponseSchema = messageResponseSchema.extend({
   deletedCount: z.number().int().optional().describe("Number of contacts deleted"),

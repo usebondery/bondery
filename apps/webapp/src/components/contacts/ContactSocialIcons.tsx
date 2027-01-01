@@ -14,13 +14,13 @@ import {
   IconPhone,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import { CHANNEL_COLORS } from "@/lib/contacts/channelColors";
 import { SOCIAL_ACTION_ORDER, type SocialActionKey } from "@/lib/contacts/socialActionTooltips";
 import { useSocialActionTooltips } from "@/lib/i18n/useSocialActionTooltips";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import { getPreferredEmail, getPreferredPhone } from "./utils/contacts-table-channel-helpers";
 
 interface SocialLink {
-  color: string;
   disabled?: boolean;
   href?: string;
   icon: ReactNode;
@@ -33,7 +33,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
 
   const socialByKey: Record<SocialActionKey, SocialLink> = {
     email: {
-      color: "red",
       disabled: (() => {
         const emails = Array.isArray(contact.emails) ? contact.emails : [];
         return emails.length === 0;
@@ -47,7 +46,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
       label: getSocialActionLabel("email"),
     },
     facebook: {
-      color: "blue",
       disabled: !contact.facebook,
       href: contact.facebook ? createSocialUrl("facebook", contact.facebook) : undefined,
       icon: <IconBrandFacebook />,
@@ -55,7 +53,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
       label: getSocialActionLabel("facebook"),
     },
     instagram: {
-      color: "pink",
       disabled: !contact.instagram,
       href: contact.instagram ? createSocialUrl("instagram", contact.instagram) : undefined,
       icon: <IconBrandInstagram />,
@@ -63,7 +60,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
       label: getSocialActionLabel("instagram"),
     },
     linkedin: {
-      color: "blue",
       disabled: !contact.linkedin,
       href: contact.linkedin ? createSocialUrl("linkedin", contact.linkedin) : undefined,
       icon: <IconBrandLinkedin />,
@@ -71,7 +67,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
       label: getSocialActionLabel("linkedin"),
     },
     phone: {
-      color: "blue",
       disabled: (() => {
         const phones = Array.isArray(contact.phones) ? contact.phones : [];
         return phones.length === 0;
@@ -87,7 +82,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
       label: getSocialActionLabel("phone"),
     },
     signal: {
-      color: "indigo",
       disabled: !contact.signal,
       href: nonEmpty(contact.signal),
       icon: <IconBrandSignal />,
@@ -95,7 +89,6 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
       label: getSocialActionLabel("signal"),
     },
     whatsapp: {
-      color: "green",
       disabled: !contact.whatsapp,
       href: contact.whatsapp ? createSocialUrl("whatsapp", contact.whatsapp) : undefined,
       icon: <IconBrandWhatsapp />,
@@ -124,7 +117,7 @@ export function ContactSocialIcons({ contact }: { contact: Contact }) {
             <span>
               <ActionIconLink
                 ariaLabel={social.label}
-                color={social.color}
+                color={CHANNEL_COLORS[social.key]}
                 href={social.href ? hrefAssert(social.href) : undefined}
                 icon={social.icon}
                 size="md"

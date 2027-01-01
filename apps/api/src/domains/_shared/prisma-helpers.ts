@@ -102,9 +102,9 @@ export function toJsonSafe(value: unknown): unknown {
 }
 
 /** Prisma model row → snake_case sync payload. */
-export function toSyncRow(row: Record<string, unknown>): Record<string, unknown> {
+export function toSyncRow(row: object): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(row)) {
+  for (const [key, value] of Object.entries<unknown>({ ...row })) {
     const snakeKey = key.replace(/[A-Z]/gu, (letter) => `_${letter.toLowerCase()}`);
     out[snakeKey] = toJsonSafe(value);
   }

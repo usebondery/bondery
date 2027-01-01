@@ -328,6 +328,10 @@ export type DeleteContactsRequest =
       filter: ContactsFilter;
     };
 
+export interface ExportContactsVcardRequest {
+  ids: string[];
+}
+
 export interface DeleteContactsResponse {
   deletedCount?: number;
   message: string;

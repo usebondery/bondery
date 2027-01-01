@@ -8,6 +8,20 @@
   flex: 0 0 4.5rem;
 }
 
+.networkButton:not(:disabled) {
+  color: var(--network-color);
+  background-color: var(--network-background);
+  border-color: transparent;
+}
+
+.networkButton {
+  transition: var(--control-transition);
+}
+
+.networkButton:focus-visible {
+  border-color: var(--network-color);
+}
+
 /* A country code and a number need more room. On a narrow phone they move below the network. */
 .handle,
 .number {

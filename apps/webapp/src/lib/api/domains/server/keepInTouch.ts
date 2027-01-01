@@ -1,8 +1,8 @@
 import "server-only";
 
+import { contactsListResponseSchema } from "@bondery/schemas";
 import {
   buildKeepInTouchPath,
-  type KeepInTouchApiResponse,
   type KeepInTouchResult,
   parseKeepInTouchContacts,
 } from "@/lib/api/resources/keepInTouch";
@@ -15,7 +15,7 @@ const CONTACTS_TAG = { next: { tags: ["contacts"] } } satisfies ServerApiFetchOp
 export async function getKeepInTouchContactsServer(
   options: ReadOptions = {},
 ): Promise<KeepInTouchResult> {
-  const raw = await serverApiJson<KeepInTouchApiResponse>(buildKeepInTouchPath(), undefined, {
+  const raw = await serverApiJson(buildKeepInTouchPath(), contactsListResponseSchema, undefined, {
     ...CONTACTS_TAG,
     ...options,
   });

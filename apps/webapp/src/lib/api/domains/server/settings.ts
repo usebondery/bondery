@@ -1,5 +1,7 @@
 import "server-only";
 
+import { readJson, requestSource } from "@bondery/helpers/boundary";
+import { userSettingsResponseSchema } from "@bondery/schemas";
 import { isApiUnavailableResponseStatus } from "@/lib/api/availability";
 import {
   parseSettingsQueryResult,
@@ -41,7 +43,11 @@ export async function probeSettingsServer(): Promise<SettingsBootstrapResult> {
     }
 
     if (response.ok) {
-      const result = (await response.json()) as SettingsQueryResult;
+      const result = await readJson(
+        response,
+        userSettingsResponseSchema,
+        requestSource(SETTINGS_API_PATH),
+      );
       const queryData = parseSettingsQueryResult(result);
       return {
         queryData,
@@ -59,7 +65,7 @@ export async function probeSettingsServer(): Promise<SettingsBootstrapResult> {
 export async function getSettingsServer(
   options: GetSettingsServerOptions = {},
 ): Promise<SettingsQueryResult> {
-  const raw = await serverApiJson<SettingsQueryResult>(SETTINGS_API_PATH, undefined, {
+  const raw = await serverApiJson(SETTINGS_API_PATH, userSettingsResponseSchema, undefined, {
     ...DEFAULT_SERVER_OPTIONS,
     ...options,
   });

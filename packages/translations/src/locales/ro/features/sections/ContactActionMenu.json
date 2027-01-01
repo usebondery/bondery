@@ -6,5 +6,7 @@
   "DownloadVCard": "Descarcă vCard",
   "ExportError": "Nu s-a putut descărca vCard",
   "ExportErrorDescription": "Nu s-a putut exporta contactul. Încearcă din nou.",
-  "ExportSuccessDescription": "vCard descărcată"
+  "ExportSuccessDescription": "vCard descărcată",
+  "ShareVCard": "Partajează vCard…",
+  "ShareVCardError": "Nu s-a putut partaja contactul"
 }

@@ -152,7 +152,7 @@ export function verifyMcpDeleteRequestState(params: {
 
   let payload: unknown;
   try {
-    payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
+    payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8")) as unknown;
   } catch {
     return { ok: false };
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { detachPromise } from "@bondery/helpers/async";
 import { buildShareableFieldPreviews } from "@bondery/helpers/contact";
 import {
   Checkbox,
@@ -15,7 +16,16 @@ import {
   type ShareableField,
   shareContactEmailSchema,
 } from "@bondery/schemas";
-import { SimpleGrid, Stack, TagsInput, Text, Textarea, Tooltip } from "@mantine/core";
+import {
+  Button,
+  Loader,
+  SimpleGrid,
+  Stack,
+  TagsInput,
+  Text,
+  Textarea,
+  Tooltip,
+} from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -23,9 +33,13 @@ import { IconSend2, IconShare } from "@tabler/icons-react";
 import { useState } from "react";
 import { z } from "zod";
 import { SelectableCard } from "@/components/shell/SelectableCard";
-import { useShareContactModalTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  useShareContactModalTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { useShareContactMutation } from "@/lib/query/hooks/useContactMutations";
+import { useContactDetailsQueries } from "@/lib/query/hooks/useContacts";
 
 const REQUIRED_FIELDS: ShareableField[] = ["avatar", "headline"];
 const shareContactFormSchema = z.object({
@@ -63,9 +77,8 @@ function recipientEmailsFieldError(
   return messages.maxRecipients;
 }
 
-interface OpenShareContactModalParams {
-  contact: Contact;
-}
+/** Pass the id when the caller has a table row, because a row lacks the addresses and dates. */
+type OpenShareContactModalParams = { contact: Contact } | { contactId: string };
 
 function ShareContactModalTitle() {
   const tShare = useShareContactModalTranslations();
@@ -302,11 +315,41 @@ function ShareContactModalContent({ contact, modalId }: { contact: Contact; moda
   );
 }
 
-export function openShareContactModal({ contact }: OpenShareContactModalParams) {
+/** Loads the whole person first, so that every field is on offer. */
+function ShareContactModalLoader({ contactId, modalId }: { contactId: string; modalId: string }) {
+  const tShare = useShareContactModalTranslations();
+  const tCommon = useCommonTranslations();
+  const [query] = useContactDetailsQueries([contactId]);
+
+  if (query?.data) {
+    return <ShareContactModalContent contact={query.data} modalId={modalId} />;
+  }
+  return (
+    <Stack align="center" gap="md" py="xl">
+      {query?.isError ? (
+        <>
+          <Text c="dimmed">{tShare("CouldNotShare")}</Text>
+          <Button onClick={() => detachPromise(query.refetch())} variant="default">
+            {tCommon("actions.retry")}
+          </Button>
+        </>
+      ) : (
+        <Loader />
+      )}
+    </Stack>
+  );
+}
+
+export function openShareContactModal(params: OpenShareContactModalParams) {
   const modalId = createModalId("share-contact");
 
   modals.open({
-    children: <ShareContactModalContent contact={contact} modalId={modalId} />,
+    children:
+      "contact" in params ? (
+        <ShareContactModalContent contact={params.contact} modalId={modalId} />
+      ) : (
+        <ShareContactModalLoader contactId={params.contactId} modalId={modalId} />
+      ),
     modalId,
     size: "lg",
     title: <ShareContactModalTitle />,

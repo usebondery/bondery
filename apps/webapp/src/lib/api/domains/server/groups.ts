@@ -1,6 +1,11 @@
 import "server-only";
 
-import type { Group, GroupWithCount } from "@bondery/schemas";
+import type { Group } from "@bondery/schemas";
+import {
+  groupContactsListResponseSchema,
+  groupResponseSchema,
+  groupsListResponseSchema,
+} from "@bondery/schemas";
 
 import {
   buildGroupDetailPath,
@@ -26,8 +31,9 @@ export async function getGroupsListServer(
 
   options: GroupReadOptions = {},
 ): Promise<GroupsListResult> {
-  const raw = await serverApiJson<{ groups?: GroupWithCount[]; totalCount?: number }>(
+  const raw = await serverApiJson(
     buildGroupsListPath(params),
+    groupsListResponseSchema,
 
     undefined,
 
@@ -42,8 +48,9 @@ export async function getGroupDetailServer(
 
   options: GroupReadOptions = {},
 ): Promise<Group> {
-  const raw = await serverApiJson<{ group?: Group }>(
+  const raw = await serverApiJson(
     buildGroupDetailPath(id),
+    groupResponseSchema,
 
     undefined,
 
@@ -60,8 +67,9 @@ export async function getGroupMembersServer(
 
   options: GroupReadOptions = {},
 ): Promise<GroupMembersResult> {
-  const raw = await serverApiJson<Record<string, unknown>>(
+  const raw = await serverApiJson(
     buildGroupMembersPath(groupId, params),
+    groupContactsListResponseSchema,
 
     undefined,
 

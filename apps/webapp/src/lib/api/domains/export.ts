@@ -1,11 +1,16 @@
 import { buildApiErrorFromResponse } from "@bondery/helpers/api";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import { buildBonderyExportFilename, type ExportSummaryResponse } from "@bondery/schemas";
+import {
+  buildBonderyExportFilename,
+  type ExportSummaryResponse,
+  exportSummaryResponseSchema,
+} from "@bondery/schemas";
 import {
   applyTransportResponsePolicy,
   clientApiFetch,
   clientApiJsonOrNull,
 } from "@/lib/api/client";
+import { saveFile } from "@/lib/shared/saveFile";
 
 const FILENAME_PATTERN = /filename="(?<group1>[^"]+)"/iu;
 
@@ -18,7 +23,7 @@ export function parseBonderyExportFilename(
 }
 
 export async function getExportSummary(init?: RequestInit): Promise<ExportSummaryResponse | null> {
-  return clientApiJsonOrNull<ExportSummaryResponse>(API_ROUTES.ME_EXPORT_SUMMARY, init);
+  return clientApiJsonOrNull(API_ROUTES.ME_EXPORT_SUMMARY, exportSummaryResponseSchema, init);
 }
 
 export async function downloadBonderyExport(
@@ -48,15 +53,7 @@ export class BonderyExportDownloadBlockedError extends Error {
 
 export function saveBonderyExportFile(blob: Blob, filename: string): void {
   try {
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.download = filename;
-    anchor.href = url;
-    anchor.rel = "noopener";
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-    URL.revokeObjectURL(url);
+    saveFile(blob, filename);
   } catch (error) {
     throw new BonderyExportDownloadBlockedError("download_blocked", { cause: error });
   }

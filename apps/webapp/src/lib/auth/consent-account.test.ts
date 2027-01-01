@@ -36,6 +36,9 @@ describe("resolveConsentAccount", () => {
   });
 
   it("keeps the email when the profile cannot be read", async () => {
+    answer({ data: { avatarUrl: 7, email: USER.email, name: "Ada" } });
+    assert.deepEqual(await resolveConsentAccount(API, USER), FALLBACK);
+
     answer({ error: {} }, 401);
     assert.deepEqual(await resolveConsentAccount(API, USER), FALLBACK);
 

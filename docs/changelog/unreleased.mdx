@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 ## [Unreleased]
@@ -27,7 +27,12 @@ last_updated: 2026-12-31
 - Web app: a new phone number, WhatsApp number or Signal number starts with the country code from your settings. On a phone, the number has a line of its own on a person page, with its type and buttons below it.
 - Web app: the Actions button on a person and on a chat is now a three-dot menu, and page titles are smaller.
 - Web app on a phone: a person, your own profile and a group have a floating bar with the three main actions. For a person these are Log interaction, Edit groups and Share. The three-dot button in the bar lists every action, and the menu at the top of the page is gone.
-- Web app on a phone: People is a list. Each row shows the photo, the name and the headline, and a tap anywhere on it opens the person. Letters or months split the list, depending on the sort. Press and hold a row to select it, or tap Select.
+- Web app on a phone: the people on People, in a group and under the map are a list. Each row shows the photo, the name and the headline, or the place under the map. A tap anywhere on it opens the person. Letters or months split the list into cards, depending on the sort, and the current one stays at the top while you scroll. Press and hold a row to select it, or tap Select.
+- Web app: select one person in a table to share them. Share is also in the three-dot menu of each person in a group and under the map. It offers every field of the person. Before, it was only on People, and the addresses and important dates were missing there.
+- Web app and API: download one vCard file with up to 50 people. Select them on People, in a group or under the map, then choose Download vCard. The action is also in the three-dot menu of each person in a group and under the map. In the API it is `POST /contacts/vcard`.
+- Web app on an iPhone, iPad or Mac (in Safari): Share vCard opens the share sheet with the contact card, so you can send it in a message or with AirDrop. Download vCard is next to it and saves the file.
+- Web app: a selected person fades in and out of the selection, in the list and in the table.
+- Web app: the network of a link in Create person has the color of that network, as on a person page. Signal has one color everywhere.
 - Web app on a phone: select people in a table and a bar at the bottom shows the count with Log interaction, Edit groups and Delete. The three-dot button lists every action.
 - Web app on a phone: the filter on People and on Interactions opens from the bottom of the screen, and the date picker fits the screen. In Settings, buttons and fields sit below the text at full width.
 - Web app: Keep in touch says how late you are, such as "12 days late", instead of the due date. Hover over it to see the date. On a phone each person has their own card with the frequency and Done at the bottom, and the page no longer slides sideways.
@@ -66,6 +71,10 @@ last_updated: 2026-12-31
 
 ### 🐛 Fixed
 
+- Web app, mobile app and API: the vCard of a person whose name has letters such as Č or Cyrillic letters now downloads. Before, it failed with a server error.
+- Web app: the actions for selected people no longer run out of the table on a tablet or in a narrow window. They are icons now, and a tooltip shows the name of each one and why it is off.
+- Web app: in the Addresses view of the map, Select all, Merge and Delete work for the selected people. Before, they got the address in place of the person.
+- Web app: the table under the map offers only the sort orders that change something there.
 - Web app: the number above the people on People and on a group counts everyone who matches the search and the filter. Before, it counted only the people loaded so far, 50 at first.
 - Web app: a tag filter without a match on People says that no people were found. Before, it said that you had not added any contacts yet.
 - Web app: after Select all, Edit groups and Merge no longer act on only the people you picked before it. Edit groups stays off until everyone is loaded.
@@ -74,8 +83,13 @@ last_updated: 2026-12-31
 - Emails: the Bondery logo now shows in Gmail and Outlook. They remove the image format that we used before.
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
 - Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
+- Mobile app: a damaged answer from the server no longer overwrites people on the phone. The app keeps what it has and asks again later.
+- Mobile app: one saved change that the server cannot read no longer holds back the changes after it.
+- Web app and Chrome extension: a login answer without a token no longer counts as a login. The login fails, and you can try again.
 
 ### 🤖 CI
 
+- Lint now rejects a cast on data from outside the program, such as `JSON.parse(text) as T`. Check the data with a schema from `@bondery/helpers/boundary`.
+- The Chrome extension tests and the web app tests for login and API calls run on every pull request.
 - Contributors: `pnpm run check:email-images` keeps the images that sent emails link to. It fails when an image is renamed, deleted, or changed without a record. CI now also runs the tests of the email templates.
 - Contributors: `pnpm run check:i18n` now fails when a language still holds English source text, the wrong script, an unused plural key, a dropped brand name, or a confirmed copy from another language.

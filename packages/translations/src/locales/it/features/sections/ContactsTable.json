@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Seleziona tutte le persone con codice {count}",
   "SelectedCountTemplate": "Persone selezionate da {count}",
   "SelectedSingularCountTemplate": "1 persona selezionata",
+  "ShareBulk": "Condividi",
+  "ShareSelectPersonTooltip": "Seleziona una persona",
   "SortButton": "Ordina",
   "SortCreatedAsc": "Aggiunti per primi",
   "SortCreatedDesc": "Ultimi aggiunti",

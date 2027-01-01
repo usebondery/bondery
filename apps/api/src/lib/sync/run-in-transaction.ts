@@ -41,7 +41,7 @@ export async function runInTransaction<T>(
   if (typeof db.$transaction !== "function") {
     return fn(db);
   }
-  return db.$transaction((tx) => fn(tx as unknown as PrismaClient), {
+  return db.$transaction((tx) => fn(tx as PrismaClient), {
     ...(isolationLevel === undefined ? {} : { isolationLevel }),
     ...(options?.maxWaitMs === undefined ? {} : { maxWait: options.maxWaitMs }),
     ...(options?.timeoutMs === undefined ? {} : { timeout: options.timeoutMs }),
