@@ -87,7 +87,8 @@
   inset-block-start: 50%;
   inset-inline: 0;
   margin-inline: auto;
-  transform: translateY(-50%);
+  /* Not `transform`: the check mark grows with that. */
+  translate: 0 -50%;
 }
 
 /*

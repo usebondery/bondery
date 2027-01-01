@@ -1,0 +1,76 @@
+/*
+ * A checkbox fills from its center: a colored circle grows over the box, and the check mark grows
+ * in place on top. Mantine fades the fill and slides the mark up from below.
+ *
+ * Only the default `filled` variant draws the circle. The `light` and `outline` variants keep the
+ * Mantine fill.
+ */
+.mantine-Checkbox-root[data-variant="filled"] .mantine-Checkbox-input {
+  position: relative;
+}
+
+.mantine-Checkbox-root[data-variant="filled"] .mantine-Checkbox-input::before {
+  position: absolute;
+  /* Covers the 1px border too. */
+  inset: -1px;
+  content: "";
+  background-color: var(--checkbox-color);
+  border-radius: inherit;
+  transform: scale(0);
+  transition:
+    transform var(--transition-time) var(--transition-ease-out),
+    opacity var(--transition-time) var(--transition-ease-out);
+}
+
+.mantine-Checkbox-root[data-variant="filled"]
+  .mantine-Checkbox-input:is(:checked, [data-indeterminate])::before {
+  transform: scale(1);
+}
+
+/* Shows the Mantine disabled color under the circle. */
+.mantine-Checkbox-root[data-variant="filled"] .mantine-Checkbox-input:disabled::before {
+  opacity: 0;
+}
+
+/* The box keeps its empty color until the circle covers it. Without the delay, the whole box turns
+   to the checked color at once and hides the growth. */
+.mantine-Checkbox-root[data-variant="filled"]
+  .mantine-Checkbox-input:is(:checked, [data-indeterminate]):not(:disabled) {
+  transition:
+    var(--control-transition),
+    background-color 0s var(--transition-time),
+    border-color 0s var(--transition-time);
+}
+
+/* On uncheck the box is empty at once, and the circle shrinks over it. */
+.mantine-Checkbox-root[data-variant="filled"]
+  .mantine-Checkbox-input:not(:checked, [data-indeterminate], :disabled) {
+  transition:
+    var(--control-transition),
+    background-color 0s,
+    border-color 0s;
+}
+
+.mantine-Checkbox-icon,
+.mantine-Radio-icon,
+.mantine-RadioIndicator-icon {
+  transform: scale(0);
+  transition:
+    transform var(--transition-time) var(--transition-ease-out),
+    opacity var(--transition-time-quick) var(--transition-ease-out);
+}
+
+.mantine-Radio-icon {
+  /* Mantine reads this variable while the radio is empty, and sets it to `scale(1)` when checked. */
+  transform: var(--radio-icon-transform, scale(0));
+}
+
+/* Both times reach every rule above, so the growth and the delay stop together. */
+@media (prefers-reduced-motion: reduce) {
+  .mantine-Checkbox-root,
+  .mantine-Radio-icon,
+  .mantine-RadioIndicator-icon {
+    --transition-time: 0s;
+    --transition-time-quick: 0s;
+  }
+}

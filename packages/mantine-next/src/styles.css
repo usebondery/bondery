@@ -1,5 +1,6 @@
 @import "./brand-tokens.css";
 @import "./code-highlight.css";
+@import "./Checkbox/checkbox.css";
 @import "./DataTable/phoneList.css";
 @import "./PhoneActionBar/phoneActionBar.css";
 @import "./DatePickerWithPresets/datePickerPresets.css";
@@ -171,7 +172,6 @@ button.tileCard:focus-visible:not([data-disabled]) {
 ) {
   filter: var(--active-filter);
   transform: scale(var(--scale-shrink));
-  transition: var(--control-transition);
 }
 
 /* ── Rounded tables ─────────────────────────────────────────────────────── */
