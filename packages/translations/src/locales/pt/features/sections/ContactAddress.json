@@ -4,7 +4,7 @@
   "AddAddressTitle": "Adicionar morada",
   "AddressCopiedMessage": "Morada copiada para a área de transferência",
   "AddressCopyFailedTitle": "Não foi possível copiar o endereço",
-  "ApproximatePin": "The map pin shows the city or area, not the exact address.",
+  "ApproximatePin": "O marcador no mapa mostra a cidade ou a zona, não a morada exata.",
   "CityLabel": "Cidade",
   "CopyAction": "Copiar",
   "CopySuccessTitle": "Endereço copiado",

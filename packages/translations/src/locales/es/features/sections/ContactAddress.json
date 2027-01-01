@@ -4,7 +4,7 @@
   "AddAddressTitle": "Añadir dirección",
   "AddressCopiedMessage": "Dirección copiada al portapapeles",
   "AddressCopyFailedTitle": "No se ha podido copiar la dirección",
-  "ApproximatePin": "The map pin shows the city or area, not the exact address.",
+  "ApproximatePin": "El marcador del mapa muestra la ciudad o la zona, no la dirección exacta.",
   "CityLabel": "Ciudad",
   "CopyAction": "Copiar",
   "CopySuccessTitle": "Dirección copiada",

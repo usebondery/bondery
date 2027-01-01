@@ -4,7 +4,7 @@
   "AddAddressTitle": "Добавить адрес",
   "AddressCopiedMessage": "Адрес скопирован в буфер обмена",
   "AddressCopyFailedTitle": "Не удалось скопировать адрес",
-  "ApproximatePin": "The map pin shows the city or area, not the exact address.",
+  "ApproximatePin": "Метка на карте показывает город или район, а не точный адрес.",
   "CityLabel": "Город",
   "CopyAction": "Копировать",
   "CopySuccessTitle": "Адрес скопирован",
