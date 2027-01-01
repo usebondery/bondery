@@ -802,6 +802,14 @@
       "node": "./dist/DataTable/types.js",
       "types": "./src/DataTable/types.ts"
     },
+    "./DataTable/useElementHeight": {
+      "@bondery/source": "./src/DataTable/useElementHeight.ts",
+      "development": "./src/DataTable/useElementHeight.ts",
+      "default": "./dist/DataTable/useElementHeight.js",
+      "import": "./dist/DataTable/useElementHeight.js",
+      "node": "./dist/DataTable/useElementHeight.js",
+      "types": "./src/DataTable/useElementHeight.ts"
+    },
     "./DatePickerWithPresets/DatePickerInputWithLeadingColumn": {
       "@bondery/source": "./src/DatePickerWithPresets/DatePickerInputWithLeadingColumn.tsx",
       "development": "./src/DatePickerWithPresets/DatePickerInputWithLeadingColumn.tsx",

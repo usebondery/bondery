@@ -639,6 +639,8 @@ export type ContactsTableCatalog = {
   SelectAllTotalTemplate: string;
   SelectedCountTemplate: string;
   SelectedSingularCountTemplate: string;
+  ShareBulk: string;
+  ShareSelectPersonTooltip: string;
   SortButton: string;
   SortCreatedAsc: string;
   SortCreatedDesc: string;

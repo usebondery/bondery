@@ -6,7 +6,7 @@ import { detachPromise } from "@bondery/helpers/async";
 import { formatContactName } from "@bondery/helpers/contact";
 import { parseTagIdsQueryParam, TAG_IDS_QUERY_PARAM } from "@bondery/helpers/globals/webapp-query";
 import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
-import { Button, Paper, Stack, Text } from "@mantine/core";
+import { Button, Stack, Text } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
@@ -15,17 +15,18 @@ import {
   IconClock,
   IconId,
   IconMapPin,
-  IconShare,
   IconUser,
   IconUserCircle,
 } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
+import { ContactsTableCard } from "@/components/contacts/ContactsTableCard";
 import ContactsTable, {
   type ColumnConfig,
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
+import { useContactsSelection } from "@/components/contacts/hooks/useContactsSelection";
 import { openDeleteContactModal } from "@/components/contacts/openDeleteContactModal";
 import { openDeleteContactsModal } from "@/components/contacts/openDeleteContactsModal";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
@@ -40,7 +41,6 @@ import {
   useContactActionMenuTranslations,
   useEnrichFromLinkedInTranslations,
   usePeoplePageTranslations,
-  useShareContactModalTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { useContactsTableCopy } from "@/lib/i18n/useContactsTableCopy";
 import { routeWithQuery } from "@/lib/navigation/route/query";
@@ -51,7 +51,6 @@ import { TagFilterSelect } from "./components/chrome/TagFilterSelect";
 import { openAddPeopleToGroupSelectionModal } from "./components/modals/openAddPeopleToGroupSelectionModal";
 import { openMergeWithModal } from "./components/modals/openMergeWithModal";
 import { openShareContactModal } from "./components/modals/openShareContactModal";
-import styles from "./PeopleClient.module.css";
 
 const DEFAULT_COLUMN_KEYS = ["name", "headline", "location", "lastInteraction", "social"] as const;
 
@@ -109,7 +108,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
   const t = usePeoplePageTranslations();
   const tCommon = useCommonTranslations();
   const { columnDefinitions } = useContactsTableCopy();
-  const tShare = useShareContactModalTranslations();
   const tEnrich = useEnrichFromLinkedInTranslations();
   const tActions = useContactActionMenuTranslations();
   const { startForPerson } = useBatchEnrichFromLinkedIn();
@@ -127,10 +125,20 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
   const totalAvailableCount = data?.pages[0]?.pagination.totalCount ?? 0;
   const hasMore = data?.pages.at(-1)?.pagination.hasMore ?? false;
 
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [isAllTotalSelected, setIsAllTotalSelected] = useState(false);
-  const [excludedIds, setExcludedIds] = useState<Set<string>>(new Set());
-  const [lastSelectedIndex, setLastSelectedIndex] = useState<number | null>(null);
+  const {
+    allSelected,
+    clearSelection,
+    excludedIds,
+    handleSelectAll,
+    handleSelectAllTotal,
+    handleSelectOne,
+    isAllTotalSelected,
+    selectedIds,
+    someSelected,
+  } = useContactsSelection({
+    rowIds: contacts.map((contact) => contact.id),
+    totalCount: totalAvailableCount,
+  });
   const paperRef = useRef<HTMLDivElement>(null);
 
   const columnLabels = Object.fromEntries(
@@ -184,13 +192,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
     });
   };
 
-  useEffect(() => {
-    setSelectedIds(new Set());
-    setIsAllTotalSelected(false);
-    setExcludedIds(new Set());
-    setLastSelectedIndex(null);
-  }, []);
-
   // Handle search: debounce the URL update so the server is only re-fetched
   // after the user pauses, while DataTable keeps the input responsive locally.
   const [isSearchPending, startSearchTransition] = useTransition();
@@ -228,9 +229,7 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
     openDeleteContactModal({
       contactId,
       contactName,
-      onDeleted: async () => {
-        setSelectedIds(new Set());
-      },
+      onDeleted: async () => clearSelection(),
     });
   };
 
@@ -254,78 +253,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
     });
   };
 
-  const handleClearSelection = () => {
-    setIsAllTotalSelected(false);
-    setExcludedIds(new Set());
-    setSelectedIds(new Set());
-  };
-
-  const handleSelectAll = () => {
-    if (isAllTotalSelected || allSelected) {
-      handleClearSelection();
-    } else {
-      setSelectedIds(new Set(contacts.map((c) => c.id)));
-    }
-  };
-  const handleSelectOne = (id: string, options?: { shiftKey?: boolean; index?: number }) => {
-    const currentIndex = options?.index ?? contacts.findIndex((contact) => contact.id === id);
-
-    if (isAllTotalSelected) {
-      const newExcluded = new Set(excludedIds);
-      if (newExcluded.has(id)) {
-        newExcluded.delete(id);
-      } else {
-        newExcluded.add(id);
-      }
-      if (newExcluded.size >= totalAvailableCount) {
-        setIsAllTotalSelected(false);
-        setExcludedIds(new Set());
-        setSelectedIds(new Set());
-      } else {
-        setExcludedIds(newExcluded);
-      }
-      if (currentIndex >= 0) {
-        setLastSelectedIndex(currentIndex);
-      }
-      return;
-    }
-
-    if (options?.shiftKey && lastSelectedIndex !== null && currentIndex >= 0) {
-      const shouldSelect = !selectedIds.has(id);
-      const start = Math.min(lastSelectedIndex, currentIndex);
-      const end = Math.max(lastSelectedIndex, currentIndex);
-      const rangeIds = contacts.slice(start, end + 1).map((contact) => contact.id);
-
-      const newSelected = new Set(selectedIds);
-
-      if (shouldSelect) {
-        for (const rangeId of rangeIds) {
-          newSelected.add(rangeId);
-        }
-      } else {
-        for (const rangeId of rangeIds) {
-          newSelected.delete(rangeId);
-        }
-      }
-
-      setSelectedIds(newSelected);
-      setLastSelectedIndex(currentIndex);
-      return;
-    }
-
-    const newSelected = new Set(selectedIds);
-    if (newSelected.has(id)) {
-      newSelected.delete(id);
-    } else {
-      newSelected.add(id);
-    }
-    setSelectedIds(newSelected);
-
-    if (currentIndex >= 0) {
-      setLastSelectedIndex(currentIndex);
-    }
-  };
-
   const handleLoadMore = () => {
     if (isFetchingNextPage || !hasNextPage) {
       return;
@@ -346,40 +273,16 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
             },
           }
         : undefined,
-      onDeleted: async () => {
-        setIsAllTotalSelected(false);
-        setExcludedIds(new Set());
-        setSelectedIds(new Set());
-      },
+      onDeleted: async () => clearSelection(),
     });
   };
-
-  /** Instant: flip the sentinel flag — no network call. */
-  const handleSelectAllTotal = () => {
-    setIsAllTotalSelected(true);
-    setExcludedIds(new Set());
-    // Keep selectedIds as-is; DataTable will use allTotalSelected for rendering.
-  };
-  const allSelected = isAllTotalSelected
-    ? contacts.length > 0 && contacts.every((c) => !excludedIds.has(c.id))
-    : contacts.length > 0 && contacts.every((c) => selectedIds.has(c.id));
-  const someSelected = isAllTotalSelected
-    ? !allSelected && excludedIds.size < totalAvailableCount
-    : !allSelected && selectedIds.size > 0;
 
   if (!data) {
     return null;
   }
 
   return (
-    <Paper
-      className={styles["surface"]}
-      p={{ base: 0, sm: "md" }}
-      radius="md"
-      ref={paperRef}
-      shadow="sm"
-      withBorder
-    >
+    <ContactsTableCard ref={paperRef}>
       <ContactsTable
         allSelected={allSelected}
         columnsForMenu={effectiveColumns}
@@ -389,17 +292,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
         isAllTotalSelected={isAllTotalSelected}
         isHeaderShown={true}
         menuActions={[
-          {
-            icon: <IconShare size={16} />,
-            key: "share",
-            label: tShare("ActionLabelMenu"),
-            onClick: (contactId) => {
-              const contact = contacts.find((c) => c.id === contactId);
-              if (contact) {
-                openShareContactModal({ contact });
-              }
-            },
-          },
           {
             icon: <IconId size={16} />,
             key: "download-vcard",
@@ -447,21 +339,19 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
         ]}
         noContactsFound={t("NoPeopleFound")}
         noContactsMatchSearch={t("NoPeopleFound")}
-        onClearSelection={handleClearSelection}
+        onClearSelection={clearSelection}
         onSearchChange={handleSearch}
         onSelectAll={handleSelectAll}
         onSelectAllTotal={handleSelectAllTotal}
         onSelectOne={handleSelectOne}
-        phoneList={{
-          renderEmptyState: ({ clearSearch }) => (
-            <Stack align="center" gap="md" py="xl">
-              <Text c="dimmed">{t("NoPeopleFound")}</Text>
-              <Button onClick={() => handleResetFilters(clearSearch)} variant="default">
-                {t("ResetFilters")}
-              </Button>
-            </Stack>
-          ),
-        }}
+        renderPhoneEmptyState={({ clearSearch }) => (
+          <Stack align="center" gap="md" py="xl">
+            <Text c="dimmed">{t("NoPeopleFound")}</Text>
+            <Button onClick={() => handleResetFilters(clearSearch)} variant="default">
+              {t("ResetFilters")}
+            </Button>
+          </Stack>
+        )}
         searchDefaultValue={searchDefaultValue}
         searchLoading={isSearchPending || (isFetching && !isFetchingNextPage)}
         selectedIds={selectedIds}
@@ -486,6 +376,7 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
           onMergeOne: (contactId) => openMergeModal(contactId),
           onMergeSelected: (leftContactId, rightContactId) =>
             openMergeModal(leftContactId, rightContactId, true),
+          onShare: (contactId) => openShareContactModal({ contactId }),
         }}
         toolbarExtra={<TagFilterSelect />}
         totalCount={totalAvailableCount}
@@ -500,6 +391,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
         onLoadMore={handleLoadMore}
         retryLabel={tCommon("actions.retry")}
       />
-    </Paper>
+    </ContactsTableCard>
   );
 }

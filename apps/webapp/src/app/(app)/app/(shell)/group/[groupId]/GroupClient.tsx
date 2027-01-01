@@ -3,7 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { Paper, Stack } from "@mantine/core";
+import { Stack } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import {
   IconBrandLinkedin,
@@ -17,12 +17,14 @@ import {
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useState, useTransition } from "react";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
+import { ContactsTableCard } from "@/components/contacts/ContactsTableCard";
 import ContactsTable, {
   type BulkSelectionAction,
   type ColumnConfig,
   type MenuAction,
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
+import { useContactsSelection } from "@/components/contacts/hooks/useContactsSelection";
 import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
@@ -42,9 +44,9 @@ import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { parseContactsListParams } from "@/lib/query/contactsListParams";
 import { useGroupDetailQuery, useGroupMembersInfiniteQuery } from "@/lib/query/hooks/useGroups";
 import { openAddPeopleToGroupModal } from "../../groups/components/openAddPeopleToGroupModal";
+import { openShareContactModal } from "../../people/components/modals/openShareContactModal";
 import { GroupHeader } from "./components/GroupHeader";
 import { useGroupDetailActions } from "./hooks/useGroupDetailActions";
-import { useGroupDetailSelection } from "./hooks/useGroupDetailSelection";
 
 interface GroupClientProps {
   groupId: string;
@@ -94,7 +96,10 @@ export function GroupClient({ groupId }: GroupClientProps) {
     isAllTotalSelected,
     selectedIds,
     someSelected,
-  } = useGroupDetailSelection({ contacts, totalAvailableCount });
+  } = useContactsSelection({
+    rowIds: contacts.map((contact) => contact.id),
+    totalCount: totalAvailableCount,
+  });
 
   const {
     deleteContact,
@@ -283,7 +288,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
             title={tEmpty("MembersTitle")}
           />
         ) : (
-          <Paper p="md" radius="md" shadow="sm" withBorder>
+          <ContactsTableCard>
             <ContactsTable
               allSelected={allSelected}
               bulkSelectionActions={bulkSelectionActions}
@@ -296,9 +301,10 @@ export function GroupClient({ groupId }: GroupClientProps) {
               menuActions={menuActions}
               noContactsFound={tGroupDetail("NoContactsFound")}
               noContactsMatchSearch={tGroupDetail("NoContactsMatchSearch")}
+              onClearSelection={clearSelection}
               onSearchChange={handleSearchChange}
               onSelectAll={handleSelectAll}
-              onSelectAllTotal={hasMore ? handleSelectAllTotal : undefined}
+              onSelectAllTotal={handleSelectAllTotal}
               onSelectOne={handleSelectOne}
               searchDefaultValue={searchDefaultValue}
               searchLoading={isSearchPending}
@@ -323,6 +329,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
                 onMergeOne: (contactId) => openMergeModal(contactId),
                 onMergeSelected: (leftContactId, rightContactId) =>
                   openMergeModal(leftContactId, rightContactId, true),
+                onShare: (contactId) => openShareContactModal({ contactId }),
               }}
               totalCount={totalAvailableCount}
               visibleColumns={visibleColumns}
@@ -336,7 +343,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
               onLoadMore={handleLoadMore}
               retryLabel={tCommon("actions.retry")}
             />
-          </Paper>
+          </ContactsTableCard>
         )}
       </Stack>
     </PageWrapper>

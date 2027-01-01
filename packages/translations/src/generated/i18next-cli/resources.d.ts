@@ -2286,6 +2286,8 @@ export default interface Resources {
     "SelectAllTotalTemplate": "Select all {count} people",
     "SelectedCountTemplate": "{count} people selected",
     "SelectedSingularCountTemplate": "1 person selected",
+    "ShareBulk": "Share",
+    "ShareSelectPersonTooltip": "Select person",
     "SortButton": "Sort",
     "SortCreatedAsc": "Oldest added",
     "SortCreatedDesc": "Newest added",

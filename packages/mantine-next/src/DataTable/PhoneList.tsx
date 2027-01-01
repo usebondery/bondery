@@ -102,13 +102,12 @@ function PhoneListRow<TRow>({
       onPointerMove={(event) => longPress.move(event.clientX, event.clientY)}
       onPointerUp={longPress.cancel}
     >
-      {isSelected ? (
-        <span className="phoneListCheck">
-          <IconCheck aria-hidden size={24} stroke={3} />
-        </span>
-      ) : (
+      <span className="phoneListPicture">
         <span className="phoneListAvatar">{options.renderAvatar(row)}</span>
-      )}
+        <span aria-hidden className="phoneListCheck">
+          <IconCheck size={24} stroke={3} />
+        </span>
+      </span>
       <span className="phoneListText">
         <span className="phoneListTitle">{options.getTitle(row)}</span>
         {detail ? <span className="phoneListDetail">{detail}</span> : null}

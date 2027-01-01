@@ -49,7 +49,7 @@ export function MapClient({ view }: MapClientProps) {
   });
 
   const { columns, setColumns, visibleColumns } = useMapTableColumns();
-  const table = useMapPinsTable({ addressContactRows, locationPins, visibleLocationPins });
+  const table = useMapPinsTable({ addressContactRows, view, visibleLocationPins });
   const handleReady = () => {
     setMapReady(true);
   };

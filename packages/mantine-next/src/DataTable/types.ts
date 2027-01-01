@@ -118,8 +118,8 @@ export interface DataTableLabels {
 }
 
 /**
- * What a row shows on a phone. With these options the table becomes a list below the `sm`
- * breakpoint: a tap opens the row, and press and hold selects it. Wider screens keep the table.
+ * What a row shows on a phone. Every table is a list below the `sm` breakpoint: a tap opens the
+ * row, and press and hold selects it. Wider screens show the table.
  * @template TRow The type of data items in the table
  */
 export interface PhoneListOptions<TRow> {
@@ -139,7 +139,7 @@ export interface PhoneListOptions<TRow> {
     /** Starts the selection (e.g., "Select") */
     select: string;
   };
-  /** Picture at the start of the row, 44px. A check takes its place on a selected row. */
+  /** Picture at the start of the row, 44px. A check fades in over it on a selected row. */
   renderAvatar: (row: TRow) => ReactNode;
   /** Shown in place of the rows when there are none. Defaults to `emptyStateMessage`. */
   renderEmptyState?: (controls: { clearSearch: () => void }) => ReactNode;
@@ -186,7 +186,7 @@ export interface DataTableProps<TRow, TSortKey extends string = string> {
   nonSelectableTooltip?: string;
 
   // --- Columns ---
-  /** Callback that removes every selection. Required for Done and Clear selection in the phone list. */
+  /** Callback that removes every selection, for Done and Clear selection in the phone list. */
   onClearSelection?: () => void;
   /** Callback when columns change (visibility/order) - enables column menu when provided */
   onColumnsChange?: (columns: DataColumnConfig<TRow>[]) => void;
@@ -204,8 +204,8 @@ export interface DataTableProps<TRow, TSortKey extends string = string> {
   onSortChange?: (sortKey: TSortKey) => void;
 
   // --- Phone ---
-  /** Shows the rows as a list on a phone. Without it a phone shows the table. */
-  phoneList?: PhoneListOptions<TRow>;
+  /** What the rows show on a phone. Required, so that no page squeezes a table onto a phone. */
+  phoneList: PhoneListOptions<TRow>;
 
   // --- Row Actions ---
   /** Actions shown in each row's menu */

@@ -35,6 +35,8 @@
   "SelectAllTotalTemplate": "Izbrati vseh {count} oseb",
   "SelectedCountTemplate": "Izbranih {count} oseb",
   "SelectedSingularCountTemplate": "1 oseba izbrana",
+  "ShareBulk": "Deli",
+  "ShareSelectPersonTooltip": "Izberi osebo",
   "SortButton": "Razvrstiti",
   "SortCreatedAsc": "Najprej dodani",
   "SortCreatedDesc": "Nazadnje dodani",
