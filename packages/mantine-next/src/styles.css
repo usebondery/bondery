@@ -1,5 +1,6 @@
 @import "./brand-tokens.css";
 @import "./code-highlight.css";
+@import "./DataTable/dataTable.css";
 @import "./DataTable/phoneList.css";
 @import "./PhoneActionBar/phoneActionBar.css";
 @import "react-easy-crop/react-easy-crop.css";

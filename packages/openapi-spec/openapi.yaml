@@ -5388,6 +5388,189 @@ paths:
                   type: service_unavailable_error
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /contacts/vcard:
+    post:
+      summary: Export contacts as vCard
+      tags:
+        - Contacts
+      description: Export up to 50 contacts as one vCard (.vcf) file, in the order of the ids. An id that does not exist is
+        left out.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  minItems: 1
+                  maxItems: 50
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/ContactId"
+                  description: Contact identifiers to export
+              required:
+                - ids
+            example:
+              ids:
+                - 550e8400-e29b-41d4-a716-446655440000
+      security: *a1
+      responses:
+        "200":
+          description: vCard export
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example: |
+                BEGIN:VCARD
+                VERSION:3.0
+                FN:Ada Lovelace
+                N:Lovelace;Ada;;;
+                EMAIL:ada@example.com
+                END:VCARD
+              schema:
+                type: string
+                description: vCard file content
+                example: |
+                  BEGIN:VCARD
+                  VERSION:3.0
+                  FN:Ada Lovelace
+                  N:Lovelace;Ada;;;
+                  EMAIL:ada@example.com
+                  END:VCARD
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /contacts/{id}:
     get:
       summary: Fetch a contact

@@ -6,5 +6,7 @@
   "DownloadVCard": "Lataa vCard",
   "ExportError": "vCard-tiedostoa ei voitu ladata",
   "ExportErrorDescription": "Yhteystiedon vienti epäonnistui. Yritä uudelleen.",
-  "ExportSuccessDescription": "vCard ladattu"
+  "ExportSuccessDescription": "vCard ladattu",
+  "ShareVCard": "Jaa vCard…",
+  "ShareVCardError": "Yhteystiedon jakaminen epäonnistui"
 }

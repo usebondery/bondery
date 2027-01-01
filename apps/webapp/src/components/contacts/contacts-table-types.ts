@@ -1,7 +1,7 @@
 import type { PhoneListOptions } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import type { ReactNode } from "react";
-import type { ColumnKey } from "@/lib/contacts/table-types";
+import type { ColumnKey, SortOrder } from "@/lib/contacts/table-types";
 
 export type { ColumnKey, SortOrder } from "@/lib/contacts/table-types";
 
@@ -57,7 +57,11 @@ export interface StandardContactActions {
   onDeleteSelected?: (contactIds: string[]) => void;
   onMergeOne?: (contactId: string) => void;
   onMergeSelected?: (leftContactId: string, rightContactId: string) => void;
+  /** Shares one person, from the row menu or for a selection of one. */
+  onShare?: (contactId: string) => void;
 }
+
+export type PhoneDetailField = "headline" | "location";
 
 export interface ContactsTableV2Props {
   allSelected?: boolean;
@@ -81,9 +85,11 @@ export interface ContactsTableV2Props {
   onSelectAll?: () => void;
   onSelectAllTotal?: () => void;
   onSelectOne?: (id: string, options?: { shiftKey?: boolean; index?: number }) => void;
-  /** Shows people as a list on a phone. Without it a phone shows the table. */
-  phoneList?: Pick<PhoneListOptions<Contact>, "renderEmptyState">;
+  /** Second line of a person in the phone list: the first of these that the person has. */
+  phoneDetailFields?: readonly PhoneDetailField[];
   renderLocationCell?: (contact: Contact) => ReactNode;
+  /** Shown on a phone when nobody matches. Defaults to the message of the table. */
+  renderPhoneEmptyState?: PhoneListOptions<Contact>["renderEmptyState"];
   searchDefaultValue?: string;
   searchLoading?: boolean;
   /** Defaults to ContactsTable.SearchPlaceholder when omitted. */
@@ -91,10 +97,12 @@ export interface ContactsTableV2Props {
   searchValue?: string;
   selectedIds?: Set<string>;
   setColumnsForMenu?: React.Dispatch<React.SetStateAction<ColumnConfig[]>>;
-  setSortOrderForMenu?: (order: import("@/lib/contacts/table-types").SortOrder) => void;
+  setSortOrderForMenu?: (order: SortOrder) => void;
   showSelection?: boolean;
   someSelected?: boolean;
-  sortOrderForMenu?: import("@/lib/contacts/table-types").SortOrder;
+  /** Sort orders on offer. Defaults to all of them. */
+  sortKeys?: readonly SortOrder[];
+  sortOrderForMenu?: SortOrder;
   standardActions?: StandardContactActions;
   /** Rendered in the table toolbar after search. */
   toolbarExtra?: ReactNode;

@@ -33,6 +33,8 @@
   "SelectAllTotalTemplate": "Selectează toate cele {count} persoane",
   "SelectedCountTemplate": "{count} persoane selectate",
   "SelectedSingularCountTemplate": "1 persoană selectată",
+  "ShareBulk": "Partajează",
+  "ShareSelectPersonTooltip": "Alege o persoană",
   "SortButton": "Sortează",
   "SortCreatedAsc": "Adăugate primele",
   "SortCreatedDesc": "Adăugate recent",

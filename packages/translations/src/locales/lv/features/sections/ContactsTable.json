@@ -33,6 +33,8 @@
   "SelectAllTotalTemplate": "Atlasīt visas {count} personas",
   "SelectedCountTemplate": "Atlasītas {count} personas",
   "SelectedSingularCountTemplate": "Atlasīta 1 persona",
+  "ShareBulk": "Kopīgot",
+  "ShareSelectPersonTooltip": "Atlasīt personu",
   "SortButton": "Kārtot",
   "SortCreatedAsc": "Vecākais pievienots",
   "SortCreatedDesc": "Jaunākais pievienots",

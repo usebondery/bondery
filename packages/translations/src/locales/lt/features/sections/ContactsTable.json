@@ -33,6 +33,8 @@
   "SelectAllTotalTemplate": "Pasirinkti visus {count} žmones",
   "SelectedCountTemplate": "Pasirinkta {count} žmonių",
   "SelectedSingularCountTemplate": "Pasirinktas 1 žmogus",
+  "ShareBulk": "Dalintis",
+  "ShareSelectPersonTooltip": "Pasirink žmogų",
   "SortButton": "Rūšiuoti",
   "SortCreatedAsc": "Seniausiai pridėti",
   "SortCreatedDesc": "Naujausiai pridėti",
