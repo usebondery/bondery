@@ -6,8 +6,8 @@ import { biomeBatchArgs, biomeWholeProjectCheckArgs, planChecks } from "./check-
 const names = (files, only) => planChecks(files, only).map((check) => check.name);
 
 describe("planChecks", () => {
-  it("always includes the stopgap wording check", () => {
-    assert.deepEqual(names(["README.md"]), ["stopgap-wording"]);
+  it("always includes the stopgap wording and email image checks", () => {
+    assert.deepEqual(names(["README.md"]), ["stopgap-wording", "email-images"]);
   });
 
   it("runs biome and types for app code", () => {

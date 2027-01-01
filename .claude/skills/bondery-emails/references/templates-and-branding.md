@@ -109,14 +109,30 @@ Every email has one icon: a drawing on the purple glass tile of the login pages.
 | `account-deleted` | Account deleted | A name tag without the name                 |
 | `feedback`        | Feedback        | A speech bubble with a star, rounded points |
 
-To add or change one:
+To add one:
 
 1. Draw `packages/branding/src/assets/email/<name>.svg` on a 96 px grid, without the tile. Use the light, tint and ink gradients of the other files, and round every corner and line end.
-2. Run `pnpm --filter @bondery/branding run generate:email-images`. It adds the tile and writes `apps/webapp/public/email/<name>.png` in double size. Commit the PNG.
+2. Run `pnpm --filter @bondery/branding run generate:email-images`. It adds the tile and writes `apps/webapp/public/images/email/<name>.png` in double size, and records it in `packages/branding/email-images.json`. Commit both.
 3. Add the name to `EMAIL_ICON_NAMES` in `packages/emails/src/shared/chrome.ts` and pass it as `icon`.
 4. Look at it at 88 px. The board is `pnpm run wireframe -- email-icons`.
 
-Never rename or delete a PNG: emails that people already have link to it. The web app serves the images because it deploys together with the API, also on a self-hosted install.
+The web app serves the images because it deploys together with the API, also on a self-hosted install. Every email image lives in `/images/email/` (`EMAIL_IMAGES_PATH`). Do not use another folder, a CDN or an inline image.
+
+## Change an image that emails link to
+
+A sent email holds no image. It holds a link to `{webapp origin}/images/email/<name>.png`, and the inbox loads the file each time. So a change to a file also changes the emails that people already have, and a renamed or deleted file leaves a broken image in them.
+
+Choose the row before you touch a file:
+
+| Change                                                                                                     | What to do                                                                                                  | Emails that people already have |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Fix a mistake or refresh the logo. The size, the shape and the meaning stay, so the layout does not change | Replace the file: `pnpm --filter @bondery/branding run generate:email-images --replace <name>.png`          | Show the new image              |
+| A picture with a different meaning, size or shape                                                          | Add a new name, such as `welcome-2`, and use it in the template. Keep the old PNG and its SVG               | Keep the old image              |
+| A full redesign, and old emails must keep their look                                                       | Add `/images/email/v2/`. Point `EMAIL_IMAGES_PATH` and `OUT_DIR` in the generator to it. Keep the old files | Keep the old images             |
+
+- **Replace a file only when you know what old emails will look like with it.** Write that in the pull request. If you are not sure, add a new name.
+- Never rename or delete a PNG, also when no template uses it any more.
+- `pnpm run check:email-images` enforces this in `check:changed` and CI. It fails when a file differs from `email-images.json`, or when an entry of `main` is gone. Do not edit that list by hand.
 
 ## Product URLs
 

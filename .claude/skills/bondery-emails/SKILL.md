@@ -31,6 +31,7 @@
 11. **Inbox preview required** — every template passes `preview` into `EmailWrapper` (React Email [`<Preview>`](https://react.email/docs/components/preview)). Complements the subject; **≤90 characters** (`clipEmailPreview` / `EMAIL_PREVIEW_MAX_CHARS`).
 12. **HTML + plaintext** — send `multipart/alternative` via `renderEmailParts` (`render` then [`toPlainText`](https://react.email/docs/utilities/render#4-convert-to-plain-text)). Use `data-skip-in-text="true"` only on decorative HTML you want omitted from plaintext (not the header logo).
 13. **Footer chrome by type** — legal name/address (`showLegalEntity`) only on promotional/marketing mail. “Manage these notifications” (`manageNotificationsUrl`) only when the recipient can configure that mail (reminder digest → Settings). Not a marketing unsubscribe.
+14. **Email images live in `/images/email/` for good** — sent emails link to them. Never rename or delete one. Overwrite one only when you know how it changes the emails that people already have; otherwise add a new name. Read [Change an image that emails link to](references/templates-and-branding.md#change-an-image-that-emails-link-to).
 
 ## Decision tree
 
@@ -41,6 +42,7 @@
 | Add a new email                                         | [references/adding-a-new-email.md](references/adding-a-new-email.md)                                                     |
 | Templates, chrome, folders, branding                    | [references/templates-and-branding.md](references/templates-and-branding.md)                                             |
 | Env vars, transporter, from/replyTo                     | [references/sending-and-env.md](references/sending-and-env.md)                                                           |
+| Add, replace or redesign an email image                 | [references/templates-and-branding.md](references/templates-and-branding.md#change-an-image-that-emails-link-to)         |
 | Preview and testing                                     | [references/dx-preview-and-test.md](references/dx-preview-and-test.md)                                                   |
 | Triggers, jobs, idempotency                             | [references/triggers-and-idempotency.md](references/triggers-and-idempotency.md)                                         |
 | Subject, preview text, mobile UX                        | [references/ux-email-design.md](references/ux-email-design.md)                                                           |
@@ -73,7 +75,8 @@
 - [ ] Do not hardcode legal name/address. `showLegalEntity` stays **false** unless this is promotional/marketing mail
 - [ ] Header logo stays **centered**; never left-align or duplicate it in the template
 - [ ] Has an `icon` of its own (see [templates-and-branding.md](references/templates-and-branding.md#icons)). Icon and title are **centered**; description, contents and notes stay **left-aligned**
-- [ ] Images are PNG with `Img`. No inline SVG: Gmail and Outlook remove it
+- [ ] Images are PNG with `Img`, from `/images/email/`. No inline SVG: Gmail and Outlook remove it
+- [ ] No email image is renamed or deleted. A replaced one has its effect on sent emails in the pull request ([rules](references/templates-and-branding.md#change-an-image-that-emails-link-to))
 - [ ] Single primary CTA: **full-width, centered**; **no raw URL under the button**
 - [ ] Body copy uses `descriptionStyle` (16px). Use `notes` only for why-receiving / expiry / reply guidance
 - [ ] `manageNotificationsUrl` **only** for configurable product mail (reminder digest → Settings). No marketing unsubscribe / `List-Unsubscribe` on transactional mail — [email-types.md](references/email-types.md)
