@@ -44,4 +44,5 @@ export const OPENAPI_OPERATION_REQUEST_EXAMPLES: Record<string, unknown> = {
   "POST /sync/push": OPENAPI_SCHEMA_EXAMPLES.syncPushRequestSchema,
   "POST /tags": OPENAPI_SCHEMA_EXAMPLES.createTagInputSchema,
   "POST /tags/{id}/contacts": OPENAPI_SCHEMA_EXAMPLES.tagMembershipRequestSchema,
+  "PUT /contacts/address-pins/{id}": OPENAPI_SCHEMA_EXAMPLES.setAddressPinRequestSchema,
 };
