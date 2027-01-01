@@ -154,6 +154,14 @@
       "import": "./dist/templates/notifications/ShareContactEmail.js",
       "node": "./dist/templates/notifications/ShareContactEmail.js",
       "types": "./src/templates/notifications/ShareContactEmail.tsx"
+    },
+    "./templates/replacement-text.test": {
+      "@bondery/source": "./src/templates/replacement-text.test.ts",
+      "development": "./src/templates/replacement-text.test.ts",
+      "default": "./dist/templates/replacement-text.test.js",
+      "import": "./dist/templates/replacement-text.test.js",
+      "node": "./dist/templates/replacement-text.test.js",
+      "types": "./src/templates/replacement-text.test.ts"
     }
   },
   "files": [

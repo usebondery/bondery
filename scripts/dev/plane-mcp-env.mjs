@@ -98,10 +98,13 @@ function migratePlaneEnvFromRootLocal(repoRoot, planeTarget) {
   }
   let planeText = readFileSync(planeTarget, "utf-8");
   if (pat && RE_PLANE_API_KEY_EMPTY.test(planeText)) {
-    planeText = planeText.replace(RE_PLANE_API_KEY_EMPTY, `PLANE_API_KEY=${pat}`);
+    planeText = planeText.replace(RE_PLANE_API_KEY_EMPTY, () => `PLANE_API_KEY=${pat}`);
   }
   if (slug && RE_PLANE_WORKSPACE_SLUG_EMPTY.test(planeText)) {
-    planeText = planeText.replace(RE_PLANE_WORKSPACE_SLUG_LINE, `PLANE_WORKSPACE_SLUG=${slug}`);
+    planeText = planeText.replace(
+      RE_PLANE_WORKSPACE_SLUG_LINE,
+      () => `PLANE_WORKSPACE_SLUG=${slug}`,
+    );
   }
   writeFileSync(planeTarget, planeText);
   console.log("Filled Plane MCP env from root .env.local (migrate PLANE_* once)");

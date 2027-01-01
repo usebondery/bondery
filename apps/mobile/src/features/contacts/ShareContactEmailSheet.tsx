@@ -313,7 +313,7 @@ function ShareContactEmailSheetContent({
       onClose={onClose}
       onOpenChange={onOpenChange}
       opened={opened}
-      title={tMobileShareContactEmail("Title").replace("{name}", contactName)}
+      title={tMobileShareContactEmail("Title").replace("{name}", () => contactName)}
     >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -378,7 +378,7 @@ function ShareContactEmailSheetContent({
                   <Pressable
                     accessibilityLabel={tMobileShareContactEmail("RemoveRecipient").replace(
                       "{email}",
-                      email,
+                      () => email,
                     )}
                     accessibilityRole="button"
                     disabled={isSubmitting}

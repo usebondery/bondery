@@ -53,7 +53,7 @@ export function TagDeleteDialog({
   });
 
   const dialogTitle = tTagsSettings("DeleteConfirmTitle");
-  const dialogMessage = tTagsSettings("DeleteConfirmMessage").replace("{label}", tagLabel);
+  const dialogMessage = tTagsSettings("DeleteConfirmMessage").replace("{label}", () => tagLabel);
 
   return (
     <Sheet

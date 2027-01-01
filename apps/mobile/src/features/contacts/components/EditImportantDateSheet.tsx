@@ -322,7 +322,10 @@ function EditImportantDateSheet({
       >
         {isDeleteConfirmOpen ? (
           <Text style={[styles.confirmBody, { color: colors.textSecondary }]}>
-            {tMobileContactIdentity("DeleteDateConfirmBody").replace("{name}", contactFirstName)}
+            {tMobileContactIdentity("DeleteDateConfirmBody").replace(
+              "{name}",
+              () => contactFirstName,
+            )}
           </Text>
         ) : (
           <>

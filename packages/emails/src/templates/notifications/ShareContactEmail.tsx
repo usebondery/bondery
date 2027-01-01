@@ -128,14 +128,14 @@ export default function ShareContactEmail({
   const customMessage = message?.trim();
   const resolvedHeadline = headline?.trim();
   const preview = previewFromMessage(customMessage, copy.previewFallback);
-  const description = copy.description.replace("{{senderName}}", senderName);
-  const footerNotes = copy.footerNotes.replace("{{senderName}}", senderName);
+  const description = copy.description.replace("{{senderName}}", () => senderName);
+  const footerNotes = copy.footerNotes.replace("{{senderName}}", () => senderName);
   const hasPhoneOrEmail = phones.length > 0 || emails.length > 0;
   const replyCta = hasPhoneOrEmail
     ? undefined
     : {
         href: `mailto:${senderEmail}`,
-        label: copy.replyCta.replace("{{senderName}}", senderName),
+        label: copy.replyCta.replace("{{senderName}}", () => senderName),
       };
 
   return (
@@ -338,7 +338,7 @@ export default function ShareContactEmail({
                 style={{ color: EMAIL_TEXT, fontSize: "16px", lineHeight: "24px", margin: 0 }}
               >
                 {copy.importantDateLine
-                  .replace("{{label}}", d.label)
+                  .replace("{{label}}", () => d.label)
                   .replace("{{date}}", d.date)
                   .replace("{{type}}", d.type)}
               </Text>

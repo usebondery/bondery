@@ -8,7 +8,8 @@ export function upsertEnvAssignments(path: string, updates: Record<string, strin
     const line = `${key}=${quoteEnvValue(value)}`;
     const re = new RegExp(`^${RegExp.escape(key)}=.*$`, "mu");
     if (re.test(content)) {
-      content = content.replace(re, line);
+      // A function, because a plain string expands `$&`, `$$` and similar inside the value.
+      content = content.replace(re, () => line);
     } else {
       content = `${content.trimEnd()}\n${line}\n`;
     }

@@ -78,7 +78,7 @@ function ContactGroupsSection({
 
   const editAccessibilityLabel = tMobileContactDetail("GroupsEditAccessibility").replace(
     "{name}",
-    contactName,
+    () => contactName,
   );
 
   function handleGroupCreated(group: Group) {

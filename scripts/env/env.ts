@@ -315,26 +315,6 @@ function writeTurbo(dryRun) {
   log.success("Updated turbo.json env sections from manifest");
 }
 
-function _upsertEnvFile(path, updates) {
-  if (!existsSync(path)) {
-    const lines = Object.entries(updates).map(([k, v]) => `${k}=${quoteEnvValue(v)}`);
-    writeFileSync(path, `${lines.join("\n")}\n`, "utf-8");
-    return;
-  }
-
-  let content = readFileSync(path, "utf-8");
-  for (const [key, value] of Object.entries(updates)) {
-    const line = `${key}=${quoteEnvValue(value)}`;
-    const re = new RegExp(`^${RegExp.escape(key)}=.*$`, "mu");
-    if (re.test(content)) {
-      content = content.replace(re, line);
-    } else {
-      content = `${content.trimEnd()}\n${line}\n`;
-    }
-  }
-  writeFileSync(path, content.endsWith("\n") ? content : `${content}\n`, "utf-8");
-}
-
 function syncApps(flags, mode: SyncMode) {
   if (!existsSync(ROOT_ENV)) {
     log.error("Missing .env.local — copy from .env.local.example:");

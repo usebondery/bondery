@@ -80,13 +80,13 @@ export default function FeedbackEmail({
   userId = "preview-user",
   websiteUrl,
 }: FeedbackEmailProps): ReactElement {
-  const heading = copy.heading.replace("{{userEmail}}", userEmail);
+  const heading = copy.heading.replace("{{userEmail}}", () => userEmail);
   const scoreText = npsScore === undefined ? copy.notProvided : String(npsScore);
   const description = copy.description
     .replace("{{npsScore}}", scoreText)
     .replace("{{timestamp}}", timestamp);
   const preview = clipEmailPreview(
-    copy.preview.replace("{{userEmail}}", userEmail).replace("{{npsScore}}", scoreText),
+    copy.preview.replace("{{userEmail}}", () => userEmail).replace("{{npsScore}}", scoreText),
   );
   const npsScoreValue =
     npsScore === undefined
@@ -110,7 +110,7 @@ export default function FeedbackEmail({
       <EmailBody
         cta={{
           href: `mailto:${userEmail}`,
-          label: copy.replyCta.replace("{{userEmail}}", userEmail),
+          label: copy.replyCta.replace("{{userEmail}}", () => userEmail),
         }}
         description={description}
         heading={heading}

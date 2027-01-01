@@ -79,7 +79,7 @@ function ContactTagsSection({
 
   const editAccessibilityLabel = tMobileContactDetail("TagsEditAccessibility").replace(
     "{name}",
-    contactName,
+    () => contactName,
   );
 
   function handleTagCreated(tag: Tag) {

@@ -141,7 +141,10 @@ function ContactDetailScreenLoaded({
             handlers.setDeleteConfirmOpen(nextOpen);
           }}
           opened={handlers.isDeleteConfirmOpen}
-          title={tMobileContactDetail("DeleteContactConfirmTitle").replace("{name}", handlers.name)}
+          title={tMobileContactDetail("DeleteContactConfirmTitle").replace(
+            "{name}",
+            () => handlers.name,
+          )}
         />
       ) : null}
 

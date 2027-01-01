@@ -76,7 +76,7 @@ export default function ReminderDigestEmail({
   const preview = clipEmailPreview(
     first
       ? (count > 1 ? copy.previewMore : copy.preview)
-          .replace("{{firstPersonName}}", first.personName)
+          .replace("{{firstPersonName}}", () => first.personName)
           .replace("{{firstTypeLabel}}", first.typeLabel)
           .replace("{{firstRemainingLabel}}", first.remainingLabel)
           .replace("{{remainingCount}}", String(count - 1))

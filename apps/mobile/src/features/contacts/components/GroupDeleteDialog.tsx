@@ -47,7 +47,7 @@ export function GroupDeleteDialog({
     },
   });
 
-  const dialogTitle = tMobileGroups("DeleteDialogTitle").replace("{title}", groupTitle);
+  const dialogTitle = tMobileGroups("DeleteDialogTitle").replace("{title}", () => groupTitle);
 
   return (
     <Sheet
