@@ -42,6 +42,11 @@
   "EmailStepDescription": "Wyślemy ci link do logowania.",
   "EmailStepTitle": "Jaki masz adres e-mail?",
   "FormTitle": "Witaj",
+  "Goodbye": {
+    "BackToLogin": "Wróć do logowania",
+    "Description": "Twoje kontakty i notatki również zostały usunięte. Dziękujemy za czas spędzony z nami.",
+    "Title": "Twoje konto zostało usunięte"
+  },
   "InvalidLinkBody": "Poproś o nowy link logowania. Poprzedni mógł wygasnąć lub został już użyty.",
   "InvalidLinkText": "Mógł wygasnąć albo został już użyty.",
   "InvalidLinkTitle": "Ten link logowania jest nieprawidłowy",

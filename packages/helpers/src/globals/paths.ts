@@ -282,6 +282,8 @@ export const WEBAPP_ROUTES = {
   CONFIRM: "/confirm",
   DEFAULT_PAGE_AFTER_LOGIN: "/app/home",
   FIX_CONTACTS: "/app/fix",
+  /** After a person deletes their account. */
+  GOODBYE: "/goodbye",
   GRAPH: "/app/graph",
   GROUPS: "/app/groups",
   HOME: "/app/home",

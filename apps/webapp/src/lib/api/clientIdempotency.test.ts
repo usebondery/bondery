@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
+import { BoundaryDataError } from "@bondery/helpers/boundary";
 import { IDEMPOTENCY_KEY_HEADER } from "@bondery/helpers/globals/paths";
 import { isUuidV7 } from "@bondery/helpers/ids/generate-id";
-import { ApiError, clientApiJson } from "./client.js";
+import { z } from "zod";
+import { ApiError, clientApiJson, clientApiJsonOrNull, clientApiSend } from "./client.js";
+
+const okSchema = z.object({ ok: z.boolean() });
 
 afterEach(() => {
   mock.restoreAll();
@@ -50,8 +54,8 @@ describe("clientApiJson idempotency", () => {
   it("sends one UUIDv7 on POST and PATCH", async () => {
     const calls = stubFetch(() => jsonResponse(200, { ok: true }));
 
-    await clientApiJson("/widgets", { body: '{"name":"a"}', method: "POST" });
-    await clientApiJson("/widgets/1", { body: '{"name":"b"}', method: "PATCH" });
+    await clientApiJson("/widgets", okSchema, { body: '{"name":"a"}', method: "POST" });
+    await clientApiJson("/widgets/1", okSchema, { body: '{"name":"b"}', method: "PATCH" });
 
     assert.equal(calls.length, 2);
     assert.equal(calls[0]?.method, "POST");
@@ -71,7 +75,7 @@ describe("clientApiJson idempotency", () => {
       return jsonResponse(200, { ok: true });
     });
 
-    const result = await clientApiJson<{ ok: boolean }>("/widgets", {
+    const result = await clientApiJson("/widgets", okSchema, {
       body: '{"name":"same"}',
       method: "POST",
     });
@@ -87,9 +91,9 @@ describe("clientApiJson idempotency", () => {
   it("does not send a key for GET, PUT, or DELETE", async () => {
     const calls = stubFetch(() => jsonResponse(200, { ok: true }));
 
-    await clientApiJson("/widgets", { method: "GET" });
-    await clientApiJson("/widgets/1", { body: "{}", method: "PUT" });
-    await clientApiJson("/widgets/1", { method: "DELETE" });
+    await clientApiJson("/widgets", okSchema, { method: "GET" });
+    await clientApiJson("/widgets/1", okSchema, { body: "{}", method: "PUT" });
+    await clientApiJson("/widgets/1", okSchema, { method: "DELETE" });
 
     assert.equal(calls.length, 3);
     assert.equal(calls[0]?.key, null);
@@ -101,7 +105,12 @@ describe("clientApiJson idempotency", () => {
     const calls = stubFetch(() => jsonResponse(503, errorBody("service_unavailable")));
 
     await assert.rejects(
-      clientApiJson("/secrets", { body: '{"name":"a"}', method: "POST" }, { idempotency: false }),
+      clientApiJson(
+        "/secrets",
+        okSchema,
+        { body: '{"name":"a"}', method: "POST" },
+        { idempotency: false },
+      ),
       ApiError,
     );
 
@@ -112,7 +121,7 @@ describe("clientApiJson idempotency", () => {
   it("keeps a caller-supplied key", async () => {
     const calls = stubFetch(() => jsonResponse(200, { ok: true }));
 
-    await clientApiJson("/widgets", {
+    await clientApiJson("/widgets", okSchema, {
       headers: { [IDEMPOTENCY_KEY_HEADER]: "caller-key" },
       method: "POST",
     });
@@ -125,7 +134,7 @@ describe("clientApiJson idempotency", () => {
     const calls = stubFetch(() => jsonResponse(409, errorBody("conflict")));
 
     await assert.rejects(
-      () => clientApiJson("/subscriptions/checkout", { method: "POST" }),
+      () => clientApiJson("/subscriptions/checkout", okSchema, { method: "POST" }),
       (error: unknown) =>
         error instanceof ApiError && error.status === 409 && error.code === "conflict",
     );
@@ -136,7 +145,7 @@ describe("clientApiJson idempotency", () => {
     const calls = stubFetch(() => jsonResponse(422, errorBody("idempotency_key_mismatch")));
 
     await assert.rejects(
-      () => clientApiJson("/widgets", { body: "{}", method: "POST" }),
+      () => clientApiJson("/widgets", okSchema, { body: "{}", method: "POST" }),
       (error: unknown) =>
         error instanceof ApiError &&
         error.status === 422 &&
@@ -151,7 +160,7 @@ describe("clientApiJson idempotency", () => {
     );
 
     await assert.rejects(
-      () => clientApiJson("/widgets", { body: '{"name":"a"}', method: "POST" }),
+      () => clientApiJson("/widgets", okSchema, { body: '{"name":"a"}', method: "POST" }),
       (error: unknown) => error instanceof ApiError && error.status === 503,
     );
     assert.equal(calls.length, 3);
@@ -170,9 +179,42 @@ describe("clientApiJson idempotency", () => {
     });
 
     await assert.rejects(
-      () => clientApiJson("/widgets", { body: stream, method: "POST" }),
+      () => clientApiJson("/widgets", okSchema, { body: stream, method: "POST" }),
       (error: unknown) => error instanceof ApiError && error.status === 503,
     );
     assert.equal(calls.length, 1);
+  });
+});
+
+describe("client response parsing", () => {
+  it("rejects a 2xx body of another shape without quoting its value", async () => {
+    stubFetch(() => jsonResponse(200, { ok: "Ada Lovelace" }));
+
+    await assert.rejects(
+      () => clientApiJson("/widgets?search=Ada", okSchema),
+      (error: unknown) =>
+        error instanceof BoundaryDataError &&
+        error.source === "GET /widgets" &&
+        !error.message.includes("Ada"),
+    );
+  });
+
+  it("gives null for a body of another shape when the caller accepts a gap", async () => {
+    stubFetch(() => jsonResponse(200, { ok: "yes" }));
+
+    assert.equal(await clientApiJsonOrNull("/widgets", okSchema), null);
+  });
+
+  it("does not read the body of a send", async () => {
+    const calls = stubFetch(() => new Response(null, { status: 204 }));
+
+    await clientApiSend("/widgets/1", { method: "DELETE" });
+    assert.equal(calls.length, 1);
+  });
+
+  it("throws for a send that the API refuses", async () => {
+    stubFetch(() => jsonResponse(404, errorBody("contact_not_found")));
+
+    await assert.rejects(() => clientApiSend("/widgets/1", { method: "DELETE" }), ApiError);
   });
 });

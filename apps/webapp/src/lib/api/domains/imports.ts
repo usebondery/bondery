@@ -12,10 +12,19 @@ import type {
   VCardImportCommitResponse,
   VCardParseResponse,
 } from "@bondery/schemas";
+import {
+  instagramImportCommitResponseSchema,
+  instagramParseResponseSchema,
+  linkedInImportCommitResponseSchema,
+  linkedInParseResponseSchema,
+  thunderbirdParseResponseSchema,
+  vcardImportCommitResponseSchema,
+  vcardParseResponseSchema,
+} from "@bondery/schemas";
 import { clientApiJson } from "@/lib/api/client";
 
 export async function parseVCardImport(formData: FormData): Promise<VCardParseResponse> {
-  return clientApiJson<VCardParseResponse>(`${API_ROUTES.CONTACTS_IMPORT_VCARD}/parse`, {
+  return clientApiJson(`${API_ROUTES.CONTACTS_IMPORT_VCARD}/parse`, vcardParseResponseSchema, {
     body: formData,
     method: "POST",
   });
@@ -24,18 +33,23 @@ export async function parseVCardImport(formData: FormData): Promise<VCardParseRe
 export async function commitVCardImport(
   body: VCardImportCommitRequest,
 ): Promise<VCardImportCommitResponse> {
-  return clientApiJson<VCardImportCommitResponse>(`${API_ROUTES.CONTACTS_IMPORT_VCARD}/commit`, {
-    body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-  });
+  return clientApiJson(
+    `${API_ROUTES.CONTACTS_IMPORT_VCARD}/commit`,
+    vcardImportCommitResponseSchema,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+  );
 }
 
 export async function parseThunderbirdImport(
   formData: FormData,
 ): Promise<ThunderbirdParseResponse> {
-  return clientApiJson<ThunderbirdParseResponse>(
+  return clientApiJson(
     `${API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD}/parse`,
+    thunderbirdParseResponseSchema,
     {
       body: formData,
       method: "POST",
@@ -46,8 +60,9 @@ export async function parseThunderbirdImport(
 export async function commitThunderbirdImport(
   body: ThunderbirdImportCommitRequest,
 ): Promise<VCardImportCommitResponse> {
-  return clientApiJson<VCardImportCommitResponse>(
+  return clientApiJson(
     `${API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD}/commit`,
+    vcardImportCommitResponseSchema,
     {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },
@@ -57,17 +72,22 @@ export async function commitThunderbirdImport(
 }
 
 export async function parseLinkedInImport(formData: FormData): Promise<LinkedInParseResponse> {
-  return clientApiJson<LinkedInParseResponse>(`${API_ROUTES.CONTACTS_IMPORT_LINKEDIN}/parse`, {
-    body: formData,
-    method: "POST",
-  });
+  return clientApiJson(
+    `${API_ROUTES.CONTACTS_IMPORT_LINKEDIN}/parse`,
+    linkedInParseResponseSchema,
+    {
+      body: formData,
+      method: "POST",
+    },
+  );
 }
 
 export async function commitLinkedInImport(
   body: LinkedInImportCommitRequest,
 ): Promise<LinkedInImportCommitResponse> {
-  return clientApiJson<LinkedInImportCommitResponse>(
+  return clientApiJson(
     `${API_ROUTES.CONTACTS_IMPORT_LINKEDIN}/commit`,
+    linkedInImportCommitResponseSchema,
     {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },
@@ -77,17 +97,22 @@ export async function commitLinkedInImport(
 }
 
 export async function parseInstagramImport(formData: FormData): Promise<InstagramParseResponse> {
-  return clientApiJson<InstagramParseResponse>(`${API_ROUTES.CONTACTS_IMPORT_INSTAGRAM}/parse`, {
-    body: formData,
-    method: "POST",
-  });
+  return clientApiJson(
+    `${API_ROUTES.CONTACTS_IMPORT_INSTAGRAM}/parse`,
+    instagramParseResponseSchema,
+    {
+      body: formData,
+      method: "POST",
+    },
+  );
 }
 
 export async function commitInstagramImport(
   body: InstagramImportCommitRequest,
 ): Promise<InstagramImportCommitResponse> {
-  return clientApiJson<InstagramImportCommitResponse>(
+  return clientApiJson(
     `${API_ROUTES.CONTACTS_IMPORT_INSTAGRAM}/commit`,
+    instagramImportCommitResponseSchema,
     {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },

@@ -62,6 +62,14 @@
       "node": "./dist/boot/index.js",
       "types": "./src/boot/index.ts"
     },
+    "./boundary": {
+      "@bondery/source": "./src/boundary/index.ts",
+      "development": "./src/boundary/index.ts",
+      "default": "./dist/boundary/index.js",
+      "import": "./dist/boundary/index.js",
+      "node": "./dist/boundary/index.js",
+      "types": "./src/boundary/index.ts"
+    },
     "./cli": {
       "@bondery/source": "./src/cli/index.ts",
       "development": "./src/cli/index.ts",
@@ -517,6 +525,30 @@
       "import": "./dist/boot/task.js",
       "node": "./dist/boot/task.js",
       "types": "./src/boot/task.ts"
+    },
+    "./boundary/parse": {
+      "@bondery/source": "./src/boundary/parse.ts",
+      "development": "./src/boundary/parse.ts",
+      "default": "./dist/boundary/parse.js",
+      "import": "./dist/boundary/parse.js",
+      "node": "./dist/boundary/parse.js",
+      "types": "./src/boundary/parse.ts"
+    },
+    "./boundary/parse.test": {
+      "@bondery/source": "./src/boundary/parse.test.ts",
+      "development": "./src/boundary/parse.test.ts",
+      "default": "./dist/boundary/parse.test.js",
+      "import": "./dist/boundary/parse.test.js",
+      "node": "./dist/boundary/parse.test.js",
+      "types": "./src/boundary/parse.test.ts"
+    },
+    "./boundary/response-json": {
+      "@bondery/source": "./src/boundary/response-json.ts",
+      "development": "./src/boundary/response-json.ts",
+      "default": "./dist/boundary/response-json.js",
+      "import": "./dist/boundary/response-json.js",
+      "node": "./dist/boundary/response-json.js",
+      "types": "./src/boundary/response-json.ts"
     },
     "./cli/logger": {
       "@bondery/source": "./src/cli/logger.ts",
@@ -1760,5 +1792,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.3-rc.2"
+  "version": "1.12.3-rc.3"
 }

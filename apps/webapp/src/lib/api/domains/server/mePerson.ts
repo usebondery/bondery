@@ -1,11 +1,8 @@
 import "server-only";
 
 import type { Contact } from "@bondery/schemas";
-import {
-  buildMePersonPath,
-  type MePersonApiResponse,
-  parseMePerson,
-} from "@/lib/api/resources/mePerson";
+import { contactResponseSchema } from "@bondery/schemas";
+import { buildMePersonPath, parseMePerson } from "@/lib/api/resources/mePerson";
 import { type ServerApiFetchOptions, serverApiJson } from "@/lib/api/server";
 import type { AvatarPreset } from "@/lib/contacts/avatarParams";
 
@@ -17,9 +14,14 @@ export async function getMePersonServer(
   avatarPreset: AvatarPreset = "small",
   options: ReadOptions = {},
 ): Promise<Contact | null> {
-  const raw = await serverApiJson<MePersonApiResponse>(buildMePersonPath(avatarPreset), undefined, {
-    ...CONTACTS_TAG,
-    ...options,
-  });
+  const raw = await serverApiJson(
+    buildMePersonPath(avatarPreset),
+    contactResponseSchema,
+    undefined,
+    {
+      ...CONTACTS_TAG,
+      ...options,
+    },
+  );
   return parseMePerson(raw);
 }

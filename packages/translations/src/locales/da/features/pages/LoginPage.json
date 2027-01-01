@@ -42,6 +42,11 @@
   "EmailStepDescription": "Vi sender dig et login-link.",
   "EmailStepTitle": "Hvad er din e-mail?",
   "FormTitle": "Velkommen",
+  "Goodbye": {
+    "BackToLogin": "Tilbage til login",
+    "Description": "Dine kontakter og noter er også væk. Tak for din tid hos os.",
+    "Title": "Din konto er slettet"
+  },
   "InvalidLinkBody": "Anmod om et nyt login-link. Det forrige er muligvis udløbet eller allerede blevet brugt.",
   "InvalidLinkText": "Det kan være udløbet eller allerede brugt.",
   "InvalidLinkTitle": "Dette login-link er ikke gyldigt",

@@ -1,31 +1,28 @@
+import { parseBoundary, parseJson } from "@bondery/helpers/boundary";
 import {
   API_KEY_BA_RESOURCE,
   API_KEY_PREFIX,
   type ApiKeyBaAction,
   type ApiKeyPermission,
 } from "@bondery/schemas";
+import { z } from "zod";
 
 type BaApiKeyPermissions = Record<string, ApiKeyBaAction[]>;
 
-function parseBaPermissions(permissions: unknown): BaApiKeyPermissions | null {
-  if (!permissions) {
-    return null;
-  }
+/** The plugin stores permissions as JSON text, and gives an object for a key that it just made. */
+const storedPermissionsSchema = z.object({ [API_KEY_BA_RESOURCE]: z.array(z.string()) });
 
-  let parsed: unknown = permissions;
-  if (typeof permissions === "string") {
-    try {
-      parsed = JSON.parse(permissions);
-    } catch {
-      return null;
-    }
+/** An unreadable value gives no actions, so the key keeps only the read scope. */
+function storedActions(permissions: unknown): string[] {
+  try {
+    const stored =
+      typeof permissions === "string"
+        ? parseJson(permissions, storedPermissionsSchema, "api key permissions")
+        : parseBoundary(permissions, storedPermissionsSchema, "api key permissions");
+    return stored[API_KEY_BA_RESOURCE];
+  } catch {
+    return [];
   }
-
-  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-    return null;
-  }
-
-  return parsed as BaApiKeyPermissions;
 }
 
 export type { BaApiKeyPermissions };
@@ -39,8 +36,7 @@ export function baPermissionsFromProduct(permission: ApiKeyPermission): BaApiKey
 
 /** Map stored Better Auth permissions back to product read/full scope. */
 export function productPermissionFromBa(permissions: unknown): ApiKeyPermission {
-  const actions = parseBaPermissions(permissions)?.[API_KEY_BA_RESOURCE] ?? [];
-  return actions.includes("full") ? "full" : "read";
+  return storedActions(permissions).includes("full") ? "full" : "read";
 }
 
 /** Format stored `start` for list UI (e.g. `bondery_key_abc…`). */

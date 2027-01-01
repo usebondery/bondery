@@ -1,4 +1,5 @@
 import { GEOCODE_SUGGEST_MIN_QUERY_LENGTH } from "@bondery/helpers/address";
+import { parseJson } from "@bondery/helpers/boundary";
 import { buildGeocodeSuggestQuery } from "@bondery/helpers/geocode";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import type {
@@ -7,10 +8,18 @@ import type {
   UpdateUserSettingsInput,
   UserSettingsResponse,
 } from "@bondery/schemas";
-import { type GeocodeSuggestAddress, parseGeocodeSuggestResponse } from "@bondery/schemas/geocode";
+import { userSettingsResponseSchema } from "@bondery/schemas";
+import { type GeocodeSuggestAddress, geocodeSuggestResponseSchema } from "@bondery/schemas/geocode";
 import { File, UploadTask, UploadType } from "expo-file-system";
+import { z } from "zod";
 import { API_URL, normalizeMobileUrlForDevice } from "../config";
-import { apiRequest, getBearerHeaders, mobileFetch, throwApiResponseError } from "./transport";
+import {
+  apiRequest,
+  apiSend,
+  getBearerHeaders,
+  mobileFetch,
+  throwApiResponseError,
+} from "./transport";
 import { throwTransportUnavailableError } from "./transport-unavailable-error";
 
 const CONTENT_DISPOSITION_FILENAME_RE =
@@ -32,6 +41,8 @@ const ALL_SHAREABLE_FIELDS: ShareableField[] = [
   "notes",
   "importantDates",
 ];
+
+const uploadedPhotoSchema = z.object({ avatarUrl: z.string() });
 
 function parseContentDispositionFilename(header: string | null): string | null {
   if (!header) {
@@ -140,20 +151,20 @@ export async function uploadContactPhoto(
     });
   }
 
-  const data = JSON.parse(result.body) as { avatarUrl: string };
+  const data = parseJson(result.body ?? "", uploadedPhotoSchema, "POST contact photo");
   return {
     avatarUrl: normalizeMobileUrlForDevice(data.avatarUrl),
   };
 }
 
 export async function deleteContactPhoto(id: string): Promise<void> {
-  await apiRequest<{ success: true }>(`${API_ROUTES.CONTACTS}/${id}/photo`, {
+  await apiSend(`${API_ROUTES.CONTACTS}/${id}/photo`, {
     method: "DELETE",
   });
 }
 
 export async function fetchSettings(): Promise<UserSettingsResponse> {
-  const response = await apiRequest<UserSettingsResponse>(API_ROUTES.ME_SETTINGS);
+  const response = await apiRequest(API_ROUTES.ME_SETTINGS, userSettingsResponseSchema);
 
   return {
     ...response,
@@ -166,18 +177,15 @@ export async function fetchSettings(): Promise<UserSettingsResponse> {
   };
 }
 
-export async function updateSettings(input: UpdateUserSettingsInput): Promise<{
-  success: boolean;
-  data: UserSettingsResponse["data"];
-}> {
-  return apiRequest(API_ROUTES.ME_SETTINGS, {
+export async function updateSettings(input: UpdateUserSettingsInput): Promise<void> {
+  await apiSend(API_ROUTES.ME_SETTINGS, {
     body: JSON.stringify(input),
     method: "PATCH",
   });
 }
 
 export async function deleteMyAccount(): Promise<void> {
-  await apiRequest<{ success: true }>(API_ROUTES.ME, {
+  await apiSend(API_ROUTES.ME, {
     method: "DELETE",
   });
 }
@@ -192,11 +200,12 @@ export async function fetchGeocodeSuggestions(
     return [];
   }
 
-  const result = await apiRequest(
+  const { addresses } = await apiRequest(
     `${API_ROUTES.GEOCODE_SUGGEST}?${buildGeocodeSuggestQuery(trimmed, mode)}`,
+    geocodeSuggestResponseSchema,
     { signal },
   );
-  return parseGeocodeSuggestResponse(result);
+  return addresses;
 }
 
 export async function shareContactEmail(input: {
@@ -204,7 +213,7 @@ export async function shareContactEmail(input: {
   recipientEmails: string[];
   message?: string;
 }): Promise<void> {
-  await apiRequest<{ success: boolean }>(API_ROUTES.CONTACTS_SHARE, {
+  await apiSend(API_ROUTES.CONTACTS_SHARE, {
     body: JSON.stringify({
       message: input.message,
       personId: input.personId,

@@ -1,7 +1,13 @@
 import { isApiError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
+import { readJson, requestSource } from "@bondery/helpers/boundary";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { SyncMutation, SyncPushResponse, SyncTableKey } from "@bondery/schemas/sync";
+import {
+  type SyncMutation,
+  type SyncPushResponse,
+  type SyncTableKey,
+  syncPushResponseSchema,
+} from "@bondery/schemas/sync";
 import { mobileFetch } from "../../api/transport";
 import { endLocalSession, readLocalAccessToken } from "../../auth/local-session";
 import { logLocalSessionMissing } from "../../auth/session";
@@ -159,7 +165,21 @@ async function runDrainPendingMutations(generation: PullSessionGeneration): Prom
       return;
     }
 
-    const payload = (await response.json()) as SyncPushResponse;
+    let payload: SyncPushResponse;
+    try {
+      payload = await readJson(
+        response,
+        syncPushResponseSchema,
+        requestSource(API_ROUTES.SYNC_PUSH, "POST"),
+      );
+    } catch (error) {
+      // The mutations stay pending. A repeated push is safe, because the API knows each id.
+      if (await isCurrentDrainSession(generation, token)) {
+        logDisplayedSyncError(error, { status: response.status });
+        notifySyncError(error);
+      }
+      return;
+    }
     if (!(await isCurrentDrainSession(generation, token))) {
       return;
     }

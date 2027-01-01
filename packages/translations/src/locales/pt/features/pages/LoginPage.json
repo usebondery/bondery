@@ -42,6 +42,11 @@
   "EmailStepDescription": "Enviamos-lhe um link de início de sessão.",
   "EmailStepTitle": "Qual é o seu email?",
   "FormTitle": "Bem-vindo",
+  "Goodbye": {
+    "BackToLogin": "Voltar ao início de sessão",
+    "Description": "Os seus contactos e notas também foram eliminados. Obrigado pelo tempo que passou connosco.",
+    "Title": "A sua conta foi eliminada"
+  },
   "InvalidLinkBody": "Peça um novo link de início de sessão. O anterior pode ter expirado ou já ter sido usado.",
   "InvalidLinkText": "Pode ter expirado ou já ter sido utilizado.",
   "InvalidLinkTitle": "Este link de início de sessão não é válido",

@@ -42,6 +42,11 @@
   "EmailStepDescription": "Vi sender deg en innloggingslenke.",
   "EmailStepTitle": "Hva er e-postadressen din?",
   "FormTitle": "Velkommen",
+  "Goodbye": {
+    "BackToLogin": "Tilbake til innlogging",
+    "Description": "Kontaktene og notatene dine er også borte. Takk for tiden din hos oss.",
+    "Title": "Kontoen din er slettet"
+  },
   "InvalidLinkBody": "Be om en ny innloggingslenke. Den forrige kan ha utløpt eller er allerede brukt.",
   "InvalidLinkText": "Den kan ha utløpt eller allerede blitt brukt.",
   "InvalidLinkTitle": "Denne innloggingslenken er ugyldig",

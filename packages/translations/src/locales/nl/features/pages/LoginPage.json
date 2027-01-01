@@ -42,6 +42,11 @@
   "EmailStepDescription": "We sturen je een inloglink.",
   "EmailStepTitle": "Wat is je e-mailadres?",
   "FormTitle": "Welkom",
+  "Goodbye": {
+    "BackToLogin": "Terug naar inloggen",
+    "Description": "Je contacten en notities zijn ook weg. Bedankt voor je tijd bij ons.",
+    "Title": "Je account is verwijderd"
+  },
   "InvalidLinkBody": "Vraag een nieuwe inloglink aan. De vorige kan zijn verlopen of al zijn gebruikt.",
   "InvalidLinkText": "Die is mogelijk verlopen of al gebruikt.",
   "InvalidLinkTitle": "Deze inloglink is niet geldig",

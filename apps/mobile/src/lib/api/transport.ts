@@ -1,10 +1,12 @@
 import { buildApiErrorFromResponse } from "@bondery/helpers/api";
+import { readJson, requestSource } from "@bondery/helpers/boundary";
+import type { z } from "zod";
 import { endLocalSession, readLocalAccessToken } from "../auth/local-session";
 import { AuthRequiredError } from "../auth/session";
 import { API_URL } from "../config";
 import { throwTransportUnavailableError } from "./transport-unavailable-error";
 
-export async function getBearerHeaders(): Promise<Record<string, string>> {
+async function getBearerHeaders(): Promise<Record<string, string>> {
   const accessToken = await readLocalAccessToken();
 
   if (!accessToken) {
@@ -16,7 +18,7 @@ export async function getBearerHeaders(): Promise<Record<string, string>> {
   };
 }
 
-export async function mobileFetch(url: string, init?: RequestInit): Promise<Response> {
+async function mobileFetch(url: string, init?: RequestInit): Promise<Response> {
   try {
     return await fetch(url, init);
   } catch (error) {
@@ -24,7 +26,7 @@ export async function mobileFetch(url: string, init?: RequestInit): Promise<Resp
   }
 }
 
-export async function throwApiResponseError(params: {
+async function throwApiResponseError(params: {
   status: number;
   bodyText: string;
   contentType?: string | null;
@@ -39,7 +41,7 @@ export async function throwApiResponseError(params: {
   });
 }
 
-export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
+async function sendRequest(path: string, init?: RequestInit): Promise<Response> {
   if (!API_URL) {
     throw new Error("BONDERY_PUBLIC_API_URL is not configured");
   }
@@ -70,14 +72,21 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
     });
   }
 
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  const text = await response.text();
-  if (!text) {
-    return undefined as T;
-  }
-
-  return JSON.parse(text) as T;
+  return response;
 }
+
+/** Reads the response against `schema`. Use `apiSend` when the caller ignores the body. */
+async function apiRequest<S extends z.ZodType>(
+  path: string,
+  schema: S,
+  init?: RequestInit,
+): Promise<z.output<S>> {
+  return readJson(await sendRequest(path, init), schema, requestSource(path, init?.method));
+}
+
+/** Sends a request whose response body nobody reads. Throws `ApiError` for a non-2xx response. */
+async function apiSend(path: string, init?: RequestInit): Promise<void> {
+  await sendRequest(path, init);
+}
+
+export { apiRequest, apiSend, getBearerHeaders, mobileFetch, throwApiResponseError };

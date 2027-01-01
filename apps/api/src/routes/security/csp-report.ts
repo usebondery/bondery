@@ -46,7 +46,7 @@ export const cspReportRoutes: AppRoutePlugin = async (fastify) => {
       { bodyLimit: CSP_REPORT_BODY_LIMIT, parseAs: "string" },
       (_request, body, done) => {
         try {
-          done(null, JSON.parse(body as string));
+          done(null, JSON.parse(String(body)) as unknown);
         } catch {
           done(null, null);
         }

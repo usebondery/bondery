@@ -42,6 +42,11 @@
   "EmailStepDescription": "Vi skickar en inloggningslänk till dig.",
   "EmailStepTitle": "Vilken e-postadress har du?",
   "FormTitle": "Välkommen",
+  "Goodbye": {
+    "BackToLogin": "Tillbaka till inloggningen",
+    "Description": "Dina kontakter och anteckningar är också borta. Tack för din tid med oss.",
+    "Title": "Ditt konto är raderat"
+  },
   "InvalidLinkBody": "Begär en ny inloggningslänk. Den tidigare kan ha gått ut eller redan använts.",
   "InvalidLinkText": "Den kan ha gått ut eller redan använts.",
   "InvalidLinkTitle": "Den här inloggningslänken är ogiltig",

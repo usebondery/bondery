@@ -1,6 +1,7 @@
 /** The edit path of a device `PUT`: a three-way merge per field group (ADR 0036). */
-import type { Prisma, PrismaClient } from "@bondery/db";
+import type { PrismaClient } from "@bondery/db";
 import type { CardExtras, CardProjection } from "@bondery/vcard";
+import { toPrismaJson } from "../data/prisma-json.js";
 import logger from "../platform/logger.js";
 import { buildDevicePatch } from "./device-patch.js";
 import { applyDevicePatch, etagsOf, loadExistingRows, storeExtras } from "./device-write-shared.js";
@@ -11,13 +12,27 @@ import type {
   PutTransactionResult,
   StoredCard,
 } from "./device-write-types.js";
-import { type PersonCardState, readPersonCardState, toJson } from "./fold-persons.js";
+import { type PersonCardState, readPersonCardState } from "./fold-persons.js";
 import { mergeExtras, mergeFieldGroups } from "./merge.js";
 import { parseStoredExtras } from "./person-input.js";
 import { ifMatchAccepts, ifNoneMatchMatches } from "./preconditions.js";
 import type { LockedBook } from "./reconcile.js";
+import { parseStoredProjection } from "./stored-projection.js";
 import { takeNextRevision } from "./take-next-revision.js";
 import { recordDeviceWrite } from "./write-guard.js";
+
+/**
+ * Without a readable base there is no three-way merge. `null` gives a 412, so the device loads the
+ * current card and sends its edit again on top of it. No edit is lost.
+ */
+function readStoredProjection(value: unknown): CardProjection | null {
+  try {
+    return parseStoredProjection(value);
+  } catch (error) {
+    logger.warn({ err: error }, "[carddav] A stored card version is not readable");
+    return null;
+  }
+}
 
 /** The card version the device last saw, from its `If-Match`. Null when no version matches. */
 async function findBase(
@@ -41,11 +56,14 @@ async function findBase(
   if (!version) {
     return null;
   }
+  const projection = readStoredProjection(version.projection);
+  if (!projection) {
+    return null;
+  }
   return {
     // A row from before extras were kept holds null: the extras of that version are unknown.
     extras: version.extras === null ? null : parseStoredExtras(version.extras),
-    // The column holds the JSON that `projectCard` produced. Nothing else writes it.
-    projection: version.projection as unknown as CardProjection,
+    projection,
   };
 }
 
@@ -113,7 +131,7 @@ async function editPersonCard(
       data: {
         etag: next.etag,
         photoVersion: next.photoVersion,
-        projection: toJson(next.projection),
+        projection: toPrismaJson(next.projection),
         revision,
       },
       where: { id: card.id },
@@ -123,8 +141,8 @@ async function editPersonCard(
         {
           cardId: card.id,
           etag: next.etag,
-          extras: next.extras as unknown as Prisma.InputJsonValue,
-          projection: toJson(next.projection),
+          extras: toPrismaJson(next.extras),
+          projection: toPrismaJson(next.projection),
         },
       ],
       skipDuplicates: true,

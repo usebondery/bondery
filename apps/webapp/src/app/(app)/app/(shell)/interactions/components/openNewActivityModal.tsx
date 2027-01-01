@@ -28,6 +28,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { captureEvent } from "@/lib/analytics/client";
+import type { InteractionDetail } from "@/lib/api/resources/interactions";
 import { ACTIVITY_TYPE_OPTIONS, getActivityTypeConfig } from "@/lib/contacts/activityTypes";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import { useCommonTranslations, useInteractionsPageTranslations } from "@/lib/i18n/generated/hooks";
@@ -53,6 +54,9 @@ import {
 import { openAddContactModal } from "../../people/components/modals/openAddContactModal";
 import classes from "./NewActivityModal.module.css";
 
+/** A row of a list, or the result of a create, an update or a detail read. */
+type EditableInteraction = Activity | InteractionDetail;
+
 type ActivityParticipantRef = string | { id: string };
 
 type ActivityFormFieldErrors = {
@@ -60,7 +64,7 @@ type ActivityFormFieldErrors = {
 };
 
 interface OpenNewActivityModalParams {
-  activity?: Activity | null;
+  activity?: EditableInteraction | null;
   contacts: ContactSelectable[];
   contactsHasMore?: boolean;
   initialParticipantIds?: string[];
@@ -68,7 +72,7 @@ interface OpenNewActivityModalParams {
 }
 
 interface NewActivityFormProps {
-  activity: Activity | null;
+  activity: EditableInteraction | null;
   contacts: ContactSelectable[];
   contactsHasMore?: boolean;
   initialParticipantIds?: string[];

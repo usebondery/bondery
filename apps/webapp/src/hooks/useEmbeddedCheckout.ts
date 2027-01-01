@@ -9,6 +9,7 @@ import {
   warningNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { SubscriptionStatus } from "@bondery/schemas";
+import { checkoutResponseSchema } from "@bondery/schemas";
 import { notifications } from "@mantine/notifications";
 import type { StripeEmbeddedCheckout } from "@stripe/stripe-js";
 import { useQueryClient } from "@tanstack/react-query";
@@ -153,8 +154,9 @@ export function useEmbeddedCheckout({
 
     let clientSecret: string;
     try {
-      const checkoutSession = await clientApiJson<{ clientSecret: string }>(
+      const checkoutSession = await clientApiJson(
         API_ROUTES.SUBSCRIPTIONS_CHECKOUT,
+        checkoutResponseSchema,
         {
           headers: { [IDEMPOTENCY_KEY_HEADER]: idempotencyKey },
           method: "POST",

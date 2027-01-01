@@ -62,7 +62,7 @@ async function attachChannels(
       { err: error },
       "Failed to attach contact channels/social media for vCard export",
     );
-    return withEmptySocials(withEmptyChannels(contacts)) as unknown as Contact[];
+    return withEmptySocials(withEmptyChannels(contacts)) as Contact[];
   }
 }
 

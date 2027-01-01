@@ -87,6 +87,14 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
 
+      - name: Keep the images that sent emails link to
+        run: node scripts/check/check-email-images.mjs --base "origin/${BASE_REF}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+
+      - name: Email template tests
+        run: pnpm run test:emails
+
       - name: Require every diagnostic to say how to fix the problem
         run: pnpm run check:diagnostic-messages
 
@@ -385,6 +393,18 @@ jobs:
 
       - name: Webapp CSP and proxy tests
         run: pnpm --filter webapp run test:proxy
+
+      # A response of the wrong shape must throw at the call, not reach a screen as a wrong type.
+      - name: Webapp API client tests
+        run: pnpm --filter webapp run test:api
+
+      # Login, consent and return paths.
+      - name: Webapp auth tests
+        run: pnpm --filter webapp run test:auth
+
+      # The LinkedIn parsers, and the login answer that must hold a token before it is stored.
+      - name: Chrome extension tests
+        run: pnpm --filter chrome-extension run test
 
       - name: Webapp shell list tests
         run: pnpm --filter webapp run test:shell

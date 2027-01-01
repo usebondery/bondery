@@ -12,6 +12,7 @@ last_updated: 2027-01-01
 - Web app: add a photo, phone numbers, email addresses and links when you create a person. The form starts with the name. Tap Phone, Email or Link to add a field. Paste a link to a profile, and Bondery picks the network and keeps only the username.
 - Webapp: one command list drives the palette, keyboard shortcuts, and header buttons. C, N, and F work on every page. A single-key shortcut does nothing while a dialog is open. Press ? for the shortcut list.
 - Web app, API and MCP: a group can have a description of up to 200 characters. Add it when you create or edit a group. It shows under the group name and is part of the data export.
+- Web app: install Bondery on your phone. **Install the app** in Settings shows a guide for the device you use: iPhone and iPad, Android, or a computer. On Android, the guide has an Install button when the browser offers the install. The app icon now fills its whole shape on the home screen. Before, a phone showed the guide for a computer and could not install.
 
 ### 🔄 Changed
 
@@ -65,6 +66,8 @@ last_updated: 2027-01-01
 - Web app: a form marks a field with an asterisk only when you can leave it empty and other fields are optional. Color and emoji have no asterisk, because they always have a value. Log interaction says that notes are optional. The main button in Create person, Create group, Edit group and Log interaction stays gray until the required fields are filled in, as in the other forms.
 - Copy: progress, search and incomplete-action text uses `…` instead of three full stops, in every locale. Contributors: Biome plugins `no-three-dot-ellipsis` and `no-three-dot-ellipsis-json` reject the ASCII form.
 - Web app and website: modals and search windows have rounder corners, and all of them share one corner size.
+- Web app: after you delete your account, a goodbye page confirms that your data is gone. Before, you landed on the login page without a word.
+- Emails: every email has an icon above a centered title, such as a key for the sign-in link and a bell for reminders. The welcome email has a new, shorter text.
 
 ### 🐛 Fixed
 
@@ -77,9 +80,16 @@ last_updated: 2027-01-01
 - Web app: after Select all, Edit groups and Merge no longer act on only the people you picked before it. Edit groups stays off until everyone is loaded.
 - Web app: closing the passkey window of the browser no longer shows an error.
 - Web app: you can change a saved phone number or email address without a stop after each character. Before, the field lost the cursor each time you typed.
+- Emails: the Bondery logo now shows in Gmail and Outlook. They remove the image format that we used before.
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
 - Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
+- Mobile app: a damaged answer from the server no longer overwrites people on the phone. The app keeps what it has and asks again later.
+- Mobile app: one saved change that the server cannot read no longer holds back the changes after it.
+- Web app and Chrome extension: a login answer without a token no longer counts as a login. The login fails, and you can try again.
 
 ### 🤖 CI
 
+- Lint now rejects a cast on data from outside the program, such as `JSON.parse(text) as T`. Check the data with a schema from `@bondery/helpers/boundary`.
+- The Chrome extension tests and the web app tests for login and API calls run on every pull request.
+- Contributors: `pnpm run check:email-images` keeps the images that sent emails link to. It fails when an image is renamed, deleted, or changed without a record. CI now also runs the tests of the email templates.
 - Contributors: `pnpm run check:i18n` now fails when a language still holds English source text, the wrong script, an unused plural key, a dropped brand name, or a confirmed copy from another language.

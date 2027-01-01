@@ -1,4 +1,10 @@
 import { buildApiErrorFromResponse, extractApiErrorFields, isApiError } from "@bondery/helpers/api";
+import { parseJson } from "@bondery/helpers/boundary";
+import { z } from "zod";
+
+const quotaErrorSchema = z.object({
+  error: z.object({ details: z.object({ resetAt: z.string() }) }),
+});
 
 /**
  * Turns a chat transport failure into an API error.
@@ -59,13 +65,9 @@ export function isChatQuotaError(error: unknown): boolean {
 }
 
 export function chatQuotaResetAt(error: unknown): string | undefined {
-  const bodyText = jsonPayloadFromTransportError(error);
-
   try {
-    const parsed = JSON.parse(bodyText) as { error?: { details?: { resetAt?: unknown } } };
-    return typeof parsed.error?.details?.resetAt === "string"
-      ? parsed.error.details.resetAt
-      : undefined;
+    return parseJson(jsonPayloadFromTransportError(error), quotaErrorSchema, "chat error body")
+      .error.details.resetAt;
   } catch {
     return undefined;
   }

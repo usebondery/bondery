@@ -42,6 +42,11 @@
   "EmailStepDescription": "Atsiųsime tau prisijungimo nuorodą.",
   "EmailStepTitle": "Koks tavo el. pašto adresas?",
   "FormTitle": "Sveiki",
+  "Goodbye": {
+    "BackToLogin": "Atgal į prisijungimą",
+    "Description": "Tavo kontaktai ir pastabos taip pat ištrinti. Ačiū už laiką, praleistą su mumis.",
+    "Title": "Tavo paskyra ištrinta"
+  },
   "InvalidLinkBody": "Prašyk naujos prisijungimo nuorodos. Ankstesnė galėjo baigti galioti ar jau būti panaudota.",
   "InvalidLinkText": "Galbūt jos galiojimas baigėsi arba ji jau buvo panaudota.",
   "InvalidLinkTitle": "Ši prisijungimo nuoroda negalioja",

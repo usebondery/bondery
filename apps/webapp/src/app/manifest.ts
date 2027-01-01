@@ -33,7 +33,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
       {
         purpose: "maskable",
         sizes: "512x512",
-        src: "/icons/pwa-512.png",
+        src: "/icons/pwa-maskable-512.png",
         type: "image/png",
       },
     ],

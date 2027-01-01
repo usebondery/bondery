@@ -1044,6 +1044,11 @@ export default interface Resources {
     "EmailStepDescription": "We’ll send you a login link.",
     "EmailStepTitle": "What’s your email?",
     "FormTitle": "Welcome",
+    "Goodbye": {
+      "BackToLogin": "Back to login",
+      "Description": "Your contacts and notes are gone too. Thank you for your time with us.",
+      "Title": "Your account is deleted"
+    },
     "InvalidLinkBody": "Request a new sign-in link. The previous one may have expired or already been used.",
     "InvalidLinkText": "It may have expired or already been used.",
     "InvalidLinkTitle": "This sign-in link isn’t valid",
@@ -1832,7 +1837,6 @@ export default interface Resources {
       "Connected": "Connected",
       "Connecting": "Connecting to {provider}",
       "CouldNotLink": "Couldn't link that account",
-      "DesktopApp": "Desktop App (PWA)",
       "ExtensionModalTitle": "Browser Extension",
       "GitHub": "GitHub",
       "InstallAction": "Install",
@@ -1847,15 +1851,23 @@ export default interface Resources {
       "NotInstalled": "Not installed",
       "ProviderUnavailable": "{provider} was not configured properly as an OAuth provider. Provide proper OAuth credentials and restart the API server.",
       "PwaInstallModal": {
+        "AndroidStepInstall": "Choose Install app or Add to Home screen, then confirm.",
+        "AndroidStepMenu": "Open the browser menu (⋮).",
         "Close": "Close",
         "InstallButton": "Install desktop app",
         "IntroDescription1": "Opens in its own window — no tabs or address bar",
         "IntroDescription2": "Launch from the dock or taskbar like any other app",
         "IntroDescription3": "A focused workspace for your network, without the rest of the browser",
         "IntroTitle": "Use Bondery as a desktop app",
+        "IosStepAdd": "Scroll down and choose Add to Home Screen.",
+        "IosStepConfirm": "Tap Add.",
+        "IosStepShare": "Tap Share in your browser. In Safari, it can be in the ••• menu.",
         "MenuInstallHint": "Open the browser menu (⋮) and choose Install {appName}. It is sometimes under Save and share.",
         "MenuInstallHintTitle": "Install from the browser menu",
-        "NotSupportedHint": "Available in Chrome, Edge, or Brave on desktop"
+        "NotSupportedHint": "Available in Chrome, Edge, or Brave on desktop",
+        "PhoneDescription1": "Opens full screen, without the browser around it",
+        "PhoneDescription2": "Starts from your home screen, like any other app",
+        "PhoneTitle": "Use Bondery as an app"
       },
       "Unlink": "Unlink Account",
       "UnlinkAccount": "Unlink Account",
@@ -2811,7 +2823,7 @@ export default interface Resources {
     "whyReceiving": "You're receiving this because you have a Bondery Premium trial."
   },
   "platform/email/WelcomeEmail": {
-    "body": "Bondery helps you stay close to the people who matter — track interactions, remember important dates, and nurture your relationships in one place.",
+    "body": "Bondery helps you stay close to the people who matter. Note what you talked about, save their birthdays, and we'll remind you in time.",
     "getStarted": "Open Bondery",
     "heading": "Welcome to Bondery",
     "preview": "Your personal CRM for meaningful relationships",

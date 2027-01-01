@@ -23,6 +23,7 @@ type NextLinkComponentProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "hre
 };
 
 /** NodeNext resolves `next/link.js` as a module namespace; cast for JSX usage. */
+// biome-ignore lint/plugin: `next/link` has no exports map, so NodeNext gives it the type of a module namespace.
 const Link = NextLink as unknown as React.ComponentType<NextLinkComponentProps>;
 
 export type { AppHref, NextLinkComponentProps };

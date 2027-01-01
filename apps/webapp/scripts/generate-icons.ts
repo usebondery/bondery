@@ -21,8 +21,10 @@ const icons = [
   },
   {
     format: "png" as const,
+    isSquare: true,
     name: "apple-icon.png",
-    outDir: "../src/app/icons",
+    // Next.js links an icon file only from the folder of a layout or a page.
+    outDir: "../src/app",
     size: 180,
   },
   { format: "svg" as const, name: "logo.svg", outDir: "../public" },
@@ -35,6 +37,13 @@ const icons = [
   {
     format: "png" as const,
     name: "pwa-512.png",
+    outDir: "../public/icons",
+    size: 512,
+  },
+  {
+    format: "png" as const,
+    isSquare: true,
+    name: "pwa-maskable-512.png",
     outDir: "../public/icons",
     size: 512,
   },

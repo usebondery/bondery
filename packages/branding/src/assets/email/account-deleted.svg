@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+<defs><linearGradient id="em-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient><linearGradient id="em-tint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edd9f7"/><stop offset="1" stop-color="#d8b1ea"/></linearGradient><linearGradient id="em-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a34bcb"/><stop offset="1" stop-color="#7a2aa0"/></linearGradient><linearGradient id="em-clip" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="38"><stop stop-color="#edd9f7"/><stop offset="1" stop-color="#d8b1ea"/></linearGradient></defs>
+<path d="M29 5l19 25L67 5" stroke="url(#em-clip)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="11" y="30" width="74" height="60" rx="16" fill="url(#em-light)"/>
+<rect x="37" y="38" width="22" height="7.500" rx="3.750" fill="url(#em-ink)"/>
+<rect x="22.500" y="55" width="51" height="23" rx="9" stroke="#a34bcb" stroke-width="4.500" stroke-linecap="round" stroke-dasharray=".1 8.300"/>
+<rect x="42" y="21" width="12" height="21" rx="6" fill="url(#em-tint)" stroke="#a34bcb" stroke-width="2.500"/>
+</svg>

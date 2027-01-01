@@ -31992,25 +31992,6 @@ paths:
                   - data
                   - success
                 additionalProperties: false
-                example:
-                  data:
-                    aiMessageLimit: 500
-                    aiMessagesUsed: 12
-                    aiQuotaEnforced: true
-                    aiMonthlyResetAt: 2026-01-15T12:00:00.000Z
-                    amount: 900
-                    billingStatus: active
-                    cancelAtPeriodEnd: false
-                    canUseChat: true
-                    currency: usd
-                    currentPeriodEnd: 2026-01-15T12:00:00.000Z
-                    paymentBlocked: false
-                    plan: premium
-                    productName: Bondery Premium
-                    recurringInterval: month
-                    trialEndsAt: null
-                    upgradesEnabled: false
-                  success: true
         "400":
           description: Invalid request
           content:
@@ -32168,8 +32149,6 @@ paths:
                 required:
                   - clientSecret
                 additionalProperties: false
-                example:
-                  clientSecret: cs_test_example
         "400":
           description: Invalid request
           content:

@@ -24,6 +24,7 @@ export default function MagicLinkEmail({
   chrome,
   copy = defaultMagicLinkCopy,
   dir,
+  imageOrigin,
   lang,
   title,
   url = "https://app.usebondery.com/auth/start",
@@ -33,6 +34,8 @@ export default function MagicLinkEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="sign-in-link"
+      imageOrigin={imageOrigin}
       lang={lang}
       preview={copy.preview}
       title={title ?? copy.heading}

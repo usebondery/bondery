@@ -1,17 +1,6 @@
 import type { ApiErrorType } from "@bondery/schemas/errors";
 import { ApiError } from "#api/ApiError.js";
 
-type NestedApiErrorJson = {
-  error?: {
-    type?: unknown;
-    code?: unknown;
-    message?: unknown;
-    param?: unknown;
-    doc_url?: unknown;
-    request_id?: unknown;
-  };
-};
-
 type ParsedApiErrorFields = {
   code: string | null;
   type: ApiErrorType | null;
@@ -25,25 +14,29 @@ function readString(value: unknown): string | null {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
 }
 
-function parseNested(parsed: NestedApiErrorJson): ParsedApiErrorFields | null {
-  const nested = parsed.error;
-  if (!nested || typeof nested !== "object") {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function parseNested(parsed: unknown): ParsedApiErrorFields | null {
+  const nested = isRecord(parsed) ? parsed["error"] : undefined;
+  if (!isRecord(nested)) {
     return null;
   }
 
-  const developerMessage = readString(nested.message);
-  const code = readString(nested.code);
+  const developerMessage = readString(nested["message"]);
+  const code = readString(nested["code"]);
   if (!developerMessage && !code) {
     return null;
   }
 
-  const type = readString(nested.type);
+  const type = readString(nested["type"]);
   return {
     code,
     developerMessage,
-    docUrl: readString(nested.doc_url),
-    param: readString(nested.param),
-    requestId: readString(nested.request_id),
+    docUrl: readString(nested["doc_url"]),
+    param: readString(nested["param"]),
+    requestId: readString(nested["request_id"]),
     type: type as ApiErrorType | null,
   };
 }
@@ -61,8 +54,7 @@ export type { ParsedApiErrorFields };
 
 export function extractApiErrorFields(text: string): ParsedApiErrorFields {
   try {
-    const parsed = JSON.parse(text) as NestedApiErrorJson;
-    return parseNested(parsed) ?? EMPTY_FIELDS;
+    return parseNested(JSON.parse(text) as unknown) ?? EMPTY_FIELDS;
   } catch {
     return EMPTY_FIELDS;
   }

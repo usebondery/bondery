@@ -19,7 +19,7 @@ If it does not fit, extend this table in [templates-and-branding.md](./templates
 
 Create `packages/emails/src/templates/<folder>/YourEmail.tsx`:
 
-- Wrap in `EmailWrapper` with **required** `preview` (complements subject, ≤90 chars), `title`, `lang`, `dir`, `chrome`, and `websiteUrl`. React Email [`<Preview>`](https://react.email/docs/components/preview).
+- Wrap in `EmailWrapper` with **required** `preview` (complements subject, ≤90 chars), `title`, `lang`, `dir`, `chrome`, `websiteUrl`, `imageOrigin`, and an `icon` of its own ([how to draw one](./templates-and-branding.md#icons)). React Email [`<Preview>`](https://react.email/docs/components/preview).
 - Put body copy in `EmailBody`: heading → description → contents (`children`) → optional `cta` → notes.
 - Use `EmailCta` only through `EmailBody`’s `cta` prop. Full-width, centered. Do **not** print the destination URL under the button. Do not left-align the logo or the button.
 - Pass `manageNotificationsUrl` **only** if the recipient can configure that mail (reminder digest → Settings). Do not add a marketing unsubscribe. [email-types.md](./email-types.md).
@@ -119,6 +119,9 @@ Run the checklist in [SKILL.md](../SKILL.md#pre-ship-checklist).
 - Adding an unsubscribe / manage-notifications footer to mail that is not configurable (auth, billing, share, welcome)
 - Omitting manage-notifications on reminder digest
 - Showing legal name/address on transactional mail, or hardcoding it
+- Inline SVG, or an email without an icon
+- An image outside `/images/email/`, or a renamed, deleted or overwritten image that sent emails link to
+- A centered description, or a left-aligned title
 - Printing the CTA URL under the button, left-aligning the logo, or using a non-full-width CTA
 - Shipping without `<Preview>` or with preview text over 90 characters
 - Sending HTML-only (skipping `renderEmailParts` / `text`)

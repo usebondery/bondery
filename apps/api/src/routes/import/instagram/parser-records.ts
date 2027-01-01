@@ -34,13 +34,6 @@ type InstagramRelationshipItem = {
   label_values?: unknown;
 };
 
-type FollowingExport = {
-  relationships_following?: unknown;
-};
-
-type CloseFriendsExport = {
-  relationships_close_friends?: unknown;
-};
 type ParsedRecord = {
   username: string;
   connectedAt: string | null;
@@ -270,11 +263,11 @@ export function toPreparedContacts(records: ParsedRecord[]): InstagramPreparedCo
   });
 }
 
-export function parseJsonFile<T>(file: UploadFile): T {
+export function parseJsonFile(file: UploadFile): unknown {
   const rawContent = file.content.toString("utf8").replace(UFEFF_PATTERN, "").trim();
 
   try {
-    return JSON.parse(rawContent) as T;
+    return JSON.parse(rawContent) as unknown;
   } catch (error) {
     throw new Error(`${baseName(file.fileName)} contains invalid JSON`, { cause: error });
   }
@@ -299,7 +292,7 @@ export function parseFollowingRecords(files: UploadFile[], required = true): Par
     throw new Error(`${FOLLOWING_FILE_NAME} was not found in uploaded files`);
   }
 
-  const payload = parseJsonFile<FollowingExport>(followingFile);
+  const payload = parseJsonFile(followingFile);
   const entries = ensureRelationshipArray(payload, "relationships_following", FOLLOWING_FILE_NAME);
 
   const parsed = entries
@@ -316,7 +309,7 @@ export function parseCloseFriendsRecords(files: UploadFile[]): ParsedRecord[] {
     throw new Error(`${CLOSE_FRIENDS_FILE_NAME} was not found in uploaded files`);
   }
 
-  const payload = parseJsonFile<CloseFriendsExport | InstagramRelationshipItem[]>(closeFriendsFile);
+  const payload = parseJsonFile(closeFriendsFile);
   const entries = ensureCloseFriendsArray(payload, CLOSE_FRIENDS_FILE_NAME);
 
   const parsed = entries
@@ -340,7 +333,7 @@ export function parseFollowersRecords(files: UploadFile[], required = true): Par
   const merged: ParsedRecord[] = [];
 
   for (const followerFile of followerFiles) {
-    const payload = parseJsonFile<unknown>(followerFile);
+    const payload = parseJsonFile(followerFile);
     const entries = ensureFollowersArray(payload, baseName(followerFile.fileName));
     const parsed = entries
       .map(parseRelationshipItem)
