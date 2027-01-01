@@ -23,7 +23,7 @@ Templates live under `packages/emails/src/templates/{account,billing,internal,no
 | Share contact   | `notifications/` | `ShareContactEmail.tsx`   | `apps/api/src/domains/contacts/share.ts`                 | Contact share route                                                  |
 | Reminder digest | `notifications/` | `ReminderDigestEmail.tsx` | `apps/api/src/services/notifications/reminder-digest.ts` | `apps/api/src/services/notifications/reminder-dispatch.ts`           |
 | Trial ending    | `billing/`       | `TrialEndingEmail.tsx`    | `apps/api/src/services/notifications/trial-ending.ts`    | `apps/api/src/services/billing/webhook-handlers/trial-ending.ts`     |
-| Account deleted | `account/`       | `AccountDeletedEmail.tsx` | `apps/api/src/services/notifications/account-deleted.ts` | `apps/api/src/services/me/account-cleanup.ts`                         |
+| Account deleted | `account/`       | `AccountDeletedEmail.tsx` | `apps/api/src/services/notifications/account-deleted.ts` | `apps/api/src/services/me/account-cleanup.ts`                        |
 | Welcome         | `account/`       | `WelcomeEmail.tsx`        | `apps/api/src/services/notifications/welcome.ts`         | `apps/api/src/lib/auth/index.ts` (`databaseHooks.user.create.after`) |
 | Sign-in link    | `account/`       | `MagicLinkEmail.tsx`      | `apps/api/src/services/notifications/magic-link.ts`      | `apps/api/src/lib/auth/send-magic-link.ts` (Better Auth `magicLink`) |
 | Feedback        | `internal/`      | `FeedbackEmail.tsx`       | `apps/api/src/services/notifications/feedback.ts`        | `apps/api/src/routes/me/feedback/index.ts`                           |
