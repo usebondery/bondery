@@ -60,6 +60,12 @@
     opacity var(--transition-time-quick) var(--transition-ease-out);
 }
 
+/* The mark is 60% of the box, so its width is often a fraction of a pixel. The browser clips an SVG
+   at a whole pixel, which cuts the round right end flat. */
+.mantine-Checkbox-icon {
+  overflow: visible;
+}
+
 .mantine-Radio-icon {
   /* Mantine reads this variable while the radio is empty, and sets it to `scale(1)` when checked. */
   transform: var(--radio-icon-transform, scale(0));
