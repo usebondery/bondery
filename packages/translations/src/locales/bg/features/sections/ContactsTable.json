@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Изберете всички потребители с {count}",
   "SelectedCountTemplate": "Избрани потребители на {count}",
   "SelectedSingularCountTemplate": "Избран е 1 човек",
+  "ShareBulk": "Споделете",
+  "ShareSelectPersonTooltip": "Изберете лице",
   "SortButton": "Сортиране",
   "SortCreatedAsc": "Най-старите добавени",
   "SortCreatedDesc": "Най-новите добавени",

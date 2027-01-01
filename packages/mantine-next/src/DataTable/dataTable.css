@@ -1,0 +1,17 @@
+/* A selected row of a data table. The color fades in and out, as on every other control. */
+.dataTableRow {
+  transition: var(--control-transition);
+}
+
+.dataTableRow.dataTableRow[data-selected] {
+  background-color: var(--mantine-primary-color-light);
+}
+
+/* The actions appear with the first selected row. */
+.dataTableBulkActions {
+  transition: var(--control-transition);
+
+  @starting-style {
+    opacity: 0;
+  }
+}

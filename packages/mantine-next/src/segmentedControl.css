@@ -1,6 +1,4 @@
-/* The line between two segments has round ends. One pixel is too thin to show them, so it is two
-   pixels wide. A vertical control keeps the line of Mantine. */
-[data-with-items-borders] > .segmentedControlItem:not([data-orientation="vertical"])::before {
-  width: 2px;
-  border-radius: 1px;
+/* The line between two segments has round ends. It keeps the width that Mantine gives it. */
+[data-with-items-borders] > .segmentedControlItem::before {
+  border-radius: 999px;
 }

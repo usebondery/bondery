@@ -6,5 +6,7 @@
   "DownloadVCard": "Изтеглете vCard",
   "ExportError": "Не можа да се изтегли vCard",
   "ExportErrorDescription": "Не успяхте да експортирате контакта. Моля, опитайте отново.",
-  "ExportSuccessDescription": "Изтеглена vCard"
+  "ExportSuccessDescription": "Изтеглена vCard",
+  "ShareVCard": "Споделете vCard…",
+  "ShareVCardError": "Неуспешно споделяне на контакта"
 }

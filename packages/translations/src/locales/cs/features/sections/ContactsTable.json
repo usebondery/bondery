@@ -33,6 +33,8 @@
   "SelectAllTotalTemplate": "Vybrat všech {count} lidí",
   "SelectedCountTemplate": "{count} lidí vybráno",
   "SelectedSingularCountTemplate": "1 osoba vybrána",
+  "ShareBulk": "Sdílet",
+  "ShareSelectPersonTooltip": "Vyberte osobu",
   "SortButton": "Řadit",
   "SortCreatedAsc": "Nejdříve přidaní",
   "SortCreatedDesc": "Nejnověji přidaní",

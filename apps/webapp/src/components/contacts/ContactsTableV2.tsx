@@ -1,5 +1,6 @@
 "use client";
 
+import { detachPromise } from "@bondery/helpers/async";
 import { formatContactName } from "@bondery/helpers/contact";
 import {
   type BulkAction,
@@ -7,52 +8,30 @@ import {
   type DataTableLabels,
   type RowAction,
 } from "@bondery/mantine-next";
-import type { Contact } from "@bondery/schemas";
-import { IconArrowMerge, IconCalendarPlus, IconTrash, IconUsersPlus } from "@tabler/icons-react";
+import { type Contact, MAX_VCARD_EXPORT_CONTACTS } from "@bondery/schemas";
+import {
+  IconArrowMerge,
+  IconCalendarPlus,
+  IconShare,
+  IconTrash,
+  IconUsersPlus,
+} from "@tabler/icons-react";
 import { useState } from "react";
 import type { SortOrder } from "@/lib/contacts/table-types";
-import { useContactsTableTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useContactsTableTranslations,
+  useGroupsPageTranslations,
+  useShareContactModalTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { useContactsTableCopy } from "@/lib/i18n/useContactsTableCopy";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { DEFAULT_CONTACTS_SORT } from "@/lib/query/contactsListParams";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import type {
-  BulkSelectionAction,
-  ContactsTableV2Props,
-  ContactTableRow,
-  MenuAction,
-} from "./contacts-table-types";
+import type { BulkSelectionAction, ContactsTableV2Props, MenuAction } from "./contacts-table-types";
 import { useContactsPhoneList } from "./hooks/useContactsPhoneList";
 import { normalizeVisibleColumns, useContactsTableColumns } from "./hooks/useContactsTableColumns";
-
-/**
- * Selection may store a row key or a contact id.
- * Address rows use `_rowKey`. This returns each person id once, in selection order.
- */
-function participantIdsForCheckedRows(contacts: Contact[], selectedIds: Set<string>): string[] {
-  const contactIdByRowId = new Map<string, string>();
-  for (const contact of contacts) {
-    const rowId = (contact as ContactTableRow)._rowKey ?? contact.id;
-    if (!contactIdByRowId.has(rowId)) {
-      contactIdByRowId.set(rowId, contact.id);
-    }
-    if (!contactIdByRowId.has(contact.id)) {
-      contactIdByRowId.set(contact.id, contact.id);
-    }
-  }
-
-  const participantIds: string[] = [];
-  const seenContactIds = new Set<string>();
-  for (const selectedId of selectedIds) {
-    const contactId = contactIdByRowId.get(selectedId);
-    if (!contactId || seenContactIds.has(contactId)) {
-      continue;
-    }
-    seenContactIds.add(contactId);
-    participantIds.push(contactId);
-  }
-  return participantIds;
-}
+import { useVcardActions } from "./hooks/useVcardActions";
+import { contactRowId, personIdsForRows } from "./utils/contactsSelection";
 
 /**
  * Select all with every match loaded uses loaded contacts minus excludedIds.
@@ -99,6 +78,7 @@ export default function ContactsTableV2({
   setColumnsForMenu,
   sortOrderForMenu,
   setSortOrderForMenu,
+  sortKeys,
   visibleColumns: visibleColumnsProp,
   onSelectAll,
   onSelectOne,
@@ -114,7 +94,8 @@ export default function ContactsTableV2({
   totalCount,
   onSelectAllTotal,
   onClearSelection,
-  phoneList,
+  phoneDetailFields,
+  renderPhoneEmptyState,
   isAllTotalSelected,
   excludedIds,
   disableNameLink,
@@ -124,6 +105,8 @@ export default function ContactsTableV2({
 }: ContactsTableV2Props) {
   const { columnDefinitions, sortOptions, buildTableLabels } = useContactsTableCopy();
   const t = useContactsTableTranslations();
+  const tShare = useShareContactModalTranslations();
+  const tGroups = useGroupsPageTranslations();
   const formatter = useDateFormatter();
   const [searchIsActive, setSearchIsActive] = useState(() =>
     Boolean(searchValue ?? searchDefaultValue),
@@ -136,14 +119,37 @@ export default function ContactsTableV2({
 
   const formatDate = (date: Date) => formatter.formatDate(date, "short");
   const phoneListOptions = useContactsPhoneList({
+    detailFields: phoneDetailFields,
     isSearching: Boolean(searchValue ?? searchDefaultValue),
-    renderEmptyState: phoneList?.renderEmptyState,
+    renderEmptyState: renderPhoneEmptyState,
     sort: sortOrderForMenu ?? DEFAULT_CONTACTS_SORT,
   });
 
-  const selectedIdList = selectedIds ? Array.from(selectedIds) : [];
+  const vcardActions = useVcardActions();
+  const peopleForIds = (contactIds: string[]) => {
+    const contactsById = new Map(contacts.map((contact) => [contact.id, contact]));
+    return contactIds.map((id) => contactsById.get(id) ?? { id });
+  };
 
   const standardMenuActions: MenuAction[] = [];
+  if (standardActions?.onShare) {
+    standardMenuActions.push({
+      icon: <IconShare size={14} />,
+      key: "share",
+      label: tShare("ActionLabelMenu"),
+      onClick: (contactId) => standardActions.onShare?.(contactId),
+    });
+  }
+  if (standardActions) {
+    standardMenuActions.push(
+      ...vcardActions.map(({ icon: Icon, key, label, run }) => ({
+        icon: <Icon size={14} />,
+        key,
+        label,
+        onClick: (contactId: string) => detachPromise(run(peopleForIds([contactId]))),
+      })),
+    );
+  }
   if (standardActions?.onMergeOne) {
     standardMenuActions.push({
       icon: <IconArrowMerge size={14} />,
@@ -172,10 +178,9 @@ export default function ContactsTableV2({
 
   /** These actions need the id of each person, and Select all includes people that are not loaded. */
   const needsLoadedPeople = Boolean(isAllTotalSelected && hasMore);
-  const selectedContactIds = () =>
-    isAllTotalSelected
-      ? participantIdsForLoadedSelection(contacts, excludedIds)
-      : participantIdsForCheckedRows(contacts, selectedIds ?? new Set());
+  const selectedPersonIds = isAllTotalSelected
+    ? participantIdsForLoadedSelection(contacts, excludedIds)
+    : personIdsForRows(contacts, selectedIds ?? []);
 
   const standardBulkSelectionActions: BulkSelectionAction[] = [];
   if (standardActions?.onCreateInteractionSelected) {
@@ -187,7 +192,7 @@ export default function ContactsTableV2({
       label: t("LogInteractionBulk"),
       onClick: () => {
         if (!needsLoadedPeople) {
-          standardActions.onCreateInteractionSelected?.(selectedContactIds());
+          standardActions.onCreateInteractionSelected?.(selectedPersonIds);
         }
       },
       phonePlacement: "bar",
@@ -195,14 +200,14 @@ export default function ContactsTableV2({
   }
   if (standardActions?.onMergeSelected) {
     standardBulkSelectionActions.push({
-      disabled: Boolean(isAllTotalSelected) || selectedIdList.length !== 2,
+      disabled: Boolean(isAllTotalSelected) || selectedPersonIds.length !== 2,
       disabledTooltip: t("MergeExactlyTwoTooltip"),
       icon: <IconArrowMerge size={16} />,
       key: "mergeSelected",
       label: nonEmpty(standardActions.mergeBulkLabel) ?? t("MergeBulk"),
       onClick: () => {
-        const [first, second] = selectedIdList;
-        if (selectedIdList.length === 2 && first !== undefined && second !== undefined) {
+        const [first, second] = selectedPersonIds;
+        if (first !== undefined && second !== undefined) {
           standardActions.onMergeSelected?.(first, second);
         }
       },
@@ -218,11 +223,47 @@ export default function ContactsTableV2({
       label: nonEmpty(standardActions.addToGroupsBulkLabel) ?? t("EditGroupsBulk"),
       onClick: () => {
         if (!needsLoadedPeople) {
-          standardActions.onAddToGroupsSelected?.(selectedContactIds());
+          standardActions.onAddToGroupsSelected?.(selectedPersonIds);
         }
       },
       phonePlacement: "bar",
     });
+  }
+  if (standardActions?.onShare) {
+    standardBulkSelectionActions.push({
+      disabled: Boolean(isAllTotalSelected) || selectedPersonIds.length !== 1,
+      disabledTooltip: t("ShareSelectPersonTooltip"),
+      icon: <IconShare size={16} />,
+      key: "shareSelected",
+      label: t("ShareBulk"),
+      onClick: () => {
+        const [personId] = selectedPersonIds;
+        if (personId !== undefined) {
+          standardActions.onShare?.(personId);
+        }
+      },
+      phonePlacement: "menu",
+    });
+  }
+  if (standardActions) {
+    const selectedCount = isAllTotalSelected
+      ? (totalCount ?? contacts.length) - (excludedIds?.size ?? 0)
+      : selectedPersonIds.length;
+    const isOverLimit = selectedCount > MAX_VCARD_EXPORT_CONTACTS;
+    standardBulkSelectionActions.push(
+      ...vcardActions.map(({ icon: Icon, isPending, key, label, run }) => ({
+        disabled: isOverLimit || needsLoadedPeople,
+        disabledTooltip: isOverLimit
+          ? `${selectedCount} / ${tGroups("ContactCount", { count: MAX_VCARD_EXPORT_CONTACTS })}`
+          : t("LogInteractionSelectLoadedTooltip"),
+        icon: <Icon size={16} />,
+        key: `${key}Selected`,
+        label,
+        loading: isPending,
+        onClick: () => detachPromise(run(peopleForIds(selectedPersonIds))),
+        phonePlacement: "menu" as const,
+      })),
+    );
   }
   const standardDeleteBulkAction: BulkSelectionAction | null = standardActions?.onDeleteSelected
     ? {
@@ -232,7 +273,7 @@ export default function ContactsTableV2({
         label: nonEmpty(standardActions.deleteBulkLabel) ?? t("Delete"),
         loading: standardActions.isDeleteSelectedLoading,
         onClick: () => {
-          standardActions.onDeleteSelected?.(selectedIdList);
+          standardActions.onDeleteSelected?.(selectedPersonIds);
         },
         phonePlacement: "bar",
       }
@@ -289,6 +330,9 @@ export default function ContactsTableV2({
   });
 
   const allTotalSelected = isAllTotalSelected ?? false;
+  const offeredSortOptions = sortKeys
+    ? sortOptions.filter((option) => sortKeys.includes(option.key))
+    : sortOptions;
 
   return (
     <DataTable<Contact, SortOrder>
@@ -299,7 +343,8 @@ export default function ContactsTableV2({
       currentSort={sortOrderForMenu}
       data={contacts}
       excludedIds={excludedIds}
-      getRowId={(contact: ContactTableRow) => contact._rowKey ?? contact.id}
+      getCountId={(contact) => contact.id}
+      getRowId={contactRowId}
       getRowSelectionAriaLabel={(contact) => `Select ${formatContactName(contact)}`}
       headerContent={null}
       isSortActive={sortOrderForMenu !== undefined && sortOrderForMenu !== DEFAULT_CONTACTS_SORT}
@@ -327,7 +372,7 @@ export default function ContactsTableV2({
       onSelectAllTotal={onSelectAllTotal}
       onSelectOne={showSelection ? onSelectOne : undefined}
       onSortChange={setSortOrderForMenu}
-      phoneList={phoneList ? phoneListOptions : undefined}
+      phoneList={phoneListOptions}
       rowActions={rowActions.length > 0 ? rowActions : undefined}
       searchLoading={searchLoading}
       searchValue={searchValue ?? searchDefaultValue}
@@ -335,7 +380,7 @@ export default function ContactsTableV2({
       showHeader={isHeaderShown}
       showSelectAll={showSelection}
       someSelected={someSelected}
-      sortOptions={sortOrderForMenu && setSortOrderForMenu ? sortOptions : undefined}
+      sortOptions={sortOrderForMenu && setSortOrderForMenu ? offeredSortOptions : undefined}
       stickyHeaderOffset={headerStickyTop}
       toolbarExtra={toolbarExtra}
       totalCount={totalCount}

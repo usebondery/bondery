@@ -3,6 +3,7 @@
 import type { Contact } from "@bondery/schemas";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
 import { openAddPeopleToGroupSelectionModal } from "@/app/(app)/app/(shell)/people/components/modals/openAddPeopleToGroupSelectionModal";
+import { openShareContactModal } from "@/app/(app)/app/(shell)/people/components/modals/openShareContactModal";
 import type { ContactTableRow } from "@/components/contacts/ContactsTableV2";
 
 interface PinRowActionsOptions {
@@ -38,5 +39,6 @@ export function buildPinRowActions({
     onMergeOne,
     onMergeSelected: (leftContactId: string, rightContactId?: string) =>
       onMergeSelected(leftContactId, rightContactId),
+    onShare: (contactId: string) => openShareContactModal({ contactId }),
   };
 }

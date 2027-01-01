@@ -18,6 +18,7 @@ import {
   updateContact,
 } from "../../domains/contacts/index.js";
 import { extractAvatarOptions } from "../../lib/data/select-fragments.js";
+import { attachmentDisposition } from "../../lib/platform/content-disposition.js";
 import { domainContextFromRequest } from "../../lib/platform/domain-context.js";
 import type { AppFastifyInstance } from "../../lib/platform/fastify-types.js";
 import { withOkResponse } from "../../lib/platform/openapi/responses.js";
@@ -149,7 +150,7 @@ export function registerContactDetailRoutes(fastify: AppFastifyInstance): void {
       const { vcard, filename } = await getContactVCardExport(ctx, id, avatarOpts);
 
       reply.header("Content-Type", "text/vcard; charset=utf-8");
-      reply.header("Content-Disposition", `attachment; filename="${filename}"`);
+      reply.header("Content-Disposition", attachmentDisposition(filename));
 
       return vcard;
     },

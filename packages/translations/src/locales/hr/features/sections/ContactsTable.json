@@ -33,6 +33,8 @@
   "SelectAllTotalTemplate": "Odaberi svih {count} osoba",
   "SelectedCountTemplate": "Odabrano osoba: {count}",
   "SelectedSingularCountTemplate": "Odabrana 1 osoba",
+  "ShareBulk": "Podijeliti",
+  "ShareSelectPersonTooltip": "Odaberi osobu",
   "SortButton": "Sortirati",
   "SortCreatedAsc": "Najstarije dodano",
   "SortCreatedDesc": "Najnovije dodano",

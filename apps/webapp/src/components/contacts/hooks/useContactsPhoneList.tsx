@@ -10,11 +10,25 @@ import type { SortOrder } from "@/lib/contacts/table-types";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
+import type { PhoneDetailField } from "../contacts-table-types";
 import { phoneListHeading } from "../utils/phoneListHeading";
 
 const AVATAR_SIZE = 44;
 
+const DEFAULT_DETAIL_FIELDS: readonly PhoneDetailField[] = ["headline", "location"];
+
+function detailOf(contact: Contact, fields: readonly PhoneDetailField[]): string | null {
+  for (const field of fields) {
+    const value = nonEmpty(contact[field]);
+    if (value) {
+      return field === "location" ? abbreviateLocationCountry(value) : value;
+    }
+  }
+  return null;
+}
+
 interface UseContactsPhoneListParams {
+  detailFields?: readonly PhoneDetailField[];
   /** Search results come in order of relevance, so they have no headings. */
   isSearching: boolean;
   renderEmptyState?: PhoneListOptions<Contact>["renderEmptyState"];
@@ -34,6 +48,7 @@ function sortedDate(contact: Contact, sort: SortOrder): string | null | undefine
 
 /** What a person shows in the phone list of a `DataTable`. */
 export function useContactsPhoneList({
+  detailFields = DEFAULT_DETAIL_FIELDS,
   isSearching,
   renderEmptyState,
   sort,
@@ -43,9 +58,7 @@ export function useContactsPhoneList({
   const [now] = useState(() => new Date());
 
   return {
-    getDetail: (contact) =>
-      nonEmpty(contact.headline) ??
-      (contact.location ? abbreviateLocationCountry(contact.location) : null),
+    getDetail: (contact) => detailOf(contact, detailFields),
     getEnd: (contact) => {
       const date = sortedDate(contact, sort);
       return date ? formatter.formatDate(new Date(date), "short") : null;

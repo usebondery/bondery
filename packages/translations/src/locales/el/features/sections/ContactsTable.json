@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Επιλογή και των {count} ατόμων",
   "SelectedCountTemplate": "Επιλέχθηκαν {count} άτομα",
   "SelectedSingularCountTemplate": "Επιλέχθηκε 1 άτομο",
+  "ShareBulk": "Κοινοποίηση",
+  "ShareSelectPersonTooltip": "Επιλογή ατόμου",
   "SortButton": "Ταξινόμηση",
   "SortCreatedAsc": "Παλαιότερες προσθήκες",
   "SortCreatedDesc": "Νεότερες προσθήκες",

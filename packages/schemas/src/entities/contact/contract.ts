@@ -24,6 +24,7 @@ import type {
   contactsSelectableListResponseSchema,
   deleteContactsRequestSchema,
   deleteContactsResponseSchema,
+  exportContactsVcardRequestSchema,
   mapAddressPinSchema,
   mapAddressPinsResponseSchema,
   mapPinSchema,
@@ -103,6 +104,7 @@ import type {
   EnrichQueuePatchBody,
   EnrichQueueStatus,
   EnrichQueueStatusCounts,
+  ExportContactsVcardRequest,
   KeepInTouchCountResponse,
   LinkedInDataResponse,
   LinkedInDataUpsertResponse,
@@ -218,6 +220,9 @@ export type _ContactSortOrder = Assert<
 export type _ContactsFilter = Assert<IsEqual<ContactsFilter, z.infer<typeof contactsFilterSchema>>>;
 export type _DeleteContactsRequest = Assert<
   IsEqual<DeleteContactsRequest, z.infer<typeof deleteContactsRequestSchema>>
+>;
+export type _ExportContactsVcardRequest = Assert<
+  IsEqual<ExportContactsVcardRequest, z.infer<typeof exportContactsVcardRequestSchema>>
 >;
 export type _DeleteContactsResponse = Assert<
   IsEqual<DeleteContactsResponse, z.infer<typeof deleteContactsResponseSchema>>

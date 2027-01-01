@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Vali kõik {count} inimest",
   "SelectedCountTemplate": "{count} inimest valitud",
   "SelectedSingularCountTemplate": "1 inimene valitud",
+  "ShareBulk": "Jaga",
+  "ShareSelectPersonTooltip": "Vali inimene",
   "SortButton": "Sorteeri",
   "SortCreatedAsc": "Vanim lisatud",
   "SortCreatedDesc": "Uusim lisatud",

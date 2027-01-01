@@ -7,11 +7,10 @@
  * password, so the browser builds it from the one-time reveal and nothing stores it.
  */
 
+import { saveFile } from "../shared/saveFile";
+
 const MOBILECONFIG_FILE_NAME = "Bondery-CardDAV.mobileconfig";
 const MOBILECONFIG_MIME_TYPE = "application/x-apple-aspen-config";
-
-/** How long the profile's Blob URL stays valid after the download starts. */
-const BLOB_URL_REVOKE_DELAY_MS = 10_000;
 
 const PROFILE_IDENTIFIER_PREFIX = "com.usebondery.carddav";
 const PAYLOAD_VERSION = 1;
@@ -123,20 +122,8 @@ function buildMobileconfig({
   ].join("\n");
 }
 
-/**
- * Saves the profile through a temporary link. Safari starts reading a Blob URL after the click
- * returns, and a revoke in the same tick can cancel the download, so the revoke waits.
- */
 function downloadMobileconfig(contents: string): void {
-  const blob = new Blob([contents], { type: MOBILECONFIG_MIME_TYPE });
-  const href = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = href;
-  link.download = MOBILECONFIG_FILE_NAME;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(href), BLOB_URL_REVOKE_DELAY_MS);
+  saveFile(new Blob([contents], { type: MOBILECONFIG_MIME_TYPE }), MOBILECONFIG_FILE_NAME);
 }
 
 export {
