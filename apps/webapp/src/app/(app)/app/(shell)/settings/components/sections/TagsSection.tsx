@@ -2,7 +2,6 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import type { TagWithCount } from "@bondery/schemas";
 import { Button, Stack, Text } from "@mantine/core";
 import { IconPlus, IconRefresh } from "@tabler/icons-react";
 import { EmptyState } from "@/components/shell/message/EmptyState";
@@ -20,20 +19,6 @@ import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
 
 const SKELETON_ROWS = ["first", "second", "third", "fourth"];
 
-function ignoreTagEditorCallback() {
-  // no-op: settings tags refresh from the tags list query, not modal callbacks
-}
-
-/** Opens the editor for a tag, or for a new one. */
-function openTag(tag?: TagWithCount) {
-  openTagEditorModal({
-    mode: tag ? "edit" : "create",
-    onCreated: ignoreTagEditorCallback,
-    onUpdated: ignoreTagEditorCallback,
-    ...(tag ? { tag } : {}),
-  });
-}
-
 /** Every tag as a row with a menu to edit or delete it. */
 export function TagsSection() {
   const t = useTagsSettingsTranslations();
@@ -47,10 +32,12 @@ export function TagsSection() {
     refetch,
   } = useTagsListQuery(SETTINGS_TAGS_PREVIEW);
 
+  const createTag = () => openTagEditorModal({ usedColors: tags?.map(({ color }) => color) ?? [] });
+
   if (tags?.length === 0) {
     return (
       <EmptyState
-        action={{ icon: IconPlus, label: t("AddNewTag"), onClick: () => openTag() }}
+        action={{ icon: IconPlus, label: t("AddNewTag"), onClick: createTag }}
         art="tags"
         text={t("Description")}
         title={tEmpty("TagsTitle")}
@@ -64,7 +51,7 @@ export function TagsSection() {
         <TagRow
           key={tag.id}
           onDelete={() => openDeleteTagModal({ label: tag.label, tagId: tag.id })}
-          onEdit={() => openTag(tag)}
+          onEdit={() => openTagEditorModal({ tag })}
           tag={tag}
         />
       ));
@@ -98,7 +85,7 @@ export function TagsSection() {
       action={
         <Button
           leftSection={<IconPlus size={16} />}
-          onClick={() => openTag()}
+          onClick={createTag}
           size="sm"
           variant="outline"
         >

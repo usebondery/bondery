@@ -1,12 +1,16 @@
 import { Group, Text, Tooltip, UnstyledButton } from "@mantine/core";
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { cn } from "cn";
+import type { Route } from "next";
+import Link from "next/link";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 
 interface TagPillProps {
   className?: string;
   clearable?: boolean;
   color?: string | null;
+  /** Makes the pill a link. */
+  href?: Route;
   label: string;
   onClick?: () => void;
   onRemove?: () => void;
@@ -20,6 +24,7 @@ interface TagPillProps {
 export function TagPill({
   label,
   color,
+  href,
   onClick,
   tooltipLabel,
   showAddIcon = false,
@@ -40,8 +45,53 @@ export function TagPill({
   };
 
   const resolved = spacingBySize[size];
+  const contentStyle = {
+    alignItems: "center",
+    color: nonEmpty(color),
+    display: "flex",
+    gap: 6,
+    maxWidth: "100%",
+    minWidth: 0,
+    padding: `${resolved.py}px ${resolved.px}px`,
+  };
+  const text = (
+    <Text c="inherit" fw={500} size={resolved.font} truncate>
+      {label}
+    </Text>
+  );
   const backgroundColor = color ? `${color}1a` : "var(--mantine-color-gray-0)";
   const borderColor = color ? `${color}66` : "var(--mantine-color-gray-4)";
+
+  const renderContent = () => {
+    if (href) {
+      return (
+        <Tooltip disabled={!tooltipLabel} label={tooltipLabel}>
+          <UnstyledButton component={Link} href={href} style={contentStyle}>
+            {text}
+          </UnstyledButton>
+        </Tooltip>
+      );
+    }
+    if (onClick) {
+      return (
+        <Tooltip label={tooltipLabel}>
+          <UnstyledButton
+            onClick={onClick}
+            onMouseDown={(event) => {
+              if (preventInputBlur) {
+                event.preventDefault();
+              }
+            }}
+            style={contentStyle}
+          >
+            {text}
+            {showAddIcon ? <IconPlus size={14} /> : null}
+          </UnstyledButton>
+        </Tooltip>
+      );
+    }
+    return <span style={contentStyle}>{text}</span>;
+  };
 
   return (
     <Group
@@ -51,48 +101,13 @@ export function TagPill({
         backgroundColor,
         border: `1px solid ${borderColor}`,
         borderRadius: 999,
+        maxWidth: "100%",
+        minWidth: 0,
         overflow: "hidden",
       }}
       wrap="nowrap"
     >
-      {onClick ? (
-        <Tooltip label={tooltipLabel}>
-          <UnstyledButton
-            onClick={onClick}
-            onMouseDown={(event) => {
-              if (preventInputBlur) {
-                event.preventDefault();
-              }
-            }}
-            style={{
-              alignItems: "center",
-              color: nonEmpty(color),
-              display: "flex",
-              gap: 6,
-              padding: `${resolved.py}px ${resolved.px}px`,
-            }}
-          >
-            <Text c="inherit" fw={500} size={resolved.font}>
-              {label}
-            </Text>
-            {showAddIcon ? <IconPlus size={14} /> : null}
-          </UnstyledButton>
-        </Tooltip>
-      ) : (
-        <span
-          style={{
-            alignItems: "center",
-            color: nonEmpty(color),
-            display: "inline-flex",
-            gap: 6,
-            padding: `${resolved.py}px ${resolved.px}px`,
-          }}
-        >
-          <Text c="inherit" fw={500} size={resolved.font}>
-            {label}
-          </Text>
-        </span>
-      )}
+      {renderContent()}
 
       {clearable && onRemove ? (
         <Tooltip label={removeTooltipLabel}>

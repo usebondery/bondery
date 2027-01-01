@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Tunniste on luotu. Avaa se ja lisää heidät.",
   "AddPeopleErrorTitle": "Henkilöiden lisääminen ei onnistunut: {name}",
   "CancelButton": "Peruuta",
-  "ClickToEdit": "Napsauta muokataksesi",
+  "ColorCodeError": "Anna koko koodi, esimerkiksi {hex} tai {rgb}.",
+  "ColorCodeHint": "Liitä HEX-, RGB- tai HSL-koodi.",
+  "ColorCodeLabel": "Värikoodi",
   "ColorLabel": "Väri",
+  "ColorNames": {
+    "Blue": "Sininen",
+    "Cyan": "Syaani",
+    "Gray": "Harmaa",
+    "Green": "Vihreä",
+    "Indigo": "Indigo",
+    "LightGreen": "Vaaleanvihreä",
+    "Orange": "Oranssi",
+    "Pink": "Pinkki",
+    "Purple": "Purppura",
+    "Red": "Punainen",
+    "Teal": "Sinivihreä",
+    "Violet": "Violetti",
+    "Yellow": "Keltainen"
+  },
   "CreateButton": "Luo",
   "CreateTitle": "Luo tunniste",
+  "CustomColorTitle": "Mukautettu väri",
   "DeleteButton": "Poista",
   "DeleteConfirmButton": "Poista",
   "DeleteConfirmMessage": "Haluatko varmasti poistaa tunnisteen \"{label}\"? Se poistetaan kaikilta yhteystiedoilta eikä toimintoa voi kumota.",
@@ -37,5 +55,6 @@
   "TagExists": "Tämän niminen tunniste on jo olemassa.",
   "Title": "Tunnisteet",
   "UpdatePeopleErrorDescription": "Nimi ja väri on tallennettu. Yritä tallentaa uudelleen.",
-  "UpdatePeopleErrorTitle": "Henkilöiden päivittäminen ei onnistunut: {name}"
+  "UpdatePeopleErrorTitle": "Henkilöiden päivittäminen ei onnistunut: {name}",
+  "UseColorButton": "Käytä tätä väriä"
 }

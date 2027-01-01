@@ -31,6 +31,7 @@ import {
   IconCalendarPlus,
   IconMenu2,
   IconPencil,
+  IconPlus,
   IconSearch,
   IconShare,
   IconTags,
@@ -40,7 +41,6 @@ import {
 } from "@tabler/icons-react";
 import { type ReactNode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { PersonFactsSection } from "@/app/(app)/app/(shell)/person/[personId]/components/info/PersonFactsSection";
 import {
   ADA_TAGS,
   ALUMNI,
@@ -99,7 +99,7 @@ function PersonTabs({ children }: { children: ReactNode }) {
   );
 }
 
-/** With tags, a light Edit at the end of the heading. Without, the add button of the other facts. */
+/** One button for both states: Add tags while there are none, then Edit tags. */
 function TagsSection({
   action,
   size,
@@ -109,14 +109,15 @@ function TagsSection({
   size?: "sm" | "md";
   tags: Tag[];
 }) {
-  if (tags.length === 0) {
-    return (
-      <PersonFactsSection addLabel="Add tags" emptyText="No tags yet" onAdd={noop} title="Tags" />
-    );
-  }
-  const edit = (
-    <Button leftSection={<IconPencil size={16} />} mr={-18} size="sm" variant="subtle">
-      Edit
+  const hasTags = tags.length > 0;
+  const button = (
+    <Button
+      leftSection={hasTags ? <IconPencil size={16} /> : <IconPlus size={16} />}
+      mr={-18}
+      size="sm"
+      variant="subtle"
+    >
+      {hasTags ? "Edit tags" : "Add tags"}
     </Button>
   );
   return (
@@ -125,9 +126,15 @@ function TagsSection({
         <Title fw={600} order={2} size="sm">
           Tags
         </Title>
-        {action ?? edit}
+        {action ?? button}
       </Group>
-      <Pills size={size} tags={tags} />
+      {hasTags ? (
+        <Pills size={size} tags={tags} />
+      ) : (
+        <Text c="dimmed" size="sm">
+          No tags yet
+        </Text>
+      )}
     </section>
   );
 }
@@ -258,6 +265,7 @@ const editCustom = <EditorSheet custom={CUSTOM} tag={WOODWORKING} />;
 const picker = <CustomColorSheet tag={WOODWORKING} />;
 
 const SCENES: Record<string, Scene> = {
+  create: { ...PHONE, node: onPhone(<EditorSheet isNew tag={CLIMBING} />) },
   "desk-edit": {
     ...DIALOG,
     node: (
@@ -301,7 +309,7 @@ const SCENES: Record<string, Scene> = {
     ...PHONE_KEYBOARD,
     node: onPhone(
       <ListSheet autoFocus value="Climbing">
-        <CreateRow isActive tag={CLIMBING} />
+        <CreateRow isActive label={CLIMBING.label} />
       </ListSheet>,
     ),
   },
@@ -322,7 +330,7 @@ const SCENES: Record<string, Scene> = {
       <ListSheet autoFocus value="al">
         <div>
           <TagRow isActive tag={ALUMNI} />
-          <CreateRow tag={{ ...CLIMBING, label: "al" }} />
+          <CreateRow label="al" />
         </div>
       </ListSheet>,
     ),

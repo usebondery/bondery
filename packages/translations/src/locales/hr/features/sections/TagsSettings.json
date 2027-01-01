@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Oznaka je stvorena. Otvori je da ih dodaš.",
   "AddPeopleErrorTitle": "Nije moguće dodati osobe u {name}",
   "CancelButton": "Odustati",
-  "ClickToEdit": "Klikni za uređivanje",
+  "ColorCodeError": "Unesi cijeli kod, npr. {hex} ili {rgb}.",
+  "ColorCodeHint": "Zalijepi kod HEX, RGB ili HSL.",
+  "ColorCodeLabel": "Kod boje",
   "ColorLabel": "Boja",
+  "ColorNames": {
+    "Blue": "Plava",
+    "Cyan": "Cijan",
+    "Gray": "Siva",
+    "Green": "Zelena",
+    "Indigo": "Indigo",
+    "LightGreen": "Svijetlozelena",
+    "Orange": "Narančasta",
+    "Pink": "Ružičasta",
+    "Purple": "Purpurna",
+    "Red": "Crvena",
+    "Teal": "Plavozelena",
+    "Violet": "Ljubičasta",
+    "Yellow": "Žuta"
+  },
   "CreateButton": "Stvoriti",
   "CreateTitle": "Stvoriti oznaku",
+  "CustomColorTitle": "Prilagođena boja",
   "DeleteButton": "Izbrisati",
   "DeleteConfirmButton": "Izbrisati",
   "DeleteConfirmMessage": "Želiš li izbrisati oznaku „{label}”? Uklonit će se sa svih kontakata i nije moguće poništiti.",
@@ -37,5 +55,6 @@
   "TagExists": "Oznaka s tim imenom već postoji.",
   "Title": "Oznake",
   "UpdatePeopleErrorDescription": "Naziv i boja su spremljeni. Pokušaj ponovno spremiti.",
-  "UpdatePeopleErrorTitle": "Nije moguće ažurirati osobe u {name}"
+  "UpdatePeopleErrorTitle": "Nije moguće ažurirati osobe u {name}",
+  "UseColorButton": "Koristi ovu boju"
 }

@@ -62,7 +62,8 @@ async function bundle(entry) {
     alias: { "@": join(WEBAPP_DIR, "src") },
     bundle: true,
     conditions: ["@bondery/source"],
-    define: { "process.env.NODE_ENV": '"production"' },
+    // `next/link` also reads the settings of a build, and a scene has none.
+    define: { "process.env": "{}", "process.env.NODE_ENV": '"production"' },
     entryPoints: [entry],
     format: "iife",
     jsx: "automatic",

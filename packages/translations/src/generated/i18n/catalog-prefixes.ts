@@ -144,7 +144,7 @@ export type SocialsPrefix = never;
 
 export type TagsInputPrefix = never;
 
-export type TagsSettingsPrefix = never;
+export type TagsSettingsPrefix = "ColorNames";
 
 export type TrialEndingEmailPrefix = never;
 

@@ -3,7 +3,7 @@
 "use client";
 
 import { createNamespaceHook } from "../createNamespaceHook";
-import type { AboutPagePrefix, ChatPagePrefix, CommonPrefix, ContactAddressPrefix, ContactImportantDatesPrefix, GlossaryPrefix, GraphPagePrefix, GroupDetailPagePrefix, GroupsPagePrefix, HomePagePrefix, InteractionsPagePrefix, LoginPagePrefix, MapPagePrefix, MergeWithModalPrefix, OAuthConsentPrefix, OnboardingPrefix, PageHeaderPrefix, PeoplePagePrefix, PersonRelationshipsPrefix, SettingsPagePrefix, ShareContactModalPrefix, ValidationPrefix } from "@bondery/translations/generated/i18n/catalog-prefixes";
+import type { AboutPagePrefix, ChatPagePrefix, CommonPrefix, ContactAddressPrefix, ContactImportantDatesPrefix, GlossaryPrefix, GraphPagePrefix, GroupDetailPagePrefix, GroupsPagePrefix, HomePagePrefix, InteractionsPagePrefix, LoginPagePrefix, MapPagePrefix, MergeWithModalPrefix, OAuthConsentPrefix, OnboardingPrefix, PageHeaderPrefix, PeoplePagePrefix, PersonRelationshipsPrefix, SettingsPagePrefix, ShareContactModalPrefix, TagsSettingsPrefix, ValidationPrefix } from "@bondery/translations/generated/i18n/catalog-prefixes";
 
 export function useAboutPageTranslations(): import("@bondery/translations").TranslateFn<"AboutPage">;
 export function useAboutPageTranslations<P extends AboutPagePrefix>(keyPrefix: P): import("@bondery/translations").TranslateFn<"AboutPage", P>;
@@ -275,8 +275,9 @@ export function useTagsInputTranslations() {
 }
 
 export function useTagsSettingsTranslations(): import("@bondery/translations").TranslateFn<"TagsSettings">;
-export function useTagsSettingsTranslations() {
-  return createNamespaceHook("TagsSettings");
+export function useTagsSettingsTranslations<P extends TagsSettingsPrefix>(keyPrefix: P): import("@bondery/translations").TranslateFn<"TagsSettings", P>;
+export function useTagsSettingsTranslations(keyPrefix?: TagsSettingsPrefix) {
+  return createNamespaceHook("TagsSettings", keyPrefix);
 }
 
 export function useUnavailablePageTranslations(): import("@bondery/translations").TranslateFn<"UnavailablePage">;

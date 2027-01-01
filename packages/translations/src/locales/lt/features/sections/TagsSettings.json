@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Žyma sukurta. Atidaryk ją ir pridėk juos.",
   "AddPeopleErrorTitle": "Nepavyko pridėti asmenų prie {name}",
   "CancelButton": "Atšaukti",
-  "ClickToEdit": "Spustelėk, kad redaguotum",
+  "ColorCodeError": "Įvesk visą kodą, pvz., {hex} arba {rgb}.",
+  "ColorCodeHint": "Įklijuok HEX, RGB arba HSL kodą.",
+  "ColorCodeLabel": "Spalvos kodas",
   "ColorLabel": "Spalva",
+  "ColorNames": {
+    "Blue": "Mėlyna",
+    "Cyan": "Žydra",
+    "Gray": "Pilka",
+    "Green": "Žalia",
+    "Indigo": "Indigo",
+    "LightGreen": "Šviesiai žalia",
+    "Orange": "Oranžinė",
+    "Pink": "Rožinė",
+    "Purple": "Purpurinė",
+    "Red": "Raudona",
+    "Teal": "Melsvai žalia",
+    "Violet": "Violetinė",
+    "Yellow": "Geltona"
+  },
   "CreateButton": "Sukurti",
   "CreateTitle": "Sukurti žymą",
+  "CustomColorTitle": "Pasirinktinė spalva",
   "DeleteButton": "Ištrinti",
   "DeleteConfirmButton": "Ištrinti",
   "DeleteConfirmMessage": "Ar tikrai nori ištrinti žymą „{label}“? Ji bus pašalinta iš visų kontaktų ir to nebus galima atšaukti.",
@@ -37,5 +55,6 @@
   "TagExists": "Žyma tokiu pavadinimu jau yra.",
   "Title": "Žymos",
   "UpdatePeopleErrorDescription": "Pavadinimas ir spalva išsaugoti. Bandyk išsaugoti dar kartą.",
-  "UpdatePeopleErrorTitle": "Nepavyko atnaujinti asmenų: {name}"
+  "UpdatePeopleErrorTitle": "Nepavyko atnaujinti asmenų: {name}",
+  "UseColorButton": "Naudoti šią spalvą"
 }

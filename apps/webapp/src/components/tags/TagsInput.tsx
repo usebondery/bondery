@@ -12,22 +12,15 @@ import {
   useCombobox,
 } from "@mantine/core";
 import { type ReactNode, useState } from "react";
-import { AddNewTagButton } from "@/components/tags/AddNewTagButton";
 import { TagPill } from "@/components/tags/TagPill";
 import { useTagsInputTranslations } from "@/lib/i18n/generated/hooks";
 import "./TagsInput.css";
 
 interface TagsInputProps {
-  /** Show the create-tag option. The person page uses this. The filter does not. */
-  allowCreate?: boolean;
-  editTooltip?: string;
   label: string;
   /** Icon inside the field, before the pills. */
   leftSection?: ReactNode;
   nothingFoundMessage?: string;
-  onAlreadySelected?: (tag: TagsInputTag) => void;
-  onCreate?: (label: string) => void;
-  onEdit?: (tag: TagsInputTag) => void;
   onRemove: (tagId: string) => void;
   /** Return false when the tag was not accepted. The field then keeps its search text. */
   onSelect: (tag: TagsInputTag) => boolean | undefined;
@@ -55,14 +48,9 @@ export interface TagsInputTag {
 }
 
 export function TagsInput({
-  allowCreate = false,
-  editTooltip,
   label,
   leftSection,
   nothingFoundMessage,
-  onAlreadySelected,
-  onCreate,
-  onEdit,
   onRemove,
   onSelect,
   placeholder,
@@ -90,11 +78,6 @@ export function TagsInput({
     (tag) => !selectedIds.has(tag.id) && tag.label.toLowerCase().trim().includes(normalizedSearch),
   );
 
-  const showCreateOption =
-    allowCreate &&
-    (search.trim().length === 0 ||
-      tags.every((tag) => tag.label.toLowerCase() !== search.trim().toLowerCase()));
-
   const acceptTag = (tag: TagsInputTag) => {
     if (onSelect(tag) === false) {
       return;
@@ -102,28 +85,6 @@ export function TagsInput({
     setSearch("");
     combobox.openDropdown();
     combobox.updateSelectedOptionIndex("active");
-  };
-
-  const handleCreateRequest = () => {
-    const trimmed = search.trim();
-
-    if (trimmed) {
-      const exactMatch = tags.find((tag) => tag.label.toLowerCase() === trimmed.toLowerCase());
-
-      if (exactMatch) {
-        if (selectedIds.has(exactMatch.id)) {
-          onAlreadySelected?.(exactMatch);
-          return;
-        }
-
-        acceptTag(exactMatch);
-        return;
-      }
-    }
-
-    combobox.closeDropdown();
-    setSearch("");
-    onCreate?.(trimmed);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -169,29 +130,15 @@ export function TagsInput({
 
     if (event.key === "Enter") {
       event.preventDefault();
-      if (combobox.dropdownOpened && document.querySelector('[data-combobox-selected="true"]')) {
-        return;
-      }
-      if (allowCreate) {
-        handleCreateRequest();
-      }
     }
   };
 
   const showEmptyMessage =
-    Boolean(nothingFoundMessage) &&
-    !showCreateOption &&
-    !exactAppliedMatch &&
-    filteredOptions.length === 0;
+    Boolean(nothingFoundMessage) && !exactAppliedMatch && filteredOptions.length === 0;
 
   return (
     <Combobox
       onOptionSubmit={(value) => {
-        if (value === "__create__") {
-          handleCreateRequest();
-          return;
-        }
-
         const tag = tags.find((item) => item.id === value);
         if (tag) {
           acceptTag(tag);
@@ -219,12 +166,10 @@ export function TagsInput({
                 color={tag.color}
                 key={tag.id}
                 label={tag.label}
-                onClick={onEdit ? () => onEdit(tag) : undefined}
                 onRemove={() => onRemove(tag.id)}
                 preventInputBlur
                 removeTooltipLabel={t("RemoveTagTooltip")}
                 showAddIcon={false}
-                tooltipLabel={onEdit ? editTooltip : undefined}
               />
             ))}
 
@@ -249,26 +194,6 @@ export function TagsInput({
         <ScrollArea.Autosize mah={220} type="scroll">
           <Combobox.Options>
             <Group gap="xs" p="xs" wrap="wrap">
-              {showCreateOption ? (
-                <Box>
-                  <Combobox.Option
-                    className="tags-input-combobox-option"
-                    style={{ background: "transparent", padding: 0 }}
-                    value="__create__"
-                  >
-                    <AddNewTagButton
-                      className="tags-input-add-button"
-                      label={
-                        search.trim()
-                          ? t("CreateNewTagOption", { label: search.trim() })
-                          : t("CreateNewTagEmpty")
-                      }
-                      preventInputBlur
-                    />
-                  </Combobox.Option>
-                </Box>
-              ) : null}
-
               {exactAppliedMatch ? (
                 <Box key={`applied-${exactAppliedMatch.id}`}>
                   <Combobox.Option

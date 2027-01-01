@@ -111,9 +111,9 @@ function createParts(kit) {
   const peopleField = ({ count, people }) => {
     const value =
       count > 0
-        ? `${kit.avatars(people)}<span>${countText(count)}</span>`
-        : `${kit.icon("UserPlus")}<span>Add people</span>`;
-    return `<div class="wf-field"><span>People with this tag</span><div class="wf-input tags-people-field">${value}${kit.icon("ChevronRight")}</div></div>`;
+        ? `${kit.avatars(people)}<span class="wf-dim">${countText(count)}</span><b>Edit</b>`
+        : `<span class="wf-dim">${countText(0)}</span><b>Add people</b>`;
+    return `<div class="wf-field"><span>People with this tag</span><div class="tags-people-field">${value}</div></div>`;
   };
 
   const nameField = ({ color, error, isFocused, name }) => {
@@ -509,8 +509,8 @@ const styles = `
 .tags-swatches [data-wheel] { --hues: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); background: radial-gradient(circle closest-side, #fff, transparent 85%), var(--hues); }
 .tags-swatches [data-wheel="custom"] { background: radial-gradient(circle closest-side, var(--tag) 64%, var(--wf-body) 66% 76%, transparent 78%), var(--hues); }
 .tags-swatches [data-selected] { box-shadow: 0 0 0 2px var(--tag); }
-.tags-people-field { gap: 12px; padding-inline-start: 20px; }
-.tags-people-field > svg:last-child { margin-inline-start: auto; color: var(--wf-dimmed); }
+.tags-people-field { display: flex; gap: 12px; align-items: center; min-block-size: 44px; }
+.tags-people-field > b { margin-inline-start: auto; color: var(--wf-primary); }
 [data-error] .wf-input { border-color: #e03131; }
 .wf-screen .tags-error { margin-block-start: 6px; font-size: 14px; color: #e03131; }
 .tags-picker { display: grid; gap: 8px; }

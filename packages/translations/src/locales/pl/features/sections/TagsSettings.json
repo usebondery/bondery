@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Etykieta została utworzona. Otwórz ją, żeby je dodać.",
   "AddPeopleErrorTitle": "Nie udało się dodać osób do {name}",
   "CancelButton": "Anuluj",
-  "ClickToEdit": "Kliknij, aby edytować",
+  "ColorCodeError": "Wpisz pełny kod, np. {hex} lub {rgb}.",
+  "ColorCodeHint": "Wklej kod HEX, RGB lub HSL.",
+  "ColorCodeLabel": "Kod koloru",
   "ColorLabel": "Kolor",
+  "ColorNames": {
+    "Blue": "Niebieski",
+    "Cyan": "Cyjan",
+    "Gray": "Szary",
+    "Green": "Zielony",
+    "Indigo": "Indygo",
+    "LightGreen": "Jasnozielony",
+    "Orange": "Pomarańczowy",
+    "Pink": "Różowy",
+    "Purple": "Purpurowy",
+    "Red": "Czerwony",
+    "Teal": "Morski",
+    "Violet": "Fioletowy",
+    "Yellow": "Żółty"
+  },
   "CreateButton": "Utworzyć",
   "CreateTitle": "Utwórz etykietę",
+  "CustomColorTitle": "Własny kolor",
   "DeleteButton": "Usuń",
   "DeleteConfirmButton": "Usuń",
   "DeleteConfirmMessage": "Czy na pewno chcesz usunąć etykietę „{label}”? Zostanie usunięta ze wszystkich kontaktów. Tej czynności nie można cofnąć.",
@@ -37,5 +55,6 @@
   "TagExists": "Etykieta o tej nazwie już istnieje.",
   "Title": "Etykiety",
   "UpdatePeopleErrorDescription": "Nazwa i kolor zostały zapisane. Spróbuj zapisać jeszcze raz.",
-  "UpdatePeopleErrorTitle": "Nie udało się zaktualizować osób w {name}"
+  "UpdatePeopleErrorTitle": "Nie udało się zaktualizować osób w {name}",
+  "UseColorButton": "Użyj tego koloru"
 }

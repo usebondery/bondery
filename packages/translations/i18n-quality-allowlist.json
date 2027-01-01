@@ -24,7 +24,12 @@
       "support",
       "Support",
       "System",
-      "Type"
+      "Type",
+      "Cyan",
+      "Indigo",
+      "Orange",
+      "Pink",
+      "Violet"
     ],
     "de": [
       "Apps",
@@ -53,7 +58,10 @@
       "Tags",
       "Text",
       "URL/Hostname",
-      "Website"
+      "Website",
+      "Cyan",
+      "Indigo",
+      "Orange"
     ],
     "el": ["Backend: {status}"],
     "es": [
@@ -66,7 +74,8 @@
       "Total",
       "Total: {count}"
     ],
-    "et": ["Filter", "Import", "Info", "Link", "Partner", "Server"],
+    "et": ["Filter", "Import", "Info", "Link", "Partner", "Server", "Indigo"],
+    "fi": ["Indigo"],
     "fr": [
       "Note",
       "Actions",
@@ -93,9 +102,13 @@
       "Pause",
       "Sources",
       "Total",
-      "Type"
+      "Type",
+      "Cyan",
+      "Indigo",
+      "Orange",
+      "Violet"
     ],
-    "hr": ["Partner", "Status"],
+    "hr": ["Partner", "Status", "Indigo"],
     "hu": ["{app} import", "Partner"],
     "it": [
       "Account",
@@ -109,7 +122,8 @@
       "Repository",
       "Server"
     ],
-    "lv": ["Sports"],
+    "lt": ["Indigo"],
+    "lv": ["Sports", "Indigo"],
     "nb": [
       "Backend: {status}",
       "Filter",
@@ -123,7 +137,9 @@
       "Server",
       "Status",
       "System",
-      "Type"
+      "Type",
+      "Cyan",
+      "Indigo"
     ],
     "nl": [
       "Account",
@@ -152,7 +168,9 @@
       "School",
       "Status",
       "Type",
-      "Website"
+      "Website",
+      "Indigo",
+      "Violet"
     ],
     "pl": ["Backend: {status}", "Status", "System"],
     "pt": ["Backend: {status}", "Latitude", "Longitude", "Offline", "Total", "Total: {count}"],
@@ -169,11 +187,14 @@
       "Server",
       "Text",
       "Total",
-      "Total: {count}"
+      "Total: {count}",
+      "Cyan",
+      "Indigo",
+      "Violet"
     ],
     "sk": ["Backend: {status}", "Filter", "Import", "Offline", "Server", "Text"],
-    "sl": ["Backend: {status}", "Filter", "Partner"],
-    "sr": ["API server", "Info", "Link", "Server", "Status"],
+    "sl": ["Backend: {status}", "Filter", "Partner", "Indigo"],
+    "sr": ["API server", "Info", "Link", "Server", "Status", "Indigo"],
     "sv": [
       "Backend: {status}",
       "Feedback",
@@ -187,7 +208,10 @@
       "Status",
       "Support",
       "System",
-      "Text"
+      "Text",
+      "Cyan",
+      "Indigo",
+      "Orange"
     ]
   },
   "values": [

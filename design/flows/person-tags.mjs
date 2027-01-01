@@ -1,6 +1,6 @@
 /** Tags of one person: show, add, create and edit, with a custom color. Rendered with our components. */
 const title = "Tags of a person";
-const status = "proposed";
+const status = "built";
 const scenes = new URL("./person-tags/scenes.tsx", import.meta.url);
 
 /** The size of the page scenes in `scenes.tsx`. */
@@ -71,7 +71,12 @@ function render(kit) {
           "Larger pills, so a thumb can hit them. Edit opens the list.",
           PAGE,
         ),
-        phone("page-empty", "No tags yet", "The same button as for dates and addresses.", PAGE),
+        phone(
+          "page-empty",
+          "No tags yet",
+          "Add tags is in the place of Edit tags, and opens the same list.",
+          PAGE,
+        ),
         phone("page-narrow", "320px, many and long", "A long name is cut to one line.", {
           height: 620,
           width: 320,
@@ -84,7 +89,16 @@ function render(kit) {
       kit.row(
         phone("list", "Edit tags", "Ada's tags are on top. The pencil edits the tag itself."),
         withKeyboard("list-match", "Search", "Matches first, and Create is always last."),
-        withKeyboard("list-create", "New tag", "You see the color before you tap. No form opens."),
+        withKeyboard(
+          "list-create",
+          "New tag",
+          "This opens the form, with the name filled in. Nothing is saved yet.",
+        ),
+        phone(
+          "create",
+          "Create tag",
+          "It starts on a color that no other tag has. Change it, or create.",
+        ),
         withKeyboard("list-created", "Just created", "The field is empty, ready for the next one."),
         phone("list-failed", "Couldn't save", "The check goes back, and the sheet stays open."),
       ),

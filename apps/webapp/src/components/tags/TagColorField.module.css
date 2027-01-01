@@ -1,0 +1,47 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--mantine-spacing-xs);
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0.375rem 0 0;
+  border: 0;
+}
+
+.swatch {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--mantine-color-body),
+    0 0 0 4px var(--swatch);
+}
+
+.swatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The color wheel. With a custom color, the wheel is a ring around that color. */
+.wheel {
+  --hues: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+}
+
+.wheelColor {
+  background: radial-gradient(circle closest-side, white, transparent 85%), var(--hues);
+}
+
+.wheel[data-custom] .wheelColor {
+  background:
+    radial-gradient(
+      circle closest-side,
+      var(--swatch) 64%,
+      var(--mantine-color-body) 66% 76%,
+      transparent 78%
+    ),
+    var(--hues);
+}

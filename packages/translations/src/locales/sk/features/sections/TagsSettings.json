@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Štítok bol vytvorený. Otvorte ho a pridajte ich.",
   "AddPeopleErrorTitle": "Nepodarilo sa pridať osoby do {name}",
   "CancelButton": "Zrušiť",
-  "ClickToEdit": "Kliknite pre úpravu",
+  "ColorCodeError": "Zadajte celý kód, napr. {hex} alebo {rgb}.",
+  "ColorCodeHint": "Vložte kód HEX, RGB alebo HSL.",
+  "ColorCodeLabel": "Kód farby",
   "ColorLabel": "Farba",
+  "ColorNames": {
+    "Blue": "Modrá",
+    "Cyan": "Azúrová",
+    "Gray": "Sivá",
+    "Green": "Zelená",
+    "Indigo": "Indigová",
+    "LightGreen": "Svetlozelená",
+    "Orange": "Oranžová",
+    "Pink": "Ružová",
+    "Purple": "Purpurová",
+    "Red": "Červená",
+    "Teal": "Modrozelená",
+    "Violet": "Fialová",
+    "Yellow": "Žltá"
+  },
   "CreateButton": "Vytvoriť",
   "CreateTitle": "Vytvoriť štítok",
+  "CustomColorTitle": "Vlastná farba",
   "DeleteButton": "Zmazať",
   "DeleteConfirmButton": "Zmazať",
   "DeleteConfirmMessage": "Naozaj chcete zmazať štítok \"{label}\"?",
@@ -37,5 +55,6 @@
   "TagExists": "Štítok s týmto názvom už existuje.",
   "Title": "Štítky",
   "UpdatePeopleErrorDescription": "Názov a farba sú uložené. Skúste to uložiť znova.",
-  "UpdatePeopleErrorTitle": "Nepodarilo sa aktualizovať osoby v {name}"
+  "UpdatePeopleErrorTitle": "Nepodarilo sa aktualizovať osoby v {name}",
+  "UseColorButton": "Použiť túto farbu"
 }

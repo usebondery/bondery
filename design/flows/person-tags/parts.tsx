@@ -1,9 +1,10 @@
 /** Sample data and the parts that the phone and the desktop share, built from our components. */
 import { Checkbox } from "@bondery/mantine-next/Checkbox";
 import { ModalFooter, ModalTitle } from "@bondery/mantine-next/Modal";
+import { PersonAvatarGroup } from "@bondery/mantine-next/nextjs/PersonAvatarGroup";
 import {
   ActionIcon,
-  Avatar,
+  Button,
   Center,
   ColorInput,
   ColorPicker,
@@ -11,7 +12,6 @@ import {
   DEFAULT_THEME,
   Group,
   Input,
-  InputBase,
   isLightColor,
   Modal,
   SimpleGrid,
@@ -22,12 +22,12 @@ import {
 import {
   IconArrowLeft,
   IconCheck,
-  IconChevronRight,
   IconPalette,
   IconPencil,
   IconPlus,
   IconSearch,
   IconTag,
+  IconTagPlus,
   IconTags,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
@@ -114,15 +114,14 @@ function TagRow({ isActive, isOn, tag }: { isActive?: boolean; isOn?: boolean; t
   );
 }
 
-/** The last row of a search without an exact match. The pill shows the color that it gets. */
-function CreateRow({ isActive, tag }: { isActive?: boolean; tag: Tag }) {
+/** The last row. It opens the form for a new tag, with the text of the search as the name. */
+function CreateRow({ isActive, label }: { isActive?: boolean; label?: string }) {
   return (
     <Group className="tagRow" data-active={isActive ? true : undefined} gap="sm" wrap="nowrap">
       <Center w={24}>
         <IconPlus size={20} />
       </Center>
-      <Text fw={500}>Create</Text>
-      <TagPill color={tag.color} label={tag.label} size="sm" />
+      <Text fw={500}>{label ? `Create new tag "${label}"` : "Create new tag"}</Text>
     </Group>
   );
 }
@@ -147,6 +146,7 @@ function TagRows({ active, on = 2, tags = TAGS }: { active?: number; on?: number
       {tags.map((tag, index) => (
         <TagRow isActive={index === active} isOn={index < on} key={tag.label} tag={tag} />
       ))}
+      <CreateRow />
     </div>
   );
 }
@@ -265,6 +265,40 @@ function ColorField({
   );
 }
 
+const SAMPLE_PEOPLE = [
+  { avatar: null, firstName: "Ada", id: "ada", lastName: "Lovelace" },
+  { avatar: null, firstName: "Charles", id: "charles", lastName: "Babbage" },
+  { avatar: null, firstName: "Mary", id: "mary", lastName: "Somerville" },
+];
+
+/** The faces and the count, as on a group card. */
+function PeopleField({ count }: { count: number }) {
+  return (
+    <Stack gap={4}>
+      <Text fw={500} size="md">
+        People with this tag
+      </Text>
+      <Group gap="sm" justify="space-between" wrap="nowrap">
+        <Group gap="sm" wrap="nowrap">
+          {count > 0 ? (
+            <PersonAvatarGroup
+              people={SAMPLE_PEOPLE.slice(0, count)}
+              size="sm"
+              totalCount={count}
+            />
+          ) : null}
+          <Text c="dimmed" size="sm">
+            {countText(count)}
+          </Text>
+        </Group>
+        <Button mih="2.75rem" mr="-1.125rem" size="sm" variant="subtle">
+          {count > 0 ? "Edit" : "Add people"}
+        </Button>
+      </Group>
+    </Stack>
+  );
+}
+
 function EditorFields({
   wrapCustom,
   error,
@@ -279,40 +313,19 @@ function EditorFields({
   return (
     <Stack gap="md">
       <Preview tag={tag} />
-      <TextInput
-        defaultValue={tag.label}
-        description={`Changes show on all ${tag.count} people with this tag.`}
-        error={error}
-        label="Name"
-        size="md"
-      />
+      <TextInput defaultValue={tag.label} error={error} label="Name" size="md" />
       <ColorField custom={custom} value={tag.color} wrapCustom={wrapCustom} />
-      <InputBase
-        component="button"
-        label="People with this tag"
-        leftSection={
-          <Avatar.Group spacing={6}>
-            {["Ada Lovelace", "Charles Babbage", "Mary Somerville"].map((name) => (
-              <Avatar color="initials" key={name} name={name} radius="xl" size="sm" />
-            ))}
-          </Avatar.Group>
-        }
-        leftSectionWidth={98}
-        pointer
-        rightSection={<IconChevronRight size={18} />}
-        size="md"
-        type="button"
-      >
-        {countText(tag.count)}
-      </InputBase>
+      <PeopleField count={tag.count} />
     </Stack>
   );
 }
 
 function EditorSheet({
   children,
+  isNew,
   ...fields
 }: {
+  isNew?: boolean;
   children?: ReactNode;
   custom?: string;
   wrapCustom?: (swatch: ReactNode) => ReactNode;
@@ -320,14 +333,16 @@ function EditorSheet({
   tag: Tag;
 }) {
   return (
-    <Sheet icon={<IconTag size={20} stroke={1.5} />} title="Edit tag">
+    <Sheet
+      icon={isNew ? <IconTagPlus size={20} stroke={1.5} /> : <IconTag size={20} stroke={1.5} />}
+      title={isNew ? "Create tag" : "Edit tag"}
+    >
       <EditorFields {...fields} />
       <ModalFooter
-        actionLabel="Save"
+        actionLabel={isNew ? "Create" : "Save"}
         cancelLabel="Cancel"
-        dangerLabel="Delete"
         onCancel={noop}
-        onDanger={noop}
+        {...(isNew ? {} : { dangerLabel: "Delete", onDanger: noop })}
       />
       {children}
     </Sheet>

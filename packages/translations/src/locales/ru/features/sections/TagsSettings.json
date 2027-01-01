@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Тег создан. Откройте его, чтобы добавить их.",
   "AddPeopleErrorTitle": "Не удалось добавить людей в {name}",
   "CancelButton": "Отменить",
-  "ClickToEdit": "Нажмите для редактирования",
+  "ColorCodeError": "Введите полный код, например {hex} или {rgb}.",
+  "ColorCodeHint": "Вставьте код HEX, RGB или HSL.",
+  "ColorCodeLabel": "Код цвета",
   "ColorLabel": "Цвет",
+  "ColorNames": {
+    "Blue": "Синий",
+    "Cyan": "Голубой",
+    "Gray": "Серый",
+    "Green": "Зелёный",
+    "Indigo": "Индиго",
+    "LightGreen": "Светло-зелёный",
+    "Orange": "Оранжевый",
+    "Pink": "Розовый",
+    "Purple": "Пурпурный",
+    "Red": "Красный",
+    "Teal": "Сине-зелёный",
+    "Violet": "Фиолетовый",
+    "Yellow": "Жёлтый"
+  },
   "CreateButton": "Создать",
   "CreateTitle": "Создать тег",
+  "CustomColorTitle": "Свой цвет",
   "DeleteButton": "Удалить",
   "DeleteConfirmButton": "Удалить",
   "DeleteConfirmMessage": "Удалить тег „{label}”? Он будет снят со всех контактов. Это нельзя отменить.",
@@ -37,5 +55,6 @@
   "TagExists": "Тег с таким именем уже есть.",
   "Title": "Теги",
   "UpdatePeopleErrorDescription": "Название и цвет сохранены. Попробуйте сохранить ещё раз.",
-  "UpdatePeopleErrorTitle": "Не удалось обновить людей в {name}"
+  "UpdatePeopleErrorTitle": "Не удалось обновить людей в {name}",
+  "UseColorButton": "Использовать этот цвет"
 }

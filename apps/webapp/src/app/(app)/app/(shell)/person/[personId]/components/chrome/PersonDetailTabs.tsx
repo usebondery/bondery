@@ -44,7 +44,7 @@ import { ContactPreferenceSection } from "../info/ContactPreferenceSection";
 import { ContactRelationshipsSection } from "../info/ContactRelationshipsSection";
 import { PersonInteractionsSection } from "../interactions/PersonInteractionsSection";
 import { LinkedInTab } from "../linkedin/LinkedInTab";
-import { PersonTagsInput } from "./PersonTagsInput";
+import { PersonTagsSection } from "./PersonTagsSection";
 
 function ignoreGroupCardMenuAction() {
   // no-op: person group chips navigate on click and hide the action menu
@@ -234,7 +234,7 @@ export function PersonDetailTabs({
     {
       content: (
         <Stack gap="lg">
-          <PersonTagsInput personId={personId} />
+          <PersonTagsSection personId={personId} />
 
           <Stack gap="xs">
             <Text fw={500} size="sm">

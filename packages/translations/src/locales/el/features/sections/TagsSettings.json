@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Η ετικέτα δημιουργήθηκε. Άνοιξέ την για να τα προσθέσεις.",
   "AddPeopleErrorTitle": "Δεν ήταν δυνατή η προσθήκη ατόμων στο {name}",
   "CancelButton": "Ακύρωση",
-  "ClickToEdit": "Κάνε κλικ για επεξεργασία",
+  "ColorCodeError": "Βάλε έναν πλήρη κωδικό, π.χ. {hex} ή {rgb}.",
+  "ColorCodeHint": "Επικόλλησε έναν κωδικό HEX, RGB ή HSL.",
+  "ColorCodeLabel": "Κωδικός χρώματος",
   "ColorLabel": "Χρώμα",
+  "ColorNames": {
+    "Blue": "Μπλε",
+    "Cyan": "Κυανό",
+    "Gray": "Γκρι",
+    "Green": "Πράσινο",
+    "Indigo": "Λουλακί",
+    "LightGreen": "Ανοιχτό πράσινο",
+    "Orange": "Πορτοκαλί",
+    "Pink": "Ροζ",
+    "Purple": "Μοβ",
+    "Red": "Κόκκινο",
+    "Teal": "Πετρόλ",
+    "Violet": "Βιολετί",
+    "Yellow": "Κίτρινο"
+  },
   "CreateButton": "Δημιουργία",
   "CreateTitle": "Δημιουργία ετικέτας",
+  "CustomColorTitle": "Προσαρμοσμένο χρώμα",
   "DeleteButton": "Διαγραφή",
   "DeleteConfirmButton": "Διαγραφή",
   "DeleteConfirmMessage": "Θέλεις σίγουρα να διαγράψεις την ετικέτα «{label}»; Θα αφαιρεθεί από όλες τις επαφές και η ενέργεια δεν αναιρείται.",
@@ -37,5 +55,6 @@
   "TagExists": "Υπάρχει ήδη ετικέτα με αυτό το όνομα.",
   "Title": "Ετικέτες",
   "UpdatePeopleErrorDescription": "Το όνομα και το χρώμα αποθηκεύτηκαν. Δοκίμασε να αποθηκεύσεις ξανά.",
-  "UpdatePeopleErrorTitle": "Δεν ήταν δυνατή η ενημέρωση των ατόμων στο {name}"
+  "UpdatePeopleErrorTitle": "Δεν ήταν δυνατή η ενημέρωση των ατόμων στο {name}",
+  "UseColorButton": "Χρήση αυτού του χρώματος"
 }

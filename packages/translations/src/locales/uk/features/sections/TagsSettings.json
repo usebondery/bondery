@@ -4,10 +4,28 @@
   "AddPeopleErrorDescription": "Мітку створено. Відкрийте її, щоб додати їх.",
   "AddPeopleErrorTitle": "Не вдалося додати осіб до {name}",
   "CancelButton": "Скасувати",
-  "ClickToEdit": "Натисніть, щоб редагувати",
+  "ColorCodeError": "Введіть повний код, наприклад {hex} або {rgb}.",
+  "ColorCodeHint": "Вставте код HEX, RGB або HSL.",
+  "ColorCodeLabel": "Код кольору",
   "ColorLabel": "Колір",
+  "ColorNames": {
+    "Blue": "Синій",
+    "Cyan": "Блакитний",
+    "Gray": "Сірий",
+    "Green": "Зелений",
+    "Indigo": "Індиго",
+    "LightGreen": "Світло-зелений",
+    "Orange": "Помаранчевий",
+    "Pink": "Рожевий",
+    "Purple": "Пурпуровий",
+    "Red": "Червоний",
+    "Teal": "Синьо-зелений",
+    "Violet": "Фіолетовий",
+    "Yellow": "Жовтий"
+  },
   "CreateButton": "Створити",
   "CreateTitle": "Створити тег",
+  "CustomColorTitle": "Колір на вибір",
   "DeleteButton": "Видалити",
   "DeleteConfirmButton": "Видалити",
   "DeleteConfirmMessage": "Ви впевнені, що хочете видалити тег «{label}»? Він буде видалений з усіх контактів, і цю дію неможливо скасувати.",
@@ -37,5 +55,6 @@
   "TagExists": "Тег з цією назвою вже існує.",
   "Title": "Теги",
   "UpdatePeopleErrorDescription": "Назву й колір збережено. Спробуйте зберегти ще раз.",
-  "UpdatePeopleErrorTitle": "Не вдалося оновити осіб у {name}"
+  "UpdatePeopleErrorTitle": "Не вдалося оновити осіб у {name}",
+  "UseColorButton": "Використати цей колір"
 }

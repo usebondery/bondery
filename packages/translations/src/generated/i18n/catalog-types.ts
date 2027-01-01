@@ -3293,24 +3293,17 @@ export type SocialsCatalog = {
 };
 
 export type TagsInputCatalog = {
-  AddError: string;
-  AddNewTagTooltip: string;
+  AddErrorTitle: string;
+  AddTagsButton: string;
   AddTagTooltip: string;
-  CreateError: string;
   CreateNewTagEmpty: string;
   CreateNewTagOption: string;
-  CreateTagCancel: string;
-  CreateTagConfirm: string;
-  CreateTagMessage: string;
-  CreateTagTitle: string;
+  EditTagLabel: string;
+  EditTitle: string;
   Label: string;
-  NoTagsFound: string;
-  Placeholder: string;
-  RemoveError: string;
+  RemoveErrorTitle: string;
   RemoveTagTooltip: string;
   SearchPlaceholder: string;
-  TagAlreadyAddedMessage: string;
-  TagAlreadyAddedTitle: string;
   TagAlreadyAppliedTooltip: string;
 };
 
@@ -3320,10 +3313,28 @@ export type TagsSettingsCatalog = {
   AddPeopleErrorDescription: string;
   AddPeopleErrorTitle: string;
   CancelButton: string;
-  ClickToEdit: string;
+  ColorCodeError: string;
+  ColorCodeHint: string;
+  ColorCodeLabel: string;
   ColorLabel: string;
+  ColorNames: {
+    Blue: string;
+    Cyan: string;
+    Gray: string;
+    Green: string;
+    Indigo: string;
+    LightGreen: string;
+    Orange: string;
+    Pink: string;
+    Purple: string;
+    Red: string;
+    Teal: string;
+    Violet: string;
+    Yellow: string;
+  };
   CreateButton: string;
   CreateTitle: string;
+  CustomColorTitle: string;
   DeleteButton: string;
   DeleteConfirmButton: string;
   DeleteConfirmMessage: string;
@@ -3354,6 +3365,7 @@ export type TagsSettingsCatalog = {
   Title: string;
   UpdatePeopleErrorDescription: string;
   UpdatePeopleErrorTitle: string;
+  UseColorButton: string;
 };
 
 export type TrialEndingEmailCatalog = {

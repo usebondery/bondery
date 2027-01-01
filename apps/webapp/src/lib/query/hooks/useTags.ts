@@ -1,6 +1,6 @@
 "use client";
 
-import type { UpdateTagInput } from "@bondery/schemas";
+import type { Tag, UpdateTagInput } from "@bondery/schemas";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
@@ -18,11 +18,13 @@ import {
 
 import type { TagMembersParams, TagsListParams } from "@/lib/api/resources/tags";
 import {
+  invalidateAllContactTags,
   invalidateContactDomain,
+  invalidateContactLists,
   invalidateContactTags,
   invalidateTagDomain,
 } from "@/lib/query/invalidation";
-import { tagKeys } from "@/lib/query/keys";
+import { contactKeys, tagKeys } from "@/lib/query/keys";
 
 export function useTagsListQuery(params?: TagsListParams) {
   const listParams = params ?? { previewLimit: 3 };
@@ -88,40 +90,51 @@ export function useDeleteTagMutation() {
     mutationFn: deleteTag,
 
     onSuccess: async () => {
-      await invalidateTagDomain(queryClient);
+      // A person shows the name and the color of the tag too.
+      await Promise.all([invalidateTagDomain(queryClient), invalidateAllContactTags(queryClient)]);
     },
   });
 }
 
-export function useAddTagToContactMutation(contactId: string) {
+/** Adds or removes a tag of a contact. The list changes at once, and goes back when it fails. */
+export function useToggleContactTagMutation(contactId: string) {
   const queryClient = useQueryClient();
+  const queryKey = contactKeys.tags(contactId);
+  const mutationKey = [...queryKey, "toggle"];
+  const setTag = (tag: Tag, isOn: boolean) => {
+    queryClient.setQueryData<Tag[]>(queryKey, (current = []) => {
+      const others = current.filter(({ id }) => id !== tag.id);
+      return isOn ? [...others, tag] : others;
+    });
+  };
 
   return useMutation({
-    mutationFn: (tagId: string) => addTagToContact(contactId, tagId),
-
-    onSuccess: async () => {
+    mutationFn: async ({ isOn, tag }: { isOn: boolean; tag: Tag }) => {
+      if (isOn) {
+        await addTagToContact(contactId, tag.id);
+        return;
+      }
+      await removeTagFromContact(contactId, tag.id);
+    },
+    mutationKey,
+    onError: (_error, { isOn, tag }) => setTag(tag, !isOn),
+    onMutate: async ({ isOn, tag }) => {
+      await queryClient.cancelQueries({ queryKey });
+      setTag(tag, isOn);
+    },
+    onSettled: async () => {
+      // A refetch between two taps would show the list without the second one.
+      if (queryClient.isMutating({ mutationKey }) > 1) {
+        return;
+      }
       await Promise.all([
         invalidateTagDomain(queryClient),
-
         invalidateContactTags(queryClient, contactId),
+        invalidateContactLists(queryClient),
       ]);
     },
-  });
-}
-
-export function useRemoveTagFromContactMutation(contactId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (tagId: string) => removeTagFromContact(contactId, tagId),
-
-    onSuccess: async () => {
-      await Promise.all([
-        invalidateTagDomain(queryClient),
-
-        invalidateContactTags(queryClient, contactId),
-      ]);
-    },
+    // One after the other, so two quick taps on a tag reach the server in order.
+    scope: { id: mutationKey.join(":") },
   });
 }
 
@@ -161,7 +174,8 @@ export function useUpdateTagByIdMutation() {
       updateTag(tagId, patch),
 
     onSuccess: async () => {
-      await invalidateTagDomain(queryClient);
+      // A person shows the name and the color of the tag too.
+      await Promise.all([invalidateTagDomain(queryClient), invalidateAllContactTags(queryClient)]);
     },
   });
 }

@@ -1,0 +1,73 @@
+/* The scroll area grows with its content. This keeps the rows at its width, so a long name is cut. */
+.rows {
+  inline-size: 0;
+  min-inline-size: 100%;
+}
+
+.row {
+  display: flex;
+  gap: var(--mantine-spacing-xs);
+  align-items: center;
+  inline-size: 100%;
+  border-radius: var(--mantine-radius-md);
+}
+
+.row[data-active] {
+  background-color: var(--mantine-color-default-hover);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+}
+
+.option {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline-start: var(--mantine-spacing-xs);
+}
+
+.body {
+  align-items: center;
+}
+
+.labelWrapper {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The label fills the row, so a tap anywhere on it counts. */
+.label {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.pill {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.pill > * {
+  inline-size: fit-content;
+}
+
+.count {
+  flex-shrink: 0;
+}
+
+.create {
+  gap: var(--mantine-spacing-sm);
+  min-block-size: 2.75rem;
+  padding-inline: var(--mantine-spacing-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Narrow phone: the name matters more than the count. */
+@media (max-width: 24em) {
+  .count {
+    display: none;
+  }
+}

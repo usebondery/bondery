@@ -9,30 +9,17 @@ import {
   ModalTitle,
   PeopleMultiPickerInput,
 } from "@bondery/mantine-next";
-import {
-  type ContactPreview,
-  type ContactSelectable,
-  createTagSchema,
-  type TagWithCount,
-} from "@bondery/schemas";
-import {
-  Center,
-  ColorInput,
-  DEFAULT_THEME,
-  Group,
-  Loader,
-  Stack,
-  Text,
-  TextInput,
-} from "@mantine/core";
+import { useIsPhone } from "@bondery/mantine-next/utils/useIsPhone";
+import { createTagSchema, type TagWithCount } from "@bondery/schemas";
+import { Center, Loader, Stack, TextInput } from "@mantine/core";
 import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
-import { IconTag, IconTagPlus } from "@tabler/icons-react";
+import { IconPalette, IconTag, IconTagPlus, IconUsers } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { captureEvent } from "@/lib/analytics/client";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
-import { useTagsSettingsTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useTagsSettingsTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
@@ -43,6 +30,12 @@ import {
   useUpdateTagByIdMutation,
 } from "@/lib/query/hooks/useTags";
 import { SELECTABLE_CONTACTS } from "@/lib/query/sharedListParams";
+import { CustomColorStep } from "./CustomColorStep";
+import { openDeleteTagModal } from "./openDeleteTagModal";
+import { TagColorField } from "./TagColorField";
+import { TagPeopleField } from "./TagPeopleField";
+import { TagPreview } from "./TagPreview";
+import { isPresetColor, pickTagColor } from "./tagColors";
 import {
   diffTagPeople,
   rebaseTagPeople,
@@ -50,52 +43,35 @@ import {
   type TagPeopleSelection,
 } from "./tagPeople";
 
-const COLOR_SWATCHES = [
-  ...DEFAULT_THEME.colors.red.slice(5, 8),
-  ...DEFAULT_THEME.colors.pink.slice(5, 8),
-  ...DEFAULT_THEME.colors.grape.slice(5, 8),
-  ...DEFAULT_THEME.colors.violet.slice(5, 8),
-  ...DEFAULT_THEME.colors.indigo.slice(5, 8),
-  ...DEFAULT_THEME.colors.blue.slice(5, 8),
-  ...DEFAULT_THEME.colors.cyan.slice(5, 8),
-  ...DEFAULT_THEME.colors.teal.slice(5, 8),
-  ...DEFAULT_THEME.colors.green.slice(5, 8),
-  ...DEFAULT_THEME.colors.lime.slice(5, 8),
-  ...DEFAULT_THEME.colors.yellow.slice(5, 8),
-  ...DEFAULT_THEME.colors.orange.slice(5, 8),
-];
-
-function randomHexColor() {
-  return `#${Math.floor(Math.random() * 0xff_ff_ff)
-    .toString(16)
-    .padStart(6, "0")}`;
+interface EditTag {
+  tag: TagWithCount;
 }
 
-interface OpenTagEditorModalOptions {
+interface CreateTag {
   initialLabel?: string;
-  initialSelectedPersonIds?: string[];
-  mode: "create" | "edit";
-  onCreated: (tag: TagWithCount, selectedPersonIds: string[]) => void;
-  onUpdated: (tag: TagWithCount, selectedPersonIds: string[]) => void;
-  tag?: TagWithCount;
+  /** The new tag goes to these people. */
+  initialPersonIds?: string[];
+  tag?: undefined;
+  /** The colors of the other tags. The new tag starts with one that is not in use. */
+  usedColors: Array<string | null>;
 }
 
-const NO_SELECTED_PERSON_IDS: string[] = [];
+type TagEditorOptions = CreateTag | EditTag;
+type TagEditorStep = "color" | "people" | "tag";
 
-interface TagEditorModalBodyProps extends OpenTagEditorModalOptions {
-  modalId: string;
+const MAX_FACES = 3;
+
+function getInitialValues(options: TagEditorOptions) {
+  return options.tag
+    ? { color: options.tag.color ?? pickTagColor([]), label: options.tag.label }
+    : { color: pickTagColor(options.usedColors), label: options.initialLabel ?? "" };
 }
 
-function TagEditorModalBody({
-  modalId,
-  mode,
-  tag,
-  initialLabel,
-  initialSelectedPersonIds = NO_SELECTED_PERSON_IDS,
-  onCreated,
-  onUpdated,
-}: TagEditorModalBodyProps) {
+function TagEditorModalBody({ modalId, ...options }: TagEditorOptions & { modalId: string }) {
+  const { tag } = options;
   const t = useTagsSettingsTranslations();
+  const tCommon = useCommonTranslations();
+  const isPhone = useIsPhone() ?? false;
   const createTagMutation = useCreateTagMutation();
   const updateTagByIdMutation = useUpdateTagByIdMutation();
   const syncTagContactsMutation = useSyncTagContactsByIdMutation();
@@ -105,17 +81,18 @@ function TagEditorModalBody({
   const { data: tagMembers, isLoading: isLoadingMembers } = useTagMembersQuery(
     tag?.id ?? "",
     undefined,
-    mode === "edit" && Boolean(tag),
+    Boolean(tag),
   );
 
   const form = useForm<{ label: string; color: string }>({
-    initialValues: {
-      color: tag?.color ?? randomHexColor(),
-      label: initialLabel ?? tag?.label ?? "",
-    },
+    initialValues: getInitialValues(options),
     mode: "controlled",
     validate: schemaResolver(createTagSchema, { sync: true }),
   });
+  const { color, label } = form.values;
+  const [step, setStep] = useState<TagEditorStep>("tag");
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const [customColor, setCustomColor] = useState(isPresetColor(color) ? null : color);
 
   const allContacts = contactsData?.contacts ?? [];
   const pickerContacts = (() => {
@@ -138,7 +115,7 @@ function TagEditorModalBody({
   })();
   const [people, setPeople] = useState<TagPeopleSelection>({
     saved: [],
-    selected: mode === "create" ? initialSelectedPersonIds : [],
+    selected: options.tag ? [] : (options.initialPersonIds ?? []),
   });
   const selectedIds = people.selected;
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -148,31 +125,27 @@ function TagEditorModalBody({
   };
 
   useEffect(() => {
-    if (mode !== "edit" || !tagMembers) {
+    if (!tagMembers) {
       return;
     }
     const ids = tagMembers.contacts.map((person) => person.id);
     setPeople((current) => rebaseTagPeople(current, ids));
-  }, [mode, tagMembers]);
+  }, [tagMembers]);
 
-  const isLoadingContacts =
-    isLoadingContactsList || (mode === "edit" && Boolean(tag) && isLoadingMembers);
+  const isLoadingPeople = isLoadingContactsList || (Boolean(tag) && isLoadingMembers);
+  const { closeModal, closeModalSync } = useModalDismiss(modalId, isSubmitting);
 
-  const isBlocking = isSubmitting || isLoadingContacts;
-  const { closeModal, closeModalSync } = useModalDismiss(modalId, isBlocking);
+  const goToStep = (next: TagEditorStep) => {
+    setStep(next);
+    modals.updateModal({
+      modalId,
+      title: <TagEditorModalTitle isNew={!tag} step={next} />,
+    });
+  };
 
-  const buildPreviewContacts = (ids: string[]): ContactPreview[] => {
-    const map = new Map(pickerContacts.map((contact) => [contact.id, contact]));
-    return ids
-      .map((id) => map.get(id))
-      .filter((contact): contact is ContactSelectable => contact !== null && contact !== undefined)
-      .slice(0, 3)
-      .map((contact) => ({
-        avatar: contact.avatar,
-        firstName: contact.firstName,
-        id: contact.id,
-        lastName: contact.lastName,
-      }));
+  const selectCustomColor = (next: string) => {
+    form.setFieldValue("color", next);
+    setCustomColor(next);
   };
 
   const syncMembers = async (tagId: string) => {
@@ -190,12 +163,7 @@ function TagEditorModalBody({
       return;
     }
 
-    const trimmedLabel = values.label.trim();
-    const color = values.color.trim();
-    if (!trimmedLabel || !color) {
-      return;
-    }
-
+    const savedLabel = values.label.trim();
     setSubmitLock(true);
     setIsSubmitting(true);
 
@@ -207,85 +175,32 @@ function TagEditorModalBody({
     );
 
     try {
-      if (mode === "create") {
-        const { arePeopleSaved, tag: created } = await saveTagThenPeople({
-          savePeople: (newTag) => syncMembers(newTag.id),
-          saveTag: async () => {
-            const newTag = await createTagMutation.mutateAsync({ color, label: trimmedLabel });
+      const input = { color: values.color, label: savedLabel };
+      const { arePeopleSaved } = await saveTagThenPeople({
+        savePeople: (saved) => syncMembers(saved.id),
+        saveTag: () =>
+          tag
+            ? updateTagByIdMutation.mutateAsync({ patch: input, tagId: tag.id })
+            : createTagMutation.mutateAsync(input),
+      });
 
-            notifications.hide(loadingId);
-            captureEvent("tags:tag_create");
+      notifications.hide(loadingId);
+      captureEvent(tag ? "tags:tag_update" : "tags:tag_create");
 
-            closeModalSync();
-            return newTag;
-          },
-        });
-
-        if (!arePeopleSaved) {
-          notifications.show(
-            errorNotificationTemplate({
-              description: t("AddPeopleErrorDescription"),
-              title: t("AddPeopleErrorTitle", { name: trimmedLabel }),
-            }),
-          );
-        }
-        const addedIds = arePeopleSaved ? selectedIds : [];
-
-        try {
-          onCreated(
-            {
-              ...created,
-              color,
-              contactCount: addedIds.length,
-              label: trimmedLabel,
-              previewContacts: buildPreviewContacts(addedIds),
-            },
-            addedIds,
-          );
-        } catch {
-          // Keep persistence successful even if caller-side UI update throws.
-        }
-      } else if (tag) {
-        const { arePeopleSaved } = await saveTagThenPeople({
-          savePeople: () => syncMembers(tag.id),
-          saveTag: () =>
-            updateTagByIdMutation.mutateAsync({
-              patch: { color, label: trimmedLabel },
-              tagId: tag.id,
-            }),
-        });
-
-        notifications.hide(loadingId);
-
-        if (!arePeopleSaved) {
+      if (!arePeopleSaved) {
+        notifications.show(
+          errorNotificationTemplate({
+            description: t(tag ? "UpdatePeopleErrorDescription" : "AddPeopleErrorDescription"),
+            title: t(tag ? "UpdatePeopleErrorTitle" : "AddPeopleErrorTitle", { name: savedLabel }),
+          }),
+        );
+        if (tag) {
           // The modal stays open with the picked people, so Save tries again.
-          notifications.show(
-            errorNotificationTemplate({
-              description: t("UpdatePeopleErrorDescription"),
-              title: t("UpdatePeopleErrorTitle", { name: trimmedLabel }),
-            }),
-          );
           return;
         }
-
-        captureEvent("tags:tag_update");
-        closeModalSync();
-
-        try {
-          onUpdated(
-            {
-              ...tag,
-              color,
-              contactCount: selectedIds.length,
-              label: trimmedLabel,
-              previewContacts: buildPreviewContacts(selectedIds),
-            },
-            selectedIds,
-          );
-        } catch {
-          // Keep persistence successful even if caller-side UI update throws.
-        }
       }
+      // After the people are saved, so the list below this dialog already has the tag.
+      closeModalSync();
     } catch (error) {
       notifications.hide(loadingId);
 
@@ -307,89 +222,128 @@ function TagEditorModalBody({
     }
   };
 
+  if (step === "color") {
+    return (
+      <CustomColorStep
+        initialColor={customColor ?? color}
+        label={label}
+        onBack={() => goToStep("tag")}
+        onUse={(next) => {
+          selectCustomColor(next);
+          goToStep("tag");
+        }}
+      />
+    );
+  }
+
+  if (step === "people") {
+    return (
+      <Stack gap="md">
+        {isLoadingPeople ? (
+          <Center py="xs">
+            <Loader size="sm" />
+          </Center>
+        ) : (
+          <PeopleMultiPickerInput
+            contacts={pickerContacts}
+            contactsHasMore={contactsData?.pagination.hasMore ?? false}
+            loadingMoreLabel={t("LoadingMoreLabel")}
+            loadMoreErrorLabel={t("LoadMoreError")}
+            loadMoreRetryLabel={t("LoadMoreRetry")}
+            noResultsLabel={t("NoPeopleFound")}
+            onChange={(selected) => setPeople((current) => ({ ...current, selected }))}
+            onSearch={searchContactsPage}
+            placeholder={t("AddFirstPersonPlaceholder")}
+            searchDebounceMs={DEBOUNCE_MS.search}
+            searchingLabel={t("SearchingLabel")}
+            selectedIds={selectedIds}
+          />
+        )}
+        <ModalFooter actionLabel={tCommon("actions.done")} onAction={() => goToStep("tag")} />
+      </Stack>
+    );
+  }
+
+  // The members load in pages, so the count starts from the one that the server gave.
+  const { toAdd, toRemove } = diffTagPeople(people);
+  const peopleCount = (tag?.contactCount ?? 0) + toAdd.length - toRemove.length;
+  const selectedPeople = pickerContacts.filter(({ id }) => selectedIds.includes(id));
+  const previewPeople =
+    isLoadingPeople && tag ? (tag.previewContacts ?? []) : selectedPeople.slice(0, MAX_FACES);
+
   return (
     <form noValidate onSubmit={form.onSubmit(handleSave)}>
       <Stack gap="md">
-        <Group align="flex-start" gap="md" grow>
-          <ColorInput
-            disabled={isBlocking}
-            format="hex"
-            label={t("ColorLabel")}
-            placeholder="#A1B2C3"
-            swatches={COLOR_SWATCHES}
-            swatchesPerRow={9}
-            {...form.getInputProps("color")}
-          />
-
-          <TextInput
-            data-autofocus
-            disabled={isBlocking}
-            label={t("LabelLabel")}
-            placeholder={t("LabelPlaceholder")}
-            required
-            {...form.getInputProps("label")}
-          />
-        </Group>
-
-        <Stack gap="xs">
-          <Text fw={500} size="sm">
-            {t("PeopleWithTagLabel")}
-          </Text>
-          {isLoadingContacts ? (
-            <Center py="xs">
-              <Loader size="sm" />
-            </Center>
-          ) : (
-            <PeopleMultiPickerInput
-              contacts={pickerContacts}
-              contactsHasMore={contactsData?.pagination.hasMore ?? false}
-              disabled={isBlocking}
-              loadingMoreLabel={t("LoadingMoreLabel")}
-              loadMoreErrorLabel={t("LoadMoreError")}
-              loadMoreRetryLabel={t("LoadMoreRetry")}
-              noResultsLabel={t("NoPeopleFound")}
-              onChange={(selected) => setPeople((current) => ({ ...current, selected }))}
-              onSearch={searchContactsPage}
-              placeholder={t("AddFirstPersonPlaceholder")}
-              searchDebounceMs={DEBOUNCE_MS.search}
-              searchingLabel={t("SearchingLabel")}
-              selectedIds={selectedIds}
-            />
-          )}
-        </Stack>
-
+        <TagPreview color={color} label={label} />
+        <TextInput
+          data-autofocus={tag || options.initialLabel ? undefined : true}
+          disabled={isSubmitting}
+          label={t("LabelLabel")}
+          placeholder={t("LabelPlaceholder")}
+          required
+          {...form.getInputProps("label")}
+        />
+        <TagColorField
+          customColor={customColor}
+          disabled={isSubmitting}
+          isPickerOpen={isPickerOpen}
+          onChange={(next) => form.setFieldValue("color", next)}
+          onCustomColorChange={selectCustomColor}
+          onPickerChange={(isOpen) => {
+            if (isPhone) {
+              goToStep("color");
+              return;
+            }
+            setIsPickerOpen(isOpen);
+          }}
+          value={color}
+        />
+        <TagPeopleField
+          count={peopleCount}
+          disabled={isSubmitting}
+          onEdit={() => goToStep("people")}
+          people={previewPeople}
+        />
         <ModalFooter
-          actionDisabled={isSubmitting || !form.values.label.trim() || !form.values.color.trim()}
-          actionLabel={mode === "create" ? t("CreateButton") : t("SaveButton")}
-          actionLeftSection={mode === "create" ? <IconTagPlus size={16} /> : undefined}
+          actionDisabled={isSubmitting || !label.trim()}
+          actionLabel={tag ? t("SaveButton") : t("CreateButton")}
+          actionLeftSection={tag ? undefined : <IconTagPlus size={16} />}
           actionLoading={isSubmitting}
           actionType="submit"
           cancelDisabled={isSubmitting}
           cancelLabel={t("CancelButton")}
           onCancel={closeModal}
+          {...(tag
+            ? {
+                dangerDisabled: isSubmitting,
+                dangerLabel: t("DeleteButton"),
+                onDanger: () => {
+                  closeModalSync();
+                  openDeleteTagModal({ label: tag.label, tagId: tag.id });
+                },
+              }
+            : {})}
         />
       </Stack>
     </form>
   );
 }
 
-function TagEditorModalTitle({ mode }: { mode: "create" | "edit" }) {
+const STEP_ICONS = { color: IconPalette, people: IconUsers, tag: IconTag };
+
+function TagEditorModalTitle({ isNew, step }: { isNew: boolean; step: TagEditorStep }) {
   const t = useTagsSettingsTranslations();
-  return (
-    <ModalTitle
-      icon={
-        mode === "create" ? (
-          <IconTagPlus size={20} stroke={1.5} />
-        ) : (
-          <IconTag size={20} stroke={1.5} />
-        )
-      }
-      text={mode === "edit" ? t("EditTitle") : t("CreateTitle")}
-    />
-  );
+  const titles = {
+    color: t("CustomColorTitle"),
+    people: t("PeopleWithTagLabel"),
+    tag: isNew ? t("CreateTitle") : t("EditTitle"),
+  };
+  const Icon = isNew && step === "tag" ? IconTagPlus : STEP_ICONS[step];
+  return <ModalTitle icon={<Icon size={20} stroke={1.5} />} text={titles[step]} />;
 }
 
-export function openTagEditorModal(options: OpenTagEditorModalOptions) {
+/** Edits `tag`, or creates a tag when there is none. */
+export function openTagEditorModal(options: TagEditorOptions) {
   const modalId = createModalId("tag-editor");
 
   modals.open({
@@ -397,6 +351,6 @@ export function openTagEditorModal(options: OpenTagEditorModalOptions) {
     children: <TagEditorModalBody modalId={modalId} {...options} />,
     modalId,
     size: "md",
-    title: <TagEditorModalTitle mode={options.mode} />,
+    title: <TagEditorModalTitle isNew={!options.tag} step="tag" />,
   });
 }

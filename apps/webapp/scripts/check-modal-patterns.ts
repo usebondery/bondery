@@ -41,6 +41,8 @@ const ALLOWED_UPDATE_MODAL_FILES = new Set([
   "app/(app)/app/(shell)/settings/components/modals/VCardImportModal.tsx",
   "app/(app)/app/(shell)/settings/components/modals/BonderyImportModal.tsx",
   "components/photo/openPhotoUploadModal.tsx",
+  // The title follows the step: the tag, its color or its people.
+  "components/tags/openTagEditorModal.tsx",
 ]);
 
 const DISMISS_UPDATE_PATTERN =

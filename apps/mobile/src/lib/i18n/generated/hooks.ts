@@ -3,7 +3,7 @@
 "use client";
 
 import { createNamespaceHook } from "../createNamespaceHook";
-import type { CommonPrefix, ContactAddressPrefix, ContactImportantDatesPrefix, GlossaryPrefix, LoginPagePrefix, MobileEmojiPickerPrefix, PersonRelationshipsPrefix, SettingsPagePrefix, ValidationPrefix } from "@bondery/translations/generated/i18n/catalog-prefixes";
+import type { CommonPrefix, ContactAddressPrefix, ContactImportantDatesPrefix, GlossaryPrefix, LoginPagePrefix, MobileEmojiPickerPrefix, PersonRelationshipsPrefix, SettingsPagePrefix, TagsSettingsPrefix, ValidationPrefix } from "@bondery/translations/generated/i18n/catalog-prefixes";
 
 export function useContactActionMenuTranslations(): import("@bondery/translations").TranslateFn<"ContactActionMenu">;
 export function useContactActionMenuTranslations() {
@@ -187,8 +187,9 @@ export function useTagsInputTranslations() {
 }
 
 export function useTagsSettingsTranslations(): import("@bondery/translations").TranslateFn<"TagsSettings">;
-export function useTagsSettingsTranslations() {
-  return createNamespaceHook("TagsSettings");
+export function useTagsSettingsTranslations<P extends TagsSettingsPrefix>(keyPrefix: P): import("@bondery/translations").TranslateFn<"TagsSettings", P>;
+export function useTagsSettingsTranslations(keyPrefix?: TagsSettingsPrefix) {
+  return createNamespaceHook("TagsSettings", keyPrefix);
 }
 
 export function useCommonTranslations(): import("@bondery/translations").TranslateFn<"common">;
