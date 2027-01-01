@@ -10,6 +10,7 @@ The kit lives in `design/kit/`, not in this skill, because skills are copied to 
 | `design/kit/*.css`                           | The styles: `board`, `screen` and `app`. Classes start with `wf-` |
 | `design/kit/page.mjs`                        | Puts the page together, with colors from the brand                |
 | `design/kit/check.mjs`                       | The check in the browser and the preview images                   |
+| `design/kit/capture.mjs`                     | Renders our real components for a board                           |
 | `scripts/dev/wireframe.mjs`                  | The command                                                       |
 
 ## A flow file
@@ -58,6 +59,16 @@ export const styles = "";
 | Icons      | `icon("Mail")`: any Tabler icon, without the word `Icon`                                                                   |
 
 `phone` options: `isFit` for a detail without the phone height, `isScrollable` when content below the edge is intended, `width: 320` for the smallest phone. Put `wf-hide-narrow` on a part that a narrow board can drop.
+
+## Real components
+
+Use this when the look of a component matters, such as a tag, a sheet or the color picker. The drawn pieces are for the order of the screens.
+
+1. Write `design/flows/<name>/scenes.tsx`. Import from `@bondery/mantine-next/…`, `@mantine/core` and `@/…` (the webapp). Set `window.scenes` and `window.showScene`.
+2. Export `scenes = new URL("./<name>/scenes.tsx", import.meta.url)` from the flow file.
+3. Show a scene with `kit.capture("<name>", "<scene>", "What it shows")` in `phone` or `desktop`. The screen and the scene have the same size.
+
+`design/flows/person-tags` is the example. The command takes the images on each run and does not commit them. A scene has the real width, so our phone styles apply: a `Modal` is a sheet at 390px. With a keyboard, make the scene 554px high and add `kit.keyboard()`. Do not import a component that needs translations or the API: pass its text to a smaller one.
 
 ## Traps
 

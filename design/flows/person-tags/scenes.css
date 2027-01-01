@@ -1,0 +1,74 @@
+/* Parts that the app does not have yet. Everything else is the style of our components. */
+body {
+  margin: 0;
+}
+
+/* A long name stays on one line. `TagPill` needs this. */
+.tagPills > *,
+.tagPills button,
+.tagPills p {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.tagPills p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagRow {
+  min-block-size: 3.25rem;
+  padding-inline-start: var(--mantine-spacing-xs);
+  border-radius: var(--mantine-radius-md);
+}
+
+.tagRow[data-active] {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.tagPreview {
+  min-block-size: 5rem;
+  padding: var(--mantine-spacing-md);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.tagSwatch {
+  block-size: auto;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.tagSwatch[data-selected] {
+  box-shadow:
+    0 0 0 2px var(--mantine-color-body),
+    0 0 0 4px var(--swatch);
+}
+
+/* No color yet: all of them, in the place of the checkerboard that Mantine shows. */
+.tagSwatchEmpty .mantine-ColorSwatch-alphaOverlay {
+  display: none;
+}
+
+.tagSwatchEmpty .mantine-ColorSwatch-colorOverlay {
+  background: conic-gradient(
+    from 90deg,
+    var(--mantine-color-red-6),
+    var(--mantine-color-yellow-6),
+    var(--mantine-color-green-6),
+    var(--mantine-color-cyan-6),
+    var(--mantine-color-indigo-6),
+    var(--mantine-color-grape-6),
+    var(--mantine-color-red-6)
+  );
+}
+
+.phoneHeader {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  block-size: 3.5rem;
+  padding-inline: var(--mantine-spacing-md);
+  border-block-end: 1px solid var(--mantine-color-default-border);
+}

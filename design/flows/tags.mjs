@@ -32,6 +32,7 @@ const SWATCHES = [
   "#82c91e",
   "#fab005",
   "#fd7e14",
+  "#868e96",
 ];
 const GREEN = "#40c057";
 const PINK = "#e64980";
@@ -92,14 +93,17 @@ function createParts(kit) {
       `<div class="tags-failed"><b>Couldn't load your tags</b><p>Check your connection and try again.</p>${kit.button({ icon: "Refresh", label: "Retry" })}</div>`,
     );
 
+  /** Thirteen colors, then the custom one. It opens the color picker: see the board `person-tags`. */
   const swatches = (selected) => {
-    const colors = SWATCHES.includes(selected) ? SWATCHES : [...SWATCHES, selected];
-    const items = colors.map((color) => {
+    const isCustom = !SWATCHES.includes(selected);
+    const customState = isCustom ? `style="--tag:${selected}" data-selected` : "data-empty";
+    const custom = `<span ${customState}>${kit.icon("ColorPicker")}</span>`;
+    const items = SWATCHES.map((color) => {
       const isSelected = color === selected;
       const state = isSelected ? " data-selected" : "";
       return `<span style="--tag:${color}"${state}>${isSelected ? kit.icon("Check", { stroke: 3 }) : ""}</span>`;
     });
-    return `<div class="wf-field"><span>Color</span><div class="tags-swatches">${items.join("")}</div></div>`;
+    return `<div class="wf-field"><span>Color</span><div class="tags-swatches">${items.join("")}${custom}</div></div>`;
   };
 
   const peopleField = ({ count, people }) => {
@@ -137,7 +141,7 @@ function createParts(kit) {
     return `<div class="tags-picker">${search}<div class="tags-people">${people.map(personRow).join("")}</div></div>`;
   };
 
-  return { fields, list, loadFailed, personRow, picker, skeleton, swatches };
+  return { fields, list, loadFailed, personRow, picker, skeleton };
 }
 
 function createPhone(kit, parts) {
@@ -257,7 +261,10 @@ function editorSection(kit, phone) {
         phone.edit(),
       ),
       kit.phone(
-        { note: "An old custom color stays, as a 13th choice.", title: "Edit, custom color" },
+        {
+          note: "The last circle keeps your own color. Tap it to open the color picker.",
+          title: "Edit, custom color",
+        },
         ...phone.behind,
         phone.edit({ tag: custom }),
       ),
@@ -451,7 +458,7 @@ function decisionsSection(kit) {
     "",
     kit.bullets(
       "<b>Rows, not pills.</b> Pills hide how many people have a tag, and yellow text on a pale pill is hard to read. Pills stay on person pages.",
-      "<b>Twelve colors, no color code.</b> Each one is large enough to tap. A new tag gets a color that no other tag has, not a random one.",
+      "<b>Thirteen colors, then your own.</b> The last circle opens the color picker. A new tag gets a color that no other tag has, not a random one.",
       "<b>People get their own step.</b> Today the editor loads 50 people at most, so in a bigger tag you cannot see or remove the rest.",
       "<b>One drawer at a time.</b> People and Delete replace its content, and never open a second one.",
       "<b>No search or sort for tags.</b> The list is short and already goes from A to Z.",
@@ -495,8 +502,9 @@ const styles = `
 .tags-wide { inline-size: 100%; }
 .tags-fields { display: grid; gap: 16px; }
 .tags-fields[data-locked] { opacity: 0.55; }
-.tags-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 0; justify-items: center; }
+.tags-swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 0; justify-items: center; }
 .tags-swatches span { display: grid; place-items: center; inline-size: 44px; block-size: 44px; color: #fff; background: var(--tag); border: 4px solid var(--wf-body); border-radius: 50%; }
+.tags-swatches [data-empty] { background: conic-gradient(from 90deg, #fa5252, #fab005, #40c057, #15aabf, #4c6ef5, #be4bdb, #fa5252) border-box; }
 .tags-swatches [data-selected] { box-shadow: 0 0 0 2px var(--tag); }
 .tags-people-field { gap: 12px; padding-inline-start: 20px; }
 .tags-people-field > svg:last-child { margin-inline-start: auto; color: var(--wf-dimmed); }
@@ -532,4 +540,4 @@ const styles = `
 }
 `;
 
-export { createParts as createTagParts, render, status, styles, title };
+export { render, status, styles, title };

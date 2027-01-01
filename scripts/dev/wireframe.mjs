@@ -11,6 +11,7 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { captureScenes } from "../../design/kit/capture.mjs";
 import { checkBoard } from "../../design/kit/check.mjs";
 import { listFlows, loadFlow } from "../../design/kit/flows.mjs";
 import { placeImages } from "../../design/kit/images.mjs";
@@ -28,6 +29,7 @@ async function printList() {
 
 async function buildBoard(name, outputDir) {
   const flow = await loadFlow(name);
+  const sceneProblems = flow.scenes ? await captureScenes(name, flow.scenes) : [];
   // A chat keeps its pages, so each run needs a name of its own.
   const run = `wireframe-${name}-${randomBytes(2).toString("hex")}`;
   const file = `${run}.html`;
@@ -36,7 +38,14 @@ async function buildBoard(name, outputDir) {
   const { previews, problems } = await checkBoard(path, (index) =>
     join(SCRATCH_DIR, `${name}-${index}.png`),
   );
-  return { file, name, path, previews, problems, title: flow.title };
+  return {
+    file,
+    name,
+    path,
+    previews,
+    problems: [...sceneProblems, ...problems],
+    title: flow.title,
+  };
 }
 
 function report({ file, name, path, previews, problems, title }, isChat) {

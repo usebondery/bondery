@@ -284,6 +284,11 @@ function image(path, alt) {
   return `<img class="wf-image" src="wf-image:${path}" alt="${alt}">`;
 }
 
+/** A scene of `scenes` in the flow file: our real components, from `design/kit/capture.mjs`. */
+function capture(flow, scene, alt) {
+  return image(`../../.temp/wireframes/captures/${flow}/${scene}.png`, alt);
+}
+
 function topBar({ hasBack, title }) {
   const back = hasBack ? `<span class="wf-square">${icon("ArrowLeft", { size: 26 })}</span>` : "";
   return `<div class="wf-topbar">${back}${title}<span class="wf-square">${icon("Menu2", { size: 26 })}</span></div>`;
@@ -333,6 +338,7 @@ export const kit = {
   bullets,
   button,
   buttonStack,
+  capture,
   card,
   checklist,
   connectArt,
