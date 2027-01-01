@@ -2,7 +2,7 @@
 title: Introduction
 icon: Book
 description: Use Bondery as a central contact book in your own workflows. Find the base URL, the credentials, the guides, and the route reference pages here.
-last_updated: 2026-11-04
+last_updated: 2027-01-01
 ---
 
 ## Base URL
@@ -12,6 +12,13 @@ https://api.usebondery.com/
 ```
 
 When self-hosting, use your own API origin (see [Self-hosting → Installation](../deploy/installation.mdx)).
+
+## OpenAPI document
+
+The website publishes the OpenAPI 3 document at `/openapi.yaml`.
+The website also publishes an RFC 9727 catalog at `/.well-known/api-catalog`.
+`/llms.txt` links to both files.
+When you self-host, use your website origin.
 
 ## Authentication
 

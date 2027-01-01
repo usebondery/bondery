@@ -15,6 +15,7 @@ last_updated: 2027-01-01
 - Web app: install Bondery on your phone. **Install the app** in Settings shows a guide for the device you use: iPhone and iPad, Android, or a computer. On Android, the guide has an Install button when the browser offers the install. The app icon now fills its whole shape on the home screen. Before, a phone showed the guide for a computer and could not install.
 - Web app: imported addresses get their map pins in the background. A card shows the progress, and you can keep working or close Bondery. Fix & merge lists the addresses that the map does not know: pick the place, or keep the address as it is.
 - API: `GET /contacts/address-pins/progress` and `GET /contacts/address-pins/missing` show the state of the map pins. `PUT /contacts/address-pins/{id}` sets a pin, and `PATCH …/keep` and `…/restore` dismiss or restore an address.
+- Website: `/llms.txt` and `/.well-known/api-catalog` list the OpenAPI YAML at `/openapi.yaml`. Agents can find the REST API spec from those files.
 
 ### 🔄 Changed
 

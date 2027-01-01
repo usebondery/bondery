@@ -3,6 +3,7 @@ import { llms } from "fumadocs-core/source";
 import { absolutizeDocsLinks, rewriteDocsMarkdownLinks } from "@/lib/docs-markdown-links";
 import { isPublishedDocsPage } from "@/lib/docs-visibility";
 import { getWebsiteUrl, requireEnv } from "@/lib/env";
+import { llmsApiDiscoverySection } from "@/lib/llms-api-links";
 import { loadOpenApiDocument } from "@/lib/openapi";
 import { openApiPageMarkdown } from "@/lib/openapi-markdown";
 import type { Page } from "@/lib/source";
@@ -127,7 +128,8 @@ async function renderDocsIndex(): Promise<string> {
   );
 
   // `llms.txt` links are root-relative; an agent needs the host to request them.
-  return absolutizeDocsLinks(index, websiteOrigin());
+  const origin = websiteOrigin();
+  return `${absolutizeDocsLinks(index, origin)}\n${llmsApiDiscoverySection(origin)}`;
 }
 
 /** `llms-full.txt`: every published page, joined. */
