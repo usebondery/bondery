@@ -11,6 +11,7 @@ import { registerContactListRoutes } from "./list-routes.js";
 import { registerContactLookupRoutes } from "./lookup-routes.js";
 import { registerContactMapRoutes } from "./map-routes.js";
 import { registerContactMutationRoutes } from "./mutation-routes.js";
+import { registerContactVcardRoutes } from "./vcard-routes.js";
 
 export const contactIntegrationRoutes: AppRoutePlugin = async (fastify) => {
   fastify.addHook("onRoute", (routeOptions) => {
@@ -25,5 +26,6 @@ export const contactIntegrationRoutes: AppRoutePlugin = async (fastify) => {
   registerContactMapRoutes(fastify);
   registerContactGraphRoutes(fastify);
   registerUpcomingImportantDateRoutes(fastify);
+  registerContactVcardRoutes(fastify);
   registerContactDetailRoutes(fastify);
 };

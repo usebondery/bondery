@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Selecionar todas as {count} pessoas",
   "SelectedCountTemplate": "{count} pessoas selecionadas",
   "SelectedSingularCountTemplate": "1 pessoa selecionada",
+  "ShareBulk": "Partilhar",
+  "ShareSelectPersonTooltip": "Selecionar pessoa",
   "SortButton": "Ordenar",
   "SortCreatedAsc": "Adicionados mais antigos",
   "SortCreatedDesc": "Adicionados mais recentes",

@@ -6,5 +6,7 @@
   "DownloadVCard": "Laadi alla vCard",
   "ExportError": "vCardi allalaadimine ebaõnnestus",
   "ExportErrorDescription": "Kontakti eksport ei õnnestunud. Proovi uuesti.",
-  "ExportSuccessDescription": "vCard alla laaditud"
+  "ExportSuccessDescription": "vCard alla laaditud",
+  "ShareVCard": "Jaga vCard…",
+  "ShareVCardError": "Kontakti jagamine ei õnnestunud"
 }

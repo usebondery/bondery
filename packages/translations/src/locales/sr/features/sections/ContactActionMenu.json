@@ -6,5 +6,7 @@
   "DownloadVCard": "Preuzmi vCard",
   "ExportError": "Nije moguće preuzeti vCard",
   "ExportErrorDescription": "Kontakt nije mogao da se izveze. Pokušaj ponovo.",
-  "ExportSuccessDescription": "vCard preuzeta"
+  "ExportSuccessDescription": "vCard preuzeta",
+  "ShareVCard": "Podeli vCard…",
+  "ShareVCardError": "Kontakt nije podeljen"
 }

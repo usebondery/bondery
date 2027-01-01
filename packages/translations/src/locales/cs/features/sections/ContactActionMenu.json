@@ -6,5 +6,7 @@
   "DownloadVCard": "Stáhnout vCard",
   "ExportError": "Nepodařilo se stáhnout vCard",
   "ExportErrorDescription": "Nepodařilo se exportovat kontakt. Zkuste to prosím znovu.",
-  "ExportSuccessDescription": "vCard stažena"
+  "ExportSuccessDescription": "vCard stažena",
+  "ShareVCard": "Sdílet vCard…",
+  "ShareVCardError": "Kontakt se nepodařilo sdílet"
 }

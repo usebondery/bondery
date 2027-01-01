@@ -6,5 +6,7 @@
   "DownloadVCard": "Λήψη vCard",
   "ExportError": "Δεν ήταν δυνατή η λήψη της vCard",
   "ExportErrorDescription": "Η εξαγωγή της επαφής απέτυχε. Δοκίμασε ξανά.",
-  "ExportSuccessDescription": "Λήψη vCard"
+  "ExportSuccessDescription": "Λήψη vCard",
+  "ShareVCard": "Κοινοποίηση vCard…",
+  "ShareVCardError": "Αδύνατη κοινοποίηση επαφής"
 }

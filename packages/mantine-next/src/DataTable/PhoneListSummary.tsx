@@ -25,24 +25,31 @@ export function PhoneListSummary({
   selectionCommand,
   showSelect,
 }: PhoneListSummaryProps): ReactElement {
-  const start =
-    isSelecting && selectionCommand ? (
-      <UnstyledButton className="phoneListCommand" onClick={selectionCommand.onClick}>
-        {selectionCommand.label}
-      </UnstyledButton>
-    ) : (
-      <span>{countLabel}</span>
-    );
+  const showsCommand = isSelecting && selectionCommand !== null;
 
   return (
     <div className="phoneListSummary">
-      {start}
+      <span className="phoneListSwap">
+        <span inert={showsCommand}>{countLabel}</span>
+        {selectionCommand ? (
+          <UnstyledButton
+            className="phoneListCommand"
+            inert={!showsCommand}
+            onClick={selectionCommand.onClick}
+          >
+            {selectionCommand.label}
+          </UnstyledButton>
+        ) : null}
+      </span>
       {isSelecting || showSelect ? (
         <UnstyledButton
           className="phoneListCommand"
           onClick={isSelecting ? onDone : onStartSelecting}
         >
-          {isSelecting ? labels.done : labels.select}
+          <span className="phoneListSwap">
+            <span inert={isSelecting}>{labels.select}</span>
+            <span inert={!isSelecting}>{labels.done}</span>
+          </span>
         </UnstyledButton>
       ) : null}
     </div>

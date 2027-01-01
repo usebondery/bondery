@@ -6,5 +6,7 @@
   "DownloadVCard": "Ladda ner vCard",
   "ExportError": "Det gick inte att ladda ner vCard",
   "ExportErrorDescription": "Det gick inte att exportera kontakten. Försök igen.",
-  "ExportSuccessDescription": "vCard nedladdad"
+  "ExportSuccessDescription": "vCard nedladdad",
+  "ShareVCard": "Dela vCard…",
+  "ShareVCardError": "Det gick inte att dela kontakten"
 }

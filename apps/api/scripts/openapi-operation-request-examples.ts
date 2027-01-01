@@ -34,6 +34,7 @@ export const OPENAPI_OPERATION_REQUEST_EXAMPLES: Record<string, unknown> = {
   "POST /contacts/import/vcard/commit": OPENAPI_SCHEMA_EXAMPLES.vcardImportCommitRequestSchema,
   "POST /contacts/merge": OPENAPI_SCHEMA_EXAMPLES.mergeContactsRequestSchema,
   "POST /contacts/share": OPENAPI_SCHEMA_EXAMPLES.shareContactRequestSchema,
+  "POST /contacts/vcard": OPENAPI_SCHEMA_EXAMPLES.exportContactsVcardRequestSchema,
   "POST /extension": OPENAPI_SCHEMA_EXAMPLES.redirectRequestSchema,
   "POST /groups": OPENAPI_SCHEMA_EXAMPLES.createGroupSchema,
   "POST /groups/{id}/contacts": OPENAPI_SCHEMA_EXAMPLES.addContactsToGroupRequestSchema,

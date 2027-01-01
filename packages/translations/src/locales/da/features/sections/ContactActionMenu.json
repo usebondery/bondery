@@ -6,5 +6,7 @@
   "DownloadVCard": "Hent vCard",
   "ExportError": "Kunne ikke downloade vCard",
   "ExportErrorDescription": "Det lykkedes ikke at eksportere kontakten. Prøv igen.",
-  "ExportSuccessDescription": "vCard downloadet"
+  "ExportSuccessDescription": "vCard downloadet",
+  "ShareVCard": "Del vCard…",
+  "ShareVCardError": "Kunne ikke dele kontakt"
 }

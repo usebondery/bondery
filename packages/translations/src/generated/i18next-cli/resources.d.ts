@@ -397,6 +397,7 @@ export default interface Resources {
     "SendCopyCheckbox": "Send me a copy",
     "SendCopyTooltip": "You'll always receive a copy for your records.",
     "SendingButton": "Sending…",
+    "SharedDescription": "You received a copy in your email.",
     "SharedTitle": "Person shared",
     "SubmitButton": "Send",
     "SubmitButtonWithCount_one": "Send to {count} person",
@@ -2139,7 +2140,9 @@ export default interface Resources {
     "DownloadVCard": "Download vCard",
     "ExportError": "Couldn't download vCard",
     "ExportErrorDescription": "Failed to export contact. Please try again.",
-    "ExportSuccessDescription": "vCard downloaded"
+    "ExportSuccessDescription": "vCard downloaded",
+    "ShareVCard": "Share vCard…",
+    "ShareVCardError": "Couldn't share vCard"
   },
   "features/sections/ContactAddress": {
     "ActionsLabel": "Address actions",
@@ -2373,6 +2376,8 @@ export default interface Resources {
     "SelectAllTotalTemplate": "Select all {count} people",
     "SelectedCountTemplate": "{count} people selected",
     "SelectedSingularCountTemplate": "1 person selected",
+    "ShareBulk": "Share",
+    "ShareSelectPersonTooltip": "Exactly one contact must be selected.",
     "SortButton": "Sort",
     "SortCreatedAsc": "Oldest added",
     "SortCreatedDesc": "Newest added",

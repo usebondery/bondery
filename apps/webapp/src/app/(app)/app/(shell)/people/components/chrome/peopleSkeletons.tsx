@@ -18,8 +18,6 @@ interface PeopleTableSkeletonProps {
    * what a first-time visitor sees.
    */
   columns?: ColumnKey[];
-  /** Match the phone list of the People page. Tables without one keep the table shape. */
-  hasPhoneList?: boolean;
 }
 
 /** Phone rows of the real height, so nothing moves when the people arrive. */
@@ -135,10 +133,9 @@ export function PeoplePageHeaderSkeleton() {
  */
 export function PeopleTableSkeleton({
   columns = DEFAULT_VISIBLE_COLUMNS,
-  hasPhoneList = false,
 }: PeopleTableSkeletonProps) {
   const table = (
-    <Paper p="md" radius="md" shadow="sm" visibleFrom={hasPhoneList ? "sm" : undefined} withBorder>
+    <Paper p="md" radius="md" shadow="sm" visibleFrom="sm" withBorder>
       {/* Toolbar: search + sort + columns button */}
       <Group justify="space-between" mb="md">
         <Skeleton height={36} radius="sm" width={280} />
@@ -186,13 +183,11 @@ export function PeopleTableSkeleton({
       </Stack>
     </Paper>
   );
-  return hasPhoneList ? (
+  return (
     <Box>
       <PeoplePhoneListSkeleton />
       {table}
     </Box>
-  ) : (
-    table
   );
 }
 
@@ -208,7 +203,7 @@ export function PeoplePageSkeleton() {
   return (
     <PageWrapper>
       <PeoplePageHeaderSkeleton />
-      <PeopleTableSkeleton hasPhoneList />
+      <PeopleTableSkeleton />
     </PageWrapper>
   );
 }

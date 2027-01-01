@@ -11,6 +11,7 @@ import {
   clientApiJsonOrNull,
 } from "@/lib/api/client";
 import { EXPORT_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
+import { saveFile } from "@/lib/shared/saveFile";
 
 const FILENAME_PATTERN = /filename="(?<group1>[^"]+)"/iu;
 
@@ -55,15 +56,7 @@ export class BonderyExportDownloadBlockedError extends Error {
 
 export function saveBonderyExportFile(blob: Blob, filename: string): void {
   try {
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.download = filename;
-    anchor.href = url;
-    anchor.rel = "noopener";
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-    URL.revokeObjectURL(url);
+    saveFile(blob, filename);
   } catch (error) {
     throw new BonderyExportDownloadBlockedError("download_blocked", { cause: error });
   }

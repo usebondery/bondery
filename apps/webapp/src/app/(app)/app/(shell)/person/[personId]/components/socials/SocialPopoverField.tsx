@@ -5,6 +5,7 @@ import { detachPromise } from "@bondery/helpers/async";
 import { parsePhoneNumber } from "@bondery/helpers/phone";
 import { Stack } from "@mantine/core";
 import type { ReactNode } from "react";
+import { CHANNEL_COLORS } from "@/lib/contacts/channelColors";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import type { SocialFieldKey, useSocialFieldEditor } from "../../hooks/useSocialFieldEditor";
 import { SocialFieldRerouteNudge } from "./SocialFieldRerouteNudge";
@@ -58,7 +59,6 @@ function getExternalHref(field: SocialFieldKey, persistedValue: string): string 
 }
 
 export interface SocialPopoverFieldConfig {
-  color: string;
   field: SocialFieldKey;
   icon: ReactNode;
   kind: "handle" | "phone";
@@ -85,7 +85,7 @@ export function SocialPopoverField({ config, editor, fieldLabels }: SocialPopove
   return (
     <SocialPopoverButton
       ariaLabel={config.label}
-      color={config.color}
+      color={CHANNEL_COLORS[field]}
       disabled={isDisabled}
       field={field}
       href={href}

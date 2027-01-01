@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Mind a(z) {count} személy kijelölése",
   "SelectedCountTemplate": "{count} személy kijelölve",
   "SelectedSingularCountTemplate": "1 személy kijelölve",
+  "ShareBulk": "Megosztás",
+  "ShareSelectPersonTooltip": "Személy kiválasztása",
   "SortButton": "Rendezés",
   "SortCreatedAsc": "Legrégebben hozzáadva",
   "SortCreatedDesc": "Legutóbb hozzáadva",

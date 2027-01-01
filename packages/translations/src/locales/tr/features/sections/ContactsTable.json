@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Tüm {count} kişiyi seç",
   "SelectedCountTemplate": "{count} kişi seçildi",
   "SelectedSingularCountTemplate": "1 kişi seçildi",
+  "ShareBulk": "Paylaş",
+  "ShareSelectPersonTooltip": "Kişi seç",
   "SortButton": "Sırala",
   "SortCreatedAsc": "En eski eklenen",
   "SortCreatedDesc": "En yeni eklenen",

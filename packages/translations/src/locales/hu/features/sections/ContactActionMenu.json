@@ -6,5 +6,7 @@
   "DownloadVCard": "vCard letöltése",
   "ExportError": "Nem sikerült letölteni a vCard-ot",
   "ExportErrorDescription": "Nem sikerült exportálni a kapcsolatot. Próbáld újra.",
-  "ExportSuccessDescription": "vCard letöltve"
+  "ExportSuccessDescription": "vCard letöltve",
+  "ShareVCard": "vCard megosztása…",
+  "ShareVCardError": "A kapcsolat megosztása nem sikerült"
 }

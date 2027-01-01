@@ -35,6 +35,8 @@
   "SelectAllTotalTemplate": "Вибрати всіх користувачів {count}",
   "SelectedCountTemplate": "Вибрано користувачів {count}",
   "SelectedSingularCountTemplate": "Вибрано 1 особу",
+  "ShareBulk": "Поділитися",
+  "ShareSelectPersonTooltip": "Вибрати особу",
   "SortButton": "Сортування",
   "SortCreatedAsc": "Додані найраніше",
   "SortCreatedDesc": "Останні додані",

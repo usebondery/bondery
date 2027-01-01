@@ -8,6 +8,7 @@ import type {
   ContactsFilter,
   CreateContactInput,
   DeleteContactsResponse,
+  ExportContactsVcardRequest,
   GroupWithCount,
   ImportantDate,
   LinkedInDataResponse,
@@ -301,8 +302,19 @@ export async function shareContact(body: Record<string, unknown>): Promise<void>
   });
 }
 
-export async function downloadContactVcard(id: string): Promise<Response> {
-  const response = await clientApiFetch(`${API_ROUTES.CONTACTS}/${id}/vcard`);
+/** One vCard file with the cards of up to `MAX_VCARD_EXPORT_CONTACTS` people. */
+export async function downloadContactsVcard(ids: string[]): Promise<Response> {
+  const body: ExportContactsVcardRequest = { ids };
+  const response = await clientApiFetch(
+    `${API_ROUTES.CONTACTS}/vcard`,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+    // The API refuses an Idempotency-Key here: it would store the contact data for the replay.
+    { idempotency: false },
+  );
   if (!response.ok) {
     await applyTransportResponsePolicy(response);
     throw buildApiErrorFromResponse({

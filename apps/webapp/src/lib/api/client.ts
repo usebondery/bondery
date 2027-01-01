@@ -41,8 +41,8 @@ interface ClientApiOptions {
  * working on the first attempt.
  *
  * With `idempotency: false` the call sends no key and never retries. Use it only for a route
- * that refuses a key because its response holds a secret, such as a new device password: the
- * API would keep that response for replay, and a blind retry could mint a second secret.
+ * that refuses a key because the API must not keep its response for a replay, such as a new device
+ * password or an export of contacts.
  */
 async function attemptClientApi(
   path: string,

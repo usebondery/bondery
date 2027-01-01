@@ -28,15 +28,18 @@
  *                      only can for DE, ES, FR, IT, NL, PL, PT, RU). Review those by hand: a
  *                      locale must use one form of address.
  *   --list-languages   Print the DeepL target languages and exit.
+ *   --apply <path>     Write translations from a JSON file and do not call DeepL. Use it for the
+ *                      fallback model when the DeepL quota is used up. Shape:
+ *                      { "<locale>": { "<a.b>": "<text>" } }. Each text passes the same checks as a
+ *                      DeepL answer. Needs --file. Replaces keys that a locale already has.
  *
  * The key comes from .agents/tools/deepl.env.local (pnpm run env:pull:dev fills it).
  * Only English UI strings from the catalog are sent. Never send user data.
  * After a write, Biome `--write` formats those catalogs so key order matches the repo formatter.
  */
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   CONTAMINATION_SOURCES,
   collectLeaves,
@@ -46,6 +49,15 @@ import {
   pluralCategoriesForLocale,
   readAllowlist,
 } from "../../../../packages/translations/scripts/lib/i18n-quality.mjs";
+import { applyTranslations } from "./apply-translations.mjs";
+import {
+  CliError,
+  LOCALES_DIR,
+  REVIEW_REMINDER,
+  ROOT,
+  readCatalog,
+  writeCatalog,
+} from "./catalog-files.mjs";
 import {
   collectSourceStrings,
   DEEPL_CONTEXT,
@@ -64,8 +76,6 @@ import {
   validateTranslation,
 } from "./deepl-lib.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
-const LOCALES_DIR = join(ROOT, "packages/translations/src/locales");
 const MANIFEST_PATH = join(ROOT, "packages/translations/manifest.json");
 const KEY_FILE = join(ROOT, ".agents/tools/deepl.env.local");
 const ALLOWLIST_PATH = join(ROOT, "packages/translations/i18n-quality-allowlist.json");
@@ -80,11 +90,8 @@ const REQUEST_GAP_MS = 250;
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 const QUOTA_EXHAUSTED_STATUS = 456;
 const ERROR_DETAIL_LIMIT = 200;
-const REVIEW_REMINDER =
-  "\nReview before commit: glossary nouns (references/locale-profiles.md), plural keys beyond _one and _other (references/grammar.md), and the address form of locales flagged above. Then run `pnpm run check:changed`.";
-
-/** A failure the user can fix. `main` prints its message and sets a non-zero exit code. */
-class CliError extends Error {}
+const QUOTA_HINT =
+  ' The DeepL character quota is used up. Translate with the cheapest model of your subscription (Claude: Haiku) and write the result with --apply. Steps: .agents/skills/bondery-i18n/references/deepl.md, section "When the DeepL quota is used up".';
 
 function loadApiKey() {
   if (existsSync(KEY_FILE)) {
@@ -133,10 +140,9 @@ async function deeplRequest(apiKey, path, init) {
       continue;
     }
     const detail = await response.text();
-    const hint =
-      response.status === QUOTA_EXHAUSTED_STATUS ? " (the DeepL character quota is used up)" : "";
+    const hint = response.status === QUOTA_EXHAUSTED_STATUS ? QUOTA_HINT : "";
     throw new CliError(
-      `DeepL answered ${response.status}${hint}: ${detail.slice(0, ERROR_DETAIL_LIMIT)}`,
+      `DeepL answered ${response.status}: ${detail.slice(0, ERROR_DETAIL_LIMIT)}${hint}`,
     );
   }
 }
@@ -164,15 +170,6 @@ async function translateBatch(apiKey, texts, target, formality) {
   return result.translations.map((translation, index) =>
     restoreText(translation.text, protectedTexts[index]),
   );
-}
-
-function readCatalog(locale, file) {
-  const path = join(LOCALES_DIR, locale, file);
-  if (!existsSync(path)) {
-    return { json: {}, path, raw: "" };
-  }
-  const raw = readFileSync(path, "utf8");
-  return { json: JSON.parse(raw), path, raw };
 }
 
 function walkJson(dir, prefix = "", acc = []) {
@@ -398,8 +395,7 @@ async function runLocale({ apiKey, language, locale, options, source }) {
       `${locale}: NOT written. DeepL cannot set the ${address} form for ${deepl}, so the form could be mixed. Translate by hand, or re-run with --allow-unenforced-form and review.`,
     );
     if (!options.isDryRun && written > 0) {
-      const trailingNewline = target.raw === "" || target.raw.endsWith("\n") ? "\n" : "";
-      writeFileSync(target.path, `${JSON.stringify(json, null, 2)}${trailingNewline}`);
+      writeCatalog(target, json);
     }
     return { needsAttention: true, path: !options.isDryRun && written > 0 ? target.path : null };
   }
@@ -418,8 +414,7 @@ async function runLocale({ apiKey, language, locale, options, source }) {
   const { needsAttention } = applied;
 
   if (mayWrite && written > 0) {
-    const trailingNewline = target.raw === "" || target.raw.endsWith("\n") ? "\n" : "";
-    writeFileSync(target.path, `${JSON.stringify(json, null, 2)}${trailingNewline}`);
+    writeCatalog(target, json);
   }
 
   const outcome = options.isDryRun ? "previewed" : `wrote ${written}`;
@@ -432,6 +427,17 @@ async function runLocale({ apiKey, language, locale, options, source }) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.flags.has("apply") || args.values.apply) {
+    if (!(args.values.apply && args.values.file)) {
+      throw new CliError("--apply needs a JSON file and --file <catalog file>.");
+    }
+    applyTranslations({
+      file: args.values.file,
+      isDryRun: args.flags.has("dry-run"),
+      path: args.values.apply,
+    });
+    return;
+  }
   const apiKey = loadApiKey();
 
   if (args.flags.has("list-languages")) {

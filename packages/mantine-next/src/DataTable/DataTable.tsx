@@ -2,10 +2,9 @@
 "use client";
 
 import {
+  ActionIconGroup,
   Anchor,
   Box,
-  Button,
-  ButtonGroup,
   Checkbox,
   Group,
   Stack,
@@ -20,14 +19,17 @@ import {
   VisuallyHidden,
 } from "@mantine/core";
 import { IconChecks } from "@tabler/icons-react";
-import { type ReactElement, useRef, useState } from "react";
+import { type CSSProperties, type ReactElement, useRef, useState } from "react";
+import { ActionIconButton } from "#ActionIconButton/ActionIconButton.js";
 import { ColumnVisibilityMenu } from "#DataTable/ColumnVisibilityMenu.js";
+import { countItems } from "#DataTable/countItems.js";
 import { DataTableRow } from "#DataTable/DataTableRow.js";
 import { PhoneList } from "#DataTable/PhoneList.js";
 import { PhoneListSummary } from "#DataTable/PhoneListSummary.js";
 import { SearchInput, type SearchInputHandle } from "#DataTable/SearchInput.js";
 import { SortMenu } from "#DataTable/SortMenu.js";
-import type { DataTableProps } from "#DataTable/types.js";
+import type { BulkAction, DataTableProps } from "#DataTable/types.js";
+import { useElementHeight } from "#DataTable/useElementHeight.js";
 import { PhoneActionBar } from "#PhoneActionBar/PhoneActionBar.js";
 import { useIsPhone } from "#utils/useIsPhone.js";
 
@@ -40,12 +42,46 @@ function AllCheckedIcon({ className }: { indeterminate: boolean | undefined; cla
   return <IconChecks className={className} size={18} />;
 }
 
+/**
+ * One action on the selected rows: an icon with its name in a tooltip, and why it is off.
+ * `data-disabled` and not `disabled`, because a disabled button opens no tooltip and takes no focus.
+ */
+function BulkActionButton({ action, onRun }: { action: BulkAction; onRun: () => void }) {
+  const isDisabled = Boolean(action.disabled);
+  const disabledReason = isDisabled ? action.disabledTooltip : undefined;
+  return (
+    <Tooltip
+      events={{ focus: true, hover: true, touch: true }}
+      label={
+        <>
+          {action.label}
+          {disabledReason ? <Text size="xs">{disabledReason}</Text> : null}
+        </>
+      }
+    >
+      <ActionIconButton
+        aria-disabled={isDisabled}
+        aria-label={action.label}
+        c={isDisabled ? undefined : action.color}
+        className="no-scale"
+        data-disabled={isDisabled ? true : undefined}
+        icon={action.icon}
+        loading={action.loading}
+        onClick={isDisabled ? undefined : onRun}
+        size={36}
+        variant={action.variant ?? "default"}
+      />
+    </Tooltip>
+  );
+}
+
 export type { DataTableProps } from "#DataTable/types.js";
 
 export function DataTable<TRow, TSortKey extends string = string>({
   data,
   columns,
   getRowId,
+  getCountId,
   selectedIds,
   onSelectionChange,
   onSelectAll,
@@ -83,11 +119,12 @@ export function DataTable<TRow, TSortKey extends string = string>({
   const lastSelectedIndexRef = useRef<number | null>(null);
   const searchInputRef = useRef<SearchInputHandle | null>(null);
   const [isPhoneSelecting, setIsPhoneSelecting] = useState(false);
+  const [stickyHeaderRef, stickyHeaderHeight] = useElementHeight();
   // Null until the page has hydrated. Both layouts are in the HTML until then and CSS shows the
   // right one, so the first paint is correct. After that only the visible layout stays mounted.
   const isPhone = useIsPhone();
-  const showsTable = !phoneList || isPhone !== true;
-  const phoneRows = isPhone === false ? undefined : phoneList;
+  const showsTable = isPhone !== true;
+  const showsPhoneList = isPhone !== false;
 
   // Keep mutable refs so row handlers always read the latest selection state.
   // This prevents memoised DataTableRow components from holding stale closures after each
@@ -199,7 +236,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
   // and excludedIds tracks deselections, so selectedIds might not hold every ID.
   const effectiveSelectedCount = allTotalSelected
     ? (totalCount ?? 0) - (excludedIds?.size ?? 0)
-    : (selectedIds?.size ?? 0);
+    : countItems({ data, getCountId, getRowId, rowIds: selectedIds ?? [] });
 
   const showSelectAllTotal =
     onSelectAllTotal &&
@@ -227,7 +264,8 @@ export function DataTable<TRow, TSortKey extends string = string>({
     return null;
   };
   // `data` holds only the pages loaded so far. A caller that has every row passes no total.
-  const itemCount = totalCount ?? data.length;
+  const itemCount =
+    totalCount ?? countItems({ data, getCountId, getRowId, rowIds: data.map(getRowId) });
   const formatTotal = () => labels.formatTotalCount?.(itemCount) ?? `${itemCount} total items`;
   const resolveValue = () => {
     if (effectiveSelectedCount > 0) {
@@ -243,12 +281,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
   };
   const hasBulkActions = Boolean(bulkActions && bulkActions.length > 0);
   const bulkActionsContent = showSelection ? (
-    <Group
-      align="center"
-      className="min-h-9"
-      justify="space-between"
-      visibleFrom={phoneList ? "sm" : undefined}
-    >
+    <Group align="center" className="min-h-9" justify="space-between" visibleFrom="sm">
       <Stack gap={2}>
         <Text c="dimmed" size="sm">
           {resolveValue()}
@@ -257,26 +290,15 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Stack>
 
       {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
-        <ButtonGroup visibleFrom="sm">
+        <ActionIconGroup className="dataTableBulkActions">
           {bulkActions.map((action) => (
-            <Tooltip
-              disabled={!action.disabled || !action.disabledTooltip}
+            <BulkActionButton
+              action={action}
               key={action.key}
-              label={action.disabled ? action.disabledTooltip : undefined}
-            >
-              <Button
-                color={action.color}
-                disabled={action.disabled}
-                leftSection={action.icon}
-                loading={action.loading}
-                onClick={() => action.onClick(selectedIds)}
-                variant={action.variant ?? "default"}
-              >
-                {action.label}
-              </Button>
-            </Tooltip>
+              onRun={() => action.onClick(selectedIds)}
+            />
           ))}
-        </ButtonGroup>
+        </ActionIconGroup>
       ) : null}
     </Group>
   ) : null;
@@ -310,12 +332,12 @@ export function DataTable<TRow, TSortKey extends string = string>({
   };
 
   const phoneSummaryContent =
-    phoneRows && showSelection ? (
+    showsPhoneList && showSelection ? (
       <Box hiddenFrom="sm">
         <PhoneListSummary
           countLabel={formatTotal()}
           isSelecting={isPhoneSelecting}
-          labels={phoneRows.labels}
+          labels={phoneList.labels}
           onDone={() => {
             setIsPhoneSelecting(false);
             onClearSelection?.();
@@ -327,10 +349,10 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Box>
     ) : null;
 
-  const resolvePhoneRows = (options: NonNullable<typeof phoneList>) => {
+  const resolvePhoneRows = () => {
     if (data.length === 0) {
       return (
-        options.renderEmptyState?.({ clearSearch: () => searchInputRef.current?.clear() }) ?? (
+        phoneList.renderEmptyState?.({ clearSearch: () => searchInputRef.current?.clear() }) ?? (
           <Text c="dimmed" ta="center">
             {labels.emptyStateMessage}
           </Text>
@@ -346,10 +368,17 @@ export function DataTable<TRow, TSortKey extends string = string>({
         isSelecting={isPhoneSelecting}
         onStartSelecting={() => setIsPhoneSelecting(true)}
         onToggleRow={handleSelectOne}
-        options={options}
+        options={phoneList}
       />
     );
   };
+  // The letter of a section stays below the toolbar. The toolbar height depends on the font size
+  // and on the page, so it is measured.
+  const headingOffset =
+    stickyHeaderOffset + (showHeader && stickyHeaderHeight !== null ? stickyHeaderHeight : 0);
+  const phoneListStyle = {
+    "--phone-list-heading-top": `${headingOffset}px`,
+  } as CSSProperties;
 
   // --- Header controls ---
   const hasHeaderControls =
@@ -359,7 +388,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
     (sortOptions && currentSort && onSortChange);
 
   const headerControlsContent = hasHeaderControls ? (
-    <Group className={phoneList ? "phoneToolbar phoneListToolbar" : "phoneToolbar"}>
+    <Group className="phoneToolbar phoneListToolbar">
       {onSearchChange !== undefined ? (
         <SearchInput
           initialValue={searchValue ?? ""}
@@ -371,7 +400,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
       ) : null}
       {toolbarExtra}
       {onColumnsChange !== undefined && showsTable ? (
-        <Box visibleFrom={phoneList ? "sm" : undefined}>
+        <Box visibleFrom="sm">
           <ColumnVisibilityMenu
             columns={columns}
             labels={labels.columnVisibility}
@@ -419,6 +448,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
         <Stack
           gap="md"
           py="md"
+          ref={stickyHeaderRef}
           style={{
             backgroundColor: "var(--mantine-color-body)",
             position: "sticky",
@@ -438,10 +468,14 @@ export function DataTable<TRow, TSortKey extends string = string>({
         </>
       )}
 
-      {phoneRows ? <Box hiddenFrom="sm">{resolvePhoneRows(phoneRows)}</Box> : null}
+      {showsPhoneList ? (
+        <Box hiddenFrom="sm" style={phoneListStyle}>
+          {resolvePhoneRows()}
+        </Box>
+      ) : null}
 
       {showsTable ? (
-        <Box style={{ overflowX: "auto" }} visibleFrom={phoneList ? "sm" : undefined}>
+        <Box style={{ overflowX: "auto" }} visibleFrom="sm">
           <Table className={className} highlightOnHover striped>
             <TableThead>
               <TableTr>

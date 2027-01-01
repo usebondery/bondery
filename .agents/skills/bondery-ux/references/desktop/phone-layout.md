@@ -8,7 +8,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 ## Rules
 
-1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. Settings puts its rows in cards, see rule 15. The Groups page has no section card at any width, because its tiles are the cards. A people table always sits in a card, on People, on a group and on Map. A phone list draws its own card, so its page has none (rule 16). Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. Settings puts its rows in cards, see rule 15. The Groups page has no section card at any width, because its tiles are the cards. A people table always sits in a `ContactsTableCard`, on People, on a group and on Map. It is no card on a phone, because the phone list draws its own (rule 16). Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
@@ -65,7 +65,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
     - Tiles are cards already, so set `isPlain` on their group.
     - Link to a section with `routeSettings("sources")`, not with a hash.
 
-16. **People are a list on a phone, not a table.** Pass `phoneList` to `DataTable`. A row is 64px: photo, name, and one line that tells two people with one name apart. The whole row opens the person. Press and hold selects it, and the Select button does the same for people who do not know the gesture. Photos stay while you select, and only a selected row shows a check. The line above the rows is always there, so a filter or a selection never moves the list. The People page uses it. Group and Map still show the table.
+16. **Every `DataTable` is a list on a phone.** `phoneList` is required, so People, a group and Map look and work the same. Do not build a second people table. A row is 64px: photo, name, and one line that tells two people with one name apart. The whole row opens the person. Press and hold selects it, and the Select button does the same for people who do not know the gesture. Photos stay while you select, and on a selected row a check fades in over the photo. The letter or month of a section stays below the toolbar while its people scroll by. The line above the rows is always there, so a filter or a selection never moves the list.
 
 ---
 
