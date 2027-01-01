@@ -6,5 +6,7 @@
   "DownloadVCard": "Atsisiųsti vCard",
   "ExportError": "Nepavyko atsisiųsti vCard",
   "ExportErrorDescription": "Nepavyko eksportuoti kontakto. Bandyk dar kartą.",
-  "ExportSuccessDescription": "Atsisiųsta vCard"
+  "ExportSuccessDescription": "Atsisiųsta vCard",
+  "ShareVCard": "Dalintis vCard…",
+  "ShareVCardError": "Nepavyko pasidalinti kontaktu"
 }

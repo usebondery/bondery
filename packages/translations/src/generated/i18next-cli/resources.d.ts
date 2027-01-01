@@ -2053,7 +2053,9 @@ export default interface Resources {
     "DownloadVCard": "Download vCard",
     "ExportError": "Couldn't download vCard",
     "ExportErrorDescription": "Failed to export contact. Please try again.",
-    "ExportSuccessDescription": "vCard downloaded"
+    "ExportSuccessDescription": "vCard downloaded",
+    "ShareVCard": "Share vCard…",
+    "ShareVCardError": "Couldn't share vCard"
   },
   "features/sections/ContactAddress": {
     "ActionsLabel": "Address actions",

@@ -394,6 +394,8 @@ export type ContactActionMenuCatalog = {
   ExportError: string;
   ExportErrorDescription: string;
   ExportSuccessDescription: string;
+  ShareVCard: string;
+  ShareVCardError: string;
 };
 
 export type ContactAddressCatalog = {

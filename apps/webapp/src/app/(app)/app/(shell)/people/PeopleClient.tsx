@@ -1,14 +1,11 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { formatContactName } from "@bondery/helpers/contact";
 import { parseTagIdsQueryParam, TAG_IDS_QUERY_PARAM } from "@bondery/helpers/globals/webapp-query";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
 import { Button, Stack, Text } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
-import { notifications } from "@mantine/notifications";
 import {
   IconBrandLinkedin,
   IconBriefcase,
@@ -27,12 +24,12 @@ import ContactsTable, {
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
 import { useContactsSelection } from "@/components/contacts/hooks/useContactsSelection";
+import { useVcardAction } from "@/components/contacts/hooks/useVcardAction";
 import { openDeleteContactModal } from "@/components/contacts/openDeleteContactModal";
 import { openDeleteContactsModal } from "@/components/contacts/openDeleteContactsModal";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { useResponsiveColumns } from "@/hooks/useResponsiveColumns";
-import { downloadContactVcard } from "@/lib/api/domains/contacts";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import { setClientCookie } from "@/lib/cookies/client";
 import { COLUMN_VISIBILITY_COOKIE } from "@/lib/cookies/constants";
@@ -110,6 +107,7 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
   const { columnDefinitions } = useContactsTableCopy();
   const tEnrich = useEnrichFromLinkedInTranslations();
   const tActions = useContactActionMenuTranslations();
+  const vcardAction = useVcardAction();
   const { startForPerson } = useBatchEnrichFromLinkedIn();
   const listFilter = parseContactsListParams({
     search: searchParams.get("search") ?? undefined,
@@ -294,37 +292,11 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
         menuActions={[
           {
             icon: <IconId size={16} />,
-            key: "download-vcard",
-            label: tActions("DownloadVCard"),
-            onClick: async (contactId) => {
-              try {
-                const response = await downloadContactVcard(contactId);
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                const contact = contacts.find((c) => c.id === contactId);
-                const firstName = contact?.firstName || "contact";
-                const lastName = contact?.lastName || "";
-                a.download = lastName ? `${firstName}_${lastName}.vcf` : `${firstName}.vcf`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                window.URL.revokeObjectURL(url);
-                notifications.show(
-                  successNotificationTemplate({
-                    reason: "invisible",
-                    title: tActions("ExportSuccessDescription"),
-                  }),
-                );
-              } catch (error) {
-                notifications.show(
-                  errorNotificationTemplate({
-                    description: getUserFacingError(error, tCommon),
-                    title: tActions("ExportError"),
-                  }),
-                );
-              }
+            key: "vcard",
+            label: vcardAction.label,
+            onClick: (contactId) => {
+              const contact = contacts.find((c) => c.id === contactId);
+              detachPromise(vcardAction.run(contact ?? { id: contactId }));
             },
           },
           {

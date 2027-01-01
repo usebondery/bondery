@@ -6,5 +6,7 @@
   "DownloadVCard": "Prenesti vCard",
   "ExportError": "vCard ni bilo mogoče prenesti",
   "ExportErrorDescription": "Stika ni bilo mogoče izvoziti. Poskusi znova.",
-  "ExportSuccessDescription": "vCard prenesena"
+  "ExportSuccessDescription": "vCard prenesena",
+  "ShareVCard": "Deliti vCard …",
+  "ShareVCardError": "Stika ni bilo mogoče deliti"
 }

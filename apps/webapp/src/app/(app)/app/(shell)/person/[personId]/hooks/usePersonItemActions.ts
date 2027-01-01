@@ -1,10 +1,7 @@
 "use client";
 
-import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
-import { notifications } from "@mantine/notifications";
 import {
   IconArrowMerge,
   IconBrandLinkedin,
@@ -14,13 +11,12 @@ import {
   IconTrash,
   IconUsersPlus,
 } from "@tabler/icons-react";
+import { useVcardAction } from "@/components/contacts/hooks/useVcardAction";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
 import type { PageItemAction } from "@/components/shell/PageItemActions";
-import { downloadContactVcard } from "@/lib/api/domains/contacts";
 import { useRunCommand } from "@/lib/commands";
 import {
   useAddPeopleToGroupSelectionModalTranslations,
-  useCommonTranslations,
   useContactActionMenuTranslations,
   useEnrichFromLinkedInTranslations,
   useInteractionsPageTranslations,
@@ -53,45 +49,13 @@ export function usePersonItemActions({
   const tActions = useContactActionMenuTranslations();
   const tInteractions = useInteractionsPageTranslations();
   const tEditGroups = useAddPeopleToGroupSelectionModalTranslations();
-  const tCommon = useCommonTranslations();
   const { startForPerson } = useBatchEnrichFromLinkedIn();
   const run = useRunCommand();
+  const vcardAction = useVcardAction();
 
   if (!contact) {
     return [];
   }
-
-  const handleExport = async () => {
-    try {
-      const response = await downloadContactVcard(contact.id);
-
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      const firstName = contact.firstName || "contact";
-      const lastName = contact.lastName ?? "";
-      a.download = lastName ? `${firstName}_${lastName}.vcf` : `${firstName}.vcf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
-
-      notifications.show(
-        successNotificationTemplate({
-          reason: "invisible",
-          title: tActions("ExportSuccessDescription"),
-        }),
-      );
-    } catch (error) {
-      notifications.show(
-        errorNotificationTemplate({
-          description: getUserFacingError(error, tCommon),
-          title: tActions("ExportError"),
-        }),
-      );
-    }
-  };
 
   const share: PageItemAction = {
     icon: IconShare,
@@ -100,11 +64,11 @@ export function usePersonItemActions({
     onClick: onShare,
     phonePlacement: "bar",
   };
-  const downloadVcard: PageItemAction = {
+  const vcard: PageItemAction = {
     icon: IconId,
-    key: "downloadVcard",
-    label: tActions("DownloadVCard"),
-    onClick: () => detachPromise(handleExport()),
+    key: "vcard",
+    label: vcardAction.label,
+    onClick: () => detachPromise(vcardAction.run(contact)),
     phonePlacement: myselfMode ? "bar" : "menu",
   };
   const enrich: PageItemAction = {
@@ -116,7 +80,7 @@ export function usePersonItemActions({
   };
 
   if (myselfMode) {
-    return [share, downloadVcard, enrich];
+    return [share, vcard, enrich];
   }
 
   return [
@@ -137,7 +101,7 @@ export function usePersonItemActions({
       phonePlacement: "bar",
     },
     share,
-    downloadVcard,
+    vcard,
     enrich,
     {
       disabled: Boolean(contact.myself),
