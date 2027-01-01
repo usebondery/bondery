@@ -2,6 +2,7 @@ import type { FastifyBaseLogger } from "fastify";
 import { runCarddavFirstBuild } from "../carddav/first-build.js";
 import { runCarddavNightly } from "../carddav/nightly.js";
 import { runOrphanedFileSweep } from "../storage/orphan-sweep.js";
+import { ACCOUNT_CLEANUP_QUEUE, ACCOUNT_CLEANUP_QUEUE_OPTIONS } from "./account-cleanup-jobs.js";
 import { getBoss } from "./boss.js";
 import {
   CARDDAV_FIRST_BUILD_QUEUE,
@@ -49,6 +50,7 @@ export async function ensureJobQueues(options: JobOptions): Promise<void> {
     await boss.createQueue(queue);
   }
   await boss.createQueue(USER_REMINDER_QUEUE, USER_REMINDER_QUEUE_OPTIONS);
+  await boss.createQueue(ACCOUNT_CLEANUP_QUEUE, ACCOUNT_CLEANUP_QUEUE_OPTIONS);
   if (options.isCarddavEnabled) {
     // One queued or active build per user (singletonKey). A failed build retries with backoff.
     await boss.createQueue(CARDDAV_FIRST_BUILD_QUEUE, {

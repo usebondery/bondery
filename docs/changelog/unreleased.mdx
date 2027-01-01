@@ -79,6 +79,7 @@ last_updated: 2027-01-01
 - Web app: in the Addresses view of the map, Select all, Merge and Delete work for the selected people. Before, they got the address in place of the person.
 - Web app: the table under the map offers only the sort orders that change something there.
 - Web app and API: after you delete your account you always see the goodbye page. Before, the login page could open instead. Another device that is still signed in also opens the goodbye page. The API answers `account_deleted` to a valid access token of a deleted account.
+- API: when you delete your account while Stripe, the mail server or the file storage is down, the API now tries again for about a day until the subscription is cancelled, the email is sent and the files are gone. Before, it tried once, so a subscription could go on charging you.
 - API: deleting an account now also ends its sessions on other devices at once. Before, a copy of a session could stay usable until it expired.
 - Web app: the number above the people on People and on a group counts everyone who matches the search and the filter. Before, it counted only the people loaded so far, 50 at first.
 - Web app: a tag filter without a match on People says that no people were found. Before, it said that you had not added any contacts yet.

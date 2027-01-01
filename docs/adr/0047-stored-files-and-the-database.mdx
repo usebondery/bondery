@@ -36,5 +36,5 @@ Failed deletes also left photos of deleted contacts in a bucket that anyone with
 ## Consequences
 
 - A photo that could not be deleted stays readable by its link for up to about 30 hours.
-- An installation whose only user deletes the account while storage is down keeps those files, because of rule 6. The API logs an error each night.
+- The files of a deleted account have their own job, which repeats for about a day ([ADR 0050](./0050-account-deletion-cleanup.mdx)). An installation whose only user deletes the account during a longer storage outage keeps those files, because of rule 6. The API logs an error each night.
 - A database restored from an old backup makes newer photos unused. Restore storage and the database from the same time, and start the API after both are back.

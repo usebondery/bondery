@@ -13,10 +13,7 @@ import { deleteContact } from "../domains/contacts/delete-contact.js";
 import { deleteContacts } from "../domains/contacts/delete-contacts.js";
 import { mergeContacts } from "../domains/contacts/merge.js";
 import { deleteContactPhoto, uploadContactPhoto } from "../domains/contacts/photo.js";
-import { deleteUserWithTeardown } from "../lib/auth/delete-user.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
-import { shutdownRedis } from "../lib/data/redis.js";
-import { shutdownEmailTransporter } from "../lib/notifications/transporter.js";
 import {
   AVATARS_BUCKET,
   LINKEDIN_LOGOS_BUCKET,
@@ -99,9 +96,6 @@ afterEach(() => {
 
 after(async () => {
   await prisma.user.deleteMany({ where: { id: { in: userIds } } });
-  // The account deletion uses Redis and the mail server. An open connection keeps the process alive.
-  await shutdownRedis();
-  await shutdownEmailTransporter();
 });
 
 describe("deleting while storage is down", () => {
@@ -142,16 +136,6 @@ describe("deleting while storage is down", () => {
 
     const person = await prisma.people.findUniqueOrThrow({ where: { id: personId } });
     assert.equal(person.hasAvatar, false);
-  });
-
-  it("deletes the account", async () => {
-    const user = await newUser();
-    await newContactWithPhoto(user, "Ada");
-
-    breakStorage();
-    await deleteUserWithTeardown({ email: user.email, id: user.id, name: "x" }, log);
-
-    assert.equal(await prisma.user.count({ where: { id: user.id } }), 0);
   });
 });
 

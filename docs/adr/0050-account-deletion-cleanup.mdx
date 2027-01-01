@@ -1,0 +1,42 @@
+---
+title: "ADR 0050: What an account deletion leaves behind is a job"
+hidden: true
+last_updated: 2027-01-01
+---
+
+# ADR 0050: What an account deletion leaves behind is a job
+
+**Status:** Accepted
+**Date:** 2027-01-01
+
+## Context
+
+A deleted account leaves work outside Postgres: its files, its Stripe subscription and one last email. The delete request did all of it, once:
+
+- When Stripe did not answer, the API logged a warning and deleted the account. The subscription stayed active and charged the person every month. Nothing in the database pointed to it any more.
+- When the mail server was down, the email was lost.
+- When storage was down, the files stayed until the nightly sweep. On an installation with one user they stayed for good (ADR 0047, rule 6).
+- Stripe was cancelled before the deletion. A deletion that failed after that left the person with an account and no subscription.
+
+## Decision
+
+1. **The jobs commit with the deletion.** `deleteUserWithTeardown` deletes the rows and writes the pg-boss jobs in one transaction (`fromPrisma`). There is no deletion without its jobs, and no job without its deletion.
+2. **One job per task, in one queue:** `delete_files`, `cancel_subscription`, `send_email`. A mail server that is down does not hold back the other two.
+3. **A failed task repeats for about a day,** 1 minute apart at first and at most 6 hours apart. When no retry is left, the API logs an error with the Stripe id or the user id, and a person finishes it by hand.
+4. **Each task can run twice.** A deleted file and a cancelled subscription are a success, and each try of the email has the same `Message-ID`.
+5. **A job holds only what its task needs.** Only the email job holds personal data: the address and the language. pg-boss removes a job one hour after it ends, also when it failed for good. Logs never contain the address.
+6. **The account is gone at once.** There is no time in which a person can take it back, and no tombstone. An access token is signed and outlives the user row, so the API can answer `account_deleted` without one.
+7. **Better Auth's own "remove user" uses the same plan** through its hooks. Its transaction is not ours, so its jobs are written right after the deletion. A crash between the two loses them.
+
+## Alternatives
+
+- **Keep the account for 30 days and then delete it.** It gives a way back, but every query has to leave out deleted users, a new account with the same email collides with the old one, and the privacy policy promises an immediate deletion.
+- **A table for the work and a nightly job.** It is a second queue beside pg-boss, with its own retries and its own cleanup.
+- **A retried file delete for contacts too.** ADR 0047 rejects it, because a new photo takes the name of the old one. That cannot happen here: a deleted user never uploads again, and a user id is never used twice.
+
+## Consequences
+
+- Deleting an account needs a running job queue. The API does not start without one.
+- The address stays in the database for up to about 34 hours when the mail server is down, and for about an hour when it works.
+- Files of a deleted account are normally gone within seconds, and after about a day at the latest while storage has an outage that ends. The nightly sweep stays as the last net.
+- A Stripe webhook for a deleted account is acknowledged and changes nothing.
