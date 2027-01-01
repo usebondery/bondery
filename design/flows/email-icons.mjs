@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 
 /** The files that the emails load. `pnpm --filter @bondery/branding run generate:email-images`. */
-const IMAGES_DIR = new URL("../../apps/webapp/public/email/", import.meta.url);
+const IMAGES_DIR = new URL("../../apps/webapp/public/images/email/", import.meta.url);
 /** In the styles, so the page holds each image once. */
 function image(name) {
   const data = readFileSync(new URL(`${name}.png`, IMAGES_DIR)).toString("base64");

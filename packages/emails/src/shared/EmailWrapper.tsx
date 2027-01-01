@@ -25,6 +25,7 @@ import {
   DEFAULT_APP_URL,
   DEFAULT_WEBSITE_URL,
   defaultEmailChromeCopy,
+  EMAIL_IMAGES_PATH,
   type EmailChromeCopy,
   type EmailDocumentProps,
   type EmailIconName,
@@ -107,7 +108,7 @@ export function EmailWrapper({
   const origin = stripTrailingSlashes(websiteUrl);
   const supportHref = joinUrl(origin, WEBSITE_ROUTES.CONTACT);
   const docsHref = joinUrl(origin, WEBSITE_ROUTES.DOCS);
-  const imageUrl = (name: string) => joinUrl(imageOrigin, `/email/${name}.png`);
+  const imageUrl = (name: string) => joinUrl(imageOrigin, `${EMAIL_IMAGES_PATH}/${name}.png`);
   const clippedPreview = clipEmailPreview(preview);
   const documentTitle = title?.trim() || clippedPreview;
   const legalAddress = formatLegalAddressLine();

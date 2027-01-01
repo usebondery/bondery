@@ -26,7 +26,7 @@ Plunk SMTP (BONDERY_PRIVATE_EMAIL_*)
 - **Templates only in `@bondery/emails`** — never send from webapp, mobile, or website.
 - **No i18n hooks in templates** — API resolves locale and passes `copy` props (same pattern as Better Auth translations).
 - **Send only from `apps/api`** — API owns SMTP credentials and delivery.
-- **Branding from `@bondery/branding`** — `BRAND_PRIMARY_COLOR`, and the PNG logo and icons that the web app serves at `/email/`.
+- **Branding from `@bondery/branding`** — `BRAND_PRIMARY_COLOR`, and the PNG logo and icons that the web app serves at `/images/email/`. Sent emails link to them for years: [rules](./templates-and-branding.md#change-an-image-that-emails-link-to).
 
 ## Trigger paths
 

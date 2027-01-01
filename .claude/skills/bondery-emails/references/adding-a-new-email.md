@@ -120,6 +120,7 @@ Run the checklist in [SKILL.md](../SKILL.md#pre-ship-checklist).
 - Omitting manage-notifications on reminder digest
 - Showing legal name/address on transactional mail, or hardcoding it
 - Inline SVG, or an email without an icon
+- An image outside `/images/email/`, or a renamed, deleted or overwritten image that sent emails link to
 - A centered description, or a left-aligned title
 - Printing the CTA URL under the button, left-aligning the logo, or using a non-full-width CTA
 - Shipping without `<Preview>` or with preview text over 90 characters

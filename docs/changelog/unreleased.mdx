@@ -82,4 +82,5 @@ last_updated: 2026-12-31
 
 - Lint now rejects a cast on data from outside the program, such as `JSON.parse(text) as T`. Check the data with a schema from `@bondery/helpers/boundary`.
 - The Chrome extension tests and the web app tests for login and API calls run on every pull request.
+- Contributors: `pnpm run check:email-images` keeps the images that sent emails link to. It fails when an image is renamed, deleted, or changed without a record. CI now also runs the tests of the email templates.
 - Contributors: `pnpm run check:i18n` now fails when a language still holds English source text, the wrong script, an unused plural key, a dropped brand name, or a confirmed copy from another language.

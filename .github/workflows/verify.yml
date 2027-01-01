@@ -87,6 +87,14 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
 
+      - name: Keep the images that sent emails link to
+        run: node scripts/check/check-email-images.mjs --base "origin/${BASE_REF}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+
+      - name: Email template tests
+        run: pnpm run test:emails
+
       - name: Require every diagnostic to say how to fix the problem
         run: pnpm run check:diagnostic-messages
 

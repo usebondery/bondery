@@ -54,5 +54,5 @@
     "zip:firefox": "pnpm exec wxt zip -b firefox"
   },
   "type": "module",
-  "version": "1.12.3-rc.2"
+  "version": "1.12.3-rc.3"
 }
