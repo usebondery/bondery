@@ -5,7 +5,6 @@ import {
   Anchor,
   Box,
   Button,
-  ButtonGroup,
   Checkbox,
   Group,
   Stack,
@@ -257,7 +256,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Stack>
 
       {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
-        <ButtonGroup className="dataTableBulkActions">
+        <Box className="dataTableBulkActions" role="group">
           {bulkActions.map((action) => (
             <Tooltip
               disabled={!action.disabled || !action.disabledTooltip}
@@ -265,6 +264,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
               label={action.disabled ? action.disabledTooltip : undefined}
             >
               <Button
+                className="dataTableBulkAction no-scale"
                 color={action.color}
                 disabled={action.disabled}
                 leftSection={action.icon}
@@ -276,7 +276,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
               </Button>
             </Tooltip>
           ))}
-        </ButtonGroup>
+        </Box>
       ) : null}
     </Group>
   ) : null;
