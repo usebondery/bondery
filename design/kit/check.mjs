@@ -120,6 +120,8 @@ export async function checkBoard(file, previewPath) {
     await page.goto(pathToFileURL(file).href);
     // Text has other widths in the fallback font, so the result would be about another page.
     const hasFont = await page.evaluate(async () => {
+      // A board with only images has no text in this font, and then the browser does not load it.
+      await document.fonts.load("16px Lexend");
       await document.fonts.ready;
       return [...document.fonts].some(
         ({ family, status }) => family.includes("Lexend") && status === "loaded",

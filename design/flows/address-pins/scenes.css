@@ -1,0 +1,13 @@
+/* The page around our components. */
+body {
+  margin: 0;
+}
+
+.phoneHeader {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  block-size: 3.5rem;
+  padding-inline: var(--mantine-spacing-md);
+  border-block-end: 1px solid var(--mantine-color-default-border);
+}
