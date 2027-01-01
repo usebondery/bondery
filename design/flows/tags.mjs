@@ -137,7 +137,7 @@ function createParts(kit) {
     return `<div class="tags-picker">${search}<div class="tags-people">${people.map(personRow).join("")}</div></div>`;
   };
 
-  return { fields, list, loadFailed, personRow, picker, skeleton };
+  return { fields, list, loadFailed, personRow, picker, skeleton, swatches };
 }
 
 function createPhone(kit, parts) {
@@ -532,4 +532,4 @@ const styles = `
 }
 `;
 
-export { render, status, styles, title };
+export { createParts as createTagParts, render, status, styles, title };
