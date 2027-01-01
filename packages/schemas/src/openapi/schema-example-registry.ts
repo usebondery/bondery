@@ -208,7 +208,6 @@ const RESPONSE_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "linkedInDataUpsertResponseSchema", schema: linkedInDataUpsertResponseSchema },
   { name: "addressPinProgressSchema", schema: addressPinProgressSchema },
   { name: "addressesWithoutPinResponseSchema", schema: addressesWithoutPinResponseSchema },
-  { name: "setAddressPinRequestSchema", schema: setAddressPinRequestSchema },
   { name: "mergeContactsResponseSchema", schema: mergeContactsResponseSchema },
   { name: "mergeAvatarIdentityResponseSchema", schema: mergeAvatarIdentityResponseSchema },
   { name: "mergeRecommendationsResponseSchema", schema: mergeRecommendationsResponseSchema },
@@ -278,6 +277,7 @@ const RESPONSE_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
 const REQUEST_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "createContactApiInputSchema", schema: createContactApiInputSchema },
   { name: "createContactBodySchema", schema: createContactBodySchema },
+  { name: "setAddressPinRequestSchema", schema: setAddressPinRequestSchema },
   { name: "updateContactInputSchema", schema: updateContactInputSchema },
   { name: "deleteContactsRequestSchema", schema: deleteContactsRequestSchema },
   { name: "exportContactsVcardRequestSchema", schema: exportContactsVcardRequestSchema },

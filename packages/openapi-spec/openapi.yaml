@@ -13680,6 +13680,15 @@ paths:
                 - latitude
                 - longitude
                 - timezone
+            example:
+              addressCity: London
+              addressCountry: United Kingdom
+              addressCountryCode: GB
+              addressGranularity: address
+              addressState: England
+              latitude: 51.5074
+              longitude: -0.1349
+              timezone: Europe/London
       parameters:
         - schema:
             pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
