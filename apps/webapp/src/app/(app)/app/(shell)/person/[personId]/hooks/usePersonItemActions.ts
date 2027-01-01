@@ -68,7 +68,7 @@ export function usePersonItemActions({
     icon: IconId,
     key: "vcard",
     label: vcardAction.label,
-    onClick: () => detachPromise(vcardAction.run(contact)),
+    onClick: () => detachPromise(vcardAction.run([contact])),
     phonePlacement: myselfMode ? "bar" : "menu",
   };
   const enrich: PageItemAction = {

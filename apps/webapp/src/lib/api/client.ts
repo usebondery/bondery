@@ -25,8 +25,8 @@ interface ClientApiOptions {
  * A later call mints a new key.
  *
  * With `idempotency: false` the call sends no key and never retries. Use it only for a route
- * that refuses a key because its response holds a secret, such as a new device password: the
- * API would keep that response for replay, and a blind retry could mint a second secret.
+ * that refuses a key because the API must not keep its response for a replay, such as a new device
+ * password or an export of contacts.
  */
 async function attemptClientApi(
   path: string,
@@ -163,8 +163,12 @@ export {
   applyTransportResponsePolicy,
 } from "./applyTransportErrorPolicy";
 
-export async function clientApiFetch(path: string, init?: RequestInit): Promise<Response> {
-  return attemptClientApi(path, init);
+export async function clientApiFetch(
+  path: string,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<Response> {
+  return attemptClientApi(path, init, options);
 }
 
 export async function clientApiJson<T>(

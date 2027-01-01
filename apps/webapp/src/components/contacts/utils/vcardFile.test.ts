@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { canShareVcardFile, createVcardFile, shareVcardFile } from "./vcardFile";
 
-const FILE = createVcardFile(new Blob(["BEGIN:VCARD"]), { firstName: "Ada", id: "1" });
+const FILE = createVcardFile(new Blob(["BEGIN:VCARD"]), [{ firstName: "Ada", id: "1" }]);
 
 function browser({ isTouch = true, navigator = {} }: { isTouch?: boolean; navigator?: object }) {
   return { matchMedia: () => ({ matches: isTouch }), navigator } as unknown as Window;
@@ -11,7 +11,7 @@ function browser({ isTouch = true, navigator = {} }: { isTouch?: boolean; naviga
 describe("createVcardFile", () => {
   it("names the file after the person", () => {
     const nameFor = (firstName: string | null, lastName: string | null) =>
-      createVcardFile(new Blob([]), { firstName, id: "1", lastName }).name;
+      createVcardFile(new Blob([]), [{ firstName, id: "1", lastName }]).name;
     assert.equal(nameFor("Ada", "Lovelace"), "Ada_Lovelace.vcf");
     assert.equal(nameFor("Ada", null), "Ada.vcf");
     assert.equal(nameFor("", "Lovelace"), "Lovelace.vcf");
@@ -19,9 +19,14 @@ describe("createVcardFile", () => {
     assert.equal(nameFor("A/B", "C:D"), "A_B_C_D.vcf");
   });
 
+  it("names a file of several people after their number", () => {
+    const people = [{ firstName: "Ada", id: "1" }, { id: "2" }];
+    assert.equal(createVcardFile(new Blob([]), people).name, "contacts_2.vcf");
+  });
+
   it("drops the charset, because a share sheet matches the plain type", () => {
     const content = new Blob([], { type: "text/vcard; charset=utf-8" });
-    assert.equal(createVcardFile(content, { id: "1" }).type, "text/vcard");
+    assert.equal(createVcardFile(content, [{ id: "1" }]).type, "text/vcard");
   });
 });
 

@@ -1,8 +1,8 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
 import { notifications } from "@mantine/notifications";
-import { useSyncExternalStore } from "react";
-import { downloadContactVcard } from "@/lib/api/domains/contacts";
+import { useState, useSyncExternalStore } from "react";
+import { downloadContactsVcard } from "@/lib/api/domains/contacts";
 import {
   useCommonTranslations,
   useContactActionMenuTranslations,
@@ -19,11 +19,12 @@ import {
 const subscribeToNothing = () => () => undefined;
 
 interface VcardAction {
+  isPending: boolean;
   label: string;
-  run: (person: VcardPerson) => Promise<void>;
+  run: (people: readonly VcardPerson[]) => Promise<void>;
 }
 
-/** Hands over the vCard of a person: through the share sheet where that works, else as a download. */
+/** Hands over one vCard file of some people: through the share sheet where that works, else as a download. */
 export function useVcardAction(): VcardAction {
   const t = useContactActionMenuTranslations();
   const tCommon = useCommonTranslations();
@@ -33,10 +34,12 @@ export function useVcardAction(): VcardAction {
     () => false,
   );
 
-  const run = async (person: VcardPerson) => {
+  const [isPending, setIsPending] = useState(false);
+
+  const handOver = async (people: readonly VcardPerson[]) => {
     try {
-      const response = await downloadContactVcard(person.id);
-      const file = createVcardFile(await response.blob(), person);
+      const response = await downloadContactsVcard(people.map(({ id }) => id));
+      const file = createVcardFile(await response.blob(), people);
 
       if (canShare && (await shareVcardFile(file)) !== "refused") {
         return;
@@ -59,5 +62,11 @@ export function useVcardAction(): VcardAction {
     }
   };
 
-  return { label: canShare ? t("ShareVCard") : t("DownloadVCard"), run };
+  const run = async (people: readonly VcardPerson[]) => {
+    setIsPending(true);
+    await handOver(people);
+    setIsPending(false);
+  };
+
+  return { isPending, label: canShare ? t("ShareVCard") : t("DownloadVCard"), run };
 }

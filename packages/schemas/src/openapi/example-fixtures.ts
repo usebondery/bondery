@@ -55,6 +55,7 @@ export const OPENAPI_SCHEMA_EXAMPLES: Record<string, unknown> = {
   enrichQueueNextBatchResponseSchema: responses.EXAMPLE_ENRICH_QUEUE_NEXT_BATCH_RESPONSE,
   enrichQueuePatchBodySchema: requests.EXAMPLE_ENRICH_QUEUE_PATCH_REQUEST,
   enrichQueueStatusCountsSchema: responses.EXAMPLE_ENRICH_QUEUE_STATUS_COUNTS_RESPONSE,
+  exportContactsVcardRequestSchema: requests.EXAMPLE_EXPORT_CONTACTS_VCARD_REQUEST,
   exportSummaryResponseSchema: responses.EXAMPLE_EXPORT_SUMMARY_RESPONSE,
   feedbackFormSchema: requests.EXAMPLE_FEEDBACK_REQUEST,
   geocodeSuggestResponseSchema: responses.EXAMPLE_GEOCODE_SUGGEST_RESPONSE,

@@ -11,12 +11,17 @@ export interface VcardPerson {
   lastName?: string | null;
 }
 
-export function createVcardFile(content: Blob, person: VcardPerson): File {
-  const name = [person.firstName, person.lastName]
-    .filter(Boolean)
-    .join("_")
-    .replace(UNSAFE_FILE_NAME_CHARACTERS, "_");
-  return new File([content], `${name === "" ? "contact" : name}.vcf`, { type: VCARD_MIME_TYPE });
+/** Names the file after the person, or after the number of people. */
+export function createVcardFile(content: Blob, people: readonly VcardPerson[]): File {
+  const [person] = people;
+  const name =
+    people.length === 1
+      ? [person?.firstName, person?.lastName].filter(Boolean).join("_")
+      : `contacts_${people.length}`;
+  const safeName = name.replace(UNSAFE_FILE_NAME_CHARACTERS, "_");
+  return new File([content], `${safeName === "" ? "contact" : safeName}.vcf`, {
+    type: VCARD_MIME_TYPE,
+  });
 }
 
 /**

@@ -10,7 +10,6 @@ import {
   IconBrandLinkedin,
   IconBriefcase,
   IconClock,
-  IconId,
   IconMapPin,
   IconUser,
   IconUserCircle,
@@ -24,7 +23,6 @@ import ContactsTable, {
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
 import { useContactsSelection } from "@/components/contacts/hooks/useContactsSelection";
-import { useVcardAction } from "@/components/contacts/hooks/useVcardAction";
 import { openDeleteContactModal } from "@/components/contacts/openDeleteContactModal";
 import { openDeleteContactsModal } from "@/components/contacts/openDeleteContactsModal";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
@@ -107,7 +105,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
   const { columnDefinitions } = useContactsTableCopy();
   const tEnrich = useEnrichFromLinkedInTranslations();
   const tActions = useContactActionMenuTranslations();
-  const vcardAction = useVcardAction();
   const { startForPerson } = useBatchEnrichFromLinkedIn();
   const listFilter = parseContactsListParams({
     search: searchParams.get("search") ?? undefined,
@@ -290,15 +287,6 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
         isAllTotalSelected={isAllTotalSelected}
         isHeaderShown={true}
         menuActions={[
-          {
-            icon: <IconId size={16} />,
-            key: "vcard",
-            label: vcardAction.label,
-            onClick: (contactId) => {
-              const contact = contacts.find((c) => c.id === contactId);
-              detachPromise(vcardAction.run(contact ?? { id: contactId }));
-            },
-          },
           {
             icon: <IconBrandLinkedin size={16} />,
             key: "enrich-linkedin",
