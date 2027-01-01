@@ -60,6 +60,21 @@ describe("modal footer action order", () => {
   });
 });
 
+describe("create more without Cancel", () => {
+  afterEach(() => {
+    Reflect.deleteProperty(globalThis, "window");
+  });
+
+  const props = { actionLabel: "Save", createMoreLabel: "More", onCreateMoreChange: noop };
+
+  it("shows the switch before the primary action on a phone and on desktop", () => {
+    for (const isPhone of [true, false]) {
+      setViewport(isPhone);
+      assert.deepEqual(renderLabels(props), ["More", "Save"]);
+    }
+  });
+});
+
 describe("phone sheet", () => {
   it("styles every class name that the Modal theme sets", () => {
     const css = readFileSync(new URL("./modalSheet.css", import.meta.url), "utf8");

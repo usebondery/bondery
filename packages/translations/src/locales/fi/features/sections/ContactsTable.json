@@ -40,7 +40,6 @@
   "SortNameDesc": "Nimi Ö→A",
   "SortSurnameAsc": "Sukunimi A→Ö",
   "SortSurnameDesc": "Sukunimi Ö→A",
-  "TotalCountTemplate": "{count} henkilöä yhteensä",
   "VisibleColumnsButton": "Näkyvät sarakkeet",
   "VisibleColumnsSection": "Näkyvissä"
 }

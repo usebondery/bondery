@@ -26,7 +26,7 @@
   "InvalidEmailError": "Indtast venligst en gyldig e-mailadresse.",
   "InvalidEmailsError": "En eller flere e-mailadresser er ugyldige.",
   "MaxRecipientsError": "Du kan dele med op til 10 modtagere.",
-  "MessageLabel": "Meddelelse (valgfri)",
+  "MessageLabel": "Meddelelse",
   "MessagePlaceholder": "Tilføj en personlig besked til modtageren…",
   "ModalTitle": "Del kontakt",
   "NoFieldsSelectedError": "Vælg mindst ét felt, der skal deles.",

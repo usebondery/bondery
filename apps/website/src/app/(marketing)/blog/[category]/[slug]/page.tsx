@@ -2,11 +2,12 @@ import { PersonChip } from "@bondery/mantine-next";
 import blog from "@bondery/translations/locales/en/platform/website/WebsiteBlog.json" with {
   type: "json",
 };
-import { Container, Flex, Stack, Text, Title } from "@mantine/core";
+import { Flex, Stack, Text, Title } from "@mantine/core";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { useMDXComponents as getBlogMdxComponents } from "@/components/blog-mdx";
 import { LANDING_SECTION_IDS } from "@/components/landing/sectionIds";
+import { PageContainer } from "@/components/page-container";
 import { PageTopSpacer } from "@/components/page-top-spacer";
 import { getTeamMember } from "@/data/team";
 import { formatMessage } from "@/lib/i18n/message";
@@ -106,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
         id={`schema-blog-posting-${slug}`}
         nonce={nonce}
       />
-      <Container pb="xl" size="sm">
+      <PageContainer pb="xl" size="sm">
         <PageTopSpacer size="large" />
         <Stack gap="xl">
           <Stack align="center" gap="xs">
@@ -138,7 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
             <Content components={blogMdxComponents} />
           </article>
         </Stack>
-      </Container>
+      </PageContainer>
     </>
   );
 }

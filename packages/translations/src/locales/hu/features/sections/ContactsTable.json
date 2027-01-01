@@ -40,7 +40,6 @@
   "SortNameDesc": "Név Z→A",
   "SortSurnameAsc": "Vezetéknév A→Z",
   "SortSurnameDesc": "Vezetéknév Z→A",
-  "TotalCountTemplate": "Összesen {count} személy",
   "VisibleColumnsButton": "Látható oszlopok",
   "VisibleColumnsSection": "Látható"
 }

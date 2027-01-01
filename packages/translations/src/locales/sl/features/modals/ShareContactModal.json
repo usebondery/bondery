@@ -26,7 +26,7 @@
   "InvalidEmailError": "Vnesi veljaven e-poštni naslov.",
   "InvalidEmailsError": "Eden ali več e-poštnih naslovov ni veljavnih.",
   "MaxRecipientsError": "Deliš lahko največ z 10 prejemniki.",
-  "MessageLabel": "Sporočilo (neobvezno)",
+  "MessageLabel": "Sporočilo",
   "MessagePlaceholder": "Dodaj osebno sporočilo za prejemnika …",
   "ModalTitle": "Deli stik",
   "NoFieldsSelectedError": "Izberi vsaj eno polje za deljenje.",

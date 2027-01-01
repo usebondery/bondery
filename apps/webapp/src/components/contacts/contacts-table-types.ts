@@ -1,3 +1,4 @@
+import type { PhoneListOptions } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import type { ReactNode } from "react";
 import type { ColumnKey } from "@/lib/contacts/table-types";
@@ -74,10 +75,14 @@ export interface ContactsTableV2Props {
   noContactsMatchSearch: string;
   nonSelectableIds?: Set<string>;
   nonSelectableTooltip?: string;
+  /** Removes every selection, for Done and Clear selection in the phone list. */
+  onClearSelection?: () => void;
   onSearchChange?: (value: string) => void;
   onSelectAll?: () => void;
   onSelectAllTotal?: () => void;
   onSelectOne?: (id: string, options?: { shiftKey?: boolean; index?: number }) => void;
+  /** Shows people as a list on a phone. Without it a phone shows the table. */
+  phoneList?: Pick<PhoneListOptions<Contact>, "renderEmptyState">;
   renderLocationCell?: (contact: Contact) => ReactNode;
   searchDefaultValue?: string;
   searchLoading?: boolean;

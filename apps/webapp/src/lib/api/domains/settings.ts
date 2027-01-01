@@ -65,14 +65,3 @@ export async function deleteAccount(stepUpToken: string): Promise<void> {
     method: "DELETE",
   });
 }
-
-export async function uploadMePhoto(file: File): Promise<{ avatarUrl: string | null }> {
-  const formData = new FormData();
-  formData.append("file", file);
-
-  const body = await clientApiJson<{ data?: { avatarUrl?: string } }>(API_ROUTES.ME_PHOTO, {
-    body: formData,
-    method: "POST",
-  });
-  return { avatarUrl: body.data?.avatarUrl ?? null };
-}

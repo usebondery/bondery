@@ -221,7 +221,7 @@ function FooterBrandBar({
         style={{ flex: LANGUAGE_PICKER_FLEX }}
         wrap="wrap"
       >
-        <Box style={{ flexShrink: 0 }}>
+        <Box style={{ flexShrink: 0 }} w={{ base: "100%", xs: "auto" }}>
           <FooterThemePicker />
         </Box>
         <Box
@@ -247,7 +247,7 @@ export async function Footer() {
     <Box component="footer" my="xl">
       <Paper
         {...siteFrameProps}
-        p="xl"
+        p={{ base: "md", sm: "xl" }}
         radius="md"
         shadow="md"
         style={{

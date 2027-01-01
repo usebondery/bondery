@@ -1,9 +1,10 @@
 import { WEBSITE_ROUTES } from "@bondery/helpers";
 import { ButtonLink } from "@bondery/mantine-next";
-import { Container, Stack, Text, Title } from "@mantine/core";
+import { Stack, Text, Title } from "@mantine/core";
 import { IconHome, IconMail } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import { UnansweredChat } from "@/components/not-found/UnansweredChat";
+import { PageContainer } from "@/components/page-container";
 import { PageTopSpacer } from "@/components/page-top-spacer";
 import { getWebsiteNotFoundTranslations } from "@/lib/i18n/generated/hooks.server";
 import { routeAssert } from "@/lib/navigation/route/assert";
@@ -28,7 +29,7 @@ export async function NotFoundView() {
   const t = await getWebsiteNotFoundTranslations();
 
   return (
-    <Container pb="xl" size="sm">
+    <PageContainer pb="xl" size="sm">
       <PageTopSpacer />
       <Stack align="center" gap="xl" justify="center" mih="60vh">
         <UnansweredChat greeting={t("Greeting")} receipt={t("Read")} />
@@ -60,6 +61,6 @@ export async function NotFoundView() {
           </ButtonLink>
         </Stack>
       </Stack>
-    </Container>
+    </PageContainer>
   );
 }

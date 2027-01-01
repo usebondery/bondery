@@ -26,7 +26,7 @@
   "InvalidEmailError": "Geçerli bir e-posta adresi gir.",
   "InvalidEmailsError": "Bir veya daha fazla e-posta geçersiz.",
   "MaxRecipientsError": "En fazla 10 alıcıyla paylaşabilirsin.",
-  "MessageLabel": "Mesaj (isteğe bağlı)",
+  "MessageLabel": "Mesaj",
   "MessagePlaceholder": "Alıcıya kişisel mesaj…",
   "ModalTitle": "Kişiyi paylaş",
   "NoFieldsSelectedError": "Paylaşmak için en az bir alan seç.",

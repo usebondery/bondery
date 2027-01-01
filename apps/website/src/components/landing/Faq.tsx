@@ -4,10 +4,11 @@ import {
   AccordionControl,
   AccordionItem,
   AccordionPanel,
-  Container,
+  Box,
   Stack,
   Title,
 } from "@mantine/core";
+import { PageContainer } from "@/components/page-container";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { LANDING_SECTION_IDS } from "./sectionIds";
 
@@ -25,17 +26,15 @@ type FaqProps = {
 async function Faq({ items }: FaqProps) {
   const t = await getWebsiteLandingTranslations("Faq");
   return (
-    <Container
+    <Box
       bg="var(--mantine-color-body)"
-      fluid
       id={LANDING_SECTION_IDS.faq}
-      px="0"
       py={{
         base: "calc(var(--mantine-spacing-lg) * 2)",
         lg: "calc(var(--mantine-spacing-lg) * 3)",
       }}
     >
-      <Container size="md">
+      <PageContainer size="md">
         <Stack gap="xs" mb="xl">
           <Title fw="bold" fz="3rem" order={2} ta="center">
             {t("Title")}
@@ -56,8 +55,8 @@ async function Faq({ items }: FaqProps) {
             ))}
           </Accordion>
         </div>
-      </Container>
-    </Container>
+      </PageContainer>
+    </Box>
   );
 }
 

@@ -26,7 +26,7 @@
   "InvalidEmailError": "Podaj prawidłowy adres e-mail.",
   "InvalidEmailsError": "Jeden lub więcej adresów e-mail jest nieprawidłowy.",
   "MaxRecipientsError": "Możesz udostępnić maksymalnie 10 odbiorcom.",
-  "MessageLabel": "Wiadomość (opcjonalnie)",
+  "MessageLabel": "Wiadomość",
   "MessagePlaceholder": "Dodaj osobistą wiadomość dla odbiorcy…",
   "ModalTitle": "Udostępnić kontakt",
   "NoFieldsSelectedError": "Wybierz co najmniej jedno pole do udostępnienia.",

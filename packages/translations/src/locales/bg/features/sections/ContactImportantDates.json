@@ -14,6 +14,7 @@
   "ErrorTitle": "Не можаха да се запазят датите",
   "MaxDatesReached": "Най-много 5 дати",
   "NextOccurrence": "Следващ път: {weekday}, {date}",
+  "NoteLabel": "Бележка",
   "NotePlaceholder": "Незадължителна бележка",
   "NotifyDayBefore": "Уведомете {count} дни по-рано",
   "NotifyDaysBefore": "Уведомить за {count} дни",

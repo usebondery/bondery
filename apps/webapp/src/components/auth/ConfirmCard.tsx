@@ -15,6 +15,7 @@ import { LoginBrandShell } from "./LoginBrandShell";
 import { type LoginBusyAction, LoginProviderButtons } from "./LoginProviderButtons";
 import { CheckEmailStep } from "./steps/CheckEmailStep";
 import { ConfirmMethodsStep } from "./steps/ConfirmMethodsStep";
+import type { LockPicture } from "./useLock";
 import { usePasskeySupport } from "./usePasskeySupport";
 import { useResendCountdown } from "./useResendCountdown";
 import { useStepFocus } from "./useStepFocus";
@@ -29,6 +30,8 @@ type ConfirmCardProps = {
   hasPasskey: boolean;
   lastUsedLoginMethod: string | null;
   loading: boolean;
+  /** Moves during a passkey login, and when the user comes back from another method. */
+  lock: LockPicture;
   oauthProviders: OAuthProvidersBitmap | null;
   onEmailSubmit: (email: string) => Promise<boolean>;
   onPasskeyClick: () => void;
@@ -51,6 +54,7 @@ export function ConfirmCard({
   hasPasskey,
   lastUsedLoginMethod,
   loading,
+  lock,
   oauthProviders,
   onEmailSubmit,
   onPasskeyClick,
@@ -96,6 +100,7 @@ export function ConfirmCard({
       art={isSent ? "mail-open" : "shield"}
       backHref={cancelHref}
       loading={loading}
+      lock={isSent ? null : lock}
       websiteUrl={websiteUrl}
     >
       {isSent ? (

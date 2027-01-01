@@ -22,6 +22,7 @@ import type {
   ContactTableRow,
   MenuAction,
 } from "./contacts-table-types";
+import { useContactsPhoneList } from "./hooks/useContactsPhoneList";
 import { normalizeVisibleColumns, useContactsTableColumns } from "./hooks/useContactsTableColumns";
 
 /**
@@ -112,6 +113,8 @@ export default function ContactsTableV2({
   hasMore,
   totalCount,
   onSelectAllTotal,
+  onClearSelection,
+  phoneList,
   isAllTotalSelected,
   excludedIds,
   disableNameLink,
@@ -132,6 +135,11 @@ export default function ContactsTableV2({
   };
 
   const formatDate = (date: Date) => formatter.formatDate(date, "short");
+  const phoneListOptions = useContactsPhoneList({
+    isSearching: Boolean(searchValue ?? searchDefaultValue),
+    renderEmptyState: phoneList?.renderEmptyState,
+    sort: sortOrderForMenu ?? DEFAULT_CONTACTS_SORT,
+  });
 
   const selectedIdList = selectedIds ? Array.from(selectedIds) : [];
 
@@ -162,31 +170,32 @@ export default function ContactsTableV2({
       }
     : null;
 
-  const createInteractionDisabled = Boolean(isAllTotalSelected && hasMore);
+  /** These actions need the id of each person, and Select all includes people that are not loaded. */
+  const needsLoadedPeople = Boolean(isAllTotalSelected && hasMore);
+  const selectedContactIds = () =>
+    isAllTotalSelected
+      ? participantIdsForLoadedSelection(contacts, excludedIds)
+      : participantIdsForCheckedRows(contacts, selectedIds ?? new Set());
 
   const standardBulkSelectionActions: BulkSelectionAction[] = [];
   if (standardActions?.onCreateInteractionSelected) {
     standardBulkSelectionActions.push({
-      disabled: createInteractionDisabled,
+      disabled: needsLoadedPeople,
       disabledTooltip: t("LogInteractionSelectLoadedTooltip"),
       icon: <IconCalendarPlus size={16} />,
       key: "createInteraction",
       label: t("LogInteractionBulk"),
       onClick: () => {
-        if (createInteractionDisabled) {
-          return;
+        if (!needsLoadedPeople) {
+          standardActions.onCreateInteractionSelected?.(selectedContactIds());
         }
-        const participantIds = isAllTotalSelected
-          ? participantIdsForLoadedSelection(contacts, excludedIds)
-          : participantIdsForCheckedRows(contacts, selectedIds ?? new Set());
-        standardActions.onCreateInteractionSelected?.(participantIds);
       },
       phonePlacement: "bar",
     });
   }
   if (standardActions?.onMergeSelected) {
     standardBulkSelectionActions.push({
-      disabled: selectedIdList.length !== 2,
+      disabled: Boolean(isAllTotalSelected) || selectedIdList.length !== 2,
       disabledTooltip: t("MergeExactlyTwoTooltip"),
       icon: <IconArrowMerge size={16} />,
       key: "mergeSelected",
@@ -202,11 +211,15 @@ export default function ContactsTableV2({
   }
   if (standardActions?.onAddToGroupsSelected) {
     standardBulkSelectionActions.push({
+      disabled: needsLoadedPeople,
+      disabledTooltip: t("LogInteractionSelectLoadedTooltip"),
       icon: <IconUsersPlus size={16} />,
       key: "addSelectedToGroups",
       label: nonEmpty(standardActions.addToGroupsBulkLabel) ?? t("EditGroupsBulk"),
       onClick: () => {
-        standardActions.onAddToGroupsSelected?.(selectedIdList);
+        if (!needsLoadedPeople) {
+          standardActions.onAddToGroupsSelected?.(selectedContactIds());
+        }
       },
       phonePlacement: "bar",
     });
@@ -293,6 +306,7 @@ export default function ContactsTableV2({
       labels={labels}
       nonSelectableIds={nonSelectableIds}
       nonSelectableTooltip={nonSelectableTooltip}
+      onClearSelection={onClearSelection}
       onColumnsChange={
         setColumnsForMenu
           ? (nextColumns) => {
@@ -313,6 +327,7 @@ export default function ContactsTableV2({
       onSelectAllTotal={onSelectAllTotal}
       onSelectOne={showSelection ? onSelectOne : undefined}
       onSortChange={setSortOrderForMenu}
+      phoneList={phoneList ? phoneListOptions : undefined}
       rowActions={rowActions.length > 0 ? rowActions : undefined}
       searchLoading={searchLoading}
       searchValue={searchValue ?? searchDefaultValue}

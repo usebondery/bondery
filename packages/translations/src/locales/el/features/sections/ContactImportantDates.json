@@ -14,6 +14,7 @@
   "ErrorTitle": "Δεν ήταν δυνατή η αποθήκευση των ημερομηνιών",
   "MaxDatesReached": "Επιτρέπονται το πολύ 5 ημερομηνίες",
   "NextOccurrence": "Επόμενη φορά: {weekday}, {date}",
+  "NoteLabel": "Σημείωση",
   "NotePlaceholder": "Προαιρετική σημείωση",
   "NotifyDayBefore": "Ειδοποίηση {count} ημέρα πριν",
   "NotifyDaysBefore": "Ειδοποίηση {count} ημέρες πριν",

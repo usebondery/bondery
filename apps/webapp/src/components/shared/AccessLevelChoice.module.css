@@ -1,0 +1,23 @@
+/* For a group whose cards explain themselves. The name stays for screen readers. */
+.hiddenLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.card {
+  padding: var(--mantine-spacing-sm);
+}
+
+.card[data-checked] {
+  background-color: var(--mantine-color-branding-primary-light);
+  border-color: var(--mantine-color-branding-primary-filled);
+}
+
+.card:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}

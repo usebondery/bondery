@@ -14,6 +14,7 @@
   "ErrorTitle": "Nepavyko išsaugoti datų",
   "MaxDatesReached": "Leidžiamos daugiausia 5 datos",
   "NextOccurrence": "Kitas kartas: {weekday}, {date}",
+  "NoteLabel": "Pastaba",
   "NotePlaceholder": "Neprivaloma pastaba",
   "NotifyDayBefore": "Pranešti {count} dieną prieš",
   "NotifyDaysBefore": "Pranešti {count} dienas prieš",

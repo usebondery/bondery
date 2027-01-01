@@ -26,7 +26,7 @@
   "InvalidEmailError": "Molimo unesite važeću adresu e-pošte.",
   "InvalidEmailsError": "Jedna ili više adresa e-pošte su nevažeće.",
   "MaxRecipientsError": "Možete da podelite sa najviše 10 primalaca.",
-  "MessageLabel": "Poruka (opcionalno)",
+  "MessageLabel": "Poruka",
   "MessagePlaceholder": "Dodajte ličnu poruku za primaoca…",
   "ModalTitle": "Podeli kontakt",
   "NoFieldsSelectedError": "Izaberite barem jedno polje za deljenje.",

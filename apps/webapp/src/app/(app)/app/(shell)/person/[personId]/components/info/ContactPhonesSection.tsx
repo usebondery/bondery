@@ -2,7 +2,6 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/helpers/phone";
 import { ActionIconButton, ActionIconLink } from "@bondery/mantine-next";
 import {
   firstZodErrorMessage,
@@ -10,7 +9,7 @@ import {
   type PhoneType,
   replacePhonesSchema,
 } from "@bondery/schemas";
-import { Card, Group, Input, Loader, Menu, Stack, Tooltip } from "@mantine/core";
+import { Loader, Menu, Stack, Tooltip } from "@mantine/core";
 import {
   IconCopy,
   IconDotsVertical,
@@ -21,13 +20,15 @@ import {
   IconStar,
   IconTrash,
 } from "@tabler/icons-react";
-import { type KeyboardEvent, useEffect, useState } from "react";
-import { IMaskInput } from "react-imask";
+import { useEffect, useState } from "react";
+import { contactFieldStyles } from "@/components/shared/contact-fields/contactFieldStyles";
+import { PhoneField } from "@/components/shared/contact-fields/PhoneField";
 import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
+import { useDefaultPhonePrefix } from "@/lib/phone/useDefaultPhonePrefix";
 import { createDraftPhone, MAX_PHONE_ENTRIES } from "../../utils/contactInfoUtils";
-import { ContactInfoPrefixSelect } from "./ContactInfoPrefixSelect";
-import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
+import { ContactEntryRow } from "./ContactEntryRow";
+import type { ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactPhonesSectionProps {
   labels: ContactInfoLabels;
@@ -48,6 +49,7 @@ export function ContactPhonesSection({
   phoneTypeOptions,
   showSchemaNotification,
 }: ContactPhonesSectionProps) {
+  const defaultPrefix = useDefaultPhonePrefix();
   const [draftPhone, setDraftPhone] = useState<PhoneEntry>(createDraftPhone());
   const [localPhones, setLocalPhones] = useState<PhoneEntry[]>(phones);
 
@@ -87,6 +89,7 @@ export function ContactPhonesSection({
     const nextPhone: PhoneEntry = {
       ...draftPhone,
       preferred: localPhones.length === 0,
+      prefix: draftPhone.prefix || defaultPrefix,
       value: nextValue,
     };
 
@@ -105,33 +108,14 @@ export function ContactPhonesSection({
     persistPhones(newPhones);
   };
 
-  const handlePhoneChange = (index: number, value: string) => {
-    const rawValue = value.replace(/\D/gu, "");
-    const parsed = parsePhoneNumber(value);
-    const changes =
-      parsed && value.includes("+")
-        ? { prefix: parsed.dialCode, value: parsed.number }
-        : { value: rawValue };
-    setLocalPhones(localPhones.map((phone, i) => (i === index ? { ...phone, ...changes } : phone)));
+  const handlePhoneChange = (index: number, changes: Partial<PhoneEntry>) => {
+    setLocalPhones((current) =>
+      current.map((phone, i) => (i === index ? { ...phone, ...changes } : phone)),
+    );
   };
 
-  const handleDraftPhoneChange = (value: string) => {
-    const rawValue = value.replace(/\D/gu, "");
-    const parsed = parsePhoneNumber(value);
-
-    if (parsed && value.includes("+")) {
-      setDraftPhone((previous) => ({
-        ...previous,
-        prefix: parsed.dialCode,
-        value: parsed.number,
-      }));
-      return;
-    }
-
-    setDraftPhone((previous) => ({
-      ...previous,
-      value: rawValue,
-    }));
+  const handleDraftPhoneChange = (changes: Partial<PhoneEntry>) => {
+    setDraftPhone((previous) => ({ ...previous, ...changes }));
   };
 
   const handlePhonePrefixChange = (index: number, prefix: string) => {
@@ -153,71 +137,43 @@ export function ContactPhonesSection({
   return (
     <Stack gap="sm" style={{ flex: "1 1 0", minWidth: 0 }}>
       {localPhones.map((phone, index) => (
-        <Card
-          key={`${phone.prefix}-${phone.value}`}
-          p="sm"
-          radius="md"
-          style={{
-            borderColor: phone.preferred ? "var(--mantine-color-orange-6)" : undefined,
-            overflow: "visible",
-            position: "relative",
-          }}
-          withBorder
-        >
-          <Group align="center" gap="xs" wrap="nowrap">
+        <ContactEntryRow
+          field={
+            <PhoneField
+              aria-label={text.phonePlaceholder}
+              disabled={savingField === "phones"}
+              onBlur={saveCurrentPhones}
+              onEnter={saveCurrentPhones}
+              onNumberChange={(changes) => handlePhoneChange(index, changes)}
+              onPrefixChange={(prefix) => handlePhonePrefixChange(index, prefix)}
+              placeholder={text.phonePlaceholder}
+              prefix={phone.prefix || defaultPrefix}
+              rightSection={savingField === "phones" ? <Loader size="xs" /> : null}
+              value={phone.value}
+            />
+          }
+          isPreferred={phone.preferred}
+          // biome-ignore lint/suspicious/noArrayIndexKey: a key from the value would remount the input on each keystroke.
+          key={index}
+          leading={
             <ActionIconLink
               ariaLabel={text.phoneNumbers}
+              className={contactFieldStyles.touchIcon}
               color={phone.preferred ? "orange" : "blue"}
               disabled={!phone.value}
               href={phone.prefix && phone.value ? `tel:${phone.prefix}${phone.value}` : undefined}
               icon={phone.preferred ? <IconPhoneSpark /> : <IconPhone />}
               variant="light"
             />
-
-            <ContactInfoPrefixSelect
-              ariaLabel={text.phonePrefixAriaLabel}
-              onChange={(prefix) => handlePhonePrefixChange(index, prefix)}
-              style={{ flex: "0 0 110px" }}
-              value={phone.prefix || "+1"}
-            />
-
-            <Input
-              aria-label={text.phonePlaceholder}
-              component={IMaskInput}
-              dir="ltr"
-              disabled={savingField === "phones"}
-              mask={getTelephoneReactMaskExpression(phone.prefix || "+1")}
-              onAccept={(value: string) => handlePhoneChange(index, value)}
-              onBlur={saveCurrentPhones}
-              onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  saveCurrentPhones();
-                }
-              }}
-              placeholder={text.phonePlaceholder}
-              rightSection={savingField === "phones" ? <Loader size="xs" /> : null}
-              size="sm"
-              style={{ flex: "1 1 auto" }}
-              unmask
-              value={phone.value}
-            />
-
-            <ContactTypePicker
-              ariaLabel={text.typeLabel}
-              onChange={(value) => handlePhoneTypeChange(index, value as PhoneType)}
-              options={phoneTypeOptions}
-              style={{ flex: "0 0 110px" }}
-              value={phone.type}
-            />
-
+          }
+          menu={
             <Menu position="bottom-end" withinPortal>
               <Menu.Target>
                 <ActionIconButton
                   aria-label={text.phoneActionsAriaLabel}
+                  className={contactFieldStyles.touchIcon}
                   disabled={savingField === "phones"}
                   icon={<IconDotsVertical />}
-                  ml="auto"
                   variant="subtle"
                 />
               </Menu.Target>
@@ -276,16 +232,35 @@ export function ContactPhonesSection({
                 </Menu.Item>
               </Menu.Dropdown>
             </Menu>
-          </Group>
-        </Card>
+          }
+          onTypeChange={(type) => handlePhoneTypeChange(index, type as PhoneType)}
+          type={phone.type}
+          typeLabel={text.typeLabel}
+          typeOptions={phoneTypeOptions}
+        />
       ))}
 
       {!isPhoneLimitReached ? (
-        <Card p="sm" radius="md" withBorder>
-          <Group align="center" gap="xs" wrap="nowrap">
+        <ContactEntryRow
+          field={
+            <PhoneField
+              aria-label={text.phonePlaceholder}
+              disabled={savingField === "phones"}
+              onBlur={handleCommitDraftPhone}
+              onEnter={handleCommitDraftPhone}
+              onNumberChange={handleDraftPhoneChange}
+              onPrefixChange={(prefix) => handleDraftPhoneChange({ prefix })}
+              placeholder={text.phonePlaceholder}
+              prefix={draftPhone.prefix || defaultPrefix}
+              value={draftPhone.value}
+            />
+          }
+          isDisabled={savingField === "phones"}
+          leading={
             <Tooltip label={text.addPhone}>
               <ActionIconButton
                 aria-label={text.addPhone}
+                className={contactFieldStyles.touchIcon}
                 color="green"
                 disabled={savingField === "phones"}
                 icon={<IconPlus />}
@@ -293,50 +268,12 @@ export function ContactPhonesSection({
                 variant="light"
               />
             </Tooltip>
-
-            <ContactInfoPrefixSelect
-              ariaLabel={text.phonePrefixAriaLabel}
-              onChange={(prefix) => setDraftPhone((previous) => ({ ...previous, prefix }))}
-              style={{ flex: "0 0 110px" }}
-              value={draftPhone.prefix || "+1"}
-            />
-
-            <Input
-              aria-label={text.phonePlaceholder}
-              component={IMaskInput}
-              dir="ltr"
-              disabled={savingField === "phones"}
-              mask={getTelephoneReactMaskExpression(draftPhone.prefix || "+1")}
-              onAccept={(value: string) => handleDraftPhoneChange(value)}
-              onBlur={handleCommitDraftPhone}
-              onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleCommitDraftPhone();
-                }
-              }}
-              placeholder={text.phonePlaceholder}
-              size="sm"
-              style={{ flex: "1 1 auto" }}
-              unmask
-              value={draftPhone.value}
-            />
-
-            <ContactTypePicker
-              ariaLabel={text.typeLabel}
-              disabled={savingField === "phones"}
-              onChange={(value) =>
-                setDraftPhone((previous) => ({
-                  ...previous,
-                  type: value as PhoneType,
-                }))
-              }
-              options={phoneTypeOptions}
-              style={{ flex: "0 0 110px" }}
-              value={draftPhone.type}
-            />
-          </Group>
-        </Card>
+          }
+          onTypeChange={(type) => handleDraftPhoneChange({ type: type as PhoneType })}
+          type={draftPhone.type}
+          typeLabel={text.typeLabel}
+          typeOptions={phoneTypeOptions}
+        />
       ) : null}
     </Stack>
   );

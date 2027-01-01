@@ -24,7 +24,7 @@ export function openCardDavModal({
       <CardDavModal initialStep={initialStep} modalId={modalId} rotateDevice={rotateDevice} />
     ),
     modalId,
-    size: "lg",
-    title: <CardDavModalTitle />,
+    size: "md",
+    title: <CardDavModalTitle isRotate={rotateDevice !== undefined} />,
   });
 }

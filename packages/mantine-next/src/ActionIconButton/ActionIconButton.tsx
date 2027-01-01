@@ -17,6 +17,7 @@ export interface ActionIconButtonProps extends Omit<ActionIconProps, "children">
   /** Fraction of the ActionIcon box used by the graphic. @default {@link ACTION_ICON_GRAPHIC_SCALE} */
   iconScale?: number;
   onClick?: MouseEventHandler<HTMLButtonElement>;
+  onMouseDown?: MouseEventHandler<HTMLButtonElement>;
   type?: ComponentPropsWithoutRef<"button">["type"];
 }
 

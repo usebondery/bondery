@@ -26,7 +26,7 @@
   "InvalidEmailError": "Inserisci un indirizzo e-mail valido.",
   "InvalidEmailsError": "Uno o più indirizzi e-mail non sono validi.",
   "MaxRecipientsError": "Puoi condividere con un massimo di 10 destinatari.",
-  "MessageLabel": "Messaggio (facoltativo)",
+  "MessageLabel": "Messaggio",
   "MessagePlaceholder": "Aggiungi un messaggio personale per il destinatario…",
   "ModalTitle": "Condividi contatto",
   "NoFieldsSelectedError": "Seleziona almeno un campo da condividere.",

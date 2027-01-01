@@ -14,6 +14,7 @@
   "ErrorTitle": "Nu s-au putut salva datele",
   "MaxDatesReached": "Maximum 5 date permise",
   "NextOccurrence": "Data viitoare: {weekday}, {date}",
+  "NoteLabel": "Notă",
   "NotePlaceholder": "Notă opțională",
   "NotifyDayBefore": "Notifică cu {count} zi înainte",
   "NotifyDaysBefore": "Notifică cu {count} zile înainte",

@@ -3,14 +3,13 @@
 import { Alert, Box, Stack, Text } from "@mantine/core";
 import { IconAlertTriangle } from "@tabler/icons-react";
 import { useState } from "react";
-import { BOLD_EMAIL_TAG } from "@/components/auth/boldEmailTag";
+import { AccountCard } from "@/components/auth/AccountCard";
 import { LoginHeading } from "@/components/auth/LoginHeading";
+import { AccessLevelChoice } from "@/components/shared/AccessLevelChoice";
 import type { McpAccessLevel } from "@/lib/auth/mcp-access";
 import { splitScopes } from "@/lib/auth/oauth-consent-submit";
 import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
-import { TypedTrans } from "@/lib/i18n/TypedTrans";
 import { ConsentDecision } from "./ConsentDecision";
-import { McpAccessChoice } from "./McpAccessChoice";
 import { RequestedScopes } from "./RequestedScopes";
 import type { ConsentDecisionValue } from "./useConsentDecision";
 import type { OAuthConsentRequest } from "./useOAuthConsentRequest";
@@ -35,12 +34,7 @@ export function ConsentForm({ onDecide, request, submitting }: ConsentFormProps)
       {/* The client chooses its name, so a long word must wrap inside the card. */}
       <Box style={{ overflowWrap: "anywhere" }}>
         <LoginHeading title={t("ConnectTitle", { app: name })}>
-          <TypedTrans
-            components={BOLD_EMAIL_TAG}
-            i18nKey="AccountText"
-            t={t}
-            values={{ app: name, email: request.accountEmail }}
-          />
+          {t("AccountText", { app: name })}
           {hostname ? (
             <Text component="span" display="block" size="sm">
               {hostname}
@@ -49,6 +43,9 @@ export function ConsentForm({ onDecide, request, submitting }: ConsentFormProps)
         </LoginHeading>
       </Box>
 
+      {/* The person must be able to tell which account they connect. */}
+      <AccountCard {...request.account} />
+
       {request.isLoopback ? (
         <Alert color="yellow" icon={<IconAlertTriangle size={16} />} variant="light">
           {t("LoopbackWarning")}
@@ -56,10 +53,25 @@ export function ConsentForm({ onDecide, request, submitting }: ConsentFormProps)
       ) : null}
 
       {request.isMcp ? (
-        <McpAccessChoice
-          canOfferWrite={scopes.includes("mcp:write")}
-          isDisabled={submitting !== null}
+        <AccessLevelChoice<McpAccessLevel>
+          isLabelHidden
+          label={t("PermissionLabel")}
           onChange={setPermission}
+          options={[
+            {
+              description: t("PermissionReadDescription"),
+              isDisabled: submitting !== null,
+              label: t("PermissionReadLabel"),
+              value: "read",
+            },
+            {
+              description: t("PermissionFullDescription"),
+              isDisabled: submitting !== null || !scopes.includes("mcp:write"),
+              label: t("PermissionFullLabel"),
+              value: "full",
+            },
+          ]}
+          testIdPrefix="oauth-consent-access"
           value={permission}
         />
       ) : (

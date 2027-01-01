@@ -1,5 +1,5 @@
 {
-  "AccountText": "{app} vēlas izmantot Bondery kontu <email>{email}</email>.",
+  "AccountText": "{app} vēlas izmantot šo Bondery kontu.",
   "Approve": "Apstiprināt",
   "ChromeExtensionClientName": "Bondery Chrome paplašinājums",
   "ConnectedTitle": "Lietotne {app} ir savienota",

@@ -26,7 +26,7 @@
   "InvalidEmailError": "Моля, въведете валиден имейл адрес.",
   "InvalidEmailsError": "Един или повече имейл адреси са невалидни.",
   "MaxRecipientsError": "Можете да го споделите с до 10 получатели.",
-  "MessageLabel": "Съобщение (по избор)",
+  "MessageLabel": "Съобщение",
   "MessagePlaceholder": "Добавете лично съобщение за получателя…",
   "ModalTitle": "Споделете контакт",
   "NoFieldsSelectedError": "Изберете поне едно поле, което искате да споделите.",

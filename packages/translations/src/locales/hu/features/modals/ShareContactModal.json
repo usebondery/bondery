@@ -26,7 +26,7 @@
   "InvalidEmailError": "Adj meg érvényes e-mail-címet.",
   "InvalidEmailsError": "Egy vagy több e-mail-cím érvénytelen.",
   "MaxRecipientsError": "Legfeljebb 10 címzettel oszthatod meg.",
-  "MessageLabel": "Üzenet (opcionális)",
+  "MessageLabel": "Üzenet",
   "MessagePlaceholder": "Személyes üzenet a címzettnek…",
   "ModalTitle": "Kapcsolat megosztása",
   "NoFieldsSelectedError": "Válassz ki legalább egy mezőt a megosztáshoz.",

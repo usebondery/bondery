@@ -14,6 +14,7 @@
   "ErrorTitle": "Não foi possível guardar as datas",
   "MaxDatesReached": "Máximo de 5 datas permitido",
   "NextOccurrence": "Próxima vez: {weekday}, {date}",
+  "NoteLabel": "Nota",
   "NotePlaceholder": "Nota opcional",
   "NotifyDayBefore": "Notificar {count} dia antes",
   "NotifyDaysBefore": "Notificar {count} dias antes",

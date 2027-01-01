@@ -2,9 +2,10 @@ import { formatMetadataTitle } from "@bondery/helpers";
 import blog from "@bondery/translations/locales/en/platform/website/WebsiteBlog.json" with {
   type: "json",
 };
-import { Container, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { SimpleGrid, Stack, Text, Title } from "@mantine/core";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageContainer } from "@/components/page-container";
 import { PageTopSpacer } from "@/components/page-top-spacer";
 import { BLOG_CATEGORIES, getBlogCategoryTitle } from "@/lib/blog/categories";
 import { BlogCard, CategorySwitcher } from "../_components";
@@ -63,7 +64,7 @@ export default async function BlogCategoryPage({ params }: Props) {
   const posts = getPostsByCategory(category as PostCategory);
 
   return (
-    <Container pb="xl" size="md">
+    <PageContainer pb="xl" size="md">
       <PageTopSpacer size="large" />
       <Stack align="center" gap="xl">
         <Title order={1}>{blog.Title}</Title>
@@ -82,6 +83,6 @@ export default async function BlogCategoryPage({ params }: Props) {
           </SimpleGrid>
         )}
       </Stack>
-    </Container>
+    </PageContainer>
   );
 }

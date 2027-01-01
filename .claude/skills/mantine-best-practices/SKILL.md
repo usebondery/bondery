@@ -25,7 +25,7 @@ Import the common ModalTitle from packages/mantine-next to ensure consistent sty
 
 Following best practices should be used:
 
-- If the modal requires inputs, the required inputs should have withAsterisk prop set to true.
+- Mark required inputs only when the form mixes required and optional fields. Use `required`, not `withAsterisk` alone. The rule is in [forms-validation.md](../bondery-ux/references/common/forms-validation.md#required-and-optional-marks).
 - If the modal has destructive actions, the destructive prop for ModalTitle should be set to true. This will change the color of the title to red, indicating that the action is destructive and requires caution from the user.
 
 ## Notifications

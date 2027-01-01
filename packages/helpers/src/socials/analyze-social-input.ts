@@ -9,6 +9,8 @@ import {
 } from "#socials/socials-helpers.js";
 
 const HTTPS_RE = /^https?:\/\//iu;
+/** `https://…`, `www.…`, or a host with a path. */
+const LINK_RE = /^(?:https?:\/\/|www\.|[^\s/@]+\.[^\s/@]+\/)/iu;
 
 type SocialInputRerouteReason = "wrong_platform" | "looks_like_phone" | "looks_like_website";
 
@@ -149,6 +151,19 @@ export type {
   AnalyzeSocialFieldInputResult,
   SocialInputRerouteReason,
 };
+
+/**
+ * The field that a link belongs to, or `null` when the text is not a link. A username can hold a
+ * dot (`ada.lovelace`), so a dot alone does not make a link.
+ */
+export function detectSocialLinkField(input: string): ContactSocialFieldKey | null {
+  const trimmed = input.trim();
+  const platform = detectPlatformFromUrl(trimmed);
+  if (platform) {
+    return platform;
+  }
+  return LINK_RE.test(trimmed) && normalizeWebsiteUrl(trimmed) ? "website" : null;
+}
 
 /**
  * Analyzes social field input for commit vs. cross-field reroute suggestions.

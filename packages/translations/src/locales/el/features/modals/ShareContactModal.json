@@ -26,7 +26,7 @@
   "InvalidEmailError": "Βάλε μια έγκυρη διεύθυνση email.",
   "InvalidEmailsError": "Μία ή περισσότερες διευθύνσεις email δεν είναι έγκυρες.",
   "MaxRecipientsError": "Μπορείς να κοινοποιήσεις σε έως 10 παραλήπτες.",
-  "MessageLabel": "Μήνυμα (προαιρετικό)",
+  "MessageLabel": "Μήνυμα",
   "MessagePlaceholder": "Πρόσθεσε ένα προσωπικό μήνυμα για τον παραλήπτη…",
   "ModalTitle": "Κοινοποίηση επαφής",
   "NoFieldsSelectedError": "Επίλεξε τουλάχιστον ένα πεδίο για κοινοποίηση.",

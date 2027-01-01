@@ -1,0 +1,8 @@
+/* On a phone the list draws its own card, so the page does not put a second one around it. */
+@media (max-width: 47.99em) {
+  .surface.surface {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}

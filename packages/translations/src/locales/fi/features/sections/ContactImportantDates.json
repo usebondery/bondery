@@ -14,6 +14,7 @@
   "ErrorTitle": "Päivämääriä ei voitu tallentaa",
   "MaxDatesReached": "Enintään 5 päivämäärää sallitaan",
   "NextOccurrence": "Seuraavan kerran: {weekday}, {date}",
+  "NoteLabel": "Muistiinpano",
   "NotePlaceholder": "Valinnainen muistiinpano",
   "NotifyDayBefore": "Ilmoita {count} päivä ennen",
   "NotifyDaysBefore": "Ilmoita {count} päivää ennen",

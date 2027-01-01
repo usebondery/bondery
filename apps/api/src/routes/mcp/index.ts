@@ -5,10 +5,12 @@
  * Tool failures inside the JSON-RPC result use the REST error envelope (`isError: true`).
  */
 import { randomUUID } from "node:crypto";
+import { HELP_DOCS_URL } from "@bondery/helpers/globals/paths";
 import { readBuildMetadata } from "@bondery/helpers/infra/build-metadata";
 import { type AuthInfo, createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { createInsufficientScopeError } from "better-auth/oauth2";
 import type { JWTPayload } from "jose";
+import { MCP_DISPLAY_NAME } from "../../lib/auth/auth-public.js";
 import { BEARER_PREFIX } from "../../lib/auth/bearer-token-format.js";
 import { sendFetchResponse, toFetchRequest } from "../../lib/auth/fetch-bridge.js";
 import { MCP_WRITE_SCOPE } from "../../lib/auth/index.js";
@@ -34,6 +36,21 @@ import { registerTagMcpTools } from "./tools/tags.js";
 
 const MCP_SERVER_VERSION = readBuildMetadata().version ?? "1.9.2";
 
+/** `name` identifies the server. Clients show `title`, `icons` and `websiteUrl` to people. */
+const MCP_SERVER_INFO = {
+  icons: [
+    {
+      mimeType: "image/svg+xml",
+      sizes: ["any"],
+      src: new URL("/logo.svg", HELP_DOCS_URL).href,
+    },
+  ],
+  name: "Bondery",
+  title: MCP_DISPLAY_NAME,
+  version: MCP_SERVER_VERSION,
+  websiteUrl: `${HELP_DOCS_URL}/apps/mcp`,
+};
+
 const mcpHttpHandler = createMcpHandler(
   async (mcpCtx) => {
     const extra = mcpCtx.authInfo?.extra as
@@ -51,10 +68,10 @@ const mcpHttpHandler = createMcpHandler(
       undefined,
       extra.requestId ?? randomUUID(),
     );
-    const server = new McpServer(
-      { name: "Bondery", version: MCP_SERVER_VERSION },
-      { extensions: [await loadMcpSkills()], instructions: MCP_SERVER_INSTRUCTIONS },
-    );
+    const server = new McpServer(MCP_SERVER_INFO, {
+      extensions: [await loadMcpSkills()],
+      instructions: MCP_SERVER_INSTRUCTIONS,
+    });
     registerContactMcpTools(server, ctx, claims);
     registerFeedbackMcpTools(server, ctx);
     registerGroupMcpTools(server, ctx, claims);

@@ -62,6 +62,7 @@ export {
   DataTable,
   type DataTableLabels,
   type DataTableProps,
+  type PhoneListOptions,
   type RowAction,
   SortableColumnItem,
   type SortableColumnItemColumn,
@@ -104,7 +105,17 @@ export {
 } from "#ExternalLink/index.js";
 export { HelpButton, type HelpButtonProps } from "#HelpButton/index.js";
 export {
+  type CropImageOptions,
+  cropImage,
+  type ImageCrop,
+  ImageCropper,
+  type ImageCropperProps,
+  loadImage,
+} from "#ImageCropper/index.js";
+export {
+  buttonSectionWidth,
   type InputButton,
+  InputButtons,
   InputWithButtons,
   type InputWithButtonsProps,
   inputButtonSize,
@@ -182,6 +193,7 @@ export {
   type PhoneActionSheetProps,
 } from "#PhoneActionBar/index.js";
 export { PhotoAvatar, type PhotoAvatarProps } from "#PhotoAvatar/index.js";
+export { PhotoButton, type PhotoButtonProps } from "#PhotoButton/index.js";
 export {
   type PlatformTabItem,
   type PlatformTabOsDefaults,
@@ -219,6 +231,8 @@ export {
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 export {
+  AdaptiveActionMenu,
+  type AdaptiveActionMenuProps,
   type ListRowAction,
   RowActionsMenu,
   type RowActionsMenuProps,

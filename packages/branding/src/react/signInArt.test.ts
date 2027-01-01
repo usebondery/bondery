@@ -36,6 +36,14 @@ describe("sign-in art", () => {
     }
   });
 
+  it("draws a moving drawing on the tile in place of the file", () => {
+    const moving = createElement("svg", { "data-moving": true });
+    const html = renderToStaticMarkup(createElement(SignInArt, { name: "mail", size: 96 }, moving));
+
+    assert.equal(html.includes('<svg data-moving="true">'), true);
+    assert.equal(html.includes("<img"), false);
+  });
+
   it("has the logo of each app that can connect", () => {
     for (const app of apps) {
       const html = renderToStaticMarkup(createElement(ConnectAppLogo, { app }));

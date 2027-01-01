@@ -500,6 +500,7 @@ export type ContactImportantDatesCatalog = {
   ErrorTitle: string;
   MaxDatesReached: string;
   NextOccurrence: string;
+  NoteLabel: string;
   NotePlaceholder: string;
   NotifyDayBefore: string;
   NotifyDaysBefore: string;
@@ -575,17 +576,27 @@ export type ContactPageCatalog = {
 };
 
 export type ContactPhotoUploadCatalog = {
-  AttachProfilePhoto: string;
-  Cancel: string;
-  ConfirmPhoto: string;
-  DragImageHere: string;
-  InvalidFile: string;
-  PhotoUpdateError: string;
-  PleaseWait: string;
-  TitleModal: string;
-  UpdateError: string;
-  UpdateProfilePhoto: string;
-  UploadingPhoto: string;
+  AdjustPhoto: string;
+  ChangePhoto: string;
+  ChangePhotoOf: string;
+  CouldNotLoad: string;
+  CouldNotOpen: string;
+  CouldNotOpenDescription: string;
+  CouldNotRemove: string;
+  CouldNotSave: string;
+  CropArea: string;
+  FitTitle: string;
+  RemoveConfirm: string;
+  RemoveMessage: string;
+  RemovePhoto: string;
+  RemoveTitle: string;
+  Rotate: string;
+  SavePhoto: string;
+  SheetTitle: string;
+  UploadNewPhoto: string;
+  UploadPhotoOf: string;
+  UsePhoto: string;
+  Zoom: string;
 };
 
 export type ContactPreferenceSectionCatalog = {
@@ -637,7 +648,6 @@ export type ContactsTableCatalog = {
   SortNameDesc: string;
   SortSurnameAsc: string;
   SortSurnameDesc: string;
-  TotalCountTemplate: string;
   VisibleColumnsButton: string;
   VisibleColumnsSection: string;
 };
@@ -2205,18 +2215,16 @@ export type PageHeaderCatalog = {
 
 export type PeoplePageCatalog = {
   AddContactModal: {
-    AddToBondery: string;
     Cancel: string;
     CouldNotCreate: string;
+    Create: string;
     CreatedTitle: string;
     CreateFailed: string;
     ErrorTitle: string;
     FullNameInput: string;
     InvalidName: string;
-    LinkedInInput: string;
-    LinkedInPlaceholder: string;
-    LoadingDescription: string;
-    LoadingTitle: string;
+    InvalidPhone: string;
+    Link: string;
     NameRequired: string;
     NameTooLong: string;
     SuccessDescription: string;
@@ -2250,8 +2258,7 @@ export type PeoplePageCatalog = {
   ImportContacts: string;
   LoadMoreBatch: string;
   LoadMoreError: string;
-  NoContactsFound: string;
-  NoContactsMatchSearch: string;
+  NoPeopleFound: string;
   ResetFilters: string;
   SearchPlaceholder: string;
   TagFilterLabel: string;
@@ -2353,7 +2360,6 @@ export type SettingsPageCatalog = {
     HermesMobileTooltip: string;
     HermesTooltip: string;
     LearnMoreMcpDocs: string;
-    McpJsonLabel: string;
     McpUrlLabel: string;
     PermissionField: string;
     PermissionFullDescription: string;
@@ -2412,7 +2418,9 @@ export type SettingsPageCatalog = {
     Title: string;
   };
   CardDav: {
+    AboutDeletes: string;
     AboutDescription: string;
+    AboutTitle: string;
     AddDeviceButton: string;
     AndroidInstallHint: string;
     AndroidManualTitle: string;
@@ -2471,15 +2479,9 @@ export type SettingsPageCatalog = {
     ServerField: string;
     ShowLabel: string;
     StaleTooltip: string;
-    StaysItem1: string;
-    StaysItem2: string;
-    StaysItem3: string;
-    StaysTitle: string;
     StepEnterValues: string;
-    SyncsItem1: string;
-    SyncsItem2: string;
-    SyncsItem3: string;
-    SyncsTitle: string;
+    StoryIncomingCall: string;
+    StoryMessage: string;
     TabIphone: string;
     TabOther: string;
     ThunderbirdStepAdd: string;
@@ -3024,21 +3026,17 @@ export type SettingsPageCatalog = {
     UpdatingTimezone: string;
   };
   Profile: {
-    AttachProfilePhoto: string;
     Cancel: string;
-    ConfirmPhoto: string;
     ConnectedAccounts: string;
     ConnectedAccountsDescription: string;
     CouldNotResumeAction: string;
     CouldNotUnlinkAccount: string;
     CurrentlySelected: string;
-    DragImageHere: string;
     Email: string;
     EmailDisabledTooltip: string;
     EmailInfoAriaLabel: string;
     EmailPlaceholder: string;
     FirstName: string;
-    InvalidFile: string;
     Language: string;
     LanguageSearch: string;
     LanguageUpdateError: string;
@@ -3065,21 +3063,17 @@ export type SettingsPageCatalog = {
       Title: string;
       UnsupportedTooltip: string;
     };
-    PhotoUpdateError: string;
     PleaseWait: string;
     Surname: string;
     Timezone: string;
     TimezoneSearch: string;
     TimezoneUpdateError: string;
     Title: string;
-    TitleModal: string;
     UnlinkAccountButton: string;
     UnlinkAccountMessage: string;
     UnlinkAccountTitle: string;
-    UpdateProfilePhoto: string;
     UpdatingLanguage: string;
     UpdatingTimezone: string;
-    UploadingPhoto: string;
     YourProfileCard: string;
     YourProfileCardDescription: string;
   };

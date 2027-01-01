@@ -44,7 +44,6 @@
   "SortNameDesc": "Ime Z→A",
   "SortSurnameAsc": "Priimek A→Z",
   "SortSurnameDesc": "Priimek Z→A",
-  "TotalCountTemplate": "skupaj {count} oseb",
   "VisibleColumnsButton": "Vidni stolpci",
   "VisibleColumnsSection": "Vidno"
 }

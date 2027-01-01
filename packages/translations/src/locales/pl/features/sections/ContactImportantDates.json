@@ -14,6 +14,7 @@
   "ErrorTitle": "Nie udało się zapisać dat",
   "MaxDatesReached": "Maksymalnie 5 dat",
   "NextOccurrence": "Następnym razem: {weekday}, {date}",
+  "NoteLabel": "Notatka",
   "NotePlaceholder": "Opcjonalna notatka",
   "NotifyDayBefore": "Powiadom {count} dzień wcześniej",
   "NotifyDaysBefore": "Powiadom {count} dni wcześniej",

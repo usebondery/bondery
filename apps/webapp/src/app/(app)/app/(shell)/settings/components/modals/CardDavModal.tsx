@@ -5,6 +5,7 @@ import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, ModalFooter } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavCredentials } from "@bondery/schemas";
 import { Stack, Text, TextInput } from "@mantine/core";
+import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { useState } from "react";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
@@ -56,6 +57,7 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   const [credentials, setCredentials] = useState<CarddavCredentials | null>(null);
   const [target, setTarget] = useState<CardDavTarget | null>(null);
   const [isMinting, setIsMinting] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
 
   const createMutation = useCreateCarddavDeviceMutation();
   const rotateMutation = useRotateCarddavDeviceMutation();
@@ -74,10 +76,23 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   };
 
   const handleAddDevice = async () => {
-    const stepped = await ensureFreshIdentity({ purpose: "create_carddav_device" });
-    if (stepped === "fresh") {
-      setStep("name");
+    try {
+      setIsChecking(true);
+      const stepped = await ensureFreshIdentity({ purpose: "create_carddav_device" });
+      if (stepped === "fresh") {
+        setStep("name");
+      }
+    } catch (error) {
+      showError(t("CreateErrorTitle"), error);
+    } finally {
+      setIsChecking(false);
     }
+  };
+
+  /** The platform tabs need more width than the steps before them. */
+  const showReveal = () => {
+    modals.updateModal({ modalId, size: "lg" });
+    setStep("reveal");
   };
 
   const handleCreate = async () => {
@@ -90,7 +105,7 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
       const created = await createMutation.mutateAsync({ name: trimmedName, stepUpToken });
       setCredentials(created.credentials);
       setTarget({ baseline: null, id: created.device.id, name: created.device.name });
-      setStep("reveal");
+      showReveal();
     } catch (error) {
       showError(t("CreateErrorTitle"), error);
     } finally {
@@ -112,7 +127,7 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
         id: rotated.device.id,
         name: rotated.device.name,
       });
-      setStep("reveal");
+      showReveal();
     } catch (error) {
       showError(t("RotateErrorTitle"), error);
     } finally {
@@ -127,7 +142,11 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
 
   if (step === "about") {
     return (
-      <CardDavAboutStep onAddDevice={() => detachPromise(handleAddDevice())} onClose={closeModal} />
+      <CardDavAboutStep
+        isChecking={isChecking}
+        onClose={closeModal}
+        onContinue={() => detachPromise(handleAddDevice())}
+      />
     );
   }
 
@@ -148,8 +167,9 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
             }
           }}
           placeholder={t("NamePlaceholder")}
+          required
           value={name}
-          withAsterisk
+          withAsterisk={false}
         />
         <ModalFooter
           actionDisabled={trimmedName.length === 0 || isBlocking}

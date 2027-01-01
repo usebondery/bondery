@@ -14,6 +14,7 @@
   "ErrorTitle": "Nepodařilo se uložit data",
   "MaxDatesReached": "Maximálně 5 dat",
   "NextOccurrence": "Příště: {weekday}, {date}",
+  "NoteLabel": "Poznámka",
   "NotePlaceholder": "Volitelná poznámka",
   "NotifyDayBefore": "Upozornit {count} den předem",
   "NotifyDaysBefore": "Upozornit {count} dny předem",

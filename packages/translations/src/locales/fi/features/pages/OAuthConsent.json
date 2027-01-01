@@ -1,5 +1,5 @@
 {
-  "AccountText": "{app} haluaa käyttää Bondery-tiliä <email>{email}</email>.",
+  "AccountText": "{app} haluaa käyttää tätä Bondery-tiliä.",
   "Approve": "Hyväksy",
   "ChromeExtensionClientName": "Bondery Chrome -laajennus",
   "ConnectedTitle": "{app} on yhdistetty",

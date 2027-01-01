@@ -49,7 +49,7 @@ Steps run in order, in every shot:
 pnpm run shots -- groups --size phone --do "click:Add group" --do "fill:Name=Family"
 ```
 
-`click:` and `hover:` take the exact accessible name of a visible control. `fill:` takes a field label, an equals sign and the text. `press:` takes a key such as `Escape`. `wait:` takes a text that must appear.
+`click:` and `hover:` take the exact accessible name of a visible control. `fill:` takes a field label, an equals sign and the text. `press:` takes a key such as `Escape`. `type:` types its text in the field that has the focus, for a label that several fields share. `wait:` takes a text that must appear.
 
 ## What it reports
 

@@ -36,6 +36,7 @@ import { jwt } from "better-auth/plugins/jwt";
 import { resolveRuntimeTrustedOrigins } from "../platform/trusted-origins.js";
 import {
   authTranslations,
+  MCP_DISPLAY_NAME,
   MCP_OAUTH_SCOPES,
   MCP_READ_SCOPE,
   MCP_WRITE_SCOPE,
@@ -294,7 +295,7 @@ export function createBonderyAuth() {
           ...resolveMcpResourceIdentifiers().map((identifier) => ({
             allowedScopes: [...MCP_OAUTH_SCOPES],
             identifier,
-            name: "Bondery MCP",
+            name: MCP_DISPLAY_NAME,
           })),
         ],
         // Every scope this server can issue. Per-resource allowedScopes gate
