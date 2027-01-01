@@ -4,7 +4,7 @@ icon: si:Modelcontextprotocol
 description: "Let Claude, Cursor, or another AI assistant search your Bondery contacts, brief you before a meeting, and log what you talked about. Setup takes one URL."
 docId: bondery.mcp
 docPath: apps/mcp
-last_updated: 2026-12-14
+last_updated: 2027-01-01
 ---
 
 MCP (Model Context Protocol) is a standard connector. Your assistant speaks MCP, Bondery answers on MCP, and the two work together without custom code. Think of a wall socket that accepts any appliance: the shape is agreed in advance, so nothing needs rewiring.
@@ -37,12 +37,14 @@ The assistant cannot dump your full address book, merge duplicates, import Linke
 
 <a id="how-to-connect" />
 
-Claude installs from its directory, so [skip to Claude](#claude). [Hermes](#hermes) opens its desktop app with the URL filled in. For [ChatGPT and Grok](#chatgpt-and-grok), Bondery copies the URL and opens the right page. For any other assistant, copy the URL from Bondery, then add it to the assistant.
+Open **Settings → Two-way connections → AI assistants**, select **Connect an assistant**, and choose yours. Bondery shows the steps for it, waits while you finish them, and says when the assistant is connected. A check in the list marks each assistant that is connected already.
+
+On a phone you can connect Claude and Grok. ChatGPT and Hermes add Bondery only on a computer, so there Bondery gives you a link to send to yourself. It opens at the same step.
 
 ### Copy your MCP URL
 
-1. Open **Settings → Two-way connections → AI assistants** and select **Add assistant**.
-2. Copy the **MCP URL**.
+1. Under **Connect an assistant**, choose your assistant. For one that is not listed, choose **Another assistant**.
+2. Copy the Bondery link. This is your MCP URL.
 
 On hosted Bondery the URL is `https://api.usebondery.com/mcp`. On a self-hosted instance it is `{apiBaseUrl}/mcp`, the same API origin your Settings page already uses. Do not paste the hosted URL into a self-hosted client.
 
@@ -57,7 +59,7 @@ On hosted Bondery, install the plugin from Claude's directory. It adds the conne
 <Steps>
 <Step>
 
-Open the card above, or select **Add to Claude** under **Add assistant** in **Settings → Two-way connections → AI assistants**. Install the plugin.
+Open the card above, or choose **Claude** under **Connect an assistant** and select **Open Claude**. Install the plugin.
 
 </Step>
 <Step>
@@ -102,6 +104,12 @@ Select **Add**, then **Connect**, and sign in.
 Do not choose **Register automatically**. Bondery disables dynamic client registration, so that option cannot sign in.
 </Callout>
 
+<a id="public-address" />
+
+#### Bondery on a private address
+
+Claude, ChatGPT and Grok connect from their own servers, not from your device. They cannot open an address such as `http://192.168.1.20:3000` or `https://bondery.local`, even when your browser can. Give the Bondery API a public HTTPS address, then connect again. Assistants that run on your own computer, such as Hermes, also work with a private address.
+
 ### ChatGPT and Grok
 
 ChatGPT and Grok cannot open with the form filled in, so you paste the URL once.
@@ -109,12 +117,12 @@ ChatGPT and Grok cannot open with the form filled in, so you paste the URL once.
 <Steps>
 <Step>
 
-Select **Add to ChatGPT** or **Add to Grok** under **Add assistant** in **Settings → Two-way connections → AI assistants**. Bondery copies your MCP URL and opens the page where you add it.
+Choose **ChatGPT** or **Grok** under **Connect an assistant**, then select **Copy link and open**. Bondery copies your MCP URL and opens the page where you add it. ChatGPT needs a browser on a computer.
 
 </Step>
 <Step>
 
-Add a custom MCP server in ChatGPT, or a custom connector in Grok. Paste the URL. You do not need a client ID or a secret.
+In ChatGPT, select the plus button, then **Add custom MCP server**. In Grok, open **New Connector → Custom**. Paste the URL. You do not need a client ID or a secret.
 
 </Step>
 <Step>
@@ -128,7 +136,7 @@ Some plans do not include custom servers. On a work account, an admin may have t
 
 ### Hermes
 
-Select **Add to Hermes** under **Add assistant** in **Settings → Two-way connections → AI assistants**. The Hermes desktop app opens and shows the Bondery server. Confirm it, then sign in to Bondery in the browser. If nothing opens, install the desktop app first. The button is off on a phone or a tablet, because Hermes connects only through its desktop app.
+Choose **Hermes** under **Connect an assistant** and select **Open Hermes**. The Hermes desktop app opens and shows the Bondery server. Confirm it, then sign in to Bondery in the browser. If nothing opens, install the desktop app first.
 
 Without the desktop app, add the server to your Hermes config:
 
@@ -183,7 +191,7 @@ Two limits hold at every level. No tool returns your full address book: a search
 
 ## Revoke access
 
-**Settings → Two-way connections → AI assistants** lists the assistants you have approved. To stop new access for an assistant, open its three-dot menu and select **Revoke access**. Existing access tokens stay valid until they expire. Tokens are never shown, and you can reconnect later by approving the client again.
+**Settings → Two-way connections → AI assistants** lists the assistants you have approved. To stop new access for an assistant, open its three-dot menu and select **Revoke access**. Existing access tokens stay valid until they expire. Tokens are never shown, and you can reconnect later by approving the client again. To change from Read only to Full access, choose the assistant under **Connect an assistant** and select **Connect again**.
 
 ## When something fails
 

@@ -3,14 +3,21 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import type { McpConsentListItem } from "@bondery/schemas";
-import { Button, Group, Skeleton, Text } from "@mantine/core";
-import { IconPlugConnectedX, IconPlus, IconSparkles } from "@tabler/icons-react";
-import { useState } from "react";
+import { Button, Skeleton, Stack, Text } from "@mantine/core";
+import {
+  IconMessageCircle,
+  IconPlugConnectedX,
+  IconPlus,
+  IconRefresh,
+  IconSparkles,
+} from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 import { mcpAccessFromScopes } from "@/lib/auth/mcp-access";
 import { mcpClientFaviconUrl } from "@/lib/auth/mcp-client-icon";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
+import { readConnectLink } from "@/lib/mcp/connectLink";
 import { SETTINGS_AI_ASSISTANTS_ID } from "@/lib/navigation/settingsSections";
 import { useMcpConsentsQuery, useRevokeMcpConsentMutation } from "@/lib/query/hooks/useMcpConsents";
 import { openRevokeMcpConsentConfirm } from "../../settingsAuthActions";
@@ -39,6 +46,17 @@ function AssistantIcon({ clientId, logoUri }: { clientId: string; logoUri: strin
   );
 }
 
+/** Opens the setup dialog for a person who comes from the link that they sent from their phone. */
+function useConnectLink(apiBaseUrl: string) {
+  useEffect(() => {
+    const { assistant, cleanPath } = readConnectLink(window.location.href);
+    if (assistant) {
+      window.history.replaceState(null, "", cleanPath);
+      openMcpModal({ apiBaseUrl, initialAssistant: assistant });
+    }
+  }, [apiBaseUrl]);
+}
+
 /** Assistants that may use Bondery over MCP. The Add button opens the setup dialog. */
 export function AiAssistantsBlock({ apiBaseUrl }: { apiBaseUrl: string }) {
   const t = useSettingsPageTranslations("AiAssistants");
@@ -46,6 +64,7 @@ export function AiAssistantsBlock({ apiBaseUrl }: { apiBaseUrl: string }) {
   const formatter = useDateFormatter();
   const { data: consents, error, isError, refetch } = useMcpConsentsQuery();
   const revokeMutation = useRevokeMcpConsentMutation();
+  useConnectLink(apiBaseUrl);
 
   const handleRevoke = async (consent: McpConsentListItem) => {
     const stepped = await ensureFreshIdentity({
@@ -98,21 +117,42 @@ export function AiAssistantsBlock({ apiBaseUrl }: { apiBaseUrl: string }) {
     if (consents) {
       return (
         <SettingsBlock>
-          <Text c="dimmed" size="sm">
-            {t("EmptyTitle")}
-          </Text>
+          <Stack align="center" gap={4} py="sm" ta="center">
+            <IconMessageCircle
+              aria-hidden
+              color="var(--mantine-primary-color-filled)"
+              size={28}
+              stroke={1.5}
+            />
+            <Text fw={600} size="sm">
+              “{t("EmptyQuestion")}”
+            </Text>
+            <Text c="dimmed" size="sm">
+              {t("EmptyDescription")}
+            </Text>
+          </Stack>
         </SettingsBlock>
       );
     }
     if (isError) {
       return (
         <SettingsBlock>
-          <Group gap="sm" justify="space-between">
-            <Text size="sm">{getUserFacingError(error, tCommon)}</Text>
-            <Button onClick={() => detachPromise(refetch())} size="xs" variant="light">
+          <Stack align="center" gap={4} py="sm" ta="center">
+            <Text fw={600} size="sm">
+              {t("CouldNotLoad")}
+            </Text>
+            <Text c="dimmed" size="sm">
+              {getUserFacingError(error, tCommon)}
+            </Text>
+            <Button
+              leftSection={<IconRefresh size={16} />}
+              mt="xs"
+              onClick={() => detachPromise(refetch())}
+              variant="default"
+            >
               {tCommon("actions.retry")}
             </Button>
-          </Group>
+          </Stack>
         </SettingsBlock>
       );
     }

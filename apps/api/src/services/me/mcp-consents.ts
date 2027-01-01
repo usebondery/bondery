@@ -22,14 +22,18 @@ export async function listMcpConsents(userId: string) {
     },
   });
 
-  const consents = rows.map((row) => ({
-    clientId: row.clientId,
-    clientName: row.client.name?.trim() || row.clientId,
-    createdAt: (row.createdAt ?? new Date(0)).toISOString(),
-    id: row.id,
-    logoUri: resolveOAuthClientLogoUri(row.client.icon),
-    scopes: row.scopes,
-  }));
+  const consents = rows.map((row) => {
+    const createdAt = row.createdAt ?? new Date(0);
+    return {
+      clientId: row.clientId,
+      clientName: row.client.name?.trim() || row.clientId,
+      createdAt: createdAt.toISOString(),
+      id: row.id,
+      logoUri: resolveOAuthClientLogoUri(row.client.icon),
+      scopes: row.scopes,
+      updatedAt: (row.updatedAt ?? createdAt).toISOString(),
+    };
+  });
 
   return { consents, totalCount: consents.length };
 }

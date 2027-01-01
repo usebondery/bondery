@@ -1,0 +1,97 @@
+/* Literal breakpoint: custom properties are not valid in media queries. */
+.panes {
+  display: grid;
+  gap: var(--mantine-spacing-lg);
+}
+
+.list {
+  align-self: start;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.list > li + li {
+  border-block-start: 1px solid var(--mantine-color-default-border);
+}
+
+.option {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+}
+
+.option:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .option:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+}
+
+.option[data-active] {
+  background-color: var(--mantine-primary-color-light);
+}
+
+.optionText {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.trailing {
+  flex-shrink: 0;
+  color: var(--mantine-color-dimmed);
+}
+
+.trailing:dir(rtl) {
+  scale: -1 1;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-md);
+  min-inline-size: 0;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.art {
+  --art-size: 96px;
+
+  padding-block: var(--mantine-spacing-xs);
+  background: linear-gradient(
+    160deg,
+    var(--mantine-color-branding-primary-6),
+    var(--mantine-color-branding-primary-7)
+  );
+  border-radius: var(--mantine-radius-md);
+}
+
+.question {
+  padding: var(--mantine-spacing-md);
+  text-align: center;
+  background-color: var(--mantine-primary-color-light);
+  border-radius: var(--mantine-radius-md);
+}
+
+@media (min-width: 48em) {
+  .panes {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+
+  /* The dialog keeps its height while the person looks at the assistants. */
+  .pane {
+    min-block-size: 27rem;
+  }
+}

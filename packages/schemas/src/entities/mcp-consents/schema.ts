@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { createdAtSchema } from "#entities/_shared/schema.js";
+import { createdAtSchema, updatedAtSchema } from "#entities/_shared/schema.js";
 import type { McpConsentListItem, McpConsentsListResponse } from "#entities/mcp-consents/types.js";
 
 export const mcpConsentListItemSchema = z.object({
@@ -9,6 +9,7 @@ export const mcpConsentListItemSchema = z.object({
   id: z.string().uuid().describe("Consent identifier"),
   logoUri: z.string().url().nullable().describe("Client logo URL"),
   scopes: z.array(z.string()).describe("Granted OAuth scopes"),
+  updatedAt: updatedAtSchema,
 }) satisfies z.ZodType<McpConsentListItem>;
 
 export const mcpConsentsListResponseSchema: z.ZodType<McpConsentsListResponse> = z.object({

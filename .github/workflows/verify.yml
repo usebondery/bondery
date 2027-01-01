@@ -412,6 +412,9 @@ jobs:
       - name: Webapp create person and phone field tests
         run: pnpm --filter webapp run test:contacts
 
+      - name: Webapp assistant setup tests
+        run: pnpm --filter webapp run test:mcp
+
       # A failed copy, consent save or tag save must report the failure, never a success.
       - name: Webapp failure feedback tests
         run: pnpm --filter webapp run test:feedback
