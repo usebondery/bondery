@@ -6,10 +6,10 @@ description: >
   brainstorming a feature, reviewing a design, page, README, doc, or flow from
   a user's point of view, simulating a user, running a persona walkthrough,
   answering "who is the user?" on a card, or adding or updating a persona
-  (web app user, self-hoster, bug-fixing contributor, AI agent user on a phone,
-  repo visitor).
+  (web app user, networker, self-hoster, bug-fixing contributor, AI agent user on
+  a phone, repo visitor).
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   namespace: bondery
 ---
 
@@ -33,13 +33,14 @@ A persona is a lens. It tells you which sources a person opens, what they want f
 
 ## The personas
 
-| Persona                                    | One line                                                             | Read when the work touches                                                        |
-| ------------------------------------------ | -------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [Repo visitor](references/repo-visitor.md) | Found the repository on selfh.st or by chance. Decides in minutes    | README, GitHub page, website hero, docs entry, screenshots, license               |
-| [Self-hoster](references/self-hoster.md)   | Installs Bondery on their own VPS, then updates it for years         | `deploy/`, `docs/deploy/`, env variables, migrations, optional features, releases |
-| [Bug fixer](references/bug-fixer.md)       | Hit a bug, and wants to fix it with their coding agent and open a PR | `docs/contributing/`, `AGENTS.md`, skills, local setup, checks, CI, issue forms   |
-| [Web app user](references/web-app-user.md) | Records the people in their life in the browser                      | `apps/webapp`: onboarding, person page, forms, search, import, interactions       |
-| [Agent user](references/agent-user.md)     | Uses hosted Bondery through an AI assistant, often on a phone        | MCP tools, tool errors, consent screen, `llm-plugins/`, mobile and PWA            |
+| Persona                                    | One line                                                                                              | Read when the work touches                                                                                         |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [Repo visitor](references/repo-visitor.md) | Found the repository on selfh.st or by chance. Decides in minutes                                     | README, GitHub page, website hero, docs entry, screenshots, license                                                |
+| [Self-hoster](references/self-hoster.md)   | Installs Bondery on their own VPS, then updates it for years                                          | `deploy/`, `docs/deploy/`, env variables, migrations, optional features, releases                                  |
+| [Bug fixer](references/bug-fixer.md)       | Hit a bug, and wants to fix it with their coding agent and open a PR                                  | `docs/contributing/`, `AGENTS.md`, skills, local setup, checks, CI, issue forms                                    |
+| [Web app user](references/web-app-user.md) | Records the people in their life in the browser                                                       | `apps/webapp`: onboarding, person page, forms, search, import, interactions                                        |
+| [Networker](references/networker.md)       | Meets new people every week, introduces them to each other, and looks for a way into a target company | Chrome extension, LinkedIn and Instagram import, quick add, company data and search, sharing, graph, relationships |
+| [Agent user](references/agent-user.md)     | Uses hosted Bondery through an AI assistant, often on a phone                                         | MCP tools, tool errors, consent screen, `llm-plugins/`, mobile and PWA                                             |
 
 One human can move between personas. A repo visitor can become a self-hoster, and a self-hoster can become a bug fixer. Use one persona at a time, because each one opens different sources and leaves for different reasons.
 

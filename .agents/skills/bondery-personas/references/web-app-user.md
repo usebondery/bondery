@@ -71,7 +71,7 @@ The setup session is the risk. They repeat each action many times, so a small pr
 
 Issues #199, #200, and #201 come from one person on one day. They are strong evidence that the problems exist. They are weak evidence of how common the problems are.
 
-The founders and the coffee-chat networkers in [`bondery-brand`](../../bondery-brand/references/positioning.md#user-groups) are this persona when they use the web app. Take their job and trigger from that file.
+The founders in [`bondery-brand`](../../bondery-brand/references/positioning.md#user-groups) are this persona when they use the web app. Take their job and trigger from that file. The coffee-chat networkers have their own persona: [networker](./networker.md).
 
 ## Questions to ask as this persona
 
