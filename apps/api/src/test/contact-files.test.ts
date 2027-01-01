@@ -15,6 +15,8 @@ import { mergeContacts } from "../domains/contacts/merge.js";
 import { deleteContactPhoto, uploadContactPhoto } from "../domains/contacts/photo.js";
 import { deleteUserWithTeardown } from "../lib/auth/delete-user.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
+import { shutdownRedis } from "../lib/data/redis.js";
+import { shutdownEmailTransporter } from "../lib/notifications/transporter.js";
 import {
   AVATARS_BUCKET,
   LINKEDIN_LOGOS_BUCKET,
@@ -97,6 +99,9 @@ afterEach(() => {
 
 after(async () => {
   await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+  // The account deletion uses Redis and the mail server. An open connection keeps the process alive.
+  await shutdownRedis();
+  await shutdownEmailTransporter();
 });
 
 describe("deleting while storage is down", () => {
