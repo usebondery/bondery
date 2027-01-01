@@ -185,6 +185,7 @@ function ShareContactModalContent({ contact, modalId }: { contact: Contact; moda
 
       notifications.show(
         successNotificationTemplate({
+          description: tShare("SharedDescription"),
           reason: "invisible",
           title: tShare("SharedTitle"),
         }),

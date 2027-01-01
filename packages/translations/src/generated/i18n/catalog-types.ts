@@ -3181,6 +3181,7 @@ export type ShareContactModalCatalog = {
   SendCopyCheckbox: string;
   SendCopyTooltip: string;
   SendingButton: string;
+  SharedDescription: string;
   SharedTitle: string;
   SubmitButton: string;
   SubmitButtonWithCount_one: string;
