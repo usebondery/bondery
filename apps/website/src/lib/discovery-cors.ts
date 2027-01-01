@@ -1,7 +1,7 @@
 /**
- * CORS for public discovery documents: the MCP Server Card and the ARD catalog.
+ * CORS for public discovery documents: the MCP Server Card, the ARD catalog, and the API catalog.
  *
- * Both carry only public metadata and are read-only, so `*` is safe and required —
+ * They carry only public metadata and are read-only, so `*` is safe and required —
  * browser-based agents fetch them cross-origin. See the MCP Server Cards extension
  * discovery spec ("CORS Requirements") and the ARD publishing guide.
  */
