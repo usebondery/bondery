@@ -6,12 +6,11 @@ import {
   IconArrowMerge,
   IconBrandLinkedin,
   IconCalendarPlus,
-  IconId,
   IconShare,
   IconTrash,
   IconUsersPlus,
 } from "@tabler/icons-react";
-import { useVcardAction } from "@/components/contacts/hooks/useVcardAction";
+import { useVcardActions } from "@/components/contacts/hooks/useVcardActions";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
 import type { PageItemAction } from "@/components/shell/PageItemActions";
 import { useRunCommand } from "@/lib/commands";
@@ -51,7 +50,7 @@ export function usePersonItemActions({
   const tEditGroups = useAddPeopleToGroupSelectionModalTranslations();
   const { startForPerson } = useBatchEnrichFromLinkedIn();
   const run = useRunCommand();
-  const vcardAction = useVcardAction();
+  const vcardActions = useVcardActions();
 
   if (!contact) {
     return [];
@@ -64,13 +63,15 @@ export function usePersonItemActions({
     onClick: onShare,
     phonePlacement: "bar",
   };
-  const vcard: PageItemAction = {
-    icon: IconId,
-    key: "vcard",
-    label: vcardAction.label,
-    onClick: () => detachPromise(vcardAction.run([contact])),
-    phonePlacement: myselfMode ? "bar" : "menu",
-  };
+  const vcard = vcardActions.map(
+    ({ icon, key, label, run: runVcard }): PageItemAction => ({
+      icon,
+      key,
+      label,
+      onClick: () => detachPromise(runVcard([contact])),
+      phonePlacement: myselfMode && key === "downloadVcard" ? "bar" : "menu",
+    }),
+  );
   const enrich: PageItemAction = {
     icon: IconBrandLinkedin,
     key: "enrich",
@@ -80,7 +81,7 @@ export function usePersonItemActions({
   };
 
   if (myselfMode) {
-    return [share, vcard, enrich];
+    return [share, ...vcard, enrich];
   }
 
   return [
@@ -101,7 +102,7 @@ export function usePersonItemActions({
       phonePlacement: "bar",
     },
     share,
-    vcard,
+    ...vcard,
     enrich,
     {
       disabled: Boolean(contact.myself),

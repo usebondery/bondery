@@ -12,7 +12,6 @@ import { type Contact, MAX_VCARD_EXPORT_CONTACTS } from "@bondery/schemas";
 import {
   IconArrowMerge,
   IconCalendarPlus,
-  IconId,
   IconShare,
   IconTrash,
   IconUsersPlus,
@@ -31,7 +30,7 @@ import { nonEmpty } from "@/lib/shared/nonEmpty";
 import type { BulkSelectionAction, ContactsTableV2Props, MenuAction } from "./contacts-table-types";
 import { useContactsPhoneList } from "./hooks/useContactsPhoneList";
 import { normalizeVisibleColumns, useContactsTableColumns } from "./hooks/useContactsTableColumns";
-import { useVcardAction } from "./hooks/useVcardAction";
+import { useVcardActions } from "./hooks/useVcardActions";
 import { contactRowId, personIdsForRows } from "./utils/contactsSelection";
 
 /**
@@ -126,10 +125,10 @@ export default function ContactsTableV2({
     sort: sortOrderForMenu ?? DEFAULT_CONTACTS_SORT,
   });
 
-  const vcardAction = useVcardAction();
-  const runVcardAction = (contactIds: string[]) => {
+  const vcardActions = useVcardActions();
+  const peopleForIds = (contactIds: string[]) => {
     const contactsById = new Map(contacts.map((contact) => [contact.id, contact]));
-    detachPromise(vcardAction.run(contactIds.map((id) => contactsById.get(id) ?? { id })));
+    return contactIds.map((id) => contactsById.get(id) ?? { id });
   };
 
   const standardMenuActions: MenuAction[] = [];
@@ -142,12 +141,14 @@ export default function ContactsTableV2({
     });
   }
   if (standardActions) {
-    standardMenuActions.push({
-      icon: <IconId size={14} />,
-      key: "vcard",
-      label: vcardAction.label,
-      onClick: (contactId) => runVcardAction([contactId]),
-    });
+    standardMenuActions.push(
+      ...vcardActions.map(({ icon: Icon, key, label, run }) => ({
+        icon: <Icon size={14} />,
+        key,
+        label,
+        onClick: (contactId: string) => detachPromise(run(peopleForIds([contactId]))),
+      })),
+    );
   }
   if (standardActions?.onMergeOne) {
     standardMenuActions.push({
@@ -249,18 +250,20 @@ export default function ContactsTableV2({
       ? (totalCount ?? contacts.length) - (excludedIds?.size ?? 0)
       : selectedPersonIds.length;
     const isOverLimit = selectedCount > MAX_VCARD_EXPORT_CONTACTS;
-    standardBulkSelectionActions.push({
-      disabled: isOverLimit || needsLoadedPeople,
-      disabledTooltip: isOverLimit
-        ? `${selectedCount} / ${tGroups("ContactCount", { count: MAX_VCARD_EXPORT_CONTACTS })}`
-        : t("LogInteractionSelectLoadedTooltip"),
-      icon: <IconId size={16} />,
-      key: "vcardSelected",
-      label: vcardAction.label,
-      loading: vcardAction.isPending,
-      onClick: () => runVcardAction(selectedPersonIds),
-      phonePlacement: "menu",
-    });
+    standardBulkSelectionActions.push(
+      ...vcardActions.map(({ icon: Icon, isPending, key, label, run }) => ({
+        disabled: isOverLimit || needsLoadedPeople,
+        disabledTooltip: isOverLimit
+          ? `${selectedCount} / ${tGroups("ContactCount", { count: MAX_VCARD_EXPORT_CONTACTS })}`
+          : t("LogInteractionSelectLoadedTooltip"),
+        icon: <Icon size={16} />,
+        key: `${key}Selected`,
+        label,
+        loading: isPending,
+        onClick: () => detachPromise(run(peopleForIds(selectedPersonIds))),
+        phonePlacement: "menu" as const,
+      })),
+    );
   }
   const standardDeleteBulkAction: BulkSelectionAction | null = standardActions?.onDeleteSelected
     ? {

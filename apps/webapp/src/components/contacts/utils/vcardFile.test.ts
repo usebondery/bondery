@@ -51,13 +51,13 @@ describe("canShareVcardFile", () => {
 describe("shareVcardFile", () => {
   const failWith = (name: string) => () => Promise.reject(new DOMException("", name));
 
-  it("tells a share, a closed sheet and a refusal apart", async () => {
-    assert.equal(await shareVcardFile(FILE, () => Promise.resolve()), "shared");
-    assert.equal(await shareVcardFile(FILE, failWith("AbortError")), "closed");
-    assert.equal(await shareVcardFile(FILE, failWith("NotAllowedError")), "refused");
+  it("accepts a share and a closed sheet", async () => {
+    await assert.doesNotReject(shareVcardFile(FILE, () => Promise.resolve()));
+    await assert.doesNotReject(shareVcardFile(FILE, failWith("AbortError")));
   });
 
-  it("passes on every other error", async () => {
+  it("passes on a refusal and every other error", async () => {
+    await assert.rejects(shareVcardFile(FILE, failWith("NotAllowedError")));
     await assert.rejects(shareVcardFile(FILE, failWith("DataError")));
   });
 });
