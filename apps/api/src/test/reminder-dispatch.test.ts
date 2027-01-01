@@ -89,7 +89,7 @@ async function addContact(user: TestUser, firstName: string, date: string, daysB
   const created = await createContact(user.ctx, { firstName, lastName: "Test" });
   const { personId } = created.data;
   await replaceImportantDates(user.ctx, personId, [
-    { date, notifyDaysBefore: daysBefore, type: "birthday" },
+    { date, id: randomUUID(), notifyDaysBefore: daysBefore, type: "birthday" },
   ]);
   return personId;
 }
@@ -193,7 +193,7 @@ describe("important-date reminders", () => {
     await sweepAndWait(user);
 
     await replaceImportantDates(user.ctx, personId, [
-      { date: dated(2), note: "edited", notifyDaysBefore: 3, type: "birthday" },
+      { date: dated(2), id: randomUUID(), note: "edited", notifyDaysBefore: 3, type: "birthday" },
     ]);
     await sweepAndWait(user);
 

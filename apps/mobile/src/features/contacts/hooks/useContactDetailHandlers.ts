@@ -182,7 +182,7 @@ export function useContactDetailHandlers({
       .filter((entry) => entry.date)
       .map((entry) => ({
         date: entry.date,
-        id: entry.id || undefined,
+        id: entry.id,
         note: entry.note,
         notifyDaysBefore: entry.notifyDaysBefore ?? null,
         type: entry.type,

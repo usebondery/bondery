@@ -568,9 +568,10 @@ begin
       coalesce(
         jsonb_agg(
           jsonb_build_object(
+            'id', pp.id,
             'preferred', pp.preferred,
             'prefix', pp.prefix,
-            'type', case when pp.type = 'work' then 'work' else 'home' end,
+            'type', case when pp.type in ('mobile', 'work') then pp.type else 'home' end,
             'value', pp.value
           )
           order by pp.sort_order asc, pp.created_at asc
@@ -588,6 +589,7 @@ begin
       coalesce(
         jsonb_agg(
           jsonb_build_object(
+            'id', pe.id,
             'preferred', pe.preferred,
             'type', case when pe.type = 'work' then 'work' else 'home' end,
             'value', pe.value
@@ -607,6 +609,7 @@ begin
       coalesce(
         jsonb_agg(
           jsonb_build_object(
+            'id', pa.id,
             'type', case
               when pa.type = 'work' then 'work'
               when pa.type = 'other' then 'other'

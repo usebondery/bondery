@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type {
   contactAddressConfidenceSchema,
   contactAddressEntrySchema,
+  contactAddressFieldsSchema,
   contactAddressGeocodeSourceSchema,
   contactAddressGranularitySchema,
   contactAddressReadSchema,
@@ -15,6 +16,7 @@ import type {
   ContactAddressEntry,
   ContactAddressEntryInput,
   ContactAddressEntryOutput,
+  ContactAddressFields,
   ContactAddressGeocodeSource,
   ContactAddressGranularity,
   ContactAddressRead,
@@ -38,6 +40,9 @@ export type _ContactAddressGeocodeSource = Assert<
 >;
 export type _ContactAddressConfidence = Assert<
   IsEqual<ContactAddressConfidence, z.infer<typeof contactAddressConfidenceSchema>>
+>;
+export type _ContactAddressFields = Assert<
+  IsEqual<ContactAddressFields, z.infer<typeof contactAddressFieldsSchema>>
 >;
 export type _ContactAddressRead = Assert<
   IsEqual<ContactAddressRead, z.infer<typeof contactAddressReadSchema>>

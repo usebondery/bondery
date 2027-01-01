@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { contactAddressReadSchema } from "#entities/address/schema.js";
+import { contactAddressFieldsSchema } from "#entities/address/schema.js";
 import type { GeocodeSuggestResponse, GeocodeTimezoneResponse } from "#geocode/types.js";
 
 /** Parsed geocode suggest API response (web-safe — no entity barrel imports). */
 export const geocodeSuggestResponseSchema: z.ZodType<GeocodeSuggestResponse> = z
   .object({
-    addresses: z.array(contactAddressReadSchema).describe("Suggested addresses"),
+    addresses: z.array(contactAddressFieldsSchema).describe("Suggested addresses"),
   })
   .meta({
     example: {

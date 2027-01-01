@@ -1,10 +1,12 @@
 export {
+  contactListEntryIdSchema,
   messageResponseSchema,
   type PaginationMeta,
   paginationMetaSchema,
 } from "#entities/_shared/index.js";
 export * from "#entities/activity/index.js";
 export * from "#entities/address/index.js";
+export * from "#entities/address-pin/index.js";
 export * from "#entities/api/index.js";
 export * from "#entities/api-keys/index.js";
 export * from "#entities/carddav/index.js";

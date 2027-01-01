@@ -6,7 +6,7 @@ import {
   geocodeSuggestionDisplayKey,
   geocodeSuggestionDisplayLabel,
 } from "@bondery/helpers/geocode";
-import type { ContactAddressEntry } from "@bondery/schemas";
+import type { ContactAddressFields } from "@bondery/schemas";
 import { Autocomplete, Group, type InputProps, TextInput } from "@mantine/core";
 import { IconCompass } from "@tabler/icons-react";
 import { cn } from "cn";
@@ -30,7 +30,7 @@ interface LocationLookupInputProps {
   mode?: "place" | "address";
   onBlur?: () => void;
   onChange: (value: string) => void;
-  onSuggestionSelect: (item: ContactAddressEntry) => void;
+  onSuggestionSelect: (item: ContactAddressFields) => void;
   placeholder?: string;
   radius?: InputProps["radius"];
   size?: InputProps["size"];
@@ -43,7 +43,7 @@ function flagIconClass(code: string): string {
   return `fi-${code}`;
 }
 
-function getSuggestionCountryFlag(entry: ContactAddressEntry): string {
+function getSuggestionCountryFlag(entry: ContactAddressFields): string {
   const iso = entry.addressCountryCode?.toLowerCase();
   return iso && iso.length === 2 ? iso : "aq";
 }
@@ -132,7 +132,7 @@ function AddressSuggestionInput({
     extractCountryCodeFromLabel(value),
   );
   const [loading, setLoading] = useState(false);
-  const suggestionsByKeyRef = useRef<Record<string, ContactAddressEntry>>({});
+  const suggestionsByKeyRef = useRef<Record<string, ContactAddressFields>>({});
   const optionFlagByKeyRef = useRef<Record<string, string>>({});
   const optionTextByKeyRef = useRef<Record<string, string>>({});
   const optionFlagByLabelRef = useRef<Record<string, string>>({});
@@ -180,7 +180,7 @@ function AddressSuggestionInput({
               return;
             }
 
-            const dictionary: Record<string, ContactAddressEntry> = {};
+            const dictionary: Record<string, ContactAddressFields> = {};
             const flags: Record<string, string> = {};
             const flagsByLabel: Record<string, string> = {};
             const textsByKey: Record<string, string> = {};

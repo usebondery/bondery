@@ -4,6 +4,7 @@ import type { CardExtras } from "@bondery/vcard";
 import { replaceImportantDates } from "../../domains/contacts/important-dates.js";
 import { updateContact } from "../../domains/contacts/update-contact.js";
 import { attachContactAddresses } from "../contacts/addresses.js";
+import { attachContactChannels } from "../contacts/channels.js";
 import type { DevicePatch, ExistingDate } from "./device-patch.js";
 import type { DeviceWriteActor, StoredCard } from "./device-write-types.js";
 import type { MergedFieldGroup } from "./merge.js";
@@ -91,9 +92,14 @@ async function loadExistingRows(
   personId: string,
   groups: ReadonlySet<MergedFieldGroup>,
 ) {
+  const person = { hasAvatar: false, id: personId };
   const [withAddresses] = groups.has("addresses")
-    ? await attachContactAddresses(tx, userId, [{ hasAvatar: false, id: personId }])
+    ? await attachContactAddresses(tx, userId, [person])
     : [];
+  const [withChannels] =
+    groups.has("phones") || groups.has("emails")
+      ? await attachContactChannels(tx, userId, [person])
+      : [];
   const dates: ExistingDate[] = groups.has("dates")
     ? (
         await tx.peopleImportantDate.findMany({
@@ -108,7 +114,12 @@ async function loadExistingRows(
         type: row.type,
       }))
     : [];
-  return { addresses: withAddresses?.addresses ?? [], dates };
+  return {
+    addresses: withAddresses?.addresses ?? [],
+    dates,
+    emails: withChannels?.emails ?? [],
+    phones: withChannels?.phones ?? [],
+  };
 }
 
 /** Applies a device patch through the domain functions, on the transaction client. */

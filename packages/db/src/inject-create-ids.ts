@@ -40,6 +40,10 @@ function usesCompositePrimaryKey(record: Record<string, unknown>): boolean {
   if ("cardId" in record && "etag" in record) {
     return true;
   }
+  // AddressGeocodeQueue: keyed by addressId.
+  if ("addressId" in record && "runId" in record) {
+    return true;
+  }
   // PeopleVcardExtras: keyed by personId.
   if ("personId" in record && "properties" in record) {
     return true;

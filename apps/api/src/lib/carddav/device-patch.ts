@@ -6,6 +6,7 @@
  * the stored rows that match a device entry and keeps what the card cannot carry.
  */
 import { formatAddressLabel } from "@bondery/helpers";
+import { generateId } from "@bondery/helpers/ids";
 import { parsePhoneParts } from "@bondery/helpers/phone";
 import type {
   ContactAddressEntry,
@@ -19,6 +20,12 @@ import { upgradeLegacyYearlessDate, YEARLESS_DATE_SENTINEL } from "@bondery/sche
 import { type CardAddress, type CardProjection, joinHeadline } from "@bondery/vcard";
 import type { ReplaceImportantDateInput } from "../../domains/contacts/important-dates.js";
 import { clampContactIdentity } from "../contacts/clamp-identity.js";
+import {
+  emailEntryKey,
+  importantDateEntryKey,
+  matchStoredEntries,
+  phoneEntryKey,
+} from "../contacts/match-stored-entries.js";
 import type { MergedFieldGroup } from "./merge.js";
 
 /** First name of a card that has no name, no email, no organization and no phone number. */
@@ -49,8 +56,13 @@ interface ExistingDate {
 interface DevicePatchInput {
   /** ISO country of the user, for phone numbers without a country code. */
   defaultCountry: string | null;
-  /** Rows stored now. Used to keep coordinates and reminder settings. Empty for a new person. */
-  existing: { addresses: ContactAddressEntry[]; dates: ExistingDate[] };
+  /** Rows stored now. An entry that matches one keeps its id. Empty for a new person. */
+  existing: {
+    addresses: ContactAddressEntry[];
+    dates: ExistingDate[];
+    emails: EmailEntry[];
+    phones: PhoneEntry[];
+  };
   /** Groups to write. */
   groups: ReadonlySet<MergedFieldGroup>;
   /** Projection of the device card. */
@@ -83,8 +95,12 @@ function nameFields(projection: CardProjection) {
   return { firstName: fallback, lastName: null, middleName: null };
 }
 
-function phoneEntries(projection: CardProjection, defaultCountry: string | null): PhoneEntry[] {
-  return projection.phones.map((phone) => {
+function phoneEntries(
+  projection: CardProjection,
+  defaultCountry: string | null,
+  existing: PhoneEntry[],
+): PhoneEntry[] {
+  const entries = projection.phones.map((phone) => {
     const parts = parsePhoneParts("", phone.value, defaultCountry);
     if (!parts) {
       throw new DeviceCardValueError("The card holds a phone number that Bondery cannot read.");
@@ -96,10 +112,24 @@ function phoneEntries(projection: CardProjection, defaultCountry: string | null)
       value: parts.number,
     };
   });
+  return matchStoredEntries(entries, existing, {
+    entry: phoneEntryKey,
+    stored: phoneEntryKey,
+  }).map(({ entry, stored }) => ({
+    id: stored?.id ?? generateId(),
+    preferred: entry.preferred,
+    prefix: entry.prefix,
+    type: entry.type,
+    value: entry.value,
+  }));
 }
 
-function emailEntries(projection: CardProjection): EmailEntry[] {
-  return projection.emails.map((email) => ({
+function emailEntries(projection: CardProjection, existing: EmailEntry[]): EmailEntry[] {
+  return matchStoredEntries(projection.emails, existing, {
+    entry: emailEntryKey,
+    stored: emailEntryKey,
+  }).map(({ entry: email, stored }) => ({
+    id: stored?.id ?? generateId(),
     preferred: email.preferred,
     type: email.type,
     value: email.value,
@@ -131,6 +161,46 @@ function granularityOf(address: CardAddress): ContactAddressEntry["addressGranul
   return address.state ? "state" : "country";
 }
 
+/** The entry to save for one address of the device card. `stored` is the equal stored address. */
+function toAddressEntry(
+  address: CardProjection["addresses"][number],
+  stored: ContactAddressEntry | undefined,
+): ContactAddressEntry {
+  const type: ContactAddressType = address.type;
+  const label = address.label || null;
+  if (stored) {
+    return { ...stored, label, type };
+  }
+  return {
+    addressCity: address.city || null,
+    addressCountry: address.country || null,
+    addressCountryCode: null,
+    addressFormatted: null,
+    addressGeocodeSource: null,
+    addressGranularity: granularityOf(address),
+    addressLine1: address.line1 || null,
+    addressLine2: address.line2 || null,
+    addressPostalCode: address.postalCode || null,
+    addressState: address.state || null,
+    addressStateCode: null,
+    geocodeConfidence: null,
+    id: generateId(),
+    label,
+    latitude: null,
+    longitude: null,
+    timezone: null,
+    type,
+    value: formatAddressLabel({
+      addressLine1: address.line1,
+      addressLine2: address.line2,
+      city: address.city,
+      countryCode: address.country,
+      postalCode: address.postalCode,
+      state: address.state,
+    }),
+  };
+}
+
 /**
  * Addresses of the device card. A device address that matches a stored one by its text keeps
  * the stored row, with its coordinates, time zone and geocode state. Only the type and label
@@ -140,53 +210,18 @@ function addressEntries(
   projection: CardProjection,
   existing: ContactAddressEntry[],
 ): ContactAddressEntry[] {
-  const unmatched = [...existing];
-  return projection.addresses.map((address) => {
-    const type: ContactAddressType = address.type;
-    const label = address.label || null;
-    const matchIndex = unmatched.findIndex(
-      (candidate) =>
-        addressKey({
-          city: candidate.addressCity ?? "",
-          country: candidate.addressCountry ?? "",
-          line1: candidate.addressLine1 ?? "",
-          line2: candidate.addressLine2 ?? "",
-          postalCode: candidate.addressPostalCode ?? "",
-          state: candidate.addressState ?? "",
-        }) === addressKey(address),
-    );
-    const [stored] = matchIndex === -1 ? [] : unmatched.splice(matchIndex, 1);
-    if (stored) {
-      return { ...stored, label, type };
-    }
-    return {
-      addressCity: address.city || null,
-      addressCountry: address.country || null,
-      addressCountryCode: null,
-      addressFormatted: null,
-      addressGeocodeSource: null,
-      addressGranularity: granularityOf(address),
-      addressLine1: address.line1 || null,
-      addressLine2: address.line2 || null,
-      addressPostalCode: address.postalCode || null,
-      addressState: address.state || null,
-      addressStateCode: null,
-      geocodeConfidence: null,
-      label,
-      latitude: null,
-      longitude: null,
-      timezone: null,
-      type,
-      value: formatAddressLabel({
-        addressLine1: address.line1,
-        addressLine2: address.line2,
-        city: address.city,
-        countryCode: address.country,
-        postalCode: address.postalCode,
-        state: address.state,
+  return matchStoredEntries(projection.addresses, existing, {
+    entry: addressKey,
+    stored: (row) =>
+      addressKey({
+        city: row.addressCity ?? "",
+        country: row.addressCountry ?? "",
+        line1: row.addressLine1 ?? "",
+        line2: row.addressLine2 ?? "",
+        postalCode: row.addressPostalCode ?? "",
+        state: row.addressState ?? "",
       }),
-    };
-  });
+  }).map(({ entry, stored }) => toAddressEntry(entry, stored));
 }
 
 /** Bondery keeps one handle per platform, so the first entry of a platform wins. */
@@ -220,9 +255,7 @@ function dateEntries(
   projection: CardProjection,
   existing: ExistingDate[],
 ): ReplaceImportantDateInput[] {
-  const unmatched = [...existing];
-  const seen = new Set<string>();
-  const entries: ReplaceImportantDateInput[] = [];
+  const unique = new Map<string, { date: string; note: string | null; type: ImportantDateType }>();
 
   const deviceDates = [
     ...(projection.birthday
@@ -231,29 +264,24 @@ function dateEntries(
     ...projection.otherDates,
   ];
   for (const entry of deviceDates) {
-    const date = toStoredDate(entry.date);
-    const note = entry.note || null;
-    const key = `${entry.type}|${date}|${note ?? ""}`;
-    if (seen.has(key)) {
-      continue;
-    }
-    seen.add(key);
-
-    const matchIndex = unmatched.findIndex(
-      (candidate) =>
-        candidate.type === entry.type &&
-        candidate.date === date &&
-        (candidate.note ?? "") === (note ?? ""),
-    );
-    const [stored] = matchIndex === -1 ? [] : unmatched.splice(matchIndex, 1);
-    entries.push({
-      date,
-      ...(stored ? { id: stored.id, notifyDaysBefore: stored.notifyDaysBefore } : {}),
-      note,
+    const date = {
+      date: toStoredDate(entry.date),
+      note: entry.note || null,
       type: entry.type,
-    });
+    };
+    const key = importantDateEntryKey(date);
+    unique.set(key, unique.get(key) ?? date);
   }
-  return entries;
+  return matchStoredEntries([...unique.values()], existing, {
+    entry: importantDateEntryKey,
+    stored: importantDateEntryKey,
+  }).map(({ entry, stored }) => ({
+    date: entry.date,
+    id: stored?.id ?? generateId(),
+    note: entry.note,
+    notifyDaysBefore: stored?.notifyDaysBefore ?? null,
+    type: entry.type,
+  }));
 }
 
 /**
@@ -273,10 +301,10 @@ function buildDevicePatch(input: DevicePatchInput): DevicePatch {
     Object.assign(patch, clampContactIdentity({ headline: joinHeadline(title, org) }));
   }
   if (groups.has("phones")) {
-    patch.phones = phoneEntries(projection, defaultCountry);
+    patch.phones = phoneEntries(projection, defaultCountry, existing.phones);
   }
   if (groups.has("emails")) {
-    patch.emails = emailEntries(projection);
+    patch.emails = emailEntries(projection, existing.emails);
   }
   if (groups.has("addresses")) {
     patch.addresses = addressEntries(projection, existing.addresses);

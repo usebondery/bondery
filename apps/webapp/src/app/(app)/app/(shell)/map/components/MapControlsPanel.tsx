@@ -1,6 +1,6 @@
 "use client";
 
-import type { ContactAddressEntry } from "@bondery/schemas";
+import type { ContactAddressFields } from "@bondery/schemas";
 import { Group, SegmentedControl, Stack, Tooltip } from "@mantine/core";
 import { IconHome, IconMapPin, IconSearch } from "@tabler/icons-react";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
@@ -18,7 +18,7 @@ const styles = {
 interface MapControlsPanelProps {
   locationQuery: string;
   onLocationQueryChange: (query: string) => void;
-  onLocationSelect: (selected: ContactAddressEntry) => void;
+  onLocationSelect: (selected: ContactAddressFields) => void;
   onViewChange: (value: string) => void;
   view: MapView;
 }

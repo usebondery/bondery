@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type {
+  addressesWithoutPinQuerySchema,
   avatarTransformQuerySchema,
   chatMessagesQuerySchema,
   chatSessionIdParamSchema,
@@ -20,6 +21,7 @@ import type {
   uuidParamSchema,
 } from "#http/schema.js";
 import type {
+  AddressesWithoutPinQuery,
   AvatarTransformQuery,
   ChatMessagesQuery,
   ChatSessionIdParam,
@@ -72,6 +74,9 @@ export type _ChatSessionIdParam = Assert<
 >;
 export type _MergeAvatarIdentityQuery = Assert<
   IsEqual<MergeAvatarIdentityQuery, z.infer<typeof mergeAvatarIdentityQuerySchema>>
+>;
+export type _AddressesWithoutPinQuery = Assert<
+  IsEqual<AddressesWithoutPinQuery, z.infer<typeof addressesWithoutPinQuerySchema>>
 >;
 export type _MergeRecommendationsQuery = Assert<
   IsEqual<MergeRecommendationsQuery, z.infer<typeof mergeRecommendationsQuerySchema>>

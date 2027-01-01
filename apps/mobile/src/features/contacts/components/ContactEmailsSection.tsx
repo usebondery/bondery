@@ -170,7 +170,7 @@ export function ContactEmailsSection({ emails, onSaveEmails }: ContactEmailsSect
               accessibilityLabel={accessibilityLabel}
               channelIcon={<IconMail size={16} stroke={colors.iconSecondary} />}
               isPreferred={email.preferred}
-              key={`${email.type}-${email.value}`}
+              key={email.id}
               menuAccessibilityLabel={tContactInfo("EmailAddresses")}
               menuItems={[
                 {

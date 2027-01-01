@@ -14,6 +14,7 @@ export type { OpenApiPathTier }; /**
  * First segment after the resource root (e.g. `/api/contacts/{segment}/…`).
  */
 export const AUXILIARY_FIRST_SEGMENTS = [
+  "address-pins",
   "merge",
   "merge-recommendations",
   "enrich-queue",

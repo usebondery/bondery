@@ -2,8 +2,13 @@
 
 import { buildManualContactAddress } from "@bondery/helpers/address";
 import { geocodeSuggestionDisplayLabel } from "@bondery/helpers/geocode";
+import { generateId } from "@bondery/helpers/ids";
 import { ModalFooter, ModalTitle } from "@bondery/mantine-next";
-import type { ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
+import type {
+  ContactAddressEntry,
+  ContactAddressFields,
+  ContactAddressType,
+} from "@bondery/schemas";
 import { Stack } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconMapPin } from "@tabler/icons-react";
@@ -44,7 +49,9 @@ function AddressForm({
   const [type, setType] = useState<ContactAddressType>(entry?.type ?? defaultType);
   const [value, setValue] = useState(entry?.value ?? "");
   /** The last known place and its text. It counts only while the field still shows that text. */
-  const [place, setPlace] = useState(entry ? { address: entry, text: entry.value } : null);
+  const [place, setPlace] = useState<{ address: ContactAddressFields; text: string } | null>(
+    entry ? { address: entry, text: entry.value } : null,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { closeModal } = useModalDismiss(modalId, isSubmitting);
   const trimmedValue = value.trim();
@@ -61,6 +68,7 @@ function AddressForm({
     setIsSubmitting(true);
     const isSaved = await onSave({
       ...base,
+      id: entry?.id ?? generateId(),
       label: entry?.label ?? base.label,
       type,
       value: trimmedValue,

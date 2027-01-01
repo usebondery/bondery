@@ -175,6 +175,37 @@ export const EXAMPLE_ENRICH_ELIGIBLE_COUNT_RESPONSE = { count: 42 };
 
 export const EXAMPLE_ENRICH_QUEUE_COUNT_RESPONSE = { eligibleCount: 42 };
 
+export const EXAMPLE_ADDRESS_PIN_PROGRESS = {
+  completedCount: 128,
+  foundCount: 124,
+  notFoundCount: 4,
+  state: "running",
+  totalCount: 430,
+};
+
+export const EXAMPLE_ADDRESSES_WITHOUT_PIN_RESPONSE = {
+  addresses: [
+    {
+      contact: {
+        avatar: null,
+        firstName: "Ada",
+        id: "0192f2a0-7b3c-7000-8000-000000000001",
+        lastName: "Lovelace",
+      },
+      id: "0192f2a0-7b3c-7000-8000-0000000000a1",
+      value: "12 St James's Square, London",
+    },
+  ],
+  pagination: {
+    hasMore: false,
+    limit: 50,
+    offset: 0,
+    search: null,
+    sort: "createdAtDesc",
+    totalCount: 1,
+  },
+};
+
 export const EXAMPLE_MERGE_RECOMMENDATIONS_COUNT_RESPONSE = { activeCount: 3 };
 
 export const EXAMPLE_MERGE_AVATAR_IDENTITY_RESPONSE = { identical: true };

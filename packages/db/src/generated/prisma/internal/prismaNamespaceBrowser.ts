@@ -83,6 +83,7 @@ export const ModelName = {
   PeopleEmail: 'PeopleEmail',
   PeopleSocial: 'PeopleSocial',
   PeopleAddress: 'PeopleAddress',
+  AddressGeocodeQueue: 'AddressGeocodeQueue',
   PeopleImportantDate: 'PeopleImportantDate',
   PeopleRelationship: 'PeopleRelationship',
   PeopleMergeRecommendation: 'PeopleMergeRecommendation',
@@ -655,6 +656,22 @@ export const PeopleAddressScalarFieldEnum = {
 } as const
 
 export type PeopleAddressScalarFieldEnum = (typeof PeopleAddressScalarFieldEnum)[keyof typeof PeopleAddressScalarFieldEnum]
+
+
+export const AddressGeocodeQueueScalarFieldEnum = {
+  addressId: 'addressId',
+  userId: 'userId',
+  runId: 'runId',
+  status: 'status',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  failedAt: 'failedAt',
+  finishedAt: 'finishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AddressGeocodeQueueScalarFieldEnum = (typeof AddressGeocodeQueueScalarFieldEnum)[keyof typeof AddressGeocodeQueueScalarFieldEnum]
 
 
 export const PeopleImportantDateScalarFieldEnum = {

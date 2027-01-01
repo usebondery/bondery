@@ -1,14 +1,38 @@
 import type { PrismaClient } from "@bondery/db";
-import { generateId } from "@bondery/helpers/ids";
 import type { ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
 import type { SyncedWrite } from "../sync/synced-write.js";
+import { parseEntryId } from "./channels.js";
+import { type ContactListStore, saveContactList } from "./save-contact-list.js";
 
 const MAX_ADDRESS_ENTRIES = 5;
 const CZECHIA_MIN_LATITUDE = 48.4;
 const CZECHIA_MAX_LATITUDE = 51.2;
 const CZECHIA_MIN_LONGITUDE = 12;
 const CZECHIA_MAX_LONGITUDE = 19;
+
+/** The stored fields of an address entry. */
+const ADDRESS_SELECT = {
+  addressCity: true,
+  addressCountry: true,
+  addressCountryCode: true,
+  addressFormatted: true,
+  addressGeocodeSource: true,
+  addressGranularity: true,
+  addressLine1: true,
+  addressLine2: true,
+  addressPostalCode: true,
+  addressState: true,
+  addressStateCode: true,
+  geocodeConfidence: true,
+  id: true,
+  label: true,
+  latitude: true,
+  longitude: true,
+  timezone: true,
+  type: true,
+  value: true,
+} as const;
 
 type ContactWithAddresses = {
   addresses: ContactAddressEntry[];
@@ -35,6 +59,10 @@ function normalizeAddressGranularity(value: unknown): "address" | "city" | "stat
     return "country";
   }
   return "address";
+}
+
+function normalizeGeocodeConfidence(value: unknown): ContactAddressEntry["geocodeConfidence"] {
+  return value === "verified" || value === "unverifiable" ? value : null;
 }
 
 function parseCoordinateValue(value: unknown): number | null {
@@ -118,7 +146,7 @@ function normalizeCoordinatePair(
 }
 
 /** Parses and validates contact address entries from API input payload. */
-export function parseAddressEntries(input: unknown): ContactAddressEntry[] {
+function parseAddressEntries(input: unknown): ContactAddressEntry[] {
   if (!Array.isArray(input)) {
     throw new Error("addresses must be an array");
   }
@@ -178,7 +206,10 @@ export function parseAddressEntries(input: unknown): ContactAddressEntry[] {
       addressStateCode: normalizeNullableText(
         (item as Record<string, unknown>)["addressStateCode"],
       ),
-      geocodeConfidence: null,
+      geocodeConfidence: normalizeGeocodeConfidence(
+        (item as Record<string, unknown>)["geocodeConfidence"],
+      ),
+      id: parseEntryId(item, `addresses[${index}]`),
       label: normalizeNullableText((item as Record<string, unknown>)["label"]),
       latitude: normalizedCoordinates.latitude,
       longitude: normalizedCoordinates.longitude,
@@ -192,7 +223,7 @@ export function parseAddressEntries(input: unknown): ContactAddressEntry[] {
 }
 
 /** Loads normalized address rows for people and merges them into contact-shaped objects. */
-export async function attachContactAddresses<T extends ContactWithId>(
+async function attachContactAddresses<T extends ContactWithId>(
   db: PrismaClient,
   userId: string,
   contacts: T[],
@@ -205,27 +236,7 @@ export async function attachContactAddresses<T extends ContactWithId>(
 
   const addressRows = await db.peopleAddress.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-    select: {
-      addressCity: true,
-      addressCountry: true,
-      addressCountryCode: true,
-      addressFormatted: true,
-      addressGeocodeSource: true,
-      addressGranularity: true,
-      addressLine1: true,
-      addressLine2: true,
-      addressPostalCode: true,
-      addressState: true,
-      addressStateCode: true,
-      geocodeConfidence: true,
-      label: true,
-      latitude: true,
-      longitude: true,
-      personId: true,
-      timezone: true,
-      type: true,
-      value: true,
-    },
+    select: { ...ADDRESS_SELECT, personId: true },
     where: { personId: { in: personIds }, userId },
   });
 
@@ -258,7 +269,8 @@ export async function attachContactAddresses<T extends ContactWithId>(
       addressPostalCode: row.addressPostalCode,
       addressState: row.addressState,
       addressStateCode: row.addressStateCode,
-      geocodeConfidence: row.geocodeConfidence as ContactAddressEntry["geocodeConfidence"],
+      geocodeConfidence: normalizeGeocodeConfidence(row.geocodeConfidence),
+      id: row.id,
       label: row.label,
       latitude: normalizedCoordinates.latitude,
       longitude: normalizedCoordinates.longitude,
@@ -274,25 +286,62 @@ export async function attachContactAddresses<T extends ContactWithId>(
   }));
 }
 
-/** Replaces all address rows for a person with the provided ordered entries. */
-export async function replaceContactAddresses(
+/** A stored row. Its enum-like fields are free text in the database. */
+type AddressRow = Omit<
+  ContactAddressEntry,
+  "addressGeocodeSource" | "addressGranularity" | "geocodeConfidence" | "type"
+> & {
+  addressGeocodeSource: string | null;
+  addressGranularity: string;
+  geocodeConfidence: string | null;
+  sortOrder: number;
+  type: string;
+};
+
+const addressStore: ContactListStore<AddressRow> = {
+  insert: (db, owner, rows) =>
+    db.peopleAddress.createMany({ data: rows.map((row) => ({ ...row, ...owner })) }),
+  load: (db, owner) =>
+    db.peopleAddress.findMany({ select: { ...ADDRESS_SELECT, sortOrder: true }, where: owner }),
+  remove: (db, owner, ids) => db.peopleAddress.deleteMany({ where: { ...owner, id: { in: ids } } }),
+  table: "people_addresses",
+  update: (db, owner, { id, ...data }) =>
+    db.peopleAddress.updateMany({ data, where: { ...owner, id } }),
+};
+
+/** The fields that say where an address is. */
+const PLACE_KEYS = [
+  "addressCity",
+  "addressCountry",
+  "addressLine1",
+  "addressPostalCode",
+  "addressState",
+  "latitude",
+  "longitude",
+  "value",
+] as const;
+
+/**
+ * Drops the map pin lookup of addresses that now name another place. A lookup that still waits
+ * stays when the address has no pin, and then uses the new text.
+ */
+async function dropOutdatedLookups(sw: SyncedWrite, addressIds: string[]): Promise<void> {
+  await sw.db.addressGeocodeQueue.deleteMany({
+    where: {
+      addressId: { in: addressIds },
+      OR: [{ status: { not: "pending" } }, { address: { latitude: { not: null } } }],
+      userId: sw.userId,
+    },
+  });
+}
+
+/** Saves the addresses of a contact in the given order. See `saveContactList`. */
+async function saveContactAddresses(
   sw: SyncedWrite,
   personId: string,
   addresses: ContactAddressEntry[],
 ): Promise<void> {
-  const where = { personId, userId: sw.userId };
-  const removed = await sw.db.peopleAddress.findMany({ select: { id: true }, where });
-  await sw.db.peopleAddress.deleteMany({ where });
-  sw.remove(
-    "people_addresses",
-    removed.map((row) => row.id),
-  );
-
-  if (addresses.length === 0) {
-    return;
-  }
-
-  const rows = addresses.map((address, index) => ({
+  const rows = addresses.map((address, sortOrder) => ({
     addressCity: address.addressCity,
     addressCountry: address.addressCountry,
     addressCountryCode: address.addressCountryCode,
@@ -305,20 +354,25 @@ export async function replaceContactAddresses(
     addressState: address.addressState,
     addressStateCode: address.addressStateCode,
     geocodeConfidence: address.geocodeConfidence,
-    id: generateId(),
+    id: address.id,
     label: address.label,
     latitude: address.latitude,
     longitude: address.longitude,
-    personId,
-    sortOrder: index,
+    sortOrder,
     timezone: address.timezone,
     type: address.type,
-    userId: sw.userId,
     value: address.value,
   }));
-  await sw.db.peopleAddress.createMany({ data: rows });
-  sw.touch(
-    "people_addresses",
-    rows.map((row) => row.id),
+  const changed = await saveContactList(sw, addressStore, personId, rows);
+  const moved = changed.filter(({ after, before }) =>
+    PLACE_KEYS.some((key) => after[key] !== before[key]),
   );
+  if (moved.length > 0) {
+    await dropOutdatedLookups(
+      sw,
+      moved.map(({ after }) => after.id),
+    );
+  }
 }
+
+export { attachContactAddresses, parseAddressEntries, saveContactAddresses };

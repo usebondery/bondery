@@ -5,7 +5,6 @@ import type { VCardPreparedContact } from "@bondery/schemas";
 import { parse as parseCsv } from "csv-parse/sync";
 import { clampContactIdentity } from "../../../lib/contacts/clamp-identity.js";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
-import { enrichPreparedAddresses } from "../../../lib/import/enrich-addresses.js";
 import {
   addPreparedEmail,
   type PreparedAddress,
@@ -258,10 +257,10 @@ function mapRow(row: RawThunderbirdCsvRow, defaultCountry: string | null): VCard
  * @param files Uploaded CSV file buffers.
  * @param defaultCountry ISO country used to split national phone numbers.
  */
-export async function parseThunderbirdCsvUpload(
+export function parseThunderbirdCsvUpload(
   files: UploadFile[],
   defaultCountry: string | null = null,
-): Promise<VCardPreparedContact[]> {
+): VCardPreparedContact[] {
   if (files.length === 0) {
     throw new Error("No files uploaded");
   }
@@ -282,7 +281,5 @@ export async function parseThunderbirdCsvUpload(
     validateThunderbirdHeaders(Object.keys(firstRow));
   }
 
-  const contacts = parsedRows.map((row) => mapRow(row, defaultCountry));
-  await enrichPreparedAddresses(contacts);
-  return contacts;
+  return parsedRows.map((row) => mapRow(row, defaultCountry));
 }

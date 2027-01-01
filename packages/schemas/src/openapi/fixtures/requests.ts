@@ -78,6 +78,7 @@ export const EXAMPLE_REPLACE_IMPORTANT_DATES_REQUEST = {
   dates: [
     {
       date: EXAMPLE_DATE,
+      id: "01970a4e-6d2b-7c31-9f4a-2b8c5d7e9f10",
       note: null,
       notifyDaysBefore: 7,
       type: "birthday" as const,
@@ -285,4 +286,15 @@ export const EXAMPLE_REMINDER_DIGEST_REQUEST = {
       userId: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
     },
   ],
+};
+
+export const EXAMPLE_SET_ADDRESS_PIN_REQUEST = {
+  addressCity: "London",
+  addressCountry: "United Kingdom",
+  addressCountryCode: "GB",
+  addressGranularity: "address",
+  addressState: "England",
+  latitude: 51.5074,
+  longitude: -0.1349,
+  timezone: "Europe/London",
 };

@@ -17,9 +17,7 @@ import { PeopleMap, type PeopleMapFocus, type PeopleMapMarker } from "@/componen
 import { useContactAddressTranslations } from "@/lib/i18n/generated/hooks";
 import {
   type ContactAddressSavePayload,
-  type EditableAddress,
   hasValidCoordinates,
-  toEditableAddresses,
 } from "../../utils/contactAddressUtils";
 import { AddressRow } from "./AddressRow";
 import { openAddressModal } from "./openAddressModal";
@@ -38,7 +36,7 @@ interface ContactAddressSectionProps {
 }
 
 function toMarkers(
-  addresses: EditableAddress[],
+  addresses: ContactAddressEntry[],
   typeOptions: ReturnType<typeof useAddressTypeOptions>,
 ): PeopleMapMarker[] {
   return addresses
@@ -73,7 +71,7 @@ export function ContactAddressSection({
 }: ContactAddressSectionProps) {
   const t = useContactAddressTranslations();
   const [mapFocus, setMapFocus] = useState<PeopleMapFocus | null>(null);
-  const addresses = toEditableAddresses(contact);
+  const addresses = contact.addresses ?? [];
   const markers = toMarkers(addresses, useAddressTypeOptions());
   const [firstMarker] = markers;
 
@@ -97,7 +95,7 @@ export function ContactAddressSection({
     });
   };
 
-  const openForm = (entry?: EditableAddress) => {
+  const openForm = (entry?: ContactAddressEntry) => {
     openAddressModal({
       defaultType:
         TYPE_ORDER.find((type) => addresses.every((address) => address.type !== type)) ?? "other",
@@ -113,7 +111,7 @@ export function ContactAddressSection({
     });
   };
 
-  const getHandlers = (entry: EditableAddress) => {
+  const getHandlers = (entry: ContactAddressEntry) => {
     const others = addresses.filter((item) => item.id !== entry.id);
     return {
       onDelete: () => detachPromise(saveAddresses(others, others[0])),

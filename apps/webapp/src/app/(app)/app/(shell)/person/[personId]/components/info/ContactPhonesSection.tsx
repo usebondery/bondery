@@ -154,7 +154,7 @@ export function ContactPhonesSection({
     <Stack gap="sm" style={{ flex: "1 1 0", minWidth: 0 }}>
       {localPhones.map((phone, index) => (
         <Card
-          key={`${phone.prefix}-${phone.value}`}
+          key={phone.id}
           p="sm"
           radius="md"
           style={{

@@ -238,7 +238,7 @@ function ContactAddressesSection({ addresses, onSaveAddresses }: ContactAddresse
               }
               channelIcon={<IconMapPin size={16} stroke={colors.iconSecondary} />}
               isPreferred={isPreferred}
-              key={address.addressFormatted ?? address.value}
+              key={address.id}
               labelContent={
                 <View style={styles.addressLines}>
                   {cardLines.streetLine ? (

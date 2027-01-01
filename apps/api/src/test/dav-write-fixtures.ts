@@ -3,6 +3,7 @@
  * helpers that read a card back the way a device does. Needs the DAV route harness.
  */
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { prisma } from "@bondery/db";
 import { escapeRegExp } from "@bondery/helpers/text";
 import { updateContact } from "../domains/contacts/update-contact.js";
@@ -88,9 +89,11 @@ async function richPerson(dav: Harness) {
   const personId = setup.personIds[0] as string;
   await updateContact(setup.ctx, {
     patch: {
-      emails: [{ preferred: false, type: "home", value: "ada@example.com" }],
+      emails: [{ id: randomUUID(), preferred: false, type: "home", value: "ada@example.com" }],
       headline: "Engineer @ Analytical",
-      phones: [{ preferred: false, prefix: "+420", type: "home", value: "777123456" }],
+      phones: [
+        { id: randomUUID(), preferred: false, prefix: "+420", type: "home", value: "777123456" },
+      ],
     },
     personId,
   });

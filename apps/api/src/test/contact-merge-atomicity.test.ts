@@ -25,13 +25,23 @@ const userIds: string[] = [];
 
 async function newContact(ctx: DomainContext, firstName: string, digit: string) {
   const { data } = await createContact(ctx, {
-    emails: [{ preferred: true, type: "work", value: `${firstName}@example.com` }],
+    emails: [
+      { id: randomUUID(), preferred: true, type: "work", value: `${firstName}@example.com` },
+    ],
     firstName,
     linkedin: firstName,
-    phones: [{ preferred: true, prefix: "+420", type: "mobile", value: `60${digit.repeat(7)}` }],
+    phones: [
+      {
+        id: randomUUID(),
+        preferred: true,
+        prefix: "+420",
+        type: "mobile",
+        value: `60${digit.repeat(7)}`,
+      },
+    ],
   });
   await replaceImportantDates(ctx, data.personId, [
-    { date: `1990-01-0${digit}`, type: "birthday" },
+    { date: `1990-01-0${digit}`, id: randomUUID(), type: "birthday" },
   ]);
   return data.personId;
 }

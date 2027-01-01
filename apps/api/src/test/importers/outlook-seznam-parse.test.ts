@@ -6,13 +6,11 @@
  * decodes the bytes, picks a reader from the content, and returns one kind of contact.
  */
 import assert from "node:assert/strict";
-import { after, beforeEach, describe, it } from "node:test";
+import { describe, it } from "node:test";
 import type { VCardSourceId } from "@bondery/schemas";
 import { OUTLOOK_COLUMNS } from "../../lib/import/outlook-csv/columns.js";
-import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { parseVCardUploadResult } from "../../routes/import/vcard/parser.js";
 import { emailValuesOf, loadUpload, phoneNumbersOf } from "./fixtures.js";
-import { createOfflineGeocoder } from "./geocoder.js";
 
 const NO_FILES_ERROR = /No files uploaded/u;
 const ONE_KIND_ERROR = /Upload one kind of file at a time/u;
@@ -20,17 +18,9 @@ const HEADINGS_ERROR = /contacts\.csv: .*In Outlook on the web, open People/u;
 const REQUEST_ROW_LIMIT_ERROR =
   /These CSV files have 24,000 rows together\. The limit is 20,000 rows per import\./u;
 
-beforeEach(() => {
-  setGeocoderForTests(createOfflineGeocoder());
-});
-
-after(() => {
-  setGeocoderForTests(null);
-});
-
 describe("upload dispatcher: classic Outlook vCard", () => {
   it("detects Outlook and decodes the windows-1250 letters", async () => {
-    const result = await parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
+    const result = parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
 
     assert.equal(result.detectedSource, "outlook");
     assert.equal(result.dialect.version, "2.1");
@@ -42,7 +32,7 @@ describe("upload dispatcher: classic Outlook vCard", () => {
   });
 
   it("repairs the staff directory name into a first and last name", async () => {
-    const { contacts } = await parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
+    const { contacts } = parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
     const [contact] = contacts;
 
     assert.ok(contact !== undefined);
@@ -56,7 +46,7 @@ describe("upload dispatcher: classic Outlook vCard", () => {
 
 describe("upload dispatcher: Seznam vCard", () => {
   it("is not auto-detected, and holds the two cards of the fixture", async () => {
-    const result = await parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
+    const result = parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
 
     assert.equal(result.detectedSource, null);
     assert.equal(result.dialect.version, "4.0");
@@ -64,7 +54,7 @@ describe("upload dispatcher: Seznam vCard", () => {
   });
 
   it("keeps the family-only name of the first card as it is, with no source hint", async () => {
-    const { contacts } = await parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
+    const { contacts } = parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
     const [first, second] = contacts;
 
     assert.ok(first !== undefined && second !== undefined);
@@ -76,7 +66,7 @@ describe("upload dispatcher: Seznam vCard", () => {
   });
 
   it("splits the name of the first card from the display name when the user picked Seznam", async () => {
-    const { contacts, detectedSource } = await parseVCardUploadResult(
+    const { contacts, detectedSource } = parseVCardUploadResult(
       [await loadUpload("seznam/contacts.vcf")],
       null,
       "seznam",
@@ -94,7 +84,7 @@ describe("upload dispatcher: Seznam vCard", () => {
   it("changes nothing when the picked source is another one", async () => {
     const upload = await loadUpload("seznam/contacts.vcf");
     const names = async (source: VCardSourceId | null) =>
-      (await parseVCardUploadResult([upload], null, source)).contacts.map(
+      parseVCardUploadResult([upload], null, source).contacts.map(
         (contact) => `${contact.firstName}|${contact.lastName}`,
       );
     const withoutHint = await names(null);
@@ -105,7 +95,7 @@ describe("upload dispatcher: Seznam vCard", () => {
   });
 
   it("keeps the address with an empty region, the phone and the email of the first card", async () => {
-    const { contacts } = await parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
+    const { contacts } = parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
     const [contact] = contacts;
 
     assert.ok(contact !== undefined);
@@ -118,7 +108,7 @@ describe("upload dispatcher: Seznam vCard", () => {
   });
 
   it("keeps the three phones and two emails of the second card, which has no address", async () => {
-    const { contacts } = await parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
+    const { contacts } = parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
     const [, second] = contacts;
 
     assert.ok(second !== undefined);
@@ -133,7 +123,7 @@ describe("upload dispatcher: Seznam vCard", () => {
 
 describe("upload dispatcher: Outlook CSV", () => {
   it("detects Outlook, returns two valid contacts and an empty dialect", async () => {
-    const result = await parseVCardUploadResult([await loadUpload("outlook/contacts.csv")]);
+    const result = parseVCardUploadResult([await loadUpload("outlook/contacts.csv")]);
 
     assert.equal(result.detectedSource, "outlook");
     assert.deepEqual(result.dialect, { encoding: null, version: null });
@@ -147,7 +137,7 @@ describe("upload dispatcher: Outlook CSV", () => {
 
   it("reads a CSV by its content, whatever the file name says", async () => {
     const csv = await loadUpload("outlook/contacts.csv", "contacts.vcf");
-    const result = await parseVCardUploadResult([csv]);
+    const result = parseVCardUploadResult([csv]);
 
     assert.equal(result.detectedSource, "outlook");
     assert.equal(result.contacts.length, 2);
@@ -155,14 +145,14 @@ describe("upload dispatcher: Outlook CSV", () => {
 
   it("reads a vCard by its content, whatever the file name says", async () => {
     const vcard = await loadUpload("outlook/contacts.vcf", "contacts.csv");
-    const result = await parseVCardUploadResult([vcard]);
+    const result = parseVCardUploadResult([vcard]);
 
     assert.equal(result.detectedSource, "outlook");
     assert.equal(result.dialect.version, "2.1");
   });
 
   it("joins the contacts of several CSV files", async () => {
-    const result = await parseVCardUploadResult([
+    const result = parseVCardUploadResult([
       await loadUpload("outlook/contacts.csv", "one.csv"),
       await loadUpload("outlook/contacts.csv", "two.csv"),
     ]);
@@ -182,7 +172,7 @@ describe("upload dispatcher: Outlook CSV", () => {
       { content, fileName: "two.csv" },
     ];
 
-    await assert.rejects(() => parseVCardUploadResult(files), REQUEST_ROW_LIMIT_ERROR);
+    assert.throws(() => parseVCardUploadResult(files), REQUEST_ROW_LIMIT_ERROR);
   });
 
   it("fails with the file name and the Outlook on the web hint on unknown headers", async () => {
@@ -191,7 +181,7 @@ describe("upload dispatcher: Outlook CSV", () => {
       fileName: "contacts.csv",
     };
 
-    await assert.rejects(() => parseVCardUploadResult([upload]), HEADINGS_ERROR);
+    assert.throws(() => parseVCardUploadResult([upload]), HEADINGS_ERROR);
   });
 });
 
@@ -220,24 +210,15 @@ describe("upload dispatcher: CSV in a legacy code page", () => {
   const csv = (content: Buffer) => [{ content, fileName: "contacts.csv" }];
 
   it("reads a windows-1250 CSV with the code page of the user's country", async () => {
-    const { contacts } = await parseVCardUploadResult(
-      csv(semicolonCsvBytes(REHOR_WINDOWS_1250)),
-      "CZ",
-    );
+    const { contacts } = parseVCardUploadResult(csv(semicolonCsvBytes(REHOR_WINDOWS_1250)), "CZ");
 
     assert.equal(contacts[0]?.firstName, "Jan");
     assert.equal(contacts[0]?.lastName, "Řehoř");
   });
 
   it("reads the same bytes as windows-1252 when the country is unknown", async () => {
-    const withCountry = await parseVCardUploadResult(
-      csv(semicolonCsvBytes(REHOR_WINDOWS_1250)),
-      "CZ",
-    );
-    const withoutCountry = await parseVCardUploadResult(
-      csv(semicolonCsvBytes(REHOR_WINDOWS_1250)),
-      null,
-    );
+    const withCountry = parseVCardUploadResult(csv(semicolonCsvBytes(REHOR_WINDOWS_1250)), "CZ");
+    const withoutCountry = parseVCardUploadResult(csv(semicolonCsvBytes(REHOR_WINDOWS_1250)), null);
 
     // The limit of the guess: bytes alone cannot tell the code pages apart.
     assert.equal(withoutCountry.contacts[0]?.lastName, "Øehoø");
@@ -246,8 +227,8 @@ describe("upload dispatcher: CSV in a legacy code page", () => {
 
   it("leaves a UTF-8 CSV alone, with or without a byte order mark", async () => {
     for (const country of ["CZ", "RU", null]) {
-      const plain = await parseVCardUploadResult(csv(semicolonCsvBytes(REHOR_UTF8)), country);
-      const withBom = await parseVCardUploadResult(
+      const plain = parseVCardUploadResult(csv(semicolonCsvBytes(REHOR_UTF8)), country);
+      const withBom = parseVCardUploadResult(
         csv(semicolonCsvBytes(REHOR_UTF8, UTF8_BOM_BYTES)),
         country,
       );
@@ -262,7 +243,7 @@ describe("upload dispatcher: CSV in a legacy code page", () => {
 
     for (const fixture of fixtures) {
       const names = async (country: string | null) => {
-        const { contacts } = await parseVCardUploadResult([await loadUpload(fixture)], country);
+        const { contacts } = parseVCardUploadResult([await loadUpload(fixture)], country);
         return contacts.map((contact) => `${contact.firstName}|${contact.lastName}`);
       };
       const expected = await names(null);
@@ -280,10 +261,10 @@ describe("upload dispatcher: one kind per request", () => {
     const vcard = await loadUpload("outlook/contacts.vcf");
     const csv = await loadUpload("outlook/contacts.csv");
 
-    await assert.rejects(() => parseVCardUploadResult([vcard, csv]), ONE_KIND_ERROR);
+    assert.throws(() => parseVCardUploadResult([vcard, csv]), ONE_KIND_ERROR);
   });
 
   it("refuses an empty request", async () => {
-    await assert.rejects(() => parseVCardUploadResult([]), NO_FILES_ERROR);
+    assert.throws(() => parseVCardUploadResult([]), NO_FILES_ERROR);
   });
 });

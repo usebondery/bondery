@@ -32,7 +32,9 @@ describe("important date writes are atomic", () => {
     const person = await prisma.people.create({
       data: { firstName: "Ada", id: randomUUID(), userId: ctx.user.id },
     });
-    await replaceImportantDates(ctx, person.id, [{ date: "1990-05-17", type: "birthday" }]);
+    await replaceImportantDates(ctx, person.id, [
+      { date: "1990-05-17", id: randomUUID(), type: "birthday" },
+    ]);
     const beforeDates = await prisma.peopleImportantDate.findMany({
       orderBy: { id: "asc" },
       where: { personId: person.id, userId: ctx.user.id },

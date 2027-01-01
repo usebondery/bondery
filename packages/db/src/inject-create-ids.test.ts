@@ -57,6 +57,16 @@ describe("injectCreateIds", () => {
     assert.deepEqual(injectCreateIds(extras), extras);
   });
 
+  it("does not inject id for a map pin lookup, which is keyed by addressId", () => {
+    const row = {
+      addressId: "01932f1a-7b2e-7000-8000-000000000003",
+      runId: "01932f1a-7b2e-7000-8000-000000000004",
+      userId: "01932f1a-7b2e-7000-8000-000000000005",
+    };
+
+    assert.deepEqual(injectCreateIds([row]), [row]);
+  });
+
   it("does not inject id for a Stripe webhook event, which is keyed by eventId", () => {
     // Regression: an injected `id` made every Stripe webhook answer 500.
     const row = { eventId: "evt_123", eventType: "invoice.paid" };

@@ -57,7 +57,7 @@ export const thunderbirdImportRoutes: AppRoutePlugin = async (fastify) => {
 
         const ctx = domainContextFromRequest(request);
         const defaultCountry = await loadDefaultPhoneCountryForUser(domainDb(ctx), ctx.user.id);
-        const contacts = await parseThunderbirdCsvUpload(files, defaultCountry);
+        const contacts = parseThunderbirdCsvUpload(files, defaultCountry);
 
         const response: ThunderbirdParseResponse = {
           contacts,

@@ -1,17 +1,18 @@
 "use client";
 
 import { RowActionsMenu } from "@bondery/mantine-next";
+import type { ContactAddressEntry } from "@bondery/schemas";
 import { Text, Tooltip, UnstyledButton } from "@mantine/core";
 import { IconStarFilled } from "@tabler/icons-react";
 import { cn } from "cn";
 import { useContactAddressTranslations } from "@/lib/i18n/generated/hooks";
-import { type EditableAddress, hasValidCoordinates } from "../../utils/contactAddressUtils";
+import { hasValidCoordinates } from "../../utils/contactAddressUtils";
 import classes from "./PersonFacts.module.css";
 import { type AddressActionHandlers, useAddressActionGroups } from "./useAddressActionGroups";
 import { useAddressTypeOptions } from "./useAddressTypeOptions";
 
 interface AddressRowProps {
-  entry: EditableAddress;
+  entry: ContactAddressEntry;
   handlers: AddressActionHandlers;
   isBusy: boolean;
   /** The first address. It is the one that the app uses when it needs only one. */

@@ -143,7 +143,7 @@ export function ContactEmailsSection({
     <Stack gap="sm" style={{ flex: "1 1 0", minWidth: 0 }}>
       {localEmails.map((email, index) => (
         <Card
-          key={email.value}
+          key={email.id}
           p="sm"
           radius="md"
           style={{

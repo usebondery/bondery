@@ -1,7 +1,18 @@
 import type { FastifyBaseLogger } from "fastify";
+import {
+  lookUpAddressPins,
+  sweepAddressPins,
+} from "../../domains/contacts/address-pins/look-up.js";
 import { runCarddavFirstBuild } from "../carddav/first-build.js";
 import { runCarddavNightly } from "../carddav/nightly.js";
 import { runOrphanedFileSweep } from "../storage/orphan-sweep.js";
+import {
+  ADDRESS_PIN_QUEUE,
+  ADDRESS_PIN_QUEUE_OPTIONS,
+  ADDRESS_PIN_SWEEP_CRON,
+  ADDRESS_PIN_SWEEP_QUEUE,
+  type AddressPinPayload,
+} from "./address-pin-jobs.js";
 import { getBoss } from "./boss.js";
 import {
   CARDDAV_FIRST_BUILD_QUEUE,
@@ -28,6 +39,7 @@ const ORPHANED_FILE_SWEEP_QUEUE = "orphaned-file-sweep";
 const TLS_CERTIFICATE_QUEUE = "tls-certificate-check";
 
 const JOB_QUEUES = [
+  ADDRESS_PIN_SWEEP_QUEUE,
   HOURLY_REMINDER_QUEUE,
   ENRICH_CLEANUP_QUEUE,
   IDEMPOTENCY_CLEANUP_QUEUE,
@@ -49,6 +61,7 @@ export async function ensureJobQueues(options: JobOptions): Promise<void> {
     await boss.createQueue(queue);
   }
   await boss.createQueue(USER_REMINDER_QUEUE, USER_REMINDER_QUEUE_OPTIONS);
+  await boss.createQueue(ADDRESS_PIN_QUEUE, ADDRESS_PIN_QUEUE_OPTIONS);
   if (options.isCarddavEnabled) {
     // One queued or active build per user (singletonKey). A failed build retries with backoff.
     await boss.createQueue(CARDDAV_FIRST_BUILD_QUEUE, {
@@ -90,6 +103,17 @@ export async function registerJobWorkers(
     await runTlsCertificateCheck(log);
   });
 
+  // Two users at a time, so one large import does not hold up everybody else.
+  await boss.work<AddressPinPayload>(ADDRESS_PIN_QUEUE, { localConcurrency: 2 }, async (jobs) => {
+    for (const job of jobs) {
+      await lookUpAddressPins(job.data.userId, log);
+    }
+  });
+
+  await boss.work(ADDRESS_PIN_SWEEP_QUEUE, async () => {
+    await sweepAddressPins();
+  });
+
   if (options.isCarddavEnabled) {
     await boss.work<CarddavFirstBuildPayload>(CARDDAV_FIRST_BUILD_QUEUE, async (jobs) => {
       for (const job of jobs) {
@@ -111,6 +135,9 @@ export async function registerJobSchedules(
 
   // Hourly reminder digests (pg-boss replaces legacy pg_cron)
   await boss.schedule(HOURLY_REMINDER_QUEUE, "0 * * * *", {}, { tz: "UTC" });
+
+  // Map pin lookups that are due: after an outage, a restart or a missed wake
+  await boss.schedule(ADDRESS_PIN_SWEEP_QUEUE, ADDRESS_PIN_SWEEP_CRON, {}, { tz: "UTC" });
 
   // Nightly enrich-queue cleanup at 02:30 UTC
   await boss.schedule(ENRICH_CLEANUP_QUEUE, "30 2 * * *", {}, { tz: "UTC" });

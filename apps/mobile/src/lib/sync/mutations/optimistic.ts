@@ -1,7 +1,7 @@
 import type { SyncMutation } from "@bondery/schemas/sync";
 import { deleteLocalAvatarFile } from "../avatar-files";
 import { getSyncDatabase } from "../db";
-import { generateUuid, isValidUuid } from "../ids";
+import { generateUuid } from "../ids";
 import { lastInteractionForOptimisticCreate } from "./optimistic-last-interaction";
 
 function nowIso(): string {
@@ -157,7 +157,7 @@ function applyOptimisticContactReplaceImportantDates(
       `INSERT INTO people_important_dates (
         id, person_id, user_id, type, date, note, notify_days_before, created_at, updated_at
       ) VALUES (?, ?, '', ?, ?, ?, ?, ?, ?)`,
-      isValidUuid(entry.id) ? entry.id : newId(),
+      entry.id,
       personId,
       entry.type,
       entry.date,
@@ -192,7 +192,7 @@ function applyOptimisticContactChannels(
       db.runSync(
         `INSERT INTO people_phones (id, person_id, user_id, type, prefix, value, preferred, sort_order, created_at, updated_at)
          VALUES (?, ?, '', ?, ?, ?, ?, ?, ?, ?)`,
-        newId(),
+        phone.id,
         personId,
         phone.type,
         phone.prefix,
@@ -211,7 +211,7 @@ function applyOptimisticContactChannels(
       db.runSync(
         `INSERT INTO people_emails (id, person_id, user_id, type, value, preferred, sort_order, created_at, updated_at)
          VALUES (?, ?, '', ?, ?, ?, ?, ?, ?)`,
-        newId(),
+        email.id,
         personId,
         email.type,
         email.value,
@@ -234,7 +234,7 @@ function applyOptimisticContactChannels(
           address_granularity, address_geocode_source, geocode_confidence, latitude, longitude,
           timezone, created_at, updated_at
         ) VALUES (?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        newId(),
+        address.id,
         personId,
         address.type,
         address.label,

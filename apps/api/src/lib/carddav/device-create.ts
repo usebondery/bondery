@@ -91,7 +91,7 @@ async function createPersonCard(
   ]);
   const change = buildDevicePatch({
     defaultCountry: parsedCard.defaultCountry,
-    existing: { addresses: [], dates: [] },
+    existing: { addresses: [], dates: [], emails: [], phones: [] },
     groups: allGroups,
     projection: parsedCard.projection,
   });

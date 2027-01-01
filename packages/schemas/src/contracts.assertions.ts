@@ -239,6 +239,7 @@ function run() {
   assertEqual(loginEmail.email, "user@example.com", "loginEmailFormSchema should normalize email");
 
   const emailEntry = emailEntrySchema.parse({
+    id: "01970a4e-6d2b-7c31-9f4a-2b8c5d7e9f10",
     type: "home",
     value: "  User@Example.COM ",
   });

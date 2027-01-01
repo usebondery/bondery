@@ -25,6 +25,7 @@ export function createPhoneEntrySchema(
       const normalized = normalizePhoneParts(entry.prefix, entry.value, { defaultCountry });
       if ("error" in normalized) {
         return {
+          id: entry.id,
           preferred: entry.preferred ?? false,
           prefix: entry.prefix.trim(),
           type: entry.type,
@@ -33,6 +34,7 @@ export function createPhoneEntrySchema(
       }
 
       return {
+        id: entry.id,
         preferred: entry.preferred ?? false,
         prefix: normalized.prefix,
         type: entry.type,

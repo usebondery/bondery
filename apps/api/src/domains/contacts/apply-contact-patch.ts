@@ -6,12 +6,12 @@ import type {
   EmailEntry,
   PhoneEntry,
 } from "@bondery/schemas";
-import { parseAddressEntries, replaceContactAddresses } from "../../lib/contacts/addresses.js";
+import { parseAddressEntries, saveContactAddresses } from "../../lib/contacts/addresses.js";
 import {
   parseEmailEntries,
   parsePhoneEntries,
-  replaceContactEmails,
-  replaceContactPhones,
+  saveContactEmails,
+  saveContactPhones,
 } from "../../lib/contacts/channels.js";
 import { upsertContactSocials } from "../../lib/contacts/socials.js";
 import { setPersonLocationWithDb } from "../../lib/data/contact-rpc.js";
@@ -293,13 +293,13 @@ export async function writeContactPatch(
   sw.touch("people", [personId]);
 
   if (phones !== undefined) {
-    await replaceContactPhones(sw, personId, phones);
+    await saveContactPhones(sw, personId, phones);
   }
   if (emails !== undefined) {
-    await replaceContactEmails(sw, personId, emails);
+    await saveContactEmails(sw, personId, emails);
   }
   if (addresses !== undefined) {
-    await replaceContactAddresses(sw, personId, addresses);
+    await saveContactAddresses(sw, personId, addresses);
   }
   for (const social of socials) {
     await upsertContactSocials(sw, { ...social, personId });

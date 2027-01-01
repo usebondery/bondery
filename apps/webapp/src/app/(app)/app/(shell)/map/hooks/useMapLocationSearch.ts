@@ -1,7 +1,7 @@
 "use client";
 
 import { geocodeSuggestionDisplayLabel } from "@bondery/helpers/geocode";
-import type { ContactAddressEntry } from "@bondery/schemas";
+import type { ContactAddressFields } from "@bondery/schemas";
 import { useCallback, useState } from "react";
 import type { PeopleMapFocus } from "@/components/map/PeopleMap";
 
@@ -12,7 +12,7 @@ export function useMapLocationSearch() {
   const [locationQuery, setLocationQuery] = useState("");
   const [mapFocus, setMapFocus] = useState<PeopleMapFocus | null>(null);
 
-  const handleLocationSelect = useCallback((selected: ContactAddressEntry) => {
+  const handleLocationSelect = useCallback((selected: ContactAddressFields) => {
     if (selected.latitude === null || selected.longitude === null) {
       return;
     }

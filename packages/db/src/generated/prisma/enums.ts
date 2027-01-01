@@ -17,6 +17,16 @@ export const CarddavCardKind = {
 export type CarddavCardKind = (typeof CarddavCardKind)[keyof typeof CarddavCardKind]
 
 
+export const AddressGeocodeStatus = {
+  pending: 'pending',
+  found: 'found',
+  not_found: 'not_found',
+  kept: 'kept'
+} as const
+
+export type AddressGeocodeStatus = (typeof AddressGeocodeStatus)[keyof typeof AddressGeocodeStatus]
+
+
 export const ColorScheme = {
   light: 'light',
   dark: 'dark',

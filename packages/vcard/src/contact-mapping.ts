@@ -290,7 +290,7 @@ function readWebPages(values: VCardTextValue[]): WebPageFields {
  * @param contact Contact entity from the shared domain model.
  * @returns Normalized vCard ready for serialization or enrichment.
  */
-export function contactToVCard(contact: Contact): VCard {
+function contactToVCard(contact: Contact): VCard {
   const fullName = [contact.firstName, contact.middleName, contact.lastName]
     .filter(Boolean)
     .join(" ")
@@ -341,8 +341,30 @@ export function contactToVCard(contact: Contact): VCard {
   };
 }
 
+/** The text of one ADR part. A comma inside a street splits it, and the whole street is kept. */
+function joinAddressPart(values: string[]): string | null {
+  const text = values
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .join(", ");
+  return text || null;
+}
+
+/** The point of a `geo:` URI, or no point when it is not a place on earth. */
+function readGeoPoint(uri: string | undefined): {
+  latitude: number | null;
+  longitude: number | null;
+} {
+  const [latitude = Number.NaN, longitude = Number.NaN] = uri?.startsWith(GEO_URI_PREFIX)
+    ? uri.slice(GEO_URI_PREFIX.length).split(",").map(Number.parseFloat)
+    : [];
+  return Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+    ? { latitude, longitude }
+    : { latitude: null, longitude: null };
+}
+
 /** Options of `vCardToContactDraft`. */
-export interface VCardToContactDraftOptions {
+interface VCardToContactDraftOptions {
   defaultCountry?: string | null;
   /**
    * True when the file has one name field (Seznam). The name then comes from `FN` through
@@ -362,10 +384,7 @@ export interface VCardToContactDraftOptions {
  * @param options Default phone country and the one-name-field switch.
  * @returns Contact-shaped draft without repository-specific identifiers.
  */
-export function vCardToContactDraft(
-  card: VCard,
-  options?: VCardToContactDraftOptions,
-): VCardContactDraft {
+function vCardToContactDraft(card: VCard, options?: VCardToContactDraftOptions): VCardContactDraft {
   const defaultCountry = options?.defaultCountry ?? null;
   const name = options?.nameFromFormattedName
     ? deriveNameFromFormattedName(card)
@@ -429,24 +448,23 @@ export function vCardToContactDraft(
         }
         return "other";
       };
+      const city = joinAddressPart(address.locality);
+      const country = joinAddressPart(address.country);
+      const line1 = joinAddressPart(address.street) ?? joinAddressPart(address.poBox);
+      const line2 = joinAddressPart(address.extended);
+      const postalCode = joinAddressPart(address.postalCode);
+      const state = joinAddressPart(address.region);
       return {
-        addressCity: address.locality[0] ?? null,
-        addressCountry: address.country[0] ?? null,
-        addressLine1: address.street[0] ?? null,
-        addressLine2: address.extended[0] ?? null,
-        addressPostalCode: address.postalCode[0] ?? null,
-        addressState: address.region[0] ?? null,
-        latitude: address.geo?.startsWith(GEO_URI_PREFIX)
-          ? Number.parseFloat(address.geo.slice(GEO_URI_PREFIX.length).split(",")[0] ?? "")
-          : null,
-        longitude: address.geo?.startsWith(GEO_URI_PREFIX)
-          ? Number.parseFloat(address.geo.slice(GEO_URI_PREFIX.length).split(",")[1] ?? "")
-          : null,
+        addressCity: city,
+        addressCountry: country,
+        addressLine1: line1,
+        addressLine2: line2,
+        addressPostalCode: postalCode,
+        addressState: state,
+        ...readGeoPoint(address.geo),
         preferred: normalizePreferred(address.pref),
         type: resolveType(),
-        value: [address.street[0], address.locality[0], address.region[0], address.country[0]]
-          .filter(Boolean)
-          .join(", "),
+        value: [line1, line2, city, state, postalCode, country].filter(Boolean).join(", "),
       };
     }),
     avatarUri: bestPhoto,
@@ -480,3 +498,6 @@ export function vCardToContactDraft(
       imppValues.find((value) => value.startsWith("whatsapp:"))?.slice("whatsapp:".length) ?? null,
   };
 }
+
+export type { VCardToContactDraftOptions };
+export { contactToVCard, vCardToContactDraft };

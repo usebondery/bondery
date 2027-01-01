@@ -6,10 +6,12 @@ export {
   importantDateSheetSchema,
   importantDatesListResponseSchema,
   importantDateTypeSchema,
+  replaceImportantDateDraftsSchema,
   replaceImportantDatesSchema,
 } from "#entities/important-date/schema.js";
 export type {
   ImportantDate,
+  ImportantDateDraftInput,
   ImportantDateInputValidated,
   ImportantDateNotifyDaysBefore,
   ImportantDateSheetInput,

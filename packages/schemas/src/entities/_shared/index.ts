@@ -1,4 +1,5 @@
 export {
+  contactListEntryIdSchema,
   contactTextFieldSchema,
   createdAtSchema,
   entityAuditSchema,

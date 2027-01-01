@@ -29,6 +29,7 @@ model User {
   chatSessions              ChatSession[]
   subscription              Subscription?
   linkedinEnrichQueue       LinkedinEnrichQueue[]
+  addressGeocodeQueue       AddressGeocodeQueue[]
   peopleMergeRecommendations PeopleMergeRecommendation[]
   reminderDispatchLogs      ReminderDispatchLog[]
   reminderSentOccurrences   ReminderSentOccurrence[]

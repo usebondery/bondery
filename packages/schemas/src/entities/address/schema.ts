@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { CONTACT_FIELD_MAX_LENGTHS, CONTACT_LIMITS } from "#constants/index.js";
-import { nullableTrimmedStringSchema } from "#entities/_shared/schema.js";
+import { contactListEntryIdSchema, nullableTrimmedStringSchema } from "#entities/_shared/schema.js";
 import type {
   ContactAddressEntryOutput,
+  ContactAddressFields,
   ContactAddressRead,
   ContactAddressSheetOutput,
   ReplaceAddressesInput,
@@ -38,8 +39,8 @@ const addressCoreInputSchema = z.object({
 const contactAddressSheetSchema =
   addressCoreInputSchema satisfies z.ZodType<ContactAddressSheetOutput>;
 
-/** Read-model address shape (no input transforms — safe for Fastify response serialization). */
-const contactAddressReadSchema: z.ZodType<ContactAddressRead> = z.object({
+/** Address content without an id (no input transforms — safe for Fastify response serialization). */
+const contactAddressFieldsSchema = z.object({
   addressCity: z.string().nullable().describe("City name"),
   addressCountry: z.string().nullable().describe("Country name"),
   addressCountryCode: z.string().nullable().describe("ISO 3166-1 alpha-2 country code"),
@@ -64,9 +65,14 @@ const contactAddressReadSchema: z.ZodType<ContactAddressRead> = z.object({
   timezone: z.string().nullable().describe("IANA timezone name for this address"),
   type: contactAddressTypeSchema.describe("Address category"),
   value: z.string().describe("Display value of the address"),
-});
+}) satisfies z.ZodType<ContactAddressFields>;
 
-const contactAddressEntrySchema = addressCoreInputSchema.extend({
+/** Read-model address shape: one stored address of a contact. */
+const contactAddressReadSchema = contactAddressFieldsSchema.extend({
+  id: contactListEntryIdSchema,
+}) satisfies z.ZodType<ContactAddressRead>;
+
+const geocodeSuggestAddressSchema = addressCoreInputSchema.extend({
   addressCity: optionalTrimmedString.describe("City name"),
   addressCountry: optionalTrimmedString.describe("Country name"),
   addressCountryCode: optionalTrimmedString.describe("ISO 3166-1 alpha-2 country code"),
@@ -89,9 +95,11 @@ const contactAddressEntrySchema = addressCoreInputSchema.extend({
   latitude: z.number().nullable().describe("Latitude in decimal degrees"),
   longitude: z.number().nullable().describe("Longitude in decimal degrees"),
   timezone: optionalTrimmedString.describe("IANA timezone name for this address"),
-}) satisfies z.ZodType<ContactAddressEntryOutput>;
+}) satisfies z.ZodType<ContactAddressFields>;
 
-const geocodeSuggestAddressSchema = contactAddressEntrySchema;
+const contactAddressEntrySchema = geocodeSuggestAddressSchema.extend({
+  id: contactListEntryIdSchema,
+}) satisfies z.ZodType<ContactAddressEntryOutput>;
 
 const replaceAddressesSchema = z.array(contactAddressEntrySchema).max(CONTACT_LIMITS.maxAddresses, {
   error: `Maximum of ${CONTACT_LIMITS.maxAddresses} addresses allowed`,
@@ -100,6 +108,7 @@ const replaceAddressesSchema = z.array(contactAddressEntrySchema).max(CONTACT_LI
 export {
   contactAddressConfidenceSchema,
   contactAddressEntrySchema,
+  contactAddressFieldsSchema,
   contactAddressGeocodeSourceSchema,
   contactAddressGranularitySchema,
   contactAddressReadSchema,

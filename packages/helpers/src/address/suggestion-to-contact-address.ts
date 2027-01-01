@@ -1,4 +1,4 @@
-import type { ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
+import type { ContactAddressFields, ContactAddressType } from "@bondery/schemas";
 import { formatAddressLabel } from "#address/address-utils.js";
 import type { MapSuggestionItem, MapSuggestionRegionalEntry } from "#address/mapy-suggest.js";
 
@@ -28,7 +28,7 @@ function pickLastByType(
   return entries.filter((entry) => entry.type === wantedType).at(-1) ?? null;
 }
 
-function deriveGranularity(type: string): ContactAddressEntry["addressGranularity"] {
+function deriveGranularity(type: string): ContactAddressFields["addressGranularity"] {
   if (type === "regional.country") {
     return "country";
   }
@@ -118,7 +118,7 @@ function normalizeLabel(label: string | null | undefined): string | null {
 export function mapSuggestionToContactAddress(
   item: MapSuggestionItem,
   options?: SuggestionToContactAddressOptions,
-): ContactAddressEntry {
+): ContactAddressFields {
   const municipality = pickByType(item.regionalStructure, "regional.municipality");
   const municipalityPart = pickByType(item.regionalStructure, "regional.municipality_part");
   const region = pickLastByType(item.regionalStructure, "regional.region");
@@ -170,7 +170,7 @@ export function buildManualContactAddress(input: {
   type: ContactAddressType;
   label?: string | null;
   timezone?: string | null;
-}): ContactAddressEntry {
+}): ContactAddressFields {
   const trimmedValue = input.value.trim();
 
   return {

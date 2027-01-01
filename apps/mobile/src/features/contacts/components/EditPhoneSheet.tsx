@@ -13,6 +13,7 @@ import { Sheet, type SheetAction } from "../../../components/ui/Sheet";
 import { useSheetForm } from "../../../lib/forms/useSheetForm";
 import { useSheetLocalAction } from "../../../lib/forms/useSheetLocalAction";
 import { useSheetLocalSubmit } from "../../../lib/forms/useSheetLocalSubmit";
+import { generateUuid } from "../../../lib/sync/ids";
 import { useMobileThemeColors } from "../../../theme/useMobileThemeColors";
 import { createDraftPhone } from "../contactChannelConstants";
 import { TelephonePrefixFlag } from "./TelephonePrefixFlag";
@@ -99,6 +100,7 @@ function EditPhoneSheet({
   function performSave(values: PhoneFormValues) {
     const parsed = phoneEntrySchema.parse({
       ...values,
+      id: initialEntry?.id ?? generateUuid(),
       preferred: initialEntry?.preferred ?? false,
     });
     onPersist(parsed);

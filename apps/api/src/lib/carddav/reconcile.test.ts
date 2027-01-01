@@ -129,7 +129,9 @@ describe("child deletes and chunked resume", () => {
     const { ctx, id } = await newUser();
     const created = await createContact(ctx, {
       firstName: "Ada",
-      phones: [{ preferred: true, prefix: "+420", type: "mobile", value: "777123456" }],
+      phones: [
+        { id: randomUUID(), preferred: true, prefix: "+420", type: "mobile", value: "777123456" },
+      ],
     });
     const { personId } = created.data;
     await reconcileAddressBook(id);

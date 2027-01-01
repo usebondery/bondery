@@ -39,7 +39,6 @@ import {
 } from "./assert-sync-log-matches-bootstrap.js";
 import { failingDb } from "./failing-db.js";
 import { loadUpload } from "./importers/fixtures.js";
-import { createMemoryGeocoder, knownPlaces } from "./importers/geocoder.js";
 import { loadTestEnv } from "./load-test-env.js";
 import { createMemoryStorage } from "./memory-storage.js";
 
@@ -115,7 +114,7 @@ describe("contact create, update and delete", () => {
     const { ctx, user } = await newProvisionedUser();
 
     const created = await createContact(ctx, {
-      emails: [{ preferred: true, type: "work", value: "ada@example.com" }],
+      emails: [{ id: randomUUID(), preferred: true, type: "work", value: "ada@example.com" }],
       firstName: "Ada",
       lastName: "Lovelace",
     });
@@ -202,8 +201,9 @@ describe("enrichContact", () => {
           },
           timezone: "Europe/Prague",
         }),
+      lookUpPlace: () => Promise.resolve(null),
+      lookUpStreet: () => Promise.resolve(null),
       timezoneForCoordinates: () => Promise.resolve(null),
-      validateStreet: () => Promise.resolve(null),
     });
     const { ctx, user } = await newProvisionedUser();
     const created = await createContact(ctx, { firstName: "Ada" });
@@ -225,8 +225,7 @@ describe("enrichContact", () => {
 
 describe("vCard import", () => {
   it("writes people, child rows, the default group and photos, in many batches", async () => {
-    setGeocoderForTests(createMemoryGeocoder(await knownPlaces()));
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const { ctx, user } = await newProvisionedUser();
 
     const result = await commitVCardImport(ctx, contacts);
@@ -245,7 +244,7 @@ describe("vCard import", () => {
   });
 
   it("answers with the saved contacts when the photo flags cannot be written", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const { ctx, user } = await newProvisionedUser();
 
     const result = await commitVCardImport(

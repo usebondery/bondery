@@ -2,7 +2,6 @@ import { decodeContactFileBytes, legacyCharsetForCountry } from "@bondery/helper
 import type { VCardPreparedContact, VCardSourceId } from "@bondery/schemas";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
 import { ContactFileError } from "../../../lib/import/contact-file-error.js";
-import { enrichPreparedAddresses } from "../../../lib/import/enrich-addresses.js";
 import { UPLOAD_READERS } from "./readers.js";
 import type { DecodedUpload, UploadContext, UploadReader, UploadReading } from "./reading.js";
 
@@ -91,12 +90,8 @@ const uploadDispatcher = createUploadDispatcher(UPLOAD_READERS);
  * Each vCard file may contain one or more entries. Invalid entries (missing first+last name)
  * are flagged but still included so the user can see them in the preview.
  *
- * Address validation runs during parse so the commit step becomes a pure DB insert:
- *  - Addresses where the street geocodes successfully are marked "valid" (city-level
- *    coordinates + confirmed street).
- *  - Addresses without a street, or whose street cannot be confirmed by the geocoder,
- *    are marked "unverifiable" and imported with city-level coordinates (or none).
- *  - No addresses are silently dropped — geocoder coverage gaps should not prevent import.
+ * Every address is returned as the file holds it. The commit saves it and queues the lookup of its
+ * map pin, so a slow or silent map service can never lose an address (docs/adr/0050).
  *
  * @param files Uploaded file buffers.
  * @param defaultCountry ISO country used to split national phone numbers.
@@ -106,24 +101,20 @@ const uploadDispatcher = createUploadDispatcher(UPLOAD_READERS);
  * @throws ContactFileError when no file is uploaded, the kinds are mixed, or a file cannot be
  *   read. Any other error is unexpected.
  */
-export async function parseVCardUploadResult(
+export function parseVCardUploadResult(
   files: UploadFile[],
   defaultCountry: string | null = null,
   source: VCardSourceId | null = null,
-): Promise<UploadReading> {
-  const reading = uploadDispatcher.read(files, { defaultCountry, source });
-  await enrichPreparedAddresses(reading.contacts);
-
-  return reading;
+): UploadReading {
+  return uploadDispatcher.read(files, { defaultCountry, source });
 }
 
 /** Parses uploaded contact files and returns prepared contacts for the import preview. */
-export async function parseVCardUpload(
+export function parseVCardUpload(
   files: UploadFile[],
   defaultCountry: string | null = null,
-): Promise<VCardPreparedContact[]> {
-  const { contacts } = await parseVCardUploadResult(files, defaultCountry);
-  return contacts;
+): VCardPreparedContact[] {
+  return parseVCardUploadResult(files, defaultCountry).contacts;
 }
 
 export { createUploadDispatcher };

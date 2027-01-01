@@ -11,12 +11,10 @@ import { commitInstagramImport } from "../domains/import/instagram.js";
 import { commitLinkedInImport } from "../domains/import/linkedin.js";
 import { commitVCardImport } from "../domains/import/vcard.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
-import { setGeocoderForTests } from "../lib/integrations/mapy.js";
 import { parseInstagramExportUpload } from "../routes/import/instagram/parser.js";
 import { parseLinkedInCsvUpload } from "../routes/import/linkedin/parser.js";
 import { parseVCardUpload } from "../routes/import/vcard/parser.js";
 import { loadUpload } from "./importers/fixtures.js";
-import { createMemoryGeocoder, knownPlaces } from "./importers/geocoder.js";
 import { loadTestEnv } from "./load-test-env.js";
 
 loadTestEnv();
@@ -33,7 +31,6 @@ async function newUser(): Promise<{ email: string; id: string }> {
 }
 
 after(async () => {
-  setGeocoderForTests(null);
   await prisma.user.deleteMany({ where: { id: { in: userIds } } });
 });
 
@@ -101,9 +98,8 @@ describe("create and import leave lastInteraction empty", () => {
 
   it("vCard import stores null", async () => {
     const user = await newUser();
-    setGeocoderForTests(createMemoryGeocoder(await knownPlaces()));
     const card = "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Test\r\nN:Test;Ada;;;\r\nEND:VCARD\r\n";
-    const contacts = await parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
+    const contacts = parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
     const result = await commitVCardImport({ user }, contacts);
     assert.equal(result.importedCount, 1);
     const rows = await prisma.people.findMany({ where: { myself: false, userId: user.id } });

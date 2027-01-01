@@ -5,7 +5,11 @@ import {
 } from "@bondery/helpers/address";
 import { detachPromise } from "@bondery/helpers/async";
 import { CONTACT_ADDRESS_TYPE_OPTIONS } from "@bondery/helpers/contact";
-import type { ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
+import type {
+  ContactAddressEntry,
+  ContactAddressFields,
+  ContactAddressType,
+} from "@bondery/schemas";
 import {
   type ContactAddressSheetOutput,
   contactAddressEntrySchema,
@@ -32,6 +36,7 @@ import { useSheetLocalAction } from "../../../lib/forms/useSheetLocalAction";
 import { useSheetLocalSubmit } from "../../../lib/forms/useSheetLocalSubmit";
 import type { NativeTextInputRef } from "../../../lib/native-host-refs";
 import { syncEffectState } from "../../../lib/react/syncEffectState";
+import { generateUuid } from "../../../lib/sync/ids";
 import { firstNonEmpty, nonEmpty } from "../../../lib/text";
 import { MOBILE_LAYOUT, MOBILE_TYPOGRAPHY } from "../../../theme/tokens";
 import { useMobileThemeColors } from "../../../theme/useMobileThemeColors";
@@ -59,19 +64,23 @@ function buildAddressEntry(
   addressText: string,
   nickname: string,
   type: ContactAddressType,
-  geocodedSuggestion: ContactAddressEntry | null,
+  geocodedSuggestion: ContactAddressFields | null,
   initialEntry: ContactAddressEntry | null,
 ): ContactAddressEntry {
+  const id = initialEntry?.id ?? generateUuid();
   const trimmedNickname = nickname.trim() || null;
   const timezone = initialEntry?.timezone ?? geocodedSuggestion?.timezone ?? null;
 
   if (!geocodedSuggestion) {
-    return buildManualContactAddress({
-      label: trimmedNickname,
-      timezone,
-      type,
-      value: addressText,
-    });
+    return {
+      ...buildManualContactAddress({
+        label: trimmedNickname,
+        timezone,
+        type,
+        value: addressText,
+      }),
+      id,
+    };
   }
 
   const displayValue =
@@ -80,6 +89,7 @@ function buildAddressEntry(
 
   return {
     ...geocodedSuggestion,
+    id,
     label: trimmedNickname,
     timezone,
     type,
@@ -123,9 +133,9 @@ function EditAddressSheet({
     schema: contactAddressSheetSchema,
   });
 
-  const [suggestions, setSuggestions] = useState<ContactAddressEntry[]>([]);
+  const [suggestions, setSuggestions] = useState<ContactAddressFields[]>([]);
   const [geocodeStatus, setGeocodeStatus] = useState<GeocodeStatus>("idle");
-  const [geocodedSuggestion, setGeocodedSuggestion] = useState<ContactAddressEntry | null>(null);
+  const [geocodedSuggestion, setGeocodedSuggestion] = useState<ContactAddressFields | null>(null);
 
   function invalidateSuggestionsFetch() {
     activeQueryRef.current = null;
@@ -219,7 +229,7 @@ function EditAddressSheet({
     }, GEOCODE_SUGGEST_DEBOUNCE_MS);
   }
 
-  function handleSelectSuggestion(suggestion: ContactAddressEntry) {
+  function handleSelectSuggestion(suggestion: ContactAddressFields) {
     invalidateSuggestionsFetch();
     setValue("value", nonEmpty(suggestion.addressFormatted) ?? suggestion.value, {
       shouldDirty: true,
@@ -235,7 +245,7 @@ function EditAddressSheet({
     }
   }
 
-  function renderSuggestionItem({ item, index }: { item: ContactAddressEntry; index: number }) {
+  function renderSuggestionItem({ item, index }: { item: ContactAddressFields; index: number }) {
     return (
       <Pressable
         onPress={() => handleSelectSuggestion(item)}

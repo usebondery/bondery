@@ -7,7 +7,6 @@ import {
 } from "@bondery/vcard";
 import { clampContactIdentity } from "../../../lib/contacts/clamp-identity.js";
 import { ContactFileError } from "../../../lib/import/contact-file-error.js";
-import { toUngeocodedAddress } from "../../../lib/import/prepared-contact.js";
 import type { DecodedUpload, UploadContext, UploadReader, UploadReading } from "./reading.js";
 
 /** The source whose files have one name field instead of a given and a family name. */
@@ -62,7 +61,7 @@ function toPreparedContact(entry: ParsedVCard, context: UploadContext): VCardPre
   }
 
   return clampContactIdentity({
-    addresses: draft.addresses.map(toUngeocodedAddress),
+    addresses: draft.addresses.filter((address) => address.value !== ""),
     avatarUri: normalizeString(draft.avatarUri),
     emails: draft.emails,
     facebook: normalizeString(draft.facebook),

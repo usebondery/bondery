@@ -4,6 +4,7 @@
  */
 
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
+import { registerAddressPinRoutes } from "./address-pins.js";
 import { registerContactEnrichmentRoutes, registerEnrichQueueRoutes } from "./enrichment/index.js";
 import { registerContactImportantDateRoutes } from "./important-dates/index.js";
 import { registerKeepInTouchRoutes } from "./keep-in-touch.js";
@@ -27,4 +28,5 @@ export const contactSessionRoutes: AppRoutePlugin = async (fastify) => {
   registerMergeRoutes(fastify);
   registerEnrichQueueRoutes(fastify);
   registerKeepInTouchRoutes(fastify);
+  registerAddressPinRoutes(fastify);
 };

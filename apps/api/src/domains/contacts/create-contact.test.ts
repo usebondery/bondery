@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 import { contactCreateHasExtras } from "./create-contact.js";
 
@@ -15,7 +16,9 @@ describe("contactCreateHasExtras", () => {
     assert.equal(
       contactCreateHasExtras({
         firstName: "Ada",
-        phones: [{ preferred: true, prefix: "+44", type: "home", value: "2079460958" }],
+        phones: [
+          { id: randomUUID(), preferred: true, prefix: "+44", type: "home", value: "2079460958" },
+        ],
       }),
       true,
     );

@@ -35,6 +35,7 @@ function toRawRow(row: Row): Row {
 
 interface ImportDb {
   readonly addresses: Row[];
+  readonly addressLookups: Row[];
   readonly emails: Row[];
   /** How many raw SQL statements ran. */
   getRawCalls: () => number;
@@ -139,6 +140,12 @@ function createTable(
       }
       return inserted;
     },
+    deleteMany: async ({ where }: { where?: Where }) => {
+      const kept = rows.filter((row) => !matches(row, where));
+      const count = rows.length - kept.length;
+      rows.splice(0, rows.length, ...kept);
+      return { count };
+    },
     findFirst: async (args?: { select?: Record<string, boolean>; where?: Where }) => {
       const found = rows.find((row) => matches(row, args?.where));
       return found === undefined ? null : selectFields(found, args?.select);
@@ -168,6 +175,7 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
   const emails: Row[] = [];
   const socials: Row[] = [];
   const addresses: Row[] = [];
+  const addressLookups: Row[] = [];
   const importantDates: Row[] = [];
   const groupMemberships: Row[] = [];
   const tagMemberships: Row[] = [];
@@ -205,8 +213,9 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
   };
 
   /**
-   * Answers the two raw reads the sync writer makes: the sequence allocator and the bootstrap
-   * row read-back (`SELECT * FROM <table> WHERE ... IN (<ids>)`). Anything else fails loudly.
+   * Answers the raw reads of an import: the open run of map pin lookups, and the two of the sync
+   * writer: the sequence allocator and the bootstrap row read-back
+   * (`SELECT * FROM <table> WHERE ... IN (<ids>)`). Anything else fails loudly.
    */
   const queryRaw = async (strings: TemplateStringsArray, ...values: unknown[]) => {
     const text = strings.join("?");
@@ -223,6 +232,10 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
         .filter((row) => ids.has(row["id"]))
         .map((row) => toRawRow(row));
     }
+    // No run of map pin lookups is open, so the import starts one.
+    if (text.includes("FROM address_geocode_queue")) {
+      return [];
+    }
     throw new Error(`The in-memory database does not answer this raw query: ${text}`);
   };
 
@@ -233,6 +246,8 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
     },
     $queryRaw: queryRaw,
     addresses,
+    addressGeocodeQueue: createTable(addressLookups, onWrite, mintId),
+    addressLookups,
     emails,
     getRawCalls: () => rawCalls,
     getWrites: () => writes,

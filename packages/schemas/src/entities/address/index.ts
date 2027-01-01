@@ -1,6 +1,7 @@
 export {
   contactAddressConfidenceSchema,
   contactAddressEntrySchema,
+  contactAddressFieldsSchema,
   contactAddressGeocodeSourceSchema,
   contactAddressGranularitySchema,
   contactAddressReadSchema,
@@ -14,6 +15,7 @@ export type {
   ContactAddressEntry,
   ContactAddressEntryInput,
   ContactAddressEntryOutput,
+  ContactAddressFields,
   ContactAddressGeocodeSource,
   ContactAddressGranularity,
   ContactAddressRead,

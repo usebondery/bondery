@@ -6,22 +6,37 @@ import { fetchMaps, getMapsClient, type MapsClient } from "./mapy-client.js";
 /** Cache entries older than this are refreshed from the upstream API. */
 const GEOCODE_CACHE_TTL_DAYS = 180;
 
+/** HTTP answers that mean "this text is no place", not "ask me later". */
+const UNREADABLE_QUERY_STATUSES: ReadonlySet<number> = new Set([400, 404, 422]);
+
+/** This deployment holds no Mapy.com key, so nobody can answer. */
+class MapsNotConfiguredError extends Error {
+  constructor() {
+    super("Maps is not available on this deployment");
+    this.name = "MapsNotConfiguredError";
+  }
+}
+
 /**
- * The geocoding calls an address-enriching import needs.
+ * The geocoding calls of the app.
  *
- * A vCard import resolves every address through Mapy.com, so the parse depends on network access
- * and an API key. A test injects a deterministic stand-in through `setGeocoderForTests`.
+ * A test injects a deterministic stand-in through `setGeocoderForTests`.
  */
 type Geocoder = {
+  /** For a caller that saves without coordinates when maps fails. It never throws. */
   cachedGeocodeLocation: (location: string) => Promise<CachedGeocodeResult | null>;
+  /** `null` means that no such place exists. It throws when Mapy.com gave no answer. */
+  lookUpPlace: (location: string) => Promise<CachedGeocodeResult | null>;
+  /** `null` means that no such street exists. It throws when Mapy.com gave no answer. */
+  lookUpStreet: (query: string, expectedCity: string) => Promise<GeocodeResult | null>;
   timezoneForCoordinates: (lat: number, lon: number) => Promise<string | null>;
-  validateStreet: (query: string, expectedCity: string) => Promise<GeocodeResult | null>;
 };
 
 const defaultGeocoder: Geocoder = {
   cachedGeocodeLocation: (location) => cachedGeocodeLinkedInLocation(location),
+  lookUpPlace: (location) => lookUpPlace(location),
+  lookUpStreet: (query, expectedCity) => lookUpStreet(query, expectedCity),
   timezoneForCoordinates: (lat, lon) => getTimezoneForCoordinates(lat, lon),
-  validateStreet: (query, expectedCity) => validateStreetAddress(query, expectedCity),
 };
 
 let activeGeocoder: Geocoder | null = null;
@@ -79,78 +94,81 @@ function parseLinkedInLocation(location: string): { query: string; locality?: st
   return { locality, query };
 }
 
+type RegionalEntry = { isoCode?: string; name: string; type: string };
+
+/** The first result of a `/v1/geocode` answer. */
+type GeocodeItem = {
+  name?: string;
+  position?: { lat?: unknown; lon?: unknown };
+  regionalStructure?: RegionalEntry[];
+  type?: string;
+  zip?: unknown;
+};
+
 /**
- * Asks Mapy.com for a LinkedIn-scraped location string.
+ * Sends one geocode request and gives its first result.
  *
- * `null` means that Mapy.com answered and knows no such place. A failed request throws, so that
- * the cache never stores "no such place" for a place nobody looked up.
+ * `null` means that Mapy.com answered and knows no such place. A failed request throws, so that no
+ * caller stores "no such place" for a place nobody looked up.
  */
+async function requestGeocode(
+  client: MapsClient,
+  params: Record<string, string>,
+): Promise<GeocodeItem | null> {
+  const response = await fetchMaps(client, "/v1/geocode", { lang: "en", limit: "1", ...params });
+  if (UNREADABLE_QUERY_STATUSES.has(response.status)) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(`Mapy.com geocode answered HTTP ${response.status}`);
+  }
+  const payload: unknown = await response.json();
+  const items = (payload as { items?: unknown } | null)?.items;
+  return Array.isArray(items) ? ((items[0] as GeocodeItem | undefined) ?? null) : null;
+}
+
+function toGeocodeResult(item: GeocodeItem, query: string): GeocodeResult | null {
+  const lat = item.position?.lat;
+  const lon = item.position?.lon;
+  if (typeof lat !== "number" || typeof lon !== "number") {
+    return null;
+  }
+
+  const regional = Array.isArray(item.regionalStructure) ? item.regionalStructure : [];
+  const city =
+    regional.find(
+      (entry) =>
+        (entry.type === "regional.municipality" || entry.type === "regional.municipality_part") &&
+        entry.name !== "",
+    )?.name ?? null;
+  const state = regional.filter((entry) => entry.type === "regional.region").at(-1)?.name ?? null;
+  const country = regional.filter((entry) => entry.type === "regional.country").at(-1);
+  const countryCode = country?.isoCode ?? null;
+
+  return {
+    city,
+    country: country?.name ?? null,
+    countryCode,
+    formattedLabel: formatPlaceLabel({ city, countryCode, state }),
+    lat,
+    locationEwkt: `SRID=4326;POINT(${lon} ${lat})`,
+    lon,
+    name: item.name ?? query,
+    postalCode: typeof item.zip === "string" && item.zip.length > 0 ? item.zip : null,
+    state,
+    stateCode: null,
+  };
+}
+
+/** Asks Mapy.com for a city, region or country, for example a LinkedIn location string. */
 async function geocodePlace(client: MapsClient, location: string): Promise<GeocodeResult | null> {
   const { query, locality } = parseLinkedInLocation(location);
-
-  const response = await fetchMaps(client, "/v1/geocode", {
-    lang: "en",
-    limit: "1",
+  const item = await requestGeocode(client, {
     query,
     type: "regional",
     ...(locality ? { locality } : {}),
   });
-  if (!response.ok) {
-    throw new Error(`Mapy.com geocode answered HTTP ${response.status}`);
-  }
-
-  const payload = await response.json();
-  const items = Array.isArray(payload?.items) ? payload.items : [];
-
-  if (items.length === 0) {
-    return null;
-  }
-
-  const [item] = items;
-  const { position } = item;
-
-  if (!position || typeof position.lat !== "number" || typeof position.lon !== "number") {
-    return null;
-  }
-
-  const regional: Array<{ name: string; type: string; isoCode?: string }> = Array.isArray(
-    item.regionalStructure,
-  )
-    ? item.regionalStructure
-    : [];
-
-  let city: string | null = null;
-  let state: string | null = null;
-  const stateCode: string | null = null;
-  let country: string | null = null;
-  let countryCode: string | null = null;
-
-  for (const entry of regional) {
-    if (entry.type === "regional.municipality" || entry.type === "regional.municipality_part") {
-      if (city === null || city === "") {
-        city = entry.name;
-      }
-    } else if (entry.type === "regional.region") {
-      state = entry.name;
-    } else if (entry.type === "regional.country") {
-      country = entry.name;
-      countryCode = entry.isoCode ?? null;
-    }
-  }
-
-  return {
-    city,
-    country,
-    countryCode,
-    formattedLabel: formatPlaceLabel({ city, countryCode, state }),
-    lat: position.lat,
-    locationEwkt: `SRID=4326;POINT(${position.lon} ${position.lat})`,
-    lon: position.lon,
-    name: item.name ?? query,
-    postalCode: typeof item.zip === "string" && item.zip.length > 0 ? item.zip : null,
-    state,
-    stateCode,
-  };
+  return item && toGeocodeResult(item, query);
 }
 
 /** Asks Mapy.com for the time zone of a point. Throws on a failed request, as `geocodePlace` does. */
@@ -174,7 +192,7 @@ async function lookUpTimezone(
   return typeof timezoneName === "string" && timezoneName.length > 0 ? timezoneName : null;
 }
 
-export async function getTimezoneForCoordinates(lat: number, lon: number): Promise<string | null> {
+async function getTimezoneForCoordinates(lat: number, lon: number): Promise<string | null> {
   const client = getMapsClient();
 
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || !client) {
@@ -189,122 +207,77 @@ export async function getTimezoneForCoordinates(lat: number, lon: number): Promi
   }
 }
 
-export async function validateStreetAddress(
-  query: string,
-  expectedCity: string,
-): Promise<GeocodeResult | null> {
+/** Result types that name an area. They do not confirm a street. */
+const AREA_RESULT_TYPES: ReadonlySet<string> = new Set([
+  "regional.country",
+  "regional.municipality",
+  "regional.municipality_part",
+  "regional.quarter",
+  "regional.region",
+]);
+
+/** True when one city name contains the other, so "Praha 1" and "Praha" match. */
+function isSameCity(left: string, right: string): boolean {
+  const first = left.trim().toLowerCase();
+  const second = right.trim().toLowerCase();
+  return first.includes(second) || second.includes(first);
+}
+
+/**
+ * Asks Mapy.com for a street address.
+ *
+ * `null` means that Mapy.com answered and knows no such street in `expectedCity`. A failed request
+ * throws. An empty `expectedCity` accepts any city.
+ */
+async function lookUpStreet(query: string, expectedCity: string): Promise<GeocodeResult | null> {
   const trimmed = query.trim();
+  if (!trimmed) {
+    return null;
+  }
   const client = getMapsClient();
-
-  if (!trimmed || !client) {
-    return null;
+  if (!client) {
+    throw new MapsNotConfiguredError();
   }
 
-  try {
-    const response = await fetchMaps(client, "/v1/geocode", {
-      lang: "en",
-      limit: "1",
-      query: trimmed,
-    });
-
-    if (!response.ok) {
-      logger.error(
-        { address: trimmed, status: response.status },
-        "[mapy] Address validation geocode failed",
-      );
-      return null;
-    }
-
-    const payload = await response.json();
-    const items = Array.isArray(payload?.items) ? payload.items : [];
-
-    if (items.length === 0) {
-      return null;
-    }
-
-    const [item] = items;
-    const { position } = item;
-
-    if (!position || typeof position.lat !== "number" || typeof position.lon !== "number") {
-      return null;
-    }
-
-    const resultType: string = item.type ?? "";
-    const ADMIN_REGION_TYPES = new Set([
-      "regional.municipality",
-      "regional.municipality_part",
-      "regional.quarter",
-      "regional.region",
-      "regional.country",
-    ]);
-    if (ADMIN_REGION_TYPES.has(resultType)) {
-      return null;
-    }
-
-    const regional: Array<{ name: string; type: string; isoCode?: string }> = Array.isArray(
-      item.regionalStructure,
-    )
-      ? item.regionalStructure
-      : [];
-
-    let city: string | null = null;
-    let state: string | null = null;
-    const stateCode: string | null = null;
-    let country: string | null = null;
-    let countryCode: string | null = null;
-
-    for (const entry of regional) {
-      if (entry.type === "regional.municipality" || entry.type === "regional.municipality_part") {
-        if (city === null || city === "") {
-          city = entry.name;
-        }
-      } else if (entry.type === "regional.region") {
-        state = entry.name;
-      } else if (entry.type === "regional.country") {
-        country = entry.name;
-        countryCode = entry.isoCode ?? null;
-      }
-    }
-
-    if (expectedCity && city) {
-      const normalizedExpected = expectedCity.trim().toLowerCase();
-      const normalizedCity = city.trim().toLowerCase();
-      if (
-        !normalizedCity.includes(normalizedExpected) &&
-        !normalizedExpected.includes(normalizedCity)
-      ) {
-        return null;
-      }
-    }
-
-    return {
-      city,
-      country,
-      countryCode,
-      formattedLabel: formatPlaceLabel({ city, countryCode, state }),
-      lat: position.lat,
-      locationEwkt: `SRID=4326;POINT(${position.lon} ${position.lat})`,
-      lon: position.lon,
-      name: item.name ?? trimmed,
-      postalCode: typeof item.zip === "string" && item.zip.length > 0 ? item.zip : null,
-      state,
-      stateCode,
-    };
-  } catch (error) {
-    logger.error({ address: trimmed, err: error }, "[mapy] Address validation error");
+  const item = await requestGeocode(client, { query: trimmed });
+  if (!item || AREA_RESULT_TYPES.has(item.type ?? "")) {
     return null;
   }
+  const result = toGeocodeResult(item, trimmed);
+  const isOtherCity =
+    expectedCity !== "" && Boolean(result?.city) && !isSameCity(result?.city ?? "", expectedCity);
+  return isOtherCity ? null : result;
 }
 
 /** Combined geocode + timezone result returned by the cached helper. */
-export interface CachedGeocodeResult {
+interface CachedGeocodeResult {
   geo: GeocodeResult;
   timezone: string | null;
 }
 
-export async function cachedGeocodeLinkedInLocation(
+/** Like `lookUpPlace`, for a caller that saves without coordinates when maps fails. */
+async function cachedGeocodeLinkedInLocation(
   location: string,
 ): Promise<CachedGeocodeResult | null> {
+  try {
+    return await lookUpPlace(location);
+  } catch (error) {
+    if (error instanceof MapsNotConfiguredError) {
+      // Debug, not warn: the boot log already says once that maps is not configured.
+      logger.debug("[mapy] Maps is not available on this deployment, skipping geocode");
+    } else {
+      logger.error({ err: error, location: location.trim() }, "[mapy] Geocode error");
+    }
+    return null;
+  }
+}
+
+/**
+ * A city, region or country with its time zone, from the cache or from Mapy.com.
+ *
+ * `null` means that no such place exists. It throws when Mapy.com gave no answer.
+ */
+async function lookUpPlace(location: string): Promise<CachedGeocodeResult | null> {
   const placeKey = location.trim().toLowerCase();
   if (!placeKey) {
     return null;
@@ -362,19 +335,10 @@ export async function cachedGeocodeLinkedInLocation(
   // row would hide the place for the whole cache lifetime.
   const client = getMapsClient();
   if (!client) {
-    // Debug, not warn: an import geocodes once per contact, and the boot log already says
-    // once that maps is not configured. The contact is saved without coordinates.
-    logger.debug("[mapy] Maps is not available on this deployment, skipping geocode");
-    return null;
+    throw new MapsNotConfiguredError();
   }
 
-  let geo: GeocodeResult | null;
-  try {
-    geo = await geocodePlace(client, location);
-  } catch (error) {
-    logger.error({ err: error, location: location.trim() }, "[mapy] Geocode error");
-    return null;
-  }
+  const geo = await geocodePlace(client, location);
 
   let timezone: string | null = null;
   if (geo) {
@@ -447,5 +411,10 @@ export async function cachedGeocodeLinkedInLocation(
   return { geo, timezone };
 }
 
-export type { GeocodeResult, Geocoder };
-export { getGeocoder, setGeocoderForTests };
+export type { CachedGeocodeResult, GeocodeResult, Geocoder };
+export {
+  cachedGeocodeLinkedInLocation,
+  getGeocoder,
+  getTimezoneForCoordinates,
+  setGeocoderForTests,
+};

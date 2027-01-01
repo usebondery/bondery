@@ -10,12 +10,11 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { type AddressInfo, BlockList } from "node:net";
-import { after, afterEach, before, beforeEach, describe, it } from "node:test";
+import { afterEach, beforeEach, describe, it } from "node:test";
 import { commitInstagramImport } from "../../domains/import/instagram.js";
 import { commitLinkedInImport } from "../../domains/import/linkedin.js";
 import { commitThunderbirdImport } from "../../domains/import/thunderbird.js";
 import { commitVCardImport } from "../../domains/import/vcard.js";
-import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { setOutboundTransportForTests } from "../../lib/outbound/outbound-fetch.js";
 import { resetStorageForTests, setStorageForTests } from "../../lib/storage/get-storage.js";
 import { parseInstagramExportUpload } from "../../routes/import/instagram/parser.js";
@@ -24,29 +23,17 @@ import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parse
 import { parseVCardUpload } from "../../routes/import/vcard/parser.js";
 import { createMemoryStorage } from "../memory-storage.js";
 import { loadUpload } from "./fixtures.js";
-import { createMemoryGeocoder, knownPlaces } from "./geocoder.js";
 import { createImportCtx, createImportDb } from "./memory-db.js";
 
 const USER_ID = "0192f2a0-0000-7000-8000-00000000u001";
 
-let corpusGeocoder: Awaited<ReturnType<typeof createMemoryGeocoder>>;
-
-before(async () => {
-  corpusGeocoder = createMemoryGeocoder(await knownPlaces());
-});
-
 beforeEach(() => {
-  setGeocoderForTests(corpusGeocoder);
   setStorageForTests(createMemoryStorage());
 });
 
 afterEach(() => {
   setOutboundTransportForTests(null);
   resetStorageForTests();
-});
-
-after(() => {
-  setGeocoderForTests(null);
 });
 
 /** The people rows a commit wrote, excluding a pre-seeded myself row. */
@@ -72,7 +59,7 @@ async function importLinkedPhoto() {
   });
   const { port } = server.address() as AddressInfo;
   const card = `BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Test\r\nN:Test;Ada;;;\r\nPHOTO:http://127.0.0.1:${port}/a.png\r\nEND:VCARD\r\n`;
-  const contacts = await parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
+  const contacts = parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
   const db = createImportDb();
   const storage = createMemoryStorage();
   setStorageForTests(storage);
@@ -100,7 +87,7 @@ describe("vCard commit: photo links", () => {
 
 describe("vCard commit: Samsung export", () => {
   it("writes every valid contact with its phones, birthdays, and socials", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const db = createImportDb();
     const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts);
 
@@ -117,20 +104,24 @@ describe("vCard commit: Samsung export", () => {
     assert.ok(db.socials.length > 0, "a non-empty social column must write socials");
   });
 
-  it("writes only the addresses the geocoder confirmed", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+  it("writes every address as the file holds it, and queues the lookup of its map pin", async () => {
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const db = createImportDb();
     await commitVCardImport(createImportCtx(USER_ID, db), contacts);
 
-    assert.equal(db.addresses.length, 13, "all 13 addresses are valid with a working geocoder");
-    assert.ok(
-      db.addresses.every((row) => row.geocodeConfidence === "verified"),
-      "a validated address is stored as verified",
+    assert.equal(db.addresses.length, 13, "13 ADR and X-SAMSUNGADR lines");
+    assert.deepEqual(
+      new Set(db.addresses.map((row) => row.value)),
+      new Set(contacts.flatMap((contact) => contact.addresses.map((address) => address.value))),
+    );
+    assert.deepEqual(
+      new Set(db.addressLookups.map((row) => row.addressId)),
+      new Set(db.addresses.map((row) => row.id)),
     );
   });
 
   it("attaches the 68 embedded avatars", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const db = createImportDb();
     const storage = createMemoryStorage();
     setStorageForTests(storage);
@@ -142,7 +133,7 @@ describe("vCard commit: Samsung export", () => {
   });
 
   it("puts every imported person in the default import group", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const db = createImportDb();
     await commitVCardImport(createImportCtx(USER_ID, db), contacts);
 
@@ -327,7 +318,7 @@ describe("instagram commit", () => {
 
 describe("vCard commit: default group by source", () => {
   it("files an Outlook CSV import in the Outlook group", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("outlook/contacts.csv")]);
+    const contacts = parseVCardUpload([await loadUpload("outlook/contacts.csv")]);
     const db = createImportDb();
     const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
       source: "outlook",
@@ -340,7 +331,7 @@ describe("vCard commit: default group by source", () => {
   });
 
   it("files a Seznam vCard import in the Seznam group", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
     const db = createImportDb();
     const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
       source: "seznam",
@@ -353,7 +344,7 @@ describe("vCard commit: default group by source", () => {
 
   for (const source of ["google", "apple", "nextcloud", "other", undefined] as const) {
     it(`keeps the vCard group for the source ${String(source)}`, async () => {
-      const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+      const contacts = parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
       const db = createImportDb();
       await commitVCardImport(createImportCtx(USER_ID, db), contacts, { source });
 
@@ -362,7 +353,7 @@ describe("vCard commit: default group by source", () => {
   }
 
   it("lets an explicit group key win over the source", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
     const db = createImportDb();
     await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
       groupKey: "thunderbird_import",
@@ -375,9 +366,7 @@ describe("vCard commit: default group by source", () => {
 
 describe("thunderbird commit", () => {
   it("writes valid contacts into the Thunderbird import group", async () => {
-    const contacts = await parseThunderbirdCsvUpload([
-      await loadUpload("thunderbird/contacts.csv"),
-    ]);
+    const contacts = parseThunderbirdCsvUpload([await loadUpload("thunderbird/contacts.csv")]);
     const db = createImportDb();
     const result = await commitThunderbirdImport(createImportCtx(USER_ID, db), contacts);
     const validCount = contacts.filter((contact) => contact.isValid).length;

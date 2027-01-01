@@ -42,7 +42,7 @@ export const vcardImportRoutes: AppRoutePlugin = async (fastify) => {
 
         const ctx = domainContextFromRequest(request);
         const defaultCountry = await loadDefaultPhoneCountryForUser(domainDb(ctx), ctx.user.id);
-        const parsed = await parseVCardUploadResult(files, defaultCountry, source);
+        const parsed = parseVCardUploadResult(files, defaultCountry, source);
 
         const response: VCardParseResponse = {
           contacts: parsed.contacts,

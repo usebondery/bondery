@@ -469,6 +469,23 @@ export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
+export type EnumAddressGeocodeStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.AddressGeocodeStatus | Prisma.EnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAddressGeocodeStatusFilter<$PrismaModel> | $Enums.AddressGeocodeStatus
+}
+
+export type EnumAddressGeocodeStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AddressGeocodeStatus | Prisma.EnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAddressGeocodeStatusWithAggregatesFilter<$PrismaModel> | $Enums.AddressGeocodeStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAddressGeocodeStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAddressGeocodeStatusFilter<$PrismaModel>
+}
+
 export type FloatFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
@@ -927,6 +944,23 @@ export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumAddressGeocodeStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.AddressGeocodeStatus | Prisma.EnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAddressGeocodeStatusFilter<$PrismaModel> | $Enums.AddressGeocodeStatus
+}
+
+export type NestedEnumAddressGeocodeStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AddressGeocodeStatus | Prisma.EnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AddressGeocodeStatus[] | Prisma.ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAddressGeocodeStatusWithAggregatesFilter<$PrismaModel> | $Enums.AddressGeocodeStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAddressGeocodeStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAddressGeocodeStatusFilter<$PrismaModel>
 }
 
 export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {

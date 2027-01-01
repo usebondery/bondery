@@ -1,4 +1,4 @@
-import type { ContactAddressRead } from "#entities/address/types.js";
+import type { ContactAddressFields } from "#entities/address/types.js";
 import type { ContactSortOrder } from "#entities/contact/types.js";
 import type { ReplaceImportantDatesInput } from "#entities/important-date/types.js";
 
@@ -66,6 +66,12 @@ export interface ChatSessionIdParam {
   sessionId: string;
 }
 
+export interface AddressesWithoutPinQuery extends PaginationQuery {
+  avatarQuality?: AvatarTransformQuery["avatarQuality"];
+  avatarSize?: AvatarTransformQuery["avatarSize"];
+  kept: "false" | "true";
+}
+
 export interface MergeRecommendationsQuery extends PaginationQuery {
   avatarQuality?: "low" | "medium" | "high";
   avatarSize?: "small" | "medium" | "large";
@@ -93,7 +99,7 @@ export interface ImportantDatesReplaceBody {
 }
 
 export interface GeocodeSuggestResponseWire {
-  addresses: ContactAddressRead[];
+  addresses: ContactAddressFields[];
 }
 
 export interface GeocodeTimezoneResponseWire {

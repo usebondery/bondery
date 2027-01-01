@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { GEOCODE_SEARCH_MIN_LENGTH, MAX_TAG_FILTER_IDS } from "#constants/index.js";
 import { contactIdSchema, EXAMPLE_CONTACT_ID } from "#contact-id/index.js";
-import { contactAddressReadSchema } from "#entities/address/schema.js";
+import { contactAddressFieldsSchema } from "#entities/address/schema.js";
 import { avatarQualitySchema, avatarSizeSchema } from "#entities/api/index.js";
 import { contactSortOrderSchema } from "#entities/contact/index.js";
 import { replaceImportantDatesSchema } from "#entities/important-date/index.js";
 import type {
+  AddressesWithoutPinQuery,
   AvatarTransformQuery,
   ChatMessagesQuery,
   ChatSessionIdParam,
@@ -33,6 +34,7 @@ const EXAMPLE_REPLACE_IMPORTANT_DATES_REQUEST = {
   dates: [
     {
       date: EXAMPLE_DATE,
+      id: "01970a4e-6d2b-7c31-9f4a-2b8c5d7e9f10",
       note: null,
       notifyDaysBefore: 7,
       type: "birthday" as const,
@@ -293,6 +295,30 @@ export const chatSessionIdParamSchema = z.object({
   sessionId: z.string().describe("Chat session identifier"),
 }) satisfies z.ZodType<ChatSessionIdParam>;
 
+/** Query of the addresses that the map service does not know. */
+export const addressesWithoutPinQuerySchema = avatarTransformQuerySchema.extend({
+  kept: z
+    .enum(["false", "true"])
+    .optional()
+    .default("false")
+    .describe("Set to `true` to list the addresses that the user keeps without a pin"),
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(200)
+    .optional()
+    .default(50)
+    .describe("Maximum number of records to return. Defaults to 50, maximum 200."),
+  offset: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .optional()
+    .default(0)
+    .describe("Number of records to skip before returning results. Defaults to 0."),
+}) satisfies z.ZodType<AddressesWithoutPinQuery>;
+
 /** Merge recommendations list query. */
 export const mergeRecommendationsQuerySchema = z.object({
   avatarQuality: avatarQualitySchema
@@ -366,7 +392,7 @@ export const importantDatesReplaceBodySchema = z
 /** Wire geocode response schemas (no Zod transforms — safe for Fastify serializers). */
 export const geocodeSuggestResponseWireSchema = z
   .object({
-    addresses: z.array(contactAddressReadSchema).describe("Suggested addresses"),
+    addresses: z.array(contactAddressFieldsSchema).describe("Suggested addresses"),
   })
   .meta({
     example: EXAMPLE_GEOCODE_SUGGEST_RESPONSE,

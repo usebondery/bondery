@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CONTACT_LIMITS } from "#constants/index.js";
+import { contactListEntryIdSchema } from "#entities/_shared/schema.js";
 import type {
   EmailEntry,
   EmailEntryInput,
@@ -27,6 +28,7 @@ function refinePhoneEntryDigits(
 }
 
 const phoneEntryEntitySchema = z.object({
+  id: contactListEntryIdSchema,
   preferred: z.boolean().describe("True when this is the contact's primary phone number"),
   prefix: z
     .string()
@@ -50,6 +52,7 @@ const phoneEntryOptionalPreferredSchema = phoneEntryBaseSchema.extend({
 });
 
 const emailEntryEntitySchema = z.object({
+  id: contactListEntryIdSchema,
   preferred: z.boolean().describe("True when this is the contact's primary email address"),
   type: channelTypeSchema.describe("Email category, such as home or work"),
   value: z.string().trim().min(1, { error: "Email is required" }).describe("Email address"),

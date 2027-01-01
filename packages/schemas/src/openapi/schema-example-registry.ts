@@ -12,6 +12,11 @@ import {
   updateInteractionInputSchema,
 } from "#entities/activity/index.js";
 import {
+  addressesWithoutPinResponseSchema,
+  addressPinProgressSchema,
+  setAddressPinRequestSchema,
+} from "#entities/address-pin/index.js";
+import {
   apiSuccessResponseSchema,
   feedbackFormSchema,
   photoUploadResponseSchema,
@@ -196,6 +201,9 @@ const RESPONSE_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "enrichQueueInitResponseSchema", schema: enrichQueueInitResponseSchema },
   { name: "enrichQueueNextBatchResponseSchema", schema: enrichQueueNextBatchResponseSchema },
   { name: "linkedInDataUpsertResponseSchema", schema: linkedInDataUpsertResponseSchema },
+  { name: "addressPinProgressSchema", schema: addressPinProgressSchema },
+  { name: "addressesWithoutPinResponseSchema", schema: addressesWithoutPinResponseSchema },
+  { name: "setAddressPinRequestSchema", schema: setAddressPinRequestSchema },
   { name: "mergeContactsResponseSchema", schema: mergeContactsResponseSchema },
   { name: "mergeAvatarIdentityResponseSchema", schema: mergeAvatarIdentityResponseSchema },
   { name: "mergeRecommendationsResponseSchema", schema: mergeRecommendationsResponseSchema },

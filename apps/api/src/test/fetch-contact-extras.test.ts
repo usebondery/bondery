@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
 import {
@@ -24,6 +25,7 @@ describe("parseContactExtrasRpcResult", () => {
             addressState: null,
             addressStateCode: null,
             geocodeConfidence: "verified",
+            id: randomUUID(),
             label: "Home",
             latitude: 50.1,
             longitude: 14.4,
@@ -32,11 +34,13 @@ describe("parseContactExtrasRpcResult", () => {
             value: "123 Main St",
           },
         ],
-        emails: [{ preferred: false, type: "work", value: "ada@example.com" }],
+        emails: [{ id: randomUUID(), preferred: false, type: "work", value: "ada@example.com" }],
         facebook: null,
         instagram: null,
         linkedin: "ada-lovelace",
-        phones: [{ preferred: true, prefix: "+1", type: "home", value: "5551234" }],
+        phones: [
+          { id: randomUUID(), preferred: true, prefix: "+1", type: "home", value: "5551234" },
+        ],
         signal: null,
         website: null,
         whatsapp: null,

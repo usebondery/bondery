@@ -59,6 +59,7 @@ model PeoplePhone {
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
+  @@index([personId])
   @@map("people_phones")
 }
 
@@ -74,6 +75,7 @@ model PeopleEmail {
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
+  @@index([personId])
   @@map("people_emails")
 }
 
@@ -88,6 +90,7 @@ model PeopleSocial {
   createdAt   DateTime  @default(now()) @map("created_at")
   updatedAt   DateTime  @updatedAt @map("updated_at")
 
+  @@index([personId])
   @@map("people_socials")
 }
 
@@ -119,7 +122,48 @@ model PeopleAddress {
   createdAt             DateTime  @default(now()) @map("created_at")
   updatedAt             DateTime  @updatedAt @map("updated_at")
 
+  geocodeLookup         AddressGeocodeQueue?
+
+  @@index([personId])
   @@map("people_addresses")
+}
+
+enum AddressGeocodeStatus {
+  /// Waits for an answer of the map service.
+  pending
+  /// The address has a map pin. The row counts for the progress of its run and goes with the next run.
+  found
+  /// The map service does not know the address. Fix & merge shows it.
+  not_found
+  /// The user keeps the address without a pin.
+  kept
+
+  @@map("address_geocode_status")
+}
+
+/// One map pin lookup for one address. The row is written in the transaction that writes the
+/// address, so no lookup is lost when a process stops (docs/adr/0050).
+model AddressGeocodeQueue {
+  addressId     String               @id @map("address_id") @db.Uuid
+  address       PeopleAddress        @relation(fields: [addressId], references: [id], onDelete: Cascade)
+  userId        String               @map("user_id") @db.Uuid
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Groups the lookups that share one progress count.
+  runId         String               @map("run_id") @db.Uuid
+  status        AddressGeocodeStatus @default(pending)
+  attempts      Int                  @default(0)
+  /// A worker takes the row at this time or later. Taking it moves the time on, as a lease.
+  nextAttemptAt DateTime             @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  /// Set while the map service does not answer for this row.
+  failedAt      DateTime?            @map("failed_at") @db.Timestamptz(6)
+  /// When the map service answered.
+  finishedAt    DateTime?            @map("finished_at") @db.Timestamptz(6)
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([userId, status])
+  @@index([status, nextAttemptAt])
+  @@map("address_geocode_queue")
 }
 
 model PeopleImportantDate {
@@ -137,6 +181,7 @@ model PeopleImportantDate {
   createdAt        DateTime  @default(now()) @map("created_at")
   updatedAt        DateTime  @updatedAt @map("updated_at")
 
+  @@index([personId])
   @@map("people_important_dates")
 }
 

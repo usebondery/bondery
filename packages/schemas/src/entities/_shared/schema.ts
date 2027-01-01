@@ -31,6 +31,15 @@ export const entityAuditSchema = z.object({
   updatedAt: updatedAtSchema,
 });
 
+/**
+ * Id of one entry in a list that a contact owns: a phone number, an email, an address or a date.
+ * The client creates it for a new entry and sends it back on every later write, so the row keeps
+ * its identity.
+ */
+export const contactListEntryIdSchema = z
+  .uuid()
+  .describe("Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.");
+
 export const idsRequestSchema = z.object({
   ids: z.array(contactIdSchema).min(1).describe("Identifiers to operate on"),
 });

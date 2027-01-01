@@ -5,7 +5,7 @@ import { type CardDavPersonInput, projectCard } from "@bondery/vcard";
 import { buildDevicePatch, DeviceCardValueError } from "./device-patch.js";
 import type { MergedFieldGroup } from "./merge.js";
 
-const NO_EXISTING = { addresses: [], dates: [] };
+const NO_EXISTING = { addresses: [], dates: [], emails: [], phones: [] };
 
 function deviceCard(overrides: Partial<CardDavPersonInput> = {}) {
   return projectCard({
@@ -49,6 +49,7 @@ const storedAddress: ContactAddressEntry = {
   addressState: null,
   addressStateCode: null,
   geocodeConfidence: "verified",
+  id: "01970a4e-6d2b-7c31-9f4a-2b8c5d7e9f10",
   label: null,
   latitude: 49.19,
   longitude: 16.6,
@@ -74,8 +75,33 @@ describe("buildDevicePatch", () => {
     const { patch } = patchFor(["phones"], {
       phones: [{ preferred: true, prefix: "", sortOrder: 0, type: "work", value: "+420777123456" }],
     });
+    assert.ok(patch.phones?.[0]?.id, "a new number gets an id");
     assert.deepEqual(patch.phones, [
-      { preferred: true, prefix: "+420", type: "work", value: "777123456" },
+      { id: patch.phones[0].id, preferred: true, prefix: "+420", type: "work", value: "777123456" },
+    ]);
+  });
+
+  it("keeps the ids of a phone and an email that the device sends again", () => {
+    const phone = { id: "phone-1", prefix: "+420", value: "777123456" };
+    const email = { id: "email-1", value: "Ada@example.com" };
+    const { patch } = buildDevicePatch({
+      defaultCountry: "CZ",
+      existing: {
+        ...NO_EXISTING,
+        emails: [{ ...email, preferred: false, type: "home" }],
+        phones: [{ ...phone, preferred: false, type: "home" }],
+      },
+      groups: new Set<MergedFieldGroup>(["emails", "phones"]),
+      projection: deviceCard({
+        emails: [{ preferred: true, sortOrder: 0, type: "work", value: "ada@example.com" }],
+        phones: [
+          { preferred: true, prefix: "", sortOrder: 0, type: "mobile", value: "+420777123456" },
+        ],
+      }),
+    });
+    assert.deepEqual(patch.phones, [{ ...phone, preferred: true, type: "mobile" }]);
+    assert.deepEqual(patch.emails, [
+      { id: "email-1", preferred: true, type: "work", value: "ada@example.com" },
     ]);
   });
 
@@ -113,7 +139,7 @@ describe("buildDevicePatch", () => {
   it("keeps the coordinates of a stored address that the device sends again", () => {
     const { patch } = buildDevicePatch({
       defaultCountry: "CZ",
-      existing: { addresses: [storedAddress], dates: [] },
+      existing: { ...NO_EXISTING, addresses: [storedAddress] },
       groups: new Set<MergedFieldGroup>(["addresses"]),
       projection: deviceCard({
         addresses: [
@@ -141,6 +167,8 @@ describe("buildDevicePatch", () => {
       }),
     });
     const [kept, added] = patch.addresses ?? [];
+    assert.equal(kept?.id, storedAddress.id);
+    assert.ok(added?.id && added.id !== storedAddress.id);
     assert.equal(kept?.latitude, 49.19);
     assert.equal(kept?.type, "work", "the device owns the type");
     assert.equal(added?.latitude, null);
@@ -151,7 +179,7 @@ describe("buildDevicePatch", () => {
     const { dates } = buildDevicePatch({
       defaultCountry: "CZ",
       existing: {
-        addresses: [],
+        ...NO_EXISTING,
         dates: [
           { date: "1990-04-02", id: "date-1", note: null, notifyDaysBefore: 3, type: "birthday" },
         ],

@@ -1,6 +1,5 @@
-import type { PrismaClient } from "@bondery/db";
-import { formatPlaceLabel } from "@bondery/helpers";
 import {
+  type ContactAddressGranularity,
   upgradeLegacyYearlessDate,
   type VCardImportCommitResponse,
   type VCardPreparedContact,
@@ -27,11 +26,13 @@ import { internal } from "../../lib/platform/errors/http-errors.js";
 import { mapInBatches } from "../../lib/platform/map-in-batches.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
 import type { DomainContext } from "../_shared/context.js";
+import { queueAddressPins } from "../contacts/address-pins/queue.js";
 import { scheduleMergeRecommendationsRefresh } from "../contacts/merge-recommendations.js";
 
 /** Raised transaction limit: a large address book writes thousands of rows in one commit. */
 const VCARD_IMPORT_TRANSACTION_TIMEOUT_MS = 120_000;
 
+type PreparedAddress = VCardPreparedContact["addresses"][0];
 type ContactPersonPair = { contact: VCardPreparedContact; personId: string };
 
 const SOCIAL_FIELDS = [
@@ -52,103 +53,43 @@ function buildSocialRows(userId: string, pairs: ContactPersonPair[]) {
   );
 }
 
+/** The smallest area that the parts of an address name. */
+function toGranularity(address: PreparedAddress): ContactAddressGranularity {
+  if (address.addressLine1) {
+    return "address";
+  }
+  if (address.addressCity) {
+    return "city";
+  }
+  if (address.addressState) {
+    return "state";
+  }
+  return address.addressCountry ? "country" : "address";
+}
+
+/** Every address of the file, as the file holds it. The preferred ones come first. */
 function buildAddressRows(userId: string, pairs: ContactPersonPair[]) {
-  return pairs.flatMap(({ contact, personId }) => {
-    const valid = contact.addresses.filter((address) => address.validity === "valid");
-    const sorted = [
-      ...valid.filter((address) => address.preferred),
-      ...valid.filter((address) => !address.preferred),
-    ];
-    return sorted.map((address, sortOrder) => ({
+  return pairs.flatMap(({ contact, personId }) =>
+    [
+      ...contact.addresses.filter((address) => address.preferred),
+      ...contact.addresses.filter((address) => !address.preferred),
+    ].map((address, sortOrder) => ({
       addressCity: address.addressCity,
       addressCountry: address.addressCountry,
-      addressCountryCode: address.addressCountryCode,
-      addressFormatted: address.addressFormatted,
-      addressGeocodeSource: address.geocodeSource,
-      addressGranularity: address.addressLine1 ? "address" : "city",
+      addressGranularity: toGranularity(address),
       addressLine1: address.addressLine1,
       addressLine2: address.addressLine2,
       addressPostalCode: address.addressPostalCode,
       addressState: address.addressState,
-      addressStateCode: address.addressStateCode,
-      geocodeConfidence: address.validity === "valid" ? "verified" : "unverifiable",
-      label: null,
       latitude: address.latitude,
       longitude: address.longitude,
       personId,
       sortOrder,
-      timezone: address.timezone,
       type: address.type,
       userId,
       value: address.value,
-    }));
-  });
-}
-
-/** The address that sets a person's map point, location label and timezone. */
-function pickLocationAddress(contact: VCardPreparedContact) {
-  const validAddresses = contact.addresses.filter(
-    (address) => address.validity === "valid" && address.latitude && address.longitude,
+    })),
   );
-  const picked =
-    validAddresses.find((address) => address.preferred) ??
-    validAddresses.find((address) => address.type === "home") ??
-    validAddresses[0];
-
-  if (!picked || picked.latitude === null || picked.longitude === null) {
-    return null;
-  }
-  return picked;
-}
-
-/**
- * Copy each person's preferred address to the person row (map point, location, timezone) in one
- * statement. The timezone only changes when the address has one.
- */
-async function applyPreferredAddresses(
-  db: PrismaClient,
-  userId: string,
-  pairs: ContactPersonPair[],
-): Promise<void> {
-  const ids: string[] = [];
-  const ewkts: string[] = [];
-  const locations: string[] = [];
-  const timezones: (string | null)[] = [];
-
-  for (const { contact, personId } of pairs) {
-    const picked = pickLocationAddress(contact);
-    if (!picked) {
-      continue;
-    }
-    const locationLabel =
-      formatPlaceLabel({
-        city: picked.addressCity ?? undefined,
-        countryCode: picked.addressCountryCode ?? undefined,
-        state: picked.addressState ?? undefined,
-      }) ||
-      picked.addressCity ||
-      picked.value;
-
-    ids.push(personId);
-    ewkts.push(`SRID=4326;POINT(${picked.longitude} ${picked.latitude})`);
-    locations.push(locationLabel);
-    timezones.push(picked.timezone || null);
-  }
-
-  if (ids.length === 0) {
-    return;
-  }
-
-  await db.$executeRaw`
-    UPDATE people AS p
-    SET "gisPoint" = ST_GeogFromText(v.ewkt),
-        location = v.location,
-        timezone = COALESCE(v.timezone, p.timezone),
-        updated_at = NOW()
-    FROM unnest(${ids}::uuid[], ${ewkts}::text[], ${locations}::text[], ${timezones}::text[])
-      AS v(id, ewkt, location, timezone)
-    WHERE p.id = v.id AND p.user_id = ${userId}::uuid
-  `;
 }
 
 /** Insert the people and their child rows. Every inserted id goes to the sync log. */
@@ -220,14 +161,17 @@ async function writeContacts(
 
   const addresses = await db.peopleAddress.createManyAndReturn({
     data: buildAddressRows(userId, pairs),
-    select: { id: true },
+    select: { id: true, latitude: true },
   });
   sw.touch(
     "people_addresses",
     addresses.map((row) => row.id),
   );
 
-  await applyPreferredAddresses(db, userId, pairs);
+  await queueAddressPins(
+    sw,
+    addresses.filter((row) => row.latitude === null).map((row) => row.id),
+  );
 
   const socials = await db.peopleSocial.createManyAndReturn({
     data: buildSocialRows(userId, pairs),

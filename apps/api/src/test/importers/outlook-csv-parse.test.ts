@@ -365,7 +365,6 @@ describe("outlook csv reader: other columns", () => {
         ["other", "Plzen", false],
       ],
     );
-    assert.ok(contact.addresses.every((address) => address.validity === "unverifiable"));
   });
 
   it("files a LinkedIn page as a handle and any other page as the website", () => {

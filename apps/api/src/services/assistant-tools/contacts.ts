@@ -1,4 +1,4 @@
-import type { CreateContactInput, UpdateContactInput } from "@bondery/schemas";
+import type { UpdateContactInput } from "@bondery/schemas";
 import { contactWritableFieldsSchema, createContactApiInputSchema } from "@bondery/schemas";
 import { z } from "zod";
 import type { DomainContext } from "../../domains/_shared/context.js";
@@ -17,6 +17,7 @@ import {
   ASSISTANT_TAG_FILTER_MAX_IDS,
   assistantPageSize,
 } from "./collection-cap.js";
+import { contactListDraftFields, resolveContactLists } from "./list-entries.js";
 
 function definedPatch(value: Record<string, unknown>): UpdateContactInput {
   return Object.fromEntries(
@@ -60,9 +61,10 @@ export const getContactLinkedinInputSchema = z.object({
   personId: z.string().uuid(),
 });
 
-export const createContactInputSchema = createContactApiInputSchema;
+export const createContactInputSchema = createContactApiInputSchema.extend(contactListDraftFields);
 
 export const updateContactInputSchema = contactWritableFieldsSchema.extend({
+  ...contactListDraftFields,
   personId: z.string().uuid(),
 });
 
@@ -118,8 +120,13 @@ export async function executeGetContactLinkedin(
   return getLinkedInData(ctx, args.personId);
 }
 
-export async function executeCreateContact(ctx: DomainContext, input: CreateContactInput) {
-  const created = await createContact(ctx, input);
+export async function executeCreateContact(
+  ctx: DomainContext,
+  input: z.infer<typeof createContactInputSchema>,
+) {
+  const { addresses, emails, phones, ...fields } = input;
+  const lists = await resolveContactLists(ctx, null, { addresses, emails, phones });
+  const created = await createContact(ctx, { ...fields, ...lists });
   return { contact: created.data.contact, txid: created.txid };
 }
 
@@ -129,7 +136,10 @@ export async function executeUpdateContact(
 ) {
   const { personId, ...patchFields } = args;
   const updated = await updateContact(ctx, {
-    patch: definedPatch(patchFields),
+    patch: definedPatch({
+      ...patchFields,
+      ...(await resolveContactLists(ctx, personId, patchFields)),
+    }),
     personId,
   });
   return { contact: updated.data.contact, txid: updated.txid };

@@ -17,10 +17,15 @@ export interface ImportantDate {
 
 export interface ImportantDateInputValidated {
   date: string;
-  id?: string;
+  id: string;
   note?: string | null;
   notifyDaysBefore?: ImportantDateNotifyDaysBefore;
   type: ImportantDateType;
+}
+
+/** A date from a caller that may not know the id, such as an assistant tool. */
+export interface ImportantDateDraftInput extends Omit<ImportantDateInputValidated, "id"> {
+  id?: string;
 }
 
 export interface ImportantDateSheetInput {

@@ -168,23 +168,18 @@ export interface VCardPreparedEmail {
   value: string;
 }
 
+/** An address as the file holds it. The map pin comes later, in the background. */
 export interface VCardPreparedAddress {
   addressCity: string | null;
   addressCountry: string | null;
-  addressCountryCode: string | null;
-  addressFormatted: string | null;
   addressLine1: string | null;
   addressLine2: string | null;
   addressPostalCode: string | null;
   addressState: string | null;
-  addressStateCode: string | null;
-  geocodeSource: "mapy.com" | null;
   latitude: number | null;
   longitude: number | null;
   preferred: boolean;
-  timezone: string | null;
   type: "home" | "work" | "other";
-  validity: "valid" | "unverifiable" | "invalid";
   value: string;
 }
 

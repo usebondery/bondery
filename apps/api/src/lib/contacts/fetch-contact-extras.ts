@@ -55,12 +55,14 @@ function parsePhoneEntry(value: unknown): PhoneEntry | null {
     return null;
   }
   const row = value as Record<string, unknown>;
-  if (typeof row["prefix"] !== "string" || typeof row["value"] !== "string") {
+  const { id, prefix } = row;
+  if (typeof id !== "string" || typeof prefix !== "string" || typeof row["value"] !== "string") {
     return null;
   }
   return {
+    id,
     preferred: row["preferred"] === true,
-    prefix: row["prefix"],
+    prefix,
     type: normalizePhoneType(row["type"]),
     value: row["value"],
   };
@@ -71,10 +73,12 @@ function parseEmailEntry(value: unknown): EmailEntry | null {
     return null;
   }
   const row = value as Record<string, unknown>;
-  if (typeof row["value"] !== "string") {
+  const { id } = row;
+  if (typeof id !== "string" || typeof row["value"] !== "string") {
     return null;
   }
   return {
+    id,
     preferred: row["preferred"] === true,
     type: normalizeContactType(row["type"]),
     value: row["value"],
@@ -86,7 +90,8 @@ function parseAddressEntry(value: unknown): ContactAddressEntry | null {
     return null;
   }
   const row = value as Record<string, unknown>;
-  if (typeof row["value"] !== "string") {
+  const { id } = row;
+  if (typeof id !== "string" || typeof row["value"] !== "string") {
     return null;
   }
 
@@ -114,6 +119,7 @@ function parseAddressEntry(value: unknown): ContactAddressEntry | null {
       row["geocodeConfidence"] === "verified" || row["geocodeConfidence"] === "unverifiable"
         ? row["geocodeConfidence"]
         : null,
+    id,
     label: typeof row["label"] === "string" ? row["label"] : null,
     latitude,
     longitude,

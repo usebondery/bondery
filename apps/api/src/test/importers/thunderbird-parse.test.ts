@@ -6,11 +6,9 @@
  * email stored as a name, and a Display Name fallback.
  */
 import assert from "node:assert/strict";
-import { after, before, beforeEach, describe, it } from "node:test";
-import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
+import { describe, it } from "node:test";
 import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parser.js";
 import { emailValuesOf, encodeWindows1250, loadUpload, phoneNumbersOf } from "./fixtures.js";
-import { createMemoryGeocoder, knownPlaces } from "./geocoder.js";
 
 const CSV_NEEDS_QUOTING = /[",\n]/u;
 const HEADER =
@@ -18,20 +16,6 @@ const HEADER =
 const HEADERS = HEADER.split(",");
 const HEADER_ERROR = /Invalid Thunderbird CSV format/u;
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[a-z]+$/iu;
-
-let corpusGeocoder: Awaited<ReturnType<typeof createMemoryGeocoder>>;
-
-before(async () => {
-  corpusGeocoder = createMemoryGeocoder(await knownPlaces());
-});
-
-beforeEach(() => {
-  setGeocoderForTests(corpusGeocoder);
-});
-
-after(() => {
-  setGeocoderForTests(null);
-});
 
 function csvField(value: string): string {
   if (CSV_NEEDS_QUOTING.test(value)) {
@@ -52,9 +36,7 @@ function parseRows(rows: string[]): Promise<Awaited<ReturnType<typeof parseThund
 
 describe("thunderbird import: committed fixture", () => {
   it("reads one contact per row and keeps names from the base table", async () => {
-    const contacts = await parseThunderbirdCsvUpload([
-      await loadUpload("thunderbird/contacts.csv"),
-    ]);
+    const contacts = parseThunderbirdCsvUpload([await loadUpload("thunderbird/contacts.csv")]);
 
     assert.equal(contacts.length, 1337);
     assert.ok(contacts.some((contact) => contact.isValid));
@@ -65,9 +47,7 @@ describe("thunderbird import: committed fixture", () => {
   });
 
   it("reads emails and phones from filled columns", async () => {
-    const contacts = await parseThunderbirdCsvUpload([
-      await loadUpload("thunderbird/contacts.csv"),
-    ]);
+    const contacts = parseThunderbirdCsvUpload([await loadUpload("thunderbird/contacts.csv")]);
     const withEmail = contacts.filter((contact) => contact.emails.length > 0);
     const withPhone = contacts.filter((contact) => contact.phones.length > 0);
 
@@ -163,7 +143,7 @@ describe("thunderbird import: mapped fields", () => {
   });
 
   it("rejects a file whose header is not the Thunderbird export header", async () => {
-    await assert.rejects(
+    assert.throws(
       () =>
         parseThunderbirdCsvUpload([
           {
@@ -181,7 +161,7 @@ describe("thunderbird import: file encoding", () => {
   const windows1250Upload = { content: encodeWindows1250(text), fileName: "contacts.csv" };
 
   it("reads a windows-1250 file with the code page of the user's country", async () => {
-    const [contact] = await parseThunderbirdCsvUpload([windows1250Upload], "CZ");
+    const [contact] = parseThunderbirdCsvUpload([windows1250Upload], "CZ");
 
     assert.ok(contact !== undefined);
     assert.equal(contact.firstName, "Řehoř");
@@ -189,7 +169,7 @@ describe("thunderbird import: file encoding", () => {
   });
 
   it("reads the same bytes as windows-1252 when the country is unknown", async () => {
-    const [contact] = await parseThunderbirdCsvUpload([windows1250Upload], null);
+    const [contact] = parseThunderbirdCsvUpload([windows1250Upload], null);
 
     assert.ok(contact !== undefined);
     assert.equal(contact.firstName, "Øehoø");
@@ -199,7 +179,7 @@ describe("thunderbird import: file encoding", () => {
     const plain = Buffer.from(text, "utf8");
     const withBom = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), plain]);
     const read = async (content: Buffer) =>
-      (await parseThunderbirdCsvUpload([{ content, fileName: "contacts.csv" }], "CZ")).map(
+      parseThunderbirdCsvUpload([{ content, fileName: "contacts.csv" }], "CZ").map(
         ({ firstName, lastName }) => ({ firstName, lastName }),
       );
 

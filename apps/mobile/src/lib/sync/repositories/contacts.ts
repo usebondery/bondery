@@ -26,16 +26,16 @@ function loadContactChildren(personId: string): ContactChildRows {
       "SELECT * FROM people_addresses WHERE person_id = ? ORDER BY sort_order",
       personId,
     ),
-    emails: db.getAllSync<{ value: string; type: string; preferred: number }>(
-      "SELECT value, type, preferred FROM people_emails WHERE person_id = ? ORDER BY sort_order",
+    emails: db.getAllSync<ContactChildRows["emails"][number]>(
+      "SELECT id, value, type, preferred FROM people_emails WHERE person_id = ? ORDER BY sort_order",
       personId,
     ),
     importantDates: db.getAllSync<ContactChildRows["importantDates"][number]>(
       "SELECT id, person_id, user_id, type, date, note, notify_days_before, notify_on, created_at, updated_at FROM people_important_dates WHERE person_id = ?",
       personId,
     ),
-    phones: db.getAllSync<{ prefix: string; value: string; type: string; preferred: number }>(
-      "SELECT prefix, value, type, preferred FROM people_phones WHERE person_id = ? ORDER BY sort_order",
+    phones: db.getAllSync<ContactChildRows["phones"][number]>(
+      "SELECT id, prefix, value, type, preferred FROM people_phones WHERE person_id = ? ORDER BY sort_order",
       personId,
     ),
     socials: mapSocialRowsToRecord(socialRows),

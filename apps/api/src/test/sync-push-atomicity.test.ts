@@ -253,7 +253,7 @@ describe("faults that the payload causes are rejected, not retried", () => {
       mutation("contact.update", { keepFrequencyDays: 1e12 }, personId),
       mutation(
         "contact.replaceImportantDates",
-        { dates: [{ ...date, date: "1990-13-01" }] },
+        { dates: [{ ...date, date: "1990-13-01", id: randomUUID() }] },
         personId,
       ),
       mutation(

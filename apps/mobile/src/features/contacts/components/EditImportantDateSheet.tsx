@@ -29,6 +29,7 @@ import { useSheetLocalAction } from "../../../lib/forms/useSheetLocalAction";
 import { useSheetLocalSubmit } from "../../../lib/forms/useSheetLocalSubmit";
 import { useMobileDateTimeFormatContext } from "../../../lib/preferences/useMobilePreferences";
 import { syncEffectState } from "../../../lib/react/syncEffectState";
+import { generateUuid } from "../../../lib/sync/ids";
 import { MOBILE_LAYOUT, MOBILE_TYPOGRAPHY } from "../../../theme/tokens";
 import { useMobileThemeColors } from "../../../theme/useMobileThemeColors";
 import {
@@ -65,7 +66,7 @@ function createDraftDate(): ImportantDate {
   return {
     createdAt: "",
     date: "",
-    id: "",
+    id: generateUuid(),
     note: null,
     notifyDaysBefore: null,
     notifyOn: null,

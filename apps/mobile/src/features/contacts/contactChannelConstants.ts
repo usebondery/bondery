@@ -1,9 +1,11 @@
 import type { EmailEntry, PhoneEntry } from "@bondery/schemas";
+import { generateUuid } from "../../lib/sync/ids";
 
 export const MAX_CONTACT_CHANNELS = 5;
 
 export function createDraftPhone(preferred = false): PhoneEntry {
   return {
+    id: generateUuid(),
     preferred,
     prefix: "+1",
     type: "mobile",
@@ -13,6 +15,7 @@ export function createDraftPhone(preferred = false): PhoneEntry {
 
 export function createDraftEmail(preferred = false): EmailEntry {
   return {
+    id: generateUuid(),
     preferred,
     type: "home",
     value: "",
@@ -23,6 +26,7 @@ export function normalizePhonesForSave(phones: PhoneEntry[]): PhoneEntry[] {
   const phonesToSave = phones
     .filter((phone) => phone.value.trim() !== "")
     .map((phone) => ({
+      id: phone.id,
       preferred: phone.preferred === true,
       prefix: phone.prefix?.trim() || "+1",
       type: phone.type,
@@ -41,6 +45,7 @@ export function normalizeEmailsForSave(emails: EmailEntry[]): EmailEntry[] {
   const emailsToSave = emails
     .filter((email) => email.value.trim() !== "")
     .map((email) => ({
+      id: email.id,
       preferred: email.preferred === true,
       type: email.type === "work" ? ("work" as const) : ("home" as const),
       value: email.value.trim(),

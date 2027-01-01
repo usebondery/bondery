@@ -198,6 +198,12 @@ export type PeopleSocial = Prisma.PeopleSocialModel
  */
 export type PeopleAddress = Prisma.PeopleAddressModel
 /**
+ * Model AddressGeocodeQueue
+ * One map pin lookup for one address. The row is written in the transaction that writes the
+ * address, so no lookup is lost when a process stops (docs/adr/0050).
+ */
+export type AddressGeocodeQueue = Prisma.AddressGeocodeQueueModel
+/**
  * Model PeopleImportantDate
  * 
  */

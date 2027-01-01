@@ -10,37 +10,18 @@
  * so a failure says what was lost rather than that a shape changed.
  */
 import assert from "node:assert/strict";
-import { after, before, beforeEach, describe, it } from "node:test";
-import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
+import { describe, it } from "node:test";
 import { parseVCardUpload } from "../../routes/import/vcard/parser.js";
 import { contactNamed, emailValuesOf, loadUpload, phoneNumbersOf } from "./fixtures.js";
-import { createMemoryGeocoder, createOfflineGeocoder, knownPlaces } from "./geocoder.js";
 
 const HEADLINE_PATTERN = /^@\S/u;
 const E164_PATTERN = /^\+\d{7,15}$/u;
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[a-z]+$/iu;
 const NON_BLANK = /\S/u;
-const ISO_COUNTRY = /^[A-Z]{2}$/u;
-
-let corpusGeocoder: Awaited<ReturnType<typeof createMemoryGeocoder>>;
-
-before(async () => {
-  // The geocoder is derived from the corpus, so a new city in the sample data resolves too.
-  corpusGeocoder = createMemoryGeocoder(await knownPlaces());
-});
-
-beforeEach(() => {
-  // A test that needs another geocoder sets it itself; this restores the corpus one for the next.
-  setGeocoderForTests(corpusGeocoder);
-});
-
-after(() => {
-  setGeocoderForTests(null);
-});
 
 describe("vCard import: vCard 3.0 (Apple)", () => {
   it("reads every card and every phone number", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("iphone/iphone.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("iphone/iphone.vcf")]);
 
     assert.equal(contacts.length, 4);
     assert.equal(contacts.filter((contact) => contact.isValid).length, 4);
@@ -58,7 +39,7 @@ describe("vCard import: vCard 3.0 (Apple)", () => {
   it("reads the family and given name from N, not from their positions swapped", async () => {
     // `N` is `family;given`. A leading empty field shifts the family name into the prefix slot,
     // which is how this fixture was once produced; the assertion pins the correct reading.
-    const [first] = await parseVCardUpload([await loadUpload("iphone/iphone.vcf")]);
+    const [first] = parseVCardUpload([await loadUpload("iphone/iphone.vcf")]);
     assert.ok(first !== undefined);
     assert.ok(
       first.firstName.length > 0 && first.lastName.length > 0,
@@ -68,7 +49,7 @@ describe("vCard import: vCard 3.0 (Apple)", () => {
   });
 
   it("resolves the organisation into a headline and a phone into prefix plus value", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("iphone/iphone.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("iphone/iphone.vcf")]);
     const withOrganisation = contacts.find((contact) => contact.headline !== null);
 
     assert.ok(withOrganisation !== undefined, "an ORG line must produce a headline");
@@ -80,7 +61,7 @@ describe("vCard import: vCard 3.0 (Apple)", () => {
 
 describe("vCard import: vCard 2.1 (Google)", () => {
   it("keeps the address even though the file folds it into one very long line", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("google/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("google/contacts.vcf")]);
 
     assert.equal(contacts.length, 1);
     const [contact] = contacts;
@@ -97,22 +78,20 @@ describe("vCard import: vCard 2.1 (Google)", () => {
     assert.equal(contact.addresses[0]?.addressPostalCode, expected.postalCode);
   });
 
-  it("marks the street address valid when the geocoder confirms it", async () => {
-    const [contact] = await parseVCardUpload([await loadUpload("google/contacts.vcf")]);
+  it("writes the whole address on one line, with the postal code", async () => {
+    const [contact] = parseVCardUpload([await loadUpload("google/contacts.vcf")]);
     const [address] = contact?.addresses ?? [];
     const expected = await contactNamed(contact?.firstName ?? "", contact?.lastName ?? "");
 
-    assert.equal(address?.validity, "valid");
-    assert.equal(address?.geocodeSource, "mapy.com");
-    assert.equal(address?.addressPostalCode, expected.postalCode);
-    assert.ok(address?.latitude !== null, "a valid address carries coordinates");
-    assert.ok(address?.timezone !== null, "a valid address carries a timezone");
+    for (const part of [expected.address, expected.city, expected.postalCode]) {
+      assert.ok(address?.value.includes(part), `"${address?.value}" must hold "${part}"`);
+    }
   });
 });
 
 describe("vCard import: vCard 4.0 (Proton)", () => {
   it("reads all 329 cards and every ITEM1.EMAIL line", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("proton/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("proton/contacts.vcf")]);
 
     assert.equal(contacts.length, 329);
     assert.equal(contacts.filter((contact) => contact.isValid).length, 329);
@@ -131,7 +110,7 @@ describe("vCard import: vCard 4.0 (Proton)", () => {
   it("resolves an email split across a folded continuation line", async () => {
     // Two records split `ITEM1.EMAIL` over a leading-space continuation. A parser that ignores
     // folding truncates the address, and the whole address is then unusable.
-    const contacts = await parseVCardUpload([await loadUpload("proton/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("proton/contacts.vcf")]);
     const emails = contacts.flatMap((contact) => emailValuesOf(contact));
     const folded = emails.filter(
       (email) => email.startsWith("mitchell.bake") || email.startsWith("maya.chen"),
@@ -145,7 +124,7 @@ describe("vCard import: vCard 4.0 (Proton)", () => {
   });
 
   it("reads ITEM1.CATEGORIES into the contact without inventing an address", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("proton/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("proton/contacts.vcf")]);
     assert.equal(
       contacts.reduce((count, contact) => count + contact.addresses.length, 0),
       0,
@@ -156,7 +135,7 @@ describe("vCard import: vCard 4.0 (Proton)", () => {
 
 describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
   it("reads all 477 cards and resolves 69 distinct people", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
 
     assert.equal(contacts.length, 477);
     assert.equal(contacts.filter((contact) => contact.isValid).length, 477);
@@ -168,7 +147,7 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
   });
 
   it("decodes a quoted-printable N line into a readable name", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const expected = await contactNamed("Maya", "Chen");
     const maya = contacts.find(
       (contact) =>
@@ -179,16 +158,11 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
     assert.deepEqual(phoneNumbersOf(maya), [expected.phone]);
   });
 
-  it("decodes a quoted-printable address, which the geocoder then confirms", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+  it("decodes a quoted-printable address", async () => {
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const addresses = contacts.flatMap((contact) => contact.addresses);
 
     assert.equal(addresses.length, 13, "13 ADR and X-SAMSUNGADR lines");
-    assert.equal(
-      addresses.filter((address) => address.validity === "valid").length,
-      13,
-      "every address carries a city the geocoder knows",
-    );
     // `=20` in the raw fixture must be a space by the time the address is stored.
     assert.ok(
       addresses.every((address) => !address.addressCity?.includes("=")),
@@ -197,11 +171,10 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
     const knownCity = addresses.find((address) => address.addressCity !== null);
     assert.ok(knownCity !== undefined);
     assert.match(knownCity.addressPostalCode ?? "", NON_BLANK);
-    assert.match(knownCity.addressCountryCode ?? "", ISO_COUNTRY);
   });
 
   it("carries the 68 embedded photos as decodable data URIs", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const withAvatar = contacts.filter((contact) => contact.avatarUri !== null);
 
     assert.equal(withAvatar.length, 68);
@@ -212,7 +185,7 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
   });
 
   it("carries the 36 important dates and the 36 email addresses", async () => {
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
 
     // The fixture has 36 `BDAY` lines and 4 Android `contact_event` values. The anonymizer left
     // placeholder text where those four dates go (`sample-value-99`). The old reader counted
@@ -232,7 +205,7 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
 
   it("imports the 4 birthdays with no year under the placeholder year 1604", async () => {
     // A bare `BDAY:1604-MM-DD` is how a phone export says "no year" (ADR 0042).
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const contacts = parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const yearless = contacts
       .flatMap((contact) => contact.importantDates ?? [])
       .filter((entry) => entry.date.startsWith("1604-"));
@@ -242,32 +215,5 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
       ["1604-01-13", "1604-10-22", "1604-04-08", "1604-07-07"],
     );
     assert.ok(yearless.every((entry) => entry.type === "birthday"));
-  });
-});
-
-describe("vCard import: geocoder availability", () => {
-  it("marks a street address invalid when the geocoder resolves nothing", async () => {
-    // This is what a deployment without BONDERY_PRIVATE_MAPS_KEY sees. The commit step writes only
-    // "valid" addresses, so this is the reason addresses disappear from such an install.
-    setGeocoderForTests(createOfflineGeocoder());
-    const [contact] = await parseVCardUpload([await loadUpload("google/contacts.vcf")]);
-
-    assert.equal(contact?.addresses.length, 1);
-    assert.equal(contact?.addresses[0]?.validity, "invalid");
-    assert.equal(contact?.addresses[0]?.latitude, null);
-  });
-
-  it("keeps the contact itself when no address can be confirmed", async () => {
-    setGeocoderForTests(createOfflineGeocoder());
-    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
-
-    assert.equal(contacts.length, 477, "a geocoder failure must not drop people");
-    assert.equal(contacts.filter((contact) => contact.isValid).length, 477);
-    assert.equal(
-      contacts
-        .flatMap((contact) => contact.addresses)
-        .filter((address) => address.validity === "valid").length,
-      0,
-    );
   });
 });

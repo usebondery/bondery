@@ -1,9 +1,10 @@
 import type { PrismaClient } from "@bondery/db";
-import { generateId } from "@bondery/helpers/ids";
+import { isValidUuid } from "@bondery/helpers/ids";
 import { normalizePhoneParts } from "@bondery/helpers/phone";
 import type { ChannelType, EmailEntry, PhoneEntry, PhoneType } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
 import type { SyncedWrite } from "../sync/synced-write.js";
+import { type ContactListStore, saveContactList } from "./save-contact-list.js";
 
 type PersonChannelRows = {
   phones: PhoneEntry[];
@@ -11,22 +12,28 @@ type PersonChannelRows = {
 };
 
 /** Email types: anything other than "work" falls back to "home". */
-export function normalizeContactType(value: unknown): ChannelType {
+function normalizeContactType(value: unknown): ChannelType {
   return value === "work" ? "work" : "home";
 }
 
 /** Phone types: unknown values fall back to "home", matching the email fallback. */
-export function normalizePhoneType(value: unknown): PhoneType {
+function normalizePhoneType(value: unknown): PhoneType {
   return value === "mobile" || value === "work" ? value : "home";
+}
+
+/** The id of an entry in an API payload. `label` names the entry in the error message. */
+function parseEntryId(item: object, label: string): string {
+  const id = (item as Record<string, unknown>)["id"];
+  if (typeof id !== "string" || !isValidUuid(id)) {
+    throw new Error(`${label}.id must be a UUID`);
+  }
+  return id.toLowerCase();
 }
 
 /**
  * Parses and validates contact phone entries from API input payload.
  */
-export function parsePhoneEntries(
-  input: unknown,
-  defaultCountry: string | null = null,
-): PhoneEntry[] {
+function parsePhoneEntries(input: unknown, defaultCountry: string | null = null): PhoneEntry[] {
   if (!Array.isArray(input)) {
     throw new Error("phones must be an array");
   }
@@ -56,6 +63,7 @@ export function parsePhoneEntries(
     }
 
     return {
+      id: parseEntryId(item, `phones[${index}]`),
       preferred: (item as Record<string, unknown>)["preferred"] === true,
       prefix: normalized.prefix,
       type: normalizePhoneType((item as Record<string, unknown>)["type"]),
@@ -67,7 +75,7 @@ export function parsePhoneEntries(
 /**
  * Parses and validates contact email entries from API input payload.
  */
-export function parseEmailEntries(input: unknown): EmailEntry[] {
+function parseEmailEntries(input: unknown): EmailEntry[] {
   if (!Array.isArray(input)) {
     throw new Error("emails must be an array");
   }
@@ -83,6 +91,7 @@ export function parseEmailEntries(input: unknown): EmailEntry[] {
     }
 
     return {
+      id: parseEntryId(item, `emails[${index}]`),
       preferred: (item as Record<string, unknown>)["preferred"] === true,
       type: normalizeContactType((item as Record<string, unknown>)["type"]),
       value: maybeValue.trim(),
@@ -93,7 +102,7 @@ export function parseEmailEntries(input: unknown): EmailEntry[] {
 /**
  * Loads normalized phone and email rows for people and merges them into contact-shaped objects.
  */
-export async function attachContactChannels<T extends ContactWithId>(
+async function attachContactChannels<T extends ContactWithId>(
   db: PrismaClient,
   userId: string,
   contacts: T[],
@@ -107,12 +116,12 @@ export async function attachContactChannels<T extends ContactWithId>(
   const [phoneRows, emailRows] = await Promise.all([
     db.peoplePhone.findMany({
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-      select: { personId: true, preferred: true, prefix: true, type: true, value: true },
+      select: { id: true, personId: true, preferred: true, prefix: true, type: true, value: true },
       where: { personId: { in: personIds }, userId },
     }),
     db.peopleEmail.findMany({
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-      select: { personId: true, preferred: true, type: true, value: true },
+      select: { id: true, personId: true, preferred: true, type: true, value: true },
       where: { personId: { in: personIds }, userId },
     }),
   ]);
@@ -129,6 +138,7 @@ export async function attachContactChannels<T extends ContactWithId>(
       continue;
     }
     bucket.phones.push({
+      id: row.id,
       preferred: row.preferred,
       prefix: row.prefix,
       type: normalizePhoneType(row.type),
@@ -142,6 +152,7 @@ export async function attachContactChannels<T extends ContactWithId>(
       continue;
     }
     bucket.emails.push({
+      id: row.id,
       preferred: row.preferred,
       type: normalizeContactType(row.type),
       value: row.value,
@@ -158,71 +169,77 @@ export async function attachContactChannels<T extends ContactWithId>(
   });
 }
 
-/** Replaces all phone rows for a person with the provided ordered entries. */
-export async function replaceContactPhones(
+/** A stored row. Its type is free text in the database. */
+type StoredEntry<Entry> = Omit<Entry, "type"> & { sortOrder: number; type: string };
+
+const phoneStore: ContactListStore<StoredEntry<PhoneEntry>> = {
+  insert: (db, owner, rows) =>
+    db.peoplePhone.createMany({ data: rows.map((row) => ({ ...row, ...owner })) }),
+  load: (db, owner) =>
+    db.peoplePhone.findMany({
+      select: { id: true, preferred: true, prefix: true, sortOrder: true, type: true, value: true },
+      where: owner,
+    }),
+  remove: (db, owner, ids) => db.peoplePhone.deleteMany({ where: { ...owner, id: { in: ids } } }),
+  table: "people_phones",
+  update: (db, owner, { id, ...data }) =>
+    db.peoplePhone.updateMany({ data, where: { ...owner, id } }),
+};
+
+const emailStore: ContactListStore<StoredEntry<EmailEntry>> = {
+  insert: (db, owner, rows) =>
+    db.peopleEmail.createMany({ data: rows.map((row) => ({ ...row, ...owner })) }),
+  load: (db, owner) =>
+    db.peopleEmail.findMany({
+      select: { id: true, preferred: true, sortOrder: true, type: true, value: true },
+      where: owner,
+    }),
+  remove: (db, owner, ids) => db.peopleEmail.deleteMany({ where: { ...owner, id: { in: ids } } }),
+  table: "people_emails",
+  update: (db, owner, { id, ...data }) =>
+    db.peopleEmail.updateMany({ data, where: { ...owner, id } }),
+};
+
+/** Saves the phone numbers of a contact in the given order. See `saveContactList`. */
+async function saveContactPhones(
   sw: SyncedWrite,
   personId: string,
   phones: PhoneEntry[],
 ): Promise<void> {
-  const where = { personId, userId: sw.userId };
-  const removed = await sw.db.peoplePhone.findMany({ select: { id: true }, where });
-  await sw.db.peoplePhone.deleteMany({ where });
-  sw.remove(
-    "people_phones",
-    removed.map((row) => row.id),
-  );
-
-  if (phones.length === 0) {
-    return;
-  }
-
-  const rows = phones.map((phone, index) => ({
-    id: generateId(),
-    personId,
-    preferred: phone.preferred,
-    prefix: phone.prefix,
-    sortOrder: index,
-    type: phone.type,
-    userId: sw.userId,
-    value: phone.value,
+  const rows = phones.map(({ id, preferred, prefix, type, value }, sortOrder) => ({
+    id,
+    preferred,
+    prefix,
+    sortOrder,
+    type,
+    value,
   }));
-  await sw.db.peoplePhone.createMany({ data: rows });
-  sw.touch(
-    "people_phones",
-    rows.map((row) => row.id),
-  );
+  await saveContactList(sw, phoneStore, personId, rows);
 }
 
-/** Replaces all email rows for a person with the provided ordered entries. */
-export async function replaceContactEmails(
+/** Saves the email addresses of a contact in the given order. See `saveContactList`. */
+async function saveContactEmails(
   sw: SyncedWrite,
   personId: string,
   emails: EmailEntry[],
 ): Promise<void> {
-  const where = { personId, userId: sw.userId };
-  const removed = await sw.db.peopleEmail.findMany({ select: { id: true }, where });
-  await sw.db.peopleEmail.deleteMany({ where });
-  sw.remove(
-    "people_emails",
-    removed.map((row) => row.id),
-  );
-
-  if (emails.length === 0) {
-    return;
-  }
-
-  const rows = emails.map((email, index) => ({
-    id: generateId(),
-    personId,
-    preferred: email.preferred,
-    sortOrder: index,
-    type: email.type,
-    userId: sw.userId,
-    value: email.value,
+  const rows = emails.map(({ id, preferred, type, value }, sortOrder) => ({
+    id,
+    preferred,
+    sortOrder,
+    type,
+    value,
   }));
-  await sw.db.peopleEmail.createMany({ data: rows });
-  sw.touch(
-    "people_emails",
-    rows.map((row) => row.id),
-  );
+  await saveContactList(sw, emailStore, personId, rows);
 }
+
+export {
+  attachContactChannels,
+  normalizeContactType,
+  normalizePhoneType,
+  parseEmailEntries,
+  parseEntryId,
+  parsePhoneEntries,
+  saveContactEmails,
+  saveContactPhones,
+};

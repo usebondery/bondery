@@ -429,6 +429,7 @@ export const ModelName = {
   PeopleEmail: 'PeopleEmail',
   PeopleSocial: 'PeopleSocial',
   PeopleAddress: 'PeopleAddress',
+  AddressGeocodeQueue: 'AddressGeocodeQueue',
   PeopleImportantDate: 'PeopleImportantDate',
   PeopleRelationship: 'PeopleRelationship',
   PeopleMergeRecommendation: 'PeopleMergeRecommendation',
@@ -464,7 +465,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "carddavAddressBook" | "carddavCard" | "carddavCardVersion" | "carddavDevice" | "carddavDeviceWrite" | "peopleVcardExtras" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderSentOccurrence" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
+    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "carddavAddressBook" | "carddavCard" | "carddavCardVersion" | "carddavDevice" | "carddavDeviceWrite" | "peopleVcardExtras" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "addressGeocodeQueue" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderSentOccurrence" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2836,6 +2837,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AddressGeocodeQueue: {
+      payload: Prisma.$AddressGeocodeQueuePayload<ExtArgs>
+      fields: Prisma.AddressGeocodeQueueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AddressGeocodeQueueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AddressGeocodeQueueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>
+        }
+        findFirst: {
+          args: Prisma.AddressGeocodeQueueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AddressGeocodeQueueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>
+        }
+        findMany: {
+          args: Prisma.AddressGeocodeQueueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>[]
+        }
+        create: {
+          args: Prisma.AddressGeocodeQueueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>
+        }
+        createMany: {
+          args: Prisma.AddressGeocodeQueueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AddressGeocodeQueueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>[]
+        }
+        delete: {
+          args: Prisma.AddressGeocodeQueueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>
+        }
+        update: {
+          args: Prisma.AddressGeocodeQueueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>
+        }
+        deleteMany: {
+          args: Prisma.AddressGeocodeQueueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AddressGeocodeQueueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AddressGeocodeQueueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>[]
+        }
+        upsert: {
+          args: Prisma.AddressGeocodeQueueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AddressGeocodeQueuePayload>
+        }
+        aggregate: {
+          args: Prisma.AddressGeocodeQueueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAddressGeocodeQueue>
+        }
+        groupBy: {
+          args: Prisma.AddressGeocodeQueueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AddressGeocodeQueueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AddressGeocodeQueueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AddressGeocodeQueueCountAggregateOutputType> | number
+        }
+      }
+    }
     PeopleImportantDate: {
       payload: Prisma.$PeopleImportantDatePayload<ExtArgs>
       fields: Prisma.PeopleImportantDateFieldRefs
@@ -4891,6 +4966,22 @@ export const PeopleAddressScalarFieldEnum = {
 export type PeopleAddressScalarFieldEnum = (typeof PeopleAddressScalarFieldEnum)[keyof typeof PeopleAddressScalarFieldEnum]
 
 
+export const AddressGeocodeQueueScalarFieldEnum = {
+  addressId: 'addressId',
+  userId: 'userId',
+  runId: 'runId',
+  status: 'status',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  failedAt: 'failedAt',
+  finishedAt: 'finishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AddressGeocodeQueueScalarFieldEnum = (typeof AddressGeocodeQueueScalarFieldEnum)[keyof typeof AddressGeocodeQueueScalarFieldEnum]
+
+
 export const PeopleImportantDateScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -5362,6 +5453,20 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
+ * Reference to a field of type 'AddressGeocodeStatus'
+ */
+export type EnumAddressGeocodeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AddressGeocodeStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AddressGeocodeStatus[]'
+ */
+export type ListEnumAddressGeocodeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AddressGeocodeStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'SupportedLocale'
  */
 export type EnumSupportedLocaleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupportedLocale'>
@@ -5571,6 +5676,7 @@ export type GlobalOmitConfig = {
   peopleEmail?: Prisma.PeopleEmailOmit
   peopleSocial?: Prisma.PeopleSocialOmit
   peopleAddress?: Prisma.PeopleAddressOmit
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueOmit
   peopleImportantDate?: Prisma.PeopleImportantDateOmit
   peopleRelationship?: Prisma.PeopleRelationshipOmit
   peopleMergeRecommendation?: Prisma.PeopleMergeRecommendationOmit

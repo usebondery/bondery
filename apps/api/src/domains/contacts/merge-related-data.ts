@@ -5,6 +5,7 @@ import {
   getContactAvatarStoragePath,
   setContactHasAvatarSynced,
 } from "../../lib/contacts/avatar-storage.js";
+import { saveContactImportantDates } from "../../lib/contacts/important-dates.js";
 import {
   areValuesEquivalent,
   hasMeaningfulValue,
@@ -21,11 +22,17 @@ type ConflictResolutions = Partial<Record<MergeConflictField, MergeConflictChoic
 const WHITESPACE_RUN_RE = /\s+/gu;
 
 type ImportantDateRow = {
+  id: string;
   type: string;
   date: Date;
   note: string | null;
   notifyDaysBefore: number | null;
 };
+
+/** The rows of the other contact go with it, so their copies get new ids. */
+function withNewIds(dates: ImportantDateRow[]): ImportantDateRow[] {
+  return dates.map((date) => ({ ...date, id: generateId() }));
+}
 
 function resolveMergedImportantDates(
   leftDates: ImportantDateRow[],
@@ -46,12 +53,12 @@ function resolveMergedImportantDates(
     JSON.stringify(toComparable(leftDates)) === JSON.stringify(toComparable(rightDates));
 
   if (leftDates.length === 0 && rightDates.length > 0) {
-    return rightDates;
+    return withNewIds(rightDates);
   }
 
   if (leftDates.length > 0 && rightDates.length > 0 && !importantDatesEqual) {
     const choice = resolveConflictChoice(conflictResolutions, "importantDates");
-    return choice === "right" ? rightDates : leftDates;
+    return choice === "right" ? withNewIds(rightDates) : leftDates;
   }
 
   return leftDates;
@@ -268,10 +275,10 @@ export async function mergeContactImportantDates(
   rightPersonId: string,
   conflictResolutions: ConflictResolutions,
 ): Promise<void> {
-  const select = { date: true, note: true, notifyDaysBefore: true, type: true } as const;
+  const select = { date: true, id: true, note: true, notifyDaysBefore: true, type: true } as const;
   const leftImportantDates = await sw.db.peopleImportantDate.findMany({
     orderBy: { createdAt: "asc" },
-    select: { ...select, id: true },
+    select,
     where: { personId: leftPersonId, userId: sw.userId },
   });
   const rightImportantDates = await sw.db.peopleImportantDate.findMany({
@@ -286,32 +293,7 @@ export async function mergeContactImportantDates(
     conflictResolutions,
   );
 
-  await sw.db.peopleImportantDate.deleteMany({
-    where: { personId: leftPersonId, userId: sw.userId },
-  });
-  sw.remove(
-    "people_important_dates",
-    leftImportantDates.map((row) => row.id),
-  );
-
-  if (mergedImportantDates.length === 0) {
-    return;
-  }
-
-  const rows = mergedImportantDates.map((event) => ({
-    date: event.date,
-    id: generateId(),
-    note: event.note,
-    notifyDaysBefore: event.notifyDaysBefore,
-    personId: leftPersonId,
-    type: event.type,
-    userId: sw.userId,
-  }));
-  await sw.db.peopleImportantDate.createMany({ data: rows });
-  sw.touch(
-    "people_important_dates",
-    rows.map((row) => row.id),
-  );
+  await saveContactImportantDates(sw, leftPersonId, mergedImportantDates);
 }
 
 /**

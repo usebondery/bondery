@@ -242,6 +242,7 @@ export type UserWhereInput = {
   chatSessions?: Prisma.ChatSessionListRelationFilter
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueListRelationFilter
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueListRelationFilter
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationListRelationFilter
   reminderDispatchLogs?: Prisma.ReminderDispatchLogListRelationFilter
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceListRelationFilter
@@ -284,6 +285,7 @@ export type UserOrderByWithRelationInput = {
   chatSessions?: Prisma.ChatSessionOrderByRelationAggregateInput
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueOrderByRelationAggregateInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueOrderByRelationAggregateInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationOrderByRelationAggregateInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogOrderByRelationAggregateInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceOrderByRelationAggregateInput
@@ -329,6 +331,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   chatSessions?: Prisma.ChatSessionListRelationFilter
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueListRelationFilter
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueListRelationFilter
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationListRelationFilter
   reminderDispatchLogs?: Prisma.ReminderDispatchLogListRelationFilter
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceListRelationFilter
@@ -405,6 +408,7 @@ export type UserCreateInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -447,6 +451,7 @@ export type UserUncheckedCreateInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -489,6 +494,7 @@ export type UserUpdateInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -531,6 +537,7 @@ export type UserUncheckedUpdateInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -883,6 +890,20 @@ export type UserUpdateOneRequiredWithoutPeopleNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPeopleInput, Prisma.UserUpdateWithoutPeopleInput>, Prisma.UserUncheckedUpdateWithoutPeopleInput>
 }
 
+export type UserCreateNestedOneWithoutAddressGeocodeQueueInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAddressGeocodeQueueInput, Prisma.UserUncheckedCreateWithoutAddressGeocodeQueueInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAddressGeocodeQueueInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAddressGeocodeQueueNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAddressGeocodeQueueInput, Prisma.UserUncheckedCreateWithoutAddressGeocodeQueueInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAddressGeocodeQueueInput
+  upsert?: Prisma.UserUpsertWithoutAddressGeocodeQueueInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAddressGeocodeQueueInput, Prisma.UserUpdateWithoutAddressGeocodeQueueInput>, Prisma.UserUncheckedUpdateWithoutAddressGeocodeQueueInput>
+}
+
 export type UserCreateNestedOneWithoutPeopleMergeRecommendationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPeopleMergeRecommendationsInput, Prisma.UserUncheckedCreateWithoutPeopleMergeRecommendationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPeopleMergeRecommendationsInput
@@ -1088,6 +1109,7 @@ export type UserCreateWithoutSessionsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -1129,6 +1151,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -1186,6 +1209,7 @@ export type UserUpdateWithoutSessionsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -1227,6 +1251,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -1268,6 +1293,7 @@ export type UserCreateWithoutAccountsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -1309,6 +1335,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -1366,6 +1393,7 @@ export type UserUpdateWithoutAccountsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -1407,6 +1435,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -1448,6 +1477,7 @@ export type UserCreateWithoutPasskeysInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -1489,6 +1519,7 @@ export type UserUncheckedCreateWithoutPasskeysInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -1546,6 +1577,7 @@ export type UserUpdateWithoutPasskeysInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -1587,6 +1619,7 @@ export type UserUncheckedUpdateWithoutPasskeysInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -1629,6 +1662,7 @@ export type UserCreateWithoutCarddavAddressBookInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -1670,6 +1704,7 @@ export type UserUncheckedCreateWithoutCarddavAddressBookInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -1727,6 +1762,7 @@ export type UserUpdateWithoutCarddavAddressBookInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -1768,6 +1804,7 @@ export type UserUncheckedUpdateWithoutCarddavAddressBookInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -1809,6 +1846,7 @@ export type UserCreateWithoutCarddavCardsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -1850,6 +1888,7 @@ export type UserUncheckedCreateWithoutCarddavCardsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -1907,6 +1946,7 @@ export type UserUpdateWithoutCarddavCardsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -1948,6 +1988,7 @@ export type UserUncheckedUpdateWithoutCarddavCardsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -1989,6 +2030,7 @@ export type UserCreateWithoutCarddavDevicesInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -2030,6 +2072,7 @@ export type UserUncheckedCreateWithoutCarddavDevicesInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -2087,6 +2130,7 @@ export type UserUpdateWithoutCarddavDevicesInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -2128,6 +2172,7 @@ export type UserUncheckedUpdateWithoutCarddavDevicesInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -2169,6 +2214,7 @@ export type UserCreateWithoutPeopleVcardExtrasInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -2210,6 +2256,7 @@ export type UserUncheckedCreateWithoutPeopleVcardExtrasInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -2267,6 +2314,7 @@ export type UserUpdateWithoutPeopleVcardExtrasInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -2308,6 +2356,7 @@ export type UserUncheckedUpdateWithoutPeopleVcardExtrasInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -2348,6 +2397,7 @@ export type UserCreateWithoutGroupsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -2389,6 +2439,7 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -2446,6 +2497,7 @@ export type UserUpdateWithoutGroupsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -2487,6 +2539,7 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -2528,6 +2581,7 @@ export type UserCreateWithoutInteractionsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -2569,6 +2623,7 @@ export type UserUncheckedCreateWithoutInteractionsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -2626,6 +2681,7 @@ export type UserUpdateWithoutInteractionsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -2667,6 +2723,7 @@ export type UserUncheckedUpdateWithoutInteractionsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -2708,6 +2765,7 @@ export type UserCreateWithoutLinkedinEnrichQueueInput = {
   apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -2749,6 +2807,7 @@ export type UserUncheckedCreateWithoutLinkedinEnrichQueueInput = {
   apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -2806,6 +2865,7 @@ export type UserUpdateWithoutLinkedinEnrichQueueInput = {
   apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -2847,6 +2907,7 @@ export type UserUncheckedUpdateWithoutLinkedinEnrichQueueInput = {
   apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -2889,6 +2950,7 @@ export type UserCreateWithoutOauthClientsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -2930,6 +2992,7 @@ export type UserUncheckedCreateWithoutOauthClientsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -2987,6 +3050,7 @@ export type UserUpdateWithoutOauthClientsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -3028,6 +3092,7 @@ export type UserUncheckedUpdateWithoutOauthClientsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -3069,6 +3134,7 @@ export type UserCreateWithoutOauthRefreshTokensInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -3110,6 +3176,7 @@ export type UserUncheckedCreateWithoutOauthRefreshTokensInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -3167,6 +3234,7 @@ export type UserUpdateWithoutOauthRefreshTokensInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -3208,6 +3276,7 @@ export type UserUncheckedUpdateWithoutOauthRefreshTokensInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -3249,6 +3318,7 @@ export type UserCreateWithoutOauthAccessTokensInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -3290,6 +3360,7 @@ export type UserUncheckedCreateWithoutOauthAccessTokensInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -3347,6 +3418,7 @@ export type UserUpdateWithoutOauthAccessTokensInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -3388,6 +3460,7 @@ export type UserUncheckedUpdateWithoutOauthAccessTokensInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -3429,6 +3502,7 @@ export type UserCreateWithoutOauthConsentsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -3470,6 +3544,7 @@ export type UserUncheckedCreateWithoutOauthConsentsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -3527,6 +3602,7 @@ export type UserUpdateWithoutOauthConsentsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -3568,6 +3644,7 @@ export type UserUncheckedUpdateWithoutOauthConsentsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -3608,6 +3685,7 @@ export type UserCreateWithoutPeopleInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -3649,6 +3727,7 @@ export type UserUncheckedCreateWithoutPeopleInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -3706,6 +3785,7 @@ export type UserUpdateWithoutPeopleInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -3740,6 +3820,191 @@ export type UserUncheckedUpdateWithoutPeopleInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
   userSettings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAddressGeocodeQueueInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAddressGeocodeQueueInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleUncheckedCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionUncheckedCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAddressGeocodeQueueInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAddressGeocodeQueueInput, Prisma.UserUncheckedCreateWithoutAddressGeocodeQueueInput>
+}
+
+export type UserUpsertWithoutAddressGeocodeQueueInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAddressGeocodeQueueInput, Prisma.UserUncheckedUpdateWithoutAddressGeocodeQueueInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAddressGeocodeQueueInput, Prisma.UserUncheckedCreateWithoutAddressGeocodeQueueInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAddressGeocodeQueueInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAddressGeocodeQueueInput, Prisma.UserUncheckedUpdateWithoutAddressGeocodeQueueInput>
+}
+
+export type UserUpdateWithoutAddressGeocodeQueueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAddressGeocodeQueueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUncheckedUpdateManyWithoutUserNestedInput
   groups?: Prisma.GroupUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
@@ -3789,6 +4054,7 @@ export type UserCreateWithoutPeopleMergeRecommendationsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
@@ -3830,6 +4096,7 @@ export type UserUncheckedCreateWithoutPeopleMergeRecommendationsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
@@ -3887,6 +4154,7 @@ export type UserUpdateWithoutPeopleMergeRecommendationsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
@@ -3928,6 +4196,7 @@ export type UserUncheckedUpdateWithoutPeopleMergeRecommendationsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
@@ -3968,6 +4237,7 @@ export type UserCreateWithoutApikeysInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -4009,6 +4279,7 @@ export type UserUncheckedCreateWithoutApikeysInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -4066,6 +4337,7 @@ export type UserUpdateWithoutApikeysInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -4107,6 +4379,7 @@ export type UserUncheckedUpdateWithoutApikeysInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -4148,6 +4421,7 @@ export type UserCreateWithoutChatSessionsInput = {
   apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -4189,6 +4463,7 @@ export type UserUncheckedCreateWithoutChatSessionsInput = {
   apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -4246,6 +4521,7 @@ export type UserUpdateWithoutChatSessionsInput = {
   apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -4287,6 +4563,7 @@ export type UserUncheckedUpdateWithoutChatSessionsInput = {
   apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -4328,6 +4605,7 @@ export type UserCreateWithoutSubscriptionInput = {
   apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -4369,6 +4647,7 @@ export type UserUncheckedCreateWithoutSubscriptionInput = {
   apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -4426,6 +4705,7 @@ export type UserUpdateWithoutSubscriptionInput = {
   apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -4467,6 +4747,7 @@ export type UserUncheckedUpdateWithoutSubscriptionInput = {
   apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -4509,6 +4790,7 @@ export type UserCreateWithoutReminderSentOccurrencesInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
@@ -4550,6 +4832,7 @@ export type UserUncheckedCreateWithoutReminderSentOccurrencesInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
@@ -4607,6 +4890,7 @@ export type UserUpdateWithoutReminderSentOccurrencesInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
@@ -4648,6 +4932,7 @@ export type UserUncheckedUpdateWithoutReminderSentOccurrencesInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
@@ -4689,6 +4974,7 @@ export type UserCreateWithoutReminderDispatchLogsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
@@ -4730,6 +5016,7 @@ export type UserUncheckedCreateWithoutReminderDispatchLogsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
@@ -4787,6 +5074,7 @@ export type UserUpdateWithoutReminderDispatchLogsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
@@ -4828,6 +5116,7 @@ export type UserUncheckedUpdateWithoutReminderDispatchLogsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
@@ -4869,6 +5158,7 @@ export type UserCreateWithoutSyncChangeLogsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -4910,6 +5200,7 @@ export type UserUncheckedCreateWithoutSyncChangeLogsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -4967,6 +5258,7 @@ export type UserUpdateWithoutSyncChangeLogsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -5008,6 +5300,7 @@ export type UserUncheckedUpdateWithoutSyncChangeLogsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -5049,6 +5342,7 @@ export type UserCreateWithoutSyncMutationReceiptsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -5090,6 +5384,7 @@ export type UserUncheckedCreateWithoutSyncMutationReceiptsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -5147,6 +5442,7 @@ export type UserUpdateWithoutSyncMutationReceiptsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -5188,6 +5484,7 @@ export type UserUncheckedUpdateWithoutSyncMutationReceiptsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -5229,6 +5526,7 @@ export type UserCreateWithoutIdempotencyKeysInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -5270,6 +5568,7 @@ export type UserUncheckedCreateWithoutIdempotencyKeysInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -5327,6 +5626,7 @@ export type UserUpdateWithoutIdempotencyKeysInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -5368,6 +5668,7 @@ export type UserUncheckedUpdateWithoutIdempotencyKeysInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -5409,6 +5710,7 @@ export type UserCreateWithoutSyncUserSequenceInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -5450,6 +5752,7 @@ export type UserUncheckedCreateWithoutSyncUserSequenceInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -5507,6 +5810,7 @@ export type UserUpdateWithoutSyncUserSequenceInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -5548,6 +5852,7 @@ export type UserUncheckedUpdateWithoutSyncUserSequenceInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -5589,6 +5894,7 @@ export type UserCreateWithoutReviewerAccessInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -5630,6 +5936,7 @@ export type UserUncheckedCreateWithoutReviewerAccessInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -5687,6 +5994,7 @@ export type UserUpdateWithoutReviewerAccessInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -5728,6 +6036,7 @@ export type UserUncheckedUpdateWithoutReviewerAccessInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -5768,6 +6077,7 @@ export type UserCreateWithoutUserSettingsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -5809,6 +6119,7 @@ export type UserUncheckedCreateWithoutUserSettingsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -5866,6 +6177,7 @@ export type UserUpdateWithoutUserSettingsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -5907,6 +6219,7 @@ export type UserUncheckedUpdateWithoutUserSettingsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -5948,6 +6261,7 @@ export type UserCreateWithoutTagsInput = {
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
@@ -5989,6 +6303,7 @@ export type UserUncheckedCreateWithoutTagsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
@@ -6046,6 +6361,7 @@ export type UserUpdateWithoutTagsInput = {
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
@@ -6087,6 +6403,7 @@ export type UserUncheckedUpdateWithoutTagsInput = {
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  addressGeocodeQueue?: Prisma.AddressGeocodeQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
   reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
@@ -6121,6 +6438,7 @@ export type UserCountOutputType = {
   apikeys: number
   chatSessions: number
   linkedinEnrichQueue: number
+  addressGeocodeQueue: number
   peopleMergeRecommendations: number
   reminderDispatchLogs: number
   reminderSentOccurrences: number
@@ -6147,6 +6465,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   apikeys?: boolean | UserCountOutputTypeCountApikeysArgs
   chatSessions?: boolean | UserCountOutputTypeCountChatSessionsArgs
   linkedinEnrichQueue?: boolean | UserCountOutputTypeCountLinkedinEnrichQueueArgs
+  addressGeocodeQueue?: boolean | UserCountOutputTypeCountAddressGeocodeQueueArgs
   peopleMergeRecommendations?: boolean | UserCountOutputTypeCountPeopleMergeRecommendationsArgs
   reminderDispatchLogs?: boolean | UserCountOutputTypeCountReminderDispatchLogsArgs
   reminderSentOccurrences?: boolean | UserCountOutputTypeCountReminderSentOccurrencesArgs
@@ -6240,6 +6559,13 @@ export type UserCountOutputTypeCountChatSessionsArgs<ExtArgs extends runtime.Typ
  */
 export type UserCountOutputTypeCountLinkedinEnrichQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LinkedinEnrichQueueWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAddressGeocodeQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AddressGeocodeQueueWhereInput
 }
 
 /**
@@ -6358,6 +6684,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   chatSessions?: boolean | Prisma.User$chatSessionsArgs<ExtArgs>
   subscription?: boolean | Prisma.User$subscriptionArgs<ExtArgs>
   linkedinEnrichQueue?: boolean | Prisma.User$linkedinEnrichQueueArgs<ExtArgs>
+  addressGeocodeQueue?: boolean | Prisma.User$addressGeocodeQueueArgs<ExtArgs>
   peopleMergeRecommendations?: boolean | Prisma.User$peopleMergeRecommendationsArgs<ExtArgs>
   reminderDispatchLogs?: boolean | Prisma.User$reminderDispatchLogsArgs<ExtArgs>
   reminderSentOccurrences?: boolean | Prisma.User$reminderSentOccurrencesArgs<ExtArgs>
@@ -6433,6 +6760,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   chatSessions?: boolean | Prisma.User$chatSessionsArgs<ExtArgs>
   subscription?: boolean | Prisma.User$subscriptionArgs<ExtArgs>
   linkedinEnrichQueue?: boolean | Prisma.User$linkedinEnrichQueueArgs<ExtArgs>
+  addressGeocodeQueue?: boolean | Prisma.User$addressGeocodeQueueArgs<ExtArgs>
   peopleMergeRecommendations?: boolean | Prisma.User$peopleMergeRecommendationsArgs<ExtArgs>
   reminderDispatchLogs?: boolean | Prisma.User$reminderDispatchLogsArgs<ExtArgs>
   reminderSentOccurrences?: boolean | Prisma.User$reminderSentOccurrencesArgs<ExtArgs>
@@ -6469,6 +6797,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     chatSessions: Prisma.$ChatSessionPayload<ExtArgs>[]
     subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
     linkedinEnrichQueue: Prisma.$LinkedinEnrichQueuePayload<ExtArgs>[]
+    addressGeocodeQueue: Prisma.$AddressGeocodeQueuePayload<ExtArgs>[]
     peopleMergeRecommendations: Prisma.$PeopleMergeRecommendationPayload<ExtArgs>[]
     reminderDispatchLogs: Prisma.$ReminderDispatchLogPayload<ExtArgs>[]
     reminderSentOccurrences: Prisma.$ReminderSentOccurrencePayload<ExtArgs>[]
@@ -6904,6 +7233,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   chatSessions<T extends Prisma.User$chatSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscription<T extends Prisma.User$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   linkedinEnrichQueue<T extends Prisma.User$linkedinEnrichQueueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$linkedinEnrichQueueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedinEnrichQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  addressGeocodeQueue<T extends Prisma.User$addressGeocodeQueueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$addressGeocodeQueueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AddressGeocodeQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   peopleMergeRecommendations<T extends Prisma.User$peopleMergeRecommendationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$peopleMergeRecommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleMergeRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reminderDispatchLogs<T extends Prisma.User$reminderDispatchLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderDispatchLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderDispatchLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reminderSentOccurrences<T extends Prisma.User$reminderSentOccurrencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderSentOccurrencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderSentOccurrencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7628,6 +7958,30 @@ export type User$linkedinEnrichQueueArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.LinkedinEnrichQueueScalarFieldEnum | Prisma.LinkedinEnrichQueueScalarFieldEnum[]
+}
+
+/**
+ * User.addressGeocodeQueue
+ */
+export type User$addressGeocodeQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AddressGeocodeQueue
+   */
+  select?: Prisma.AddressGeocodeQueueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AddressGeocodeQueue
+   */
+  omit?: Prisma.AddressGeocodeQueueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressGeocodeQueueInclude<ExtArgs> | null
+  where?: Prisma.AddressGeocodeQueueWhereInput
+  orderBy?: Prisma.AddressGeocodeQueueOrderByWithRelationInput | Prisma.AddressGeocodeQueueOrderByWithRelationInput[]
+  cursor?: Prisma.AddressGeocodeQueueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AddressGeocodeQueueScalarFieldEnum | Prisma.AddressGeocodeQueueScalarFieldEnum[]
 }
 
 /**

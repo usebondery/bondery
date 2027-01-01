@@ -1,5 +1,6 @@
 export * from "#http/ids/index.js";
 export {
+  addressesWithoutPinQuerySchema,
   avatarTransformQuerySchema,
   chatMessagesQuerySchema,
   chatSessionIdParamSchema,
@@ -22,6 +23,7 @@ export {
   uuidParamSchema,
 } from "#http/schema.js";
 export type {
+  AddressesWithoutPinQuery,
   AvatarTransformQuery,
   ChatMessagesQuery,
   ChatSessionIdParam,

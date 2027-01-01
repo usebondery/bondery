@@ -9,12 +9,14 @@ import {
   upgradeLegacyYearlessDate,
 } from "#constants/index.js";
 import {
+  contactListEntryIdSchema,
   entityAuditSchema,
   entityIdentitySchema,
   makeCollectionResponseSchema,
 } from "#entities/_shared/schema.js";
 import type {
   ImportantDate,
+  ImportantDateDraftInput,
   ImportantDateInputValidated,
   ImportantDateNotifyDaysBefore,
   ImportantDateSheetOutput,
@@ -70,9 +72,7 @@ const importantDateNotifyDaysInputSchema = z.preprocess((value) => {
   return value;
 }, importantDateNotifyDaysSchema);
 
-export { importantDateNotifyDaysSchema, importantDateTypeSchema };
-
-export const importantDateSchema: z.ZodType<ImportantDate> = entityIdentitySchema
+const importantDateSchema: z.ZodType<ImportantDate> = entityIdentitySchema
   .extend({
     personId: z.string().describe("Contact this date belongs to"),
     ...importantDateBaseFieldsSchema.shape,
@@ -85,9 +85,8 @@ export const importantDateSchema: z.ZodType<ImportantDate> = entityIdentitySchem
   })
   .extend(entityAuditSchema.shape);
 
-/** One row in PUT /api/contacts/:id/important-dates body. */
-export const importantDateInputSchema: z.ZodType<ImportantDateInputValidated> = z.object({
-  id: z.string().optional().describe("Existing date identifier. Omit to create a new date."),
+const importantDateInputObjectSchema = z.object({
+  id: contactListEntryIdSchema,
   ...importantDateCoreSchema.shape,
   // Input only: a response never changes a stored date.
   date: isoDateSchema.transform(upgradeLegacyYearlessDate).describe(IMPORTANT_DATE_DESCRIPTION),
@@ -106,7 +105,17 @@ export const importantDateInputSchema: z.ZodType<ImportantDateInputValidated> = 
     .describe("Days before the date to send a reminder. Null disables reminders."),
 });
 
-export const importantDateSheetSchema = z
+/** One row in PUT /api/contacts/:id/important-dates body. */
+const importantDateInputSchema: z.ZodType<ImportantDateInputValidated> =
+  importantDateInputObjectSchema;
+
+const importantDateDraftInputSchema = importantDateInputObjectSchema.extend({
+  id: contactListEntryIdSchema
+    .optional()
+    .describe("Identifier of a stored date. Omit it for a new date."),
+});
+
+const importantDateSheetSchema = z
   .object({
     ...importantDateCoreSchema.shape,
     note: z
@@ -125,30 +134,53 @@ export const importantDateSheetSchema = z
     type: value.type,
   })) satisfies z.ZodType<ImportantDateSheetOutput>;
 
-/** Full replace payload with list-level business rules (mirrors web + mobile UI). */
-export const replaceImportantDatesSchema: z.ZodType<ReplaceImportantDatesInput> = z
-  .array(importantDateInputSchema)
-  .max(CONTACT_LIMITS.maxImportantDates, {
-    error: `Maximum of ${CONTACT_LIMITS.maxImportantDates} important dates allowed`,
-  })
-  .superRefine((dates, context) => {
-    const birthdayCount = dates.filter((entry) => entry.type === "birthday").length;
-    const namedayCount = dates.filter((entry) => entry.type === "nameday").length;
+/** List-level business rules (mirrors web + mobile UI). */
+function makeReplaceImportantDatesSchema<Entry extends { type: ImportantDateType }>(
+  entrySchema: z.ZodType<Entry>,
+) {
+  return z
+    .array(entrySchema)
+    .max(CONTACT_LIMITS.maxImportantDates, {
+      error: `Maximum of ${CONTACT_LIMITS.maxImportantDates} important dates allowed`,
+    })
+    .superRefine((dates, context) => {
+      const birthdayCount = dates.filter((entry) => entry.type === "birthday").length;
+      const namedayCount = dates.filter((entry) => entry.type === "nameday").length;
 
-    if (birthdayCount > 1) {
-      context.addIssue({
-        code: "custom",
-        message: "Only one birthday is allowed per contact",
-      });
-    }
+      if (birthdayCount > 1) {
+        context.addIssue({
+          code: "custom",
+          message: "Only one birthday is allowed per contact",
+        });
+      }
 
-    if (namedayCount > 1) {
-      context.addIssue({
-        code: "custom",
-        message: "Only one nameday is allowed per contact",
-      });
-    }
-  });
+      if (namedayCount > 1) {
+        context.addIssue({
+          code: "custom",
+          message: "Only one nameday is allowed per contact",
+        });
+      }
+    });
+}
 
-export const importantDatesListResponseSchema: z.ZodType<ImportantDatesListResponse> =
+/** Full replace payload. */
+const replaceImportantDatesSchema: z.ZodType<ReplaceImportantDatesInput> =
+  makeReplaceImportantDatesSchema(importantDateInputSchema);
+
+/** Full replace payload of an assistant tool, where a new date has no id. */
+const replaceImportantDateDraftsSchema: z.ZodType<ImportantDateDraftInput[]> =
+  makeReplaceImportantDatesSchema(importantDateDraftInputSchema);
+
+const importantDatesListResponseSchema: z.ZodType<ImportantDatesListResponse> =
   makeCollectionResponseSchema("dates", importantDateSchema);
+
+export {
+  importantDateInputSchema,
+  importantDateNotifyDaysSchema,
+  importantDateSchema,
+  importantDateSheetSchema,
+  importantDatesListResponseSchema,
+  importantDateTypeSchema,
+  replaceImportantDateDraftsSchema,
+  replaceImportantDatesSchema,
+};

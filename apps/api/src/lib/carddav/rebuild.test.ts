@@ -3,6 +3,7 @@
  * Needs a migrated Postgres. It runs in `test:api`.
  */
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 import { prisma } from "@bondery/db";
 import { replaceImportantDates } from "../../domains/contacts/important-dates.js";
@@ -111,8 +112,12 @@ describe("a card built while 1604 was a real year", () => {
   it("changes its ETag on the rebuild, and a correct card does not", async () => {
     const { ctx, id } = await newUser();
     const [wrong, correct] = (await addPeople(ctx, 2)) as [string, string];
-    await replaceImportantDates(ctx, wrong, [{ date: "1604-05-17", type: "birthday" }]);
-    await replaceImportantDates(ctx, correct, [{ date: "1990-05-17", type: "birthday" }]);
+    await replaceImportantDates(ctx, wrong, [
+      { date: "1604-05-17", id: randomUUID(), type: "birthday" },
+    ]);
+    await replaceImportantDates(ctx, correct, [
+      { date: "1990-05-17", id: randomUUID(), type: "birthday" },
+    ]);
     await reconcileAddressBook(id);
     const correctCard = await cardOf(id, correct);
     const wrongCard = await cardOf(id, wrong);

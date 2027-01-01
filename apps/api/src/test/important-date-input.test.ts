@@ -14,7 +14,7 @@ import { loadTestEnv } from "./load-test-env.js";
 
 loadTestEnv();
 
-const LEGACY = [{ date: "1904-04-23", type: "birthday" }];
+const LEGACY = [{ date: "1904-04-23", id: randomUUID(), type: "birthday" }];
 
 describe("important date input", () => {
   const userId = randomUUID();

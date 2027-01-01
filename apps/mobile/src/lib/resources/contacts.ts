@@ -37,9 +37,10 @@ type PeopleRow = {
 
 type ContactChildRows = {
   socials: ContactSocials;
-  phones: Array<{ prefix: string; value: string; type: string; preferred: number }>;
-  emails: Array<{ value: string; type: string; preferred: number }>;
+  phones: Array<{ id: string; prefix: string; value: string; type: string; preferred: number }>;
+  emails: Array<{ id: string; value: string; type: string; preferred: number }>;
   addresses: Array<{
+    id: string;
     type: string;
     label: string | null;
     value: string;
@@ -101,6 +102,7 @@ function mapPeopleRowToContact(
   const phones = includeChildren
     ? (children?.phones ?? []).map(
         (p): PhoneEntry => ({
+          id: p.id,
           preferred: p.preferred === 1,
           prefix: p.prefix,
           type: p.type as PhoneEntry["type"],
@@ -112,6 +114,7 @@ function mapPeopleRowToContact(
   const emails = includeChildren
     ? (children?.emails ?? []).map(
         (e): EmailEntry => ({
+          id: e.id,
           preferred: e.preferred === 1,
           type: e.type as EmailEntry["type"],
           value: e.value,
@@ -135,6 +138,7 @@ function mapPeopleRowToContact(
           addressState: a.address_state,
           addressStateCode: a.address_state_code,
           geocodeConfidence: a.geocode_confidence as ContactAddressEntry["geocodeConfidence"],
+          id: a.id,
           label: a.label,
           latitude: a.latitude,
           longitude: a.longitude,

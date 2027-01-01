@@ -377,6 +377,7 @@ export type PeopleAddressWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"PeopleAddress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PeopleAddress"> | Date | string
   person?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
+  geocodeLookup?: Prisma.XOR<Prisma.AddressGeocodeQueueNullableScalarRelationFilter, Prisma.AddressGeocodeQueueWhereInput> | null
 }
 
 export type PeopleAddressOrderByWithRelationInput = {
@@ -405,6 +406,7 @@ export type PeopleAddressOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   person?: Prisma.PeopleOrderByWithRelationInput
+  geocodeLookup?: Prisma.AddressGeocodeQueueOrderByWithRelationInput
 }
 
 export type PeopleAddressWhereUniqueInput = Prisma.AtLeast<{
@@ -436,6 +438,7 @@ export type PeopleAddressWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"PeopleAddress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PeopleAddress"> | Date | string
   person?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
+  geocodeLookup?: Prisma.XOR<Prisma.AddressGeocodeQueueNullableScalarRelationFilter, Prisma.AddressGeocodeQueueWhereInput> | null
 }, "id">
 
 export type PeopleAddressOrderByWithAggregationInput = {
@@ -525,6 +528,7 @@ export type PeopleAddressCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   person: Prisma.PeopleCreateNestedOneWithoutAddressesInput
+  geocodeLookup?: Prisma.AddressGeocodeQueueCreateNestedOneWithoutAddressInput
 }
 
 export type PeopleAddressUncheckedCreateInput = {
@@ -552,6 +556,7 @@ export type PeopleAddressUncheckedCreateInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  geocodeLookup?: Prisma.AddressGeocodeQueueUncheckedCreateNestedOneWithoutAddressInput
 }
 
 export type PeopleAddressUpdateInput = {
@@ -579,6 +584,7 @@ export type PeopleAddressUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PeopleUpdateOneRequiredWithoutAddressesNestedInput
+  geocodeLookup?: Prisma.AddressGeocodeQueueUpdateOneWithoutAddressNestedInput
 }
 
 export type PeopleAddressUncheckedUpdateInput = {
@@ -606,6 +612,7 @@ export type PeopleAddressUncheckedUpdateInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  geocodeLookup?: Prisma.AddressGeocodeQueueUncheckedUpdateOneWithoutAddressNestedInput
 }
 
 export type PeopleAddressCreateManyInput = {
@@ -791,6 +798,11 @@ export type PeopleAddressSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
 }
 
+export type PeopleAddressScalarRelationFilter = {
+  is?: Prisma.PeopleAddressWhereInput
+  isNot?: Prisma.PeopleAddressWhereInput
+}
+
 export type PeopleAddressCreateNestedManyWithoutPersonInput = {
   create?: Prisma.XOR<Prisma.PeopleAddressCreateWithoutPersonInput, Prisma.PeopleAddressUncheckedCreateWithoutPersonInput> | Prisma.PeopleAddressCreateWithoutPersonInput[] | Prisma.PeopleAddressUncheckedCreateWithoutPersonInput[]
   connectOrCreate?: Prisma.PeopleAddressCreateOrConnectWithoutPersonInput | Prisma.PeopleAddressCreateOrConnectWithoutPersonInput[]
@@ -833,6 +845,20 @@ export type PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput = {
   deleteMany?: Prisma.PeopleAddressScalarWhereInput | Prisma.PeopleAddressScalarWhereInput[]
 }
 
+export type PeopleAddressCreateNestedOneWithoutGeocodeLookupInput = {
+  create?: Prisma.XOR<Prisma.PeopleAddressCreateWithoutGeocodeLookupInput, Prisma.PeopleAddressUncheckedCreateWithoutGeocodeLookupInput>
+  connectOrCreate?: Prisma.PeopleAddressCreateOrConnectWithoutGeocodeLookupInput
+  connect?: Prisma.PeopleAddressWhereUniqueInput
+}
+
+export type PeopleAddressUpdateOneRequiredWithoutGeocodeLookupNestedInput = {
+  create?: Prisma.XOR<Prisma.PeopleAddressCreateWithoutGeocodeLookupInput, Prisma.PeopleAddressUncheckedCreateWithoutGeocodeLookupInput>
+  connectOrCreate?: Prisma.PeopleAddressCreateOrConnectWithoutGeocodeLookupInput
+  upsert?: Prisma.PeopleAddressUpsertWithoutGeocodeLookupInput
+  connect?: Prisma.PeopleAddressWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PeopleAddressUpdateToOneWithWhereWithoutGeocodeLookupInput, Prisma.PeopleAddressUpdateWithoutGeocodeLookupInput>, Prisma.PeopleAddressUncheckedUpdateWithoutGeocodeLookupInput>
+}
+
 export type PeopleAddressCreateWithoutPersonInput = {
   id?: string
   userId: string
@@ -857,6 +883,7 @@ export type PeopleAddressCreateWithoutPersonInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  geocodeLookup?: Prisma.AddressGeocodeQueueCreateNestedOneWithoutAddressInput
 }
 
 export type PeopleAddressUncheckedCreateWithoutPersonInput = {
@@ -883,6 +910,7 @@ export type PeopleAddressUncheckedCreateWithoutPersonInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  geocodeLookup?: Prisma.AddressGeocodeQueueUncheckedCreateNestedOneWithoutAddressInput
 }
 
 export type PeopleAddressCreateOrConnectWithoutPersonInput = {
@@ -941,6 +969,130 @@ export type PeopleAddressScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PeopleAddress"> | Date | string
 }
 
+export type PeopleAddressCreateWithoutGeocodeLookupInput = {
+  id?: string
+  userId: string
+  label?: string | null
+  type?: string
+  value: string
+  addressLine1?: string | null
+  addressLine2?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  addressStateCode?: string | null
+  addressPostalCode?: string | null
+  addressCountry?: string | null
+  addressCountryCode?: string | null
+  addressFormatted?: string | null
+  addressGranularity?: string
+  addressGeocodeSource?: string | null
+  geocodeConfidence?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  timezone?: string | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  person: Prisma.PeopleCreateNestedOneWithoutAddressesInput
+}
+
+export type PeopleAddressUncheckedCreateWithoutGeocodeLookupInput = {
+  id?: string
+  userId: string
+  personId: string
+  label?: string | null
+  type?: string
+  value: string
+  addressLine1?: string | null
+  addressLine2?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  addressStateCode?: string | null
+  addressPostalCode?: string | null
+  addressCountry?: string | null
+  addressCountryCode?: string | null
+  addressFormatted?: string | null
+  addressGranularity?: string
+  addressGeocodeSource?: string | null
+  geocodeConfidence?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  timezone?: string | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PeopleAddressCreateOrConnectWithoutGeocodeLookupInput = {
+  where: Prisma.PeopleAddressWhereUniqueInput
+  create: Prisma.XOR<Prisma.PeopleAddressCreateWithoutGeocodeLookupInput, Prisma.PeopleAddressUncheckedCreateWithoutGeocodeLookupInput>
+}
+
+export type PeopleAddressUpsertWithoutGeocodeLookupInput = {
+  update: Prisma.XOR<Prisma.PeopleAddressUpdateWithoutGeocodeLookupInput, Prisma.PeopleAddressUncheckedUpdateWithoutGeocodeLookupInput>
+  create: Prisma.XOR<Prisma.PeopleAddressCreateWithoutGeocodeLookupInput, Prisma.PeopleAddressUncheckedCreateWithoutGeocodeLookupInput>
+  where?: Prisma.PeopleAddressWhereInput
+}
+
+export type PeopleAddressUpdateToOneWithWhereWithoutGeocodeLookupInput = {
+  where?: Prisma.PeopleAddressWhereInput
+  data: Prisma.XOR<Prisma.PeopleAddressUpdateWithoutGeocodeLookupInput, Prisma.PeopleAddressUncheckedUpdateWithoutGeocodeLookupInput>
+}
+
+export type PeopleAddressUpdateWithoutGeocodeLookupInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressPostalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCountryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressFormatted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressGranularity?: Prisma.StringFieldUpdateOperationsInput | string
+  addressGeocodeSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  geocodeConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  person?: Prisma.PeopleUpdateOneRequiredWithoutAddressesNestedInput
+}
+
+export type PeopleAddressUncheckedUpdateWithoutGeocodeLookupInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  personId?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressPostalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCountryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressFormatted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressGranularity?: Prisma.StringFieldUpdateOperationsInput | string
+  addressGeocodeSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  geocodeConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type PeopleAddressCreateManyPersonInput = {
   id?: string
   userId: string
@@ -991,6 +1143,7 @@ export type PeopleAddressUpdateWithoutPersonInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  geocodeLookup?: Prisma.AddressGeocodeQueueUpdateOneWithoutAddressNestedInput
 }
 
 export type PeopleAddressUncheckedUpdateWithoutPersonInput = {
@@ -1017,6 +1170,7 @@ export type PeopleAddressUncheckedUpdateWithoutPersonInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  geocodeLookup?: Prisma.AddressGeocodeQueueUncheckedUpdateOneWithoutAddressNestedInput
 }
 
 export type PeopleAddressUncheckedUpdateManyWithoutPersonInput = {
@@ -1073,6 +1227,7 @@ export type PeopleAddressSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
   updatedAt?: boolean
   person?: boolean | Prisma.PeopleDefaultArgs<ExtArgs>
+  geocodeLookup?: boolean | Prisma.PeopleAddress$geocodeLookupArgs<ExtArgs>
 }, ExtArgs["result"]["peopleAddress"]>
 
 export type PeopleAddressSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1161,6 +1316,7 @@ export type PeopleAddressSelectScalar = {
 export type PeopleAddressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "personId" | "label" | "type" | "value" | "addressLine1" | "addressLine2" | "addressCity" | "addressState" | "addressStateCode" | "addressPostalCode" | "addressCountry" | "addressCountryCode" | "addressFormatted" | "addressGranularity" | "addressGeocodeSource" | "geocodeConfidence" | "latitude" | "longitude" | "timezone" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["peopleAddress"]>
 export type PeopleAddressInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PeopleDefaultArgs<ExtArgs>
+  geocodeLookup?: boolean | Prisma.PeopleAddress$geocodeLookupArgs<ExtArgs>
 }
 export type PeopleAddressIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PeopleDefaultArgs<ExtArgs>
@@ -1173,6 +1329,7 @@ export type $PeopleAddressPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "PeopleAddress"
   objects: {
     person: Prisma.$PeoplePayload<ExtArgs>
+    geocodeLookup: Prisma.$AddressGeocodeQueuePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1594,6 +1751,7 @@ readonly fields: PeopleAddressFieldRefs;
 export interface Prisma__PeopleAddressClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   person<T extends Prisma.PeopleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PeopleDefaultArgs<ExtArgs>>): Prisma.Prisma__PeopleClient<runtime.Types.Result.GetResult<Prisma.$PeoplePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  geocodeLookup<T extends Prisma.PeopleAddress$geocodeLookupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PeopleAddress$geocodeLookupArgs<ExtArgs>>): Prisma.Prisma__AddressGeocodeQueueClient<runtime.Types.Result.GetResult<Prisma.$AddressGeocodeQueuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2045,6 +2203,25 @@ export type PeopleAddressDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many PeopleAddresses to delete.
    */
   limit?: number
+}
+
+/**
+ * PeopleAddress.geocodeLookup
+ */
+export type PeopleAddress$geocodeLookupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AddressGeocodeQueue
+   */
+  select?: Prisma.AddressGeocodeQueueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AddressGeocodeQueue
+   */
+  omit?: Prisma.AddressGeocodeQueueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressGeocodeQueueInclude<ExtArgs> | null
+  where?: Prisma.AddressGeocodeQueueWhereInput
 }
 
 /**

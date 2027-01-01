@@ -38,7 +38,7 @@ describe("vCard export and import of a date without a year", () => {
 
     assert.match(text, YEARLESS_BDAY_LINE);
     assert.match(text, DATED_ANNIVERSARY_LINE);
-    const [contact] = await parseVCardUpload([upload(text)]);
+    const [contact] = parseVCardUpload([upload(text)]);
     assert.deepEqual(contact?.importantDates, [
       { date: "1604-02-29", note: null, type: "birthday" },
       { date: "2010-06-15", note: null, type: "anniversary" },
@@ -46,7 +46,7 @@ describe("vCard export and import of a date without a year", () => {
   });
 
   it("reads the anniversary that DAVx5 and Apple write as X-ABDATE", async () => {
-    const [contact] = await parseVCardUpload([
+    const [contact] = parseVCardUpload([
       upload(
         "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ada Lovelace\r\nN:Lovelace;Ada;;;\r\nitem1.X-ABDATE:1604-05-17\r\nitem1.X-ABLabel:_$!<Anniversary>!$_\r\nEND:VCARD\r\n",
       ),
@@ -57,7 +57,7 @@ describe("vCard export and import of a date without a year", () => {
   });
 
   it("stores no 1904 from an older Bondery export", async () => {
-    const [contact] = await parseVCardUpload([
+    const [contact] = parseVCardUpload([
       upload(
         "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Lovelace\r\nN:Lovelace;Ada;;;\r\nBDAY:19040423\r\nEND:VCARD\r\n",
       ),

@@ -176,7 +176,7 @@ export function ContactPhonesSection({ phones, onSavePhones }: ContactPhonesSect
               accessibilityLabel={accessibilityLabel}
               channelIcon={<IconPhone size={16} stroke={colors.iconSecondary} />}
               isPreferred={phone.preferred}
-              key={`${phone.prefix}-${phone.value}`}
+              key={phone.id}
               menuAccessibilityLabel={tContactInfo("PhoneNumbers")}
               menuItems={[
                 {

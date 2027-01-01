@@ -1,12 +1,8 @@
 /**
- * A geocoder stand-in for the vCard importer tests.
+ * A geocoder stand-in for the map pin lookups.
  *
- * `parseVCardUpload` resolves every address through Mapy.com. This module replaces that client
- * with a deterministic one, so a test asserts on the importer and not on a network call.
- *
- * Both behaviours that change the import result are modelled:
- * - a street the geocoder confirms becomes `validity: "valid"` and is written;
- * - a street it cannot confirm becomes `validity: "invalid"` and is dropped at commit.
+ * It replaces the Mapy.com client with a deterministic one, so a test asserts on our code and not
+ * on a network call. A place of the corpus gets an answer, and every other place does not exist.
  *
  * The coordinates are the real city centres, and the place list is derived from the corpus itself,
  * so a fixture can never carry a city this stand-in does not know.
@@ -127,40 +123,43 @@ function createMemoryGeocoder(places: readonly KnownPlace[]): Geocoder {
     stateCode: null,
   });
 
+  const placeResult = (location: string) => {
+    const place = lookup(location);
+    return Promise.resolve(
+      place === undefined ? null : { geo: resultFor(place, place.name), timezone: place.timezone },
+    );
+  };
+
   // Each method returns a promise because the geocoder interface is asynchronous, even though
   // this stand-in answers from memory.
   return {
-    cachedGeocodeLocation: (location) => {
-      const place = lookup(location);
-      return Promise.resolve(
-        place === undefined
-          ? null
-          : { geo: resultFor(place, place.name), timezone: place.timezone },
-      );
-    },
-    timezoneForCoordinates: (lat, lon) => {
-      const place = places.find((item) => item.lat === lat && item.lon === lon);
-      return Promise.resolve(place?.timezone ?? null);
-    },
-    validateStreet: (query, expectedCity) => {
-      // The street must sit in the city the vCard claims, as the real client enforces.
+    cachedGeocodeLocation: placeResult,
+    lookUpPlace: placeResult,
+    lookUpStreet: (query, expectedCity) => {
+      // The street must sit in the city the address names, as the real client enforces.
       const place = lookup(expectedCity);
       if (place === undefined || !query.toLowerCase().includes(normalize(place.city))) {
         return Promise.resolve(null);
       }
       return Promise.resolve(resultFor(place, query.split(",")[0]?.trim() ?? place.name));
     },
+    timezoneForCoordinates: (lat, lon) => {
+      const place = places.find((item) => item.lat === lat && item.lon === lon);
+      return Promise.resolve(place?.timezone ?? null);
+    },
   };
 }
 
-/** A geocoder that resolves nothing, which is what a deployment without a maps key has. */
-function createOfflineGeocoder(): Geocoder {
+/** A geocoder that gives no answer, as when Mapy.com is down. */
+function createSilentGeocoder(): Geocoder {
+  const noAnswer = () => Promise.reject(new Error("The map service gave no answer"));
   return {
     cachedGeocodeLocation: () => Promise.resolve(null),
+    lookUpPlace: noAnswer,
+    lookUpStreet: noAnswer,
     timezoneForCoordinates: () => Promise.resolve(null),
-    validateStreet: () => Promise.resolve(null),
   };
 }
 
 export type { KnownPlace };
-export { createMemoryGeocoder, createOfflineGeocoder, knownPlaces };
+export { createMemoryGeocoder, createSilentGeocoder, knownPlaces };

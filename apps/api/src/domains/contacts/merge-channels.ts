@@ -1,10 +1,11 @@
+import { generateId } from "@bondery/helpers/ids";
 import type {
   EmailEntry,
   MergeConflictChoice,
   MergeConflictField,
   PhoneEntry,
 } from "@bondery/schemas";
-import { replaceContactEmails, replaceContactPhones } from "../../lib/contacts/channels.js";
+import { saveContactEmails, saveContactPhones } from "../../lib/contacts/channels.js";
 import {
   normalizeEmailSet,
   normalizePhoneSet,
@@ -17,6 +18,7 @@ type ConflictResolutions = Partial<Record<MergeConflictField, MergeConflictChoic
 
 function normalizePhones(
   phones: Array<{
+    id: string;
     prefix: string | null;
     value: string | null;
     type: string | null;
@@ -25,6 +27,7 @@ function normalizePhones(
 ) {
   return phones
     .map((phone) => ({
+      id: phone.id,
       preferred: Boolean(phone.preferred),
       prefix: orIfBlank(phone.prefix, "+1"),
       type: orIfBlank(phone.type, "home"),
@@ -35,6 +38,7 @@ function normalizePhones(
 
 function normalizeEmails(
   emails: Array<{
+    id: string;
     value: string | null;
     type: string | null;
     preferred: boolean | null;
@@ -42,6 +46,7 @@ function normalizeEmails(
 ) {
   return emails
     .map((email) => ({
+      id: email.id,
       preferred: Boolean(email.preferred),
       type: orIfBlank(email.type, "home"),
       value: (email.value ?? "").trim(),
@@ -49,7 +54,15 @@ function normalizeEmails(
     .filter((email) => email.value.length > 0);
 }
 
-function resolveMergedCollection<T>(
+function withNewIds<T extends { id: string }>(items: T[]): T[] {
+  return items.map((item) => ({ ...item, id: generateId() }));
+}
+
+/**
+ * The list that the surviving contact keeps. The rows of the other contact go with it, so their
+ * copies get new ids.
+ */
+function resolveMergedCollection<T extends { id: string }>(
   leftItems: T[],
   rightItems: T[],
   normalize: (items: T[]) => unknown[],
@@ -59,12 +72,12 @@ function resolveMergedCollection<T>(
   const itemsEqual = JSON.stringify(normalize(leftItems)) === JSON.stringify(normalize(rightItems));
 
   if (leftItems.length === 0 && rightItems.length > 0) {
-    return rightItems;
+    return withNewIds(rightItems);
   }
 
   if (leftItems.length > 0 && rightItems.length > 0 && !itemsEqual) {
     const choice = resolveConflictChoice(conflictResolutions, field);
-    return choice === "right" ? rightItems : leftItems;
+    return choice === "right" ? withNewIds(rightItems) : leftItems;
   }
 
   return leftItems;
@@ -79,12 +92,12 @@ export async function mergeContactPhones(
   const { userId } = sw;
   const leftPhones = await sw.db.peoplePhone.findMany({
     orderBy: { sortOrder: "asc" },
-    select: { preferred: true, prefix: true, type: true, value: true },
+    select: { id: true, preferred: true, prefix: true, type: true, value: true },
     where: { personId: leftPersonId, userId },
   });
   const rightPhones = await sw.db.peoplePhone.findMany({
     orderBy: { sortOrder: "asc" },
-    select: { preferred: true, prefix: true, type: true, value: true },
+    select: { id: true, preferred: true, prefix: true, type: true, value: true },
     where: { personId: rightPersonId, userId },
   });
 
@@ -98,7 +111,7 @@ export async function mergeContactPhones(
     conflictResolutions,
   );
 
-  await replaceContactPhones(sw, leftPersonId, mergedPhones as PhoneEntry[]);
+  await saveContactPhones(sw, leftPersonId, mergedPhones as PhoneEntry[]);
 }
 
 export async function mergeContactEmails(
@@ -110,12 +123,12 @@ export async function mergeContactEmails(
   const { userId } = sw;
   const leftEmails = await sw.db.peopleEmail.findMany({
     orderBy: { sortOrder: "asc" },
-    select: { preferred: true, type: true, value: true },
+    select: { id: true, preferred: true, type: true, value: true },
     where: { personId: leftPersonId, userId },
   });
   const rightEmails = await sw.db.peopleEmail.findMany({
     orderBy: { sortOrder: "asc" },
-    select: { preferred: true, type: true, value: true },
+    select: { id: true, preferred: true, type: true, value: true },
     where: { personId: rightPersonId, userId },
   });
 
@@ -129,5 +142,5 @@ export async function mergeContactEmails(
     conflictResolutions,
   );
 
-  await replaceContactEmails(sw, leftPersonId, mergedEmails as EmailEntry[]);
+  await saveContactEmails(sw, leftPersonId, mergedEmails as EmailEntry[]);
 }

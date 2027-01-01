@@ -14,10 +14,8 @@ import {
   UNDETECTED_VCARD_SOURCE_PROFILES,
   VCARD_SOURCE_PROFILES,
 } from "@bondery/vcard";
-import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { parseVCardUploadResult } from "../../routes/import/vcard/parser.js";
 import { loadFixtureText, loadUpload, SAMPLE_DATA_DIR } from "./fixtures.js";
-import { createOfflineGeocoder } from "./geocoder.js";
 
 const UNKNOWN_CARD = `BEGIN:VCARD
 VERSION:3.0
@@ -79,45 +77,35 @@ describe("detectVCardSource", () => {
 
 describe("parseVCardUploadResult detection", () => {
   it("detects a Google fixture as google", async () => {
-    setGeocoderForTests(createOfflineGeocoder());
-    const result = await parseVCardUploadResult([await loadUpload("google/contacts.vcf")]);
+    const result = parseVCardUploadResult([await loadUpload("google/contacts.vcf")]);
     assert.equal(result.detectedSource, "google");
-    setGeocoderForTests(null);
   });
 
   it("detects a classic Outlook vCard as outlook", async () => {
-    setGeocoderForTests(createOfflineGeocoder());
-    const result = await parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
+    const result = parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
     assert.equal(result.detectedSource, "outlook");
-    setGeocoderForTests(null);
   });
 
   it("detects an Outlook CSV as outlook", async () => {
-    setGeocoderForTests(createOfflineGeocoder());
-    const result = await parseVCardUploadResult([await loadUpload("outlook/contacts.csv")]);
+    const result = parseVCardUploadResult([await loadUpload("outlook/contacts.csv")]);
     assert.equal(result.detectedSource, "outlook");
-    setGeocoderForTests(null);
   });
 
   it("returns null for a Seznam vCard", async () => {
-    setGeocoderForTests(createOfflineGeocoder());
-    const result = await parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
+    const result = parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
     assert.equal(result.detectedSource, null);
-    setGeocoderForTests(null);
   });
 
   it("returns null when Samsung and Google files are parsed together", async () => {
-    setGeocoderForTests(createOfflineGeocoder());
     const samsungCard = vcardContaining(
       await loadFixtureText("samsung/contacts.vcf"),
       "X-SAMSUNGADR",
     );
-    const result = await parseVCardUploadResult([
+    const result = parseVCardUploadResult([
       { content: Buffer.from(samsungCard), fileName: "samsung.vcf" },
       await loadUpload("google/contacts.vcf"),
     ]);
     assert.equal(result.detectedSource, null);
-    setGeocoderForTests(null);
   });
 });
 

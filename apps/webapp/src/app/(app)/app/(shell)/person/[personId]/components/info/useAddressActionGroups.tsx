@@ -3,6 +3,7 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { resolveToCanonicalTimezone } from "@bondery/helpers/locale";
 import { errorNotificationTemplate, type ListRowAction } from "@bondery/mantine-next";
+import type { ContactAddressEntry } from "@bondery/schemas";
 import { notifications } from "@mantine/notifications";
 import {
   IconBrandGoogle,
@@ -21,7 +22,7 @@ import { useFeature } from "@/hooks/useFeature";
 import { fetchTimezoneForCoordinates } from "@/lib/api/geocode";
 import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 import { useCommonTranslations, useContactAddressTranslations } from "@/lib/i18n/generated/hooks";
-import { type EditableAddress, hasValidCoordinates } from "../../utils/contactAddressUtils";
+import { hasValidCoordinates } from "../../utils/contactAddressUtils";
 
 const ICON_SIZE = 16;
 
@@ -35,7 +36,7 @@ interface AddressActionHandlers {
 }
 
 interface AddressActionOptions extends AddressActionHandlers {
-  entry: EditableAddress;
+  entry: ContactAddressEntry;
   isBusy: boolean;
   isPreferred: boolean;
 }
@@ -44,7 +45,7 @@ function openInNewTab(url: string) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-function useDetectTimezone(entry: EditableAddress, onDetected: (timezone: string) => void) {
+function useDetectTimezone(entry: ContactAddressEntry, onDetected: (timezone: string) => void) {
   const t = useContactAddressTranslations();
   const [isDetecting, setIsDetecting] = useState(false);
 

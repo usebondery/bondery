@@ -12,6 +12,7 @@ import { useSheetForm } from "../../../lib/forms/useSheetForm";
 import { useSheetLocalAction } from "../../../lib/forms/useSheetLocalAction";
 import { useSheetLocalSubmit } from "../../../lib/forms/useSheetLocalSubmit";
 import type { NativeTextInputRef } from "../../../lib/native-host-refs";
+import { generateUuid } from "../../../lib/sync/ids";
 import { useMobileThemeColors } from "../../../theme/useMobileThemeColors";
 import { createDraftEmail } from "../contactChannelConstants";
 
@@ -89,6 +90,7 @@ function EditEmailSheet({
   function performSave(values: EmailFormValues) {
     const parsed = emailEntrySchema.parse({
       ...values,
+      id: initialEntry?.id ?? generateUuid(),
       preferred: initialEntry?.preferred ?? false,
     });
     onPersist(parsed);

@@ -30,7 +30,7 @@ async function newUser(): Promise<DomainContext> {
 }
 
 function phone(value: string) {
-  return { preferred: true, prefix: "+420", type: "mobile" as const, value };
+  return { id: randomUUID(), preferred: true, prefix: "+420", type: "mobile" as const, value };
 }
 
 function editHeadline(
@@ -137,8 +137,8 @@ describe("contact writes are atomic", () => {
   it("logs removed phones, emails, addresses and social handles as deletes", async () => {
     const ctx = await newUser();
     const { data } = await createContact(ctx, {
-      addresses: [{ type: "home", value: "Main Street 1" }] as never,
-      emails: [{ preferred: true, type: "work", value: "ada@example.com" }],
+      addresses: [{ id: randomUUID(), type: "home", value: "Main Street 1" }] as never,
+      emails: [{ id: randomUUID(), preferred: true, type: "work", value: "ada@example.com" }],
       firstName: "Ada",
       linkedin: "ada",
       phones: [phone("601111111")],

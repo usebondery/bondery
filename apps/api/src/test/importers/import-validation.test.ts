@@ -7,17 +7,15 @@
  * CSV and a Thunderbird CSV. The people are made up.
  */
 import assert from "node:assert/strict";
-import { after, beforeEach, describe, it } from "node:test";
+import { describe, it } from "node:test";
 import type { VCardSourceId } from "@bondery/schemas";
 import { CONTACT_FIELD_MAX_LENGTHS } from "@bondery/schemas";
 import Fastify from "fastify";
 import { commitVCardImport } from "../../domains/import/vcard.js";
-import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parser.js";
 import { parseVCardUploadResult } from "../../routes/import/vcard/parser.js";
 import { loadTestEnv } from "../load-test-env.js";
 import { emailValuesOf, phoneNumbersOf } from "./fixtures.js";
-import { createOfflineGeocoder } from "./geocoder.js";
 import { createImportCtx, createImportDb } from "./memory-db.js";
 import { csvText, type Row } from "./outlook-csv-builders.js";
 
@@ -58,17 +56,9 @@ function csvUpload(text: string) {
   return [{ content: Buffer.from(text, "utf8"), fileName: "contacts.csv" }];
 }
 
-beforeEach(() => {
-  setGeocoderForTests(createOfflineGeocoder());
-});
-
-after(() => {
-  setGeocoderForTests(null);
-});
-
 describe("import validation: vCard with the shapes of a Seznam export", () => {
   it("drops every phone, website and email that fails the check of a hand-typed value", async () => {
-    const { contacts } = await parseVCardUploadResult(vcardUpload(SEZNAM_JUNK_FILE), "CZ");
+    const { contacts } = parseVCardUploadResult(vcardUpload(SEZNAM_JUNK_FILE), "CZ");
     const [first, second] = contacts;
 
     assert.ok(first !== undefined && second !== undefined);
@@ -83,7 +73,7 @@ describe("import validation: vCard with the shapes of a Seznam export", () => {
 
   it("drops a bare number when the user has no default country", async () => {
     const text = SEZNAM_JUNK_FILE.replace("TEL:777777\r\n", "TEL:777777777\r\n");
-    const { contacts } = await parseVCardUploadResult(vcardUpload(text), null);
+    const { contacts } = parseVCardUploadResult(vcardUpload(text), null);
 
     assert.deepEqual(phoneNumbersOf(contacts[0] ?? { phones: [] }), []);
     assert.deepEqual(phoneNumbersOf(contacts[1] ?? { phones: [] }), ["+420777777777"]);
@@ -100,7 +90,7 @@ describe("import validation: vCard with the shapes of a Seznam export", () => {
       "TEL:420777333444",
       "END:VCARD",
     ].join("\r\n");
-    const { contacts } = await parseVCardUploadResult(vcardUpload(text), "CZ");
+    const { contacts } = parseVCardUploadResult(vcardUpload(text), "CZ");
 
     assert.deepEqual(phoneNumbersOf(contacts[0] ?? { phones: [] }), [
       "+420777777777",
@@ -113,7 +103,7 @@ describe("import validation: vCard with the shapes of a Seznam export", () => {
 
 describe("import validation: the source hint and the Seznam name", () => {
   const names = async (source: VCardSourceId | null) => {
-    const { contacts } = await parseVCardUploadResult(vcardUpload(SEZNAM_JUNK_FILE), "CZ", source);
+    const { contacts } = parseVCardUploadResult(vcardUpload(SEZNAM_JUNK_FILE), "CZ", source);
     return contacts.map((contact) => ({
       first: contact.firstName,
       last: contact.lastName,
@@ -140,7 +130,7 @@ describe("import validation: the source hint and the Seznam name", () => {
 
   it("does not use the hint for a CSV", async () => {
     const text = csvText([{ "First Name": "Ada", "Last Name": "Lovelace" }]);
-    const { contacts } = await parseVCardUploadResult(csvUpload(text), null, "seznam");
+    const { contacts } = parseVCardUploadResult(csvUpload(text), null, "seznam");
 
     assert.equal(contacts[0]?.firstName, "Ada");
     assert.equal(contacts[0]?.lastName, "Lovelace");
@@ -162,7 +152,7 @@ describe("import validation: Outlook CSV", () => {
   };
 
   it("drops junk phones, websites and emails", async () => {
-    const { contacts } = await parseVCardUploadResult(csvUpload(csvText([row])), "CZ");
+    const { contacts } = parseVCardUploadResult(csvUpload(csvText([row])), "CZ");
     const [contact] = contacts;
 
     assert.ok(contact !== undefined);
@@ -173,7 +163,7 @@ describe("import validation: Outlook CSV", () => {
 
   it("keeps a phone only when it has a default country or an explicit +", async () => {
     const national: Row = { "First Name": "Ada", "Mobile Phone": "777777777" };
-    const { contacts } = await parseVCardUploadResult(csvUpload(csvText([national])), null);
+    const { contacts } = parseVCardUploadResult(csvUpload(csvText([national])), null);
 
     assert.deepEqual(contacts[0]?.phones, []);
   });
@@ -184,7 +174,7 @@ describe("import validation: Outlook CSV", () => {
       "Personal Web Page": "https://www.linkedin.com/in/ada-lovelace/",
       "Web Page": "web.",
     };
-    const { contacts } = await parseVCardUploadResult(csvUpload(csvText([withPages])), null);
+    const { contacts } = parseVCardUploadResult(csvUpload(csvText([withPages])), null);
 
     assert.equal(contacts[0]?.linkedin, "ada-lovelace");
     assert.equal(contacts[0]?.website, null);
@@ -213,7 +203,7 @@ describe("import validation: Thunderbird CSV", () => {
         "Work Phone": "+420 777 777 777",
       }),
     ].join("\n");
-    const [contact] = await parseThunderbirdCsvUpload(
+    const [contact] = parseThunderbirdCsvUpload(
       [{ content: Buffer.from(text, "utf8"), fileName: "contacts.csv" }],
       "CZ",
     );
@@ -237,7 +227,7 @@ describe("import validation: text limits", () => {
       `TITLE:${LONG}`,
       "END:VCARD",
     ].join("\r\n");
-    const [contact] = (await parseVCardUploadResult(vcardUpload(text))).contacts;
+    const [contact] = parseVCardUploadResult(vcardUpload(text)).contacts;
 
     assert.ok(contact !== undefined);
     assert.equal(contact.firstName.length, firstName);
@@ -256,7 +246,7 @@ describe("import validation: text limits", () => {
         "Middle Name": LONG,
       },
     ]);
-    const [contact] = (await parseVCardUploadResult(csvUpload(text))).contacts;
+    const [contact] = parseVCardUploadResult(csvUpload(text)).contacts;
 
     assert.ok(contact !== undefined);
     assert.equal(contact.firstName.length, firstName);
@@ -270,7 +260,7 @@ describe("import validation: text limits", () => {
     const text = csvText([
       { "First Name": `${"B".repeat(firstName - 1)}${emoji}`, "Last Name": "X" },
     ]);
-    const [contact] = (await parseVCardUploadResult(csvUpload(text))).contacts;
+    const [contact] = parseVCardUploadResult(csvUpload(text)).contacts;
 
     assert.equal(contact?.firstName, "B".repeat(firstName - 1));
   });
@@ -278,7 +268,7 @@ describe("import validation: text limits", () => {
   it("leaves a value at the limit and a short value as they are", async () => {
     const exact = "C".repeat(firstName);
     const text = csvText([{ "First Name": exact, "Job Title": "Engineer", "Last Name": "Short" }]);
-    const [contact] = (await parseVCardUploadResult(csvUpload(text))).contacts;
+    const [contact] = parseVCardUploadResult(csvUpload(text)).contacts;
 
     assert.equal(contact?.firstName, exact);
     assert.equal(contact?.lastName, "Short");
@@ -287,7 +277,7 @@ describe("import validation: text limits", () => {
 
   it("cuts the values of a commit request that did not come from a parse", async () => {
     const text = csvText([{ "First Name": "Ada", "Last Name": "Lovelace" }]);
-    const [contact] = (await parseVCardUploadResult(csvUpload(text))).contacts;
+    const [contact] = parseVCardUploadResult(csvUpload(text)).contacts;
     assert.ok(contact !== undefined);
     const db = createImportDb();
 

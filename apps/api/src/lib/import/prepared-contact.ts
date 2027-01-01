@@ -70,37 +70,9 @@ function toPreparedPhone(
   return { preferred, prefix: parsed.prefix, type, value: parsed.value };
 }
 
-/** The address fields that only the geocoder fills. */
-type GeocoderAddressField =
-  | "addressCountryCode"
-  | "addressFormatted"
-  | "addressStateCode"
-  | "geocodeSource"
-  | "timezone"
-  | "validity";
-
 /**
- * Completes an address that the geocoder has not seen yet: the geocoder fields stay empty and the
- * validity is `unverifiable`. `enrichPreparedAddresses` fills them later. The vCard reader and the
- * CSV readers both build addresses this way.
- */
-function toUngeocodedAddress(
-  address: Omit<PreparedAddress, GeocoderAddressField>,
-): PreparedAddress {
-  return {
-    ...address,
-    addressCountryCode: null,
-    addressFormatted: null,
-    addressStateCode: null,
-    geocodeSource: null,
-    timezone: null,
-    validity: "unverifiable",
-  };
-}
-
-/**
- * Builds an address that the geocoder has not seen yet, or `null` when every part is empty.
- * `enrichPreparedAddresses` fills the coordinates and the validity later.
+ * Builds an address as the file holds it, or `null` when every part is empty. The commit saves it
+ * and queues the lookup of its map pin.
  */
 function toPreparedAddress(
   parts: RawAddressParts,
@@ -112,7 +84,7 @@ function toPreparedAddress(
     return null;
   }
 
-  return toUngeocodedAddress({
+  return {
     addressCity: city,
     addressCountry: country,
     addressLine1: line1,
@@ -123,8 +95,8 @@ function toPreparedAddress(
     longitude: null,
     preferred,
     type,
-    value: [line1, city, state, country].filter(Boolean).join(", "),
-  });
+    value: [line1, line2, city, state, postalCode, country].filter(Boolean).join(", "),
+  };
 }
 
 /**
@@ -153,4 +125,4 @@ function toIsoDate(year: string, month: string, day: string): string | null {
 }
 
 export type { PreparedAddress, PreparedEmail, PreparedPhone, RawAddressParts };
-export { addPreparedEmail, toIsoDate, toPreparedAddress, toPreparedPhone, toUngeocodedAddress };
+export { addPreparedEmail, toIsoDate, toPreparedAddress, toPreparedPhone };
