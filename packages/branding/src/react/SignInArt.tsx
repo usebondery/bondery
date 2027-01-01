@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
-type SignInArtName = "mail" | "mail-expired" | "mail-open" | "shield";
+type SignInArtName = "mail" | "mail-expired" | "mail-open" | "name-tag" | "shield";
 
 /** One entry per file, so a bundler can resolve each drawing at build time. */
 const SIGN_IN_ART_SRC: Record<SignInArtName, string> = {
   mail: new URL("../assets/sign-in/mail.svg", import.meta.url).href,
   "mail-expired": new URL("../assets/sign-in/mail-expired.svg", import.meta.url).href,
   "mail-open": new URL("../assets/sign-in/mail-open.svg", import.meta.url).href,
+  "name-tag": new URL("../assets/sign-in/name-tag.svg", import.meta.url).href,
   shield: new URL("../assets/sign-in/shield.svg", import.meta.url).href,
 };
 

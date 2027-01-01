@@ -42,6 +42,11 @@
   "EmailStepDescription": "Pošleme vám přihlašovací odkaz.",
   "EmailStepTitle": "Jaký je váš e-mail?",
   "FormTitle": "Vítejte",
+  "Goodbye": {
+    "BackToLogin": "Zpět na přihlášení",
+    "Description": "Vaše kontakty a poznámky jsou pryč také. Děkujeme za čas, který jste s námi strávili.",
+    "Title": "Váš účet je smazaný"
+  },
   "InvalidLinkBody": "Vyžádejte si nový přihlašovací odkaz. Ten předchozí mohl vypršet nebo už byl použitý.",
   "InvalidLinkText": "Mohl vypršet nebo už být použitý.",
   "InvalidLinkTitle": "Tento přihlašovací odkaz není platný",

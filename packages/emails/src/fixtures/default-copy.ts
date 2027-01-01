@@ -22,7 +22,7 @@ export const defaultMagicLinkCopy: MagicLinkEmailCopy = {
 };
 
 export const defaultWelcomeCopy: WelcomeEmailCopy = {
-  body: "Bondery helps you stay close to the people who matter — track interactions, remember important dates, and nurture your relationships in one place.",
+  body: "Bondery helps you stay close to the people who matter. Note what you talked about, save their birthdays, and we'll remind you in time.",
   getStarted: "Open Bondery",
   heading: "Welcome to Bondery",
   preview: "Your personal CRM for meaningful relationships",

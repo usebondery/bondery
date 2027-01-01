@@ -16,6 +16,8 @@ pnpm run dev:emails
 
 Preview **before** opening a PR for any template change.
 
+The preview loads the logo and the icons from `https://app.usebondery.com`, so a new icon shows there only after its release. To see it before that, send the email to Mailpit from the local stack.
+
 ## Default props
 
 Each template should export sensible default props for preview (component default parameters or a fixtures file). When adding templates, ensure the preview server renders without required runtime data from the API.

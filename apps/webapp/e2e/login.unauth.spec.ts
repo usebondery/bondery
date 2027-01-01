@@ -30,6 +30,13 @@ test.describe("unauthenticated login", () => {
     await expect(page.getByTestId("login-github")).toBeVisible();
   });
 
+  test("says goodbye after a deleted account and leads back to login", async ({ page }) => {
+    await page.goto("/goodbye");
+    await expect(page.getByRole("heading", { name: "Your account is deleted" })).toBeVisible();
+    await page.getByTestId("goodbye-login").click();
+    await expect(page).toHaveURL(LOGIN_PATH);
+  });
+
   test("blocks /app without session", async ({ page }) => {
     await page.goto("/app/home");
     await expect(page).toHaveURL(LOGIN_PATH);

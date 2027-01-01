@@ -72,6 +72,8 @@
 - [ ] Branding from `@bondery/branding` — no one-off colors/assets
 - [ ] Do not hardcode legal name/address. `showLegalEntity` stays **false** unless this is promotional/marketing mail
 - [ ] Header logo stays **centered**; never left-align or duplicate it in the template
+- [ ] Has an `icon` of its own (see [templates-and-branding.md](references/templates-and-branding.md#icons)). Icon and title are **centered**; description, contents and notes stay **left-aligned**
+- [ ] Images are PNG with `Img`. No inline SVG: Gmail and Outlook remove it
 - [ ] Single primary CTA: **full-width, centered**; **no raw URL under the button**
 - [ ] Body copy uses `descriptionStyle` (16px). Use `notes` only for why-receiving / expiry / reply guidance
 - [ ] `manageNotificationsUrl` **only** for configurable product mail (reminder digest → Settings). No marketing unsubscribe / `List-Unsubscribe` on transactional mail — [email-types.md](references/email-types.md)
@@ -85,6 +87,7 @@
 
 - [ ] Voice matches [bondery-ux](../bondery-ux/SKILL.md) (sentence case, second person, active); sentence craft is Orwell-Hemingway in [bondery-writing](../bondery-writing/SKILL.md)
 - [ ] No greeting (“Hi there,”) — start with the heading
+- [ ] No em dash in the text we send. Write two sentences
 - [ ] Heading must not duplicate the CTA label
 - [ ] Subject specific, ~60 chars, no spam triggers
 - [ ] "Why you're receiving this" line for automated sends

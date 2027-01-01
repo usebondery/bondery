@@ -42,6 +42,11 @@
   "EmailStepDescription": "Nous vous enverrons un lien de connexion.",
   "EmailStepTitle": "Quelle est votre adresse e-mail ?",
   "FormTitle": "Bienvenue",
+  "Goodbye": {
+    "BackToLogin": "Retour à la connexion",
+    "Description": "Vos contacts et vos notes ont aussi été supprimés. Merci pour le temps passé avec nous.",
+    "Title": "Votre compte est supprimé"
+  },
   "InvalidLinkBody": "Demandez un nouveau lien de connexion. L’ancien a peut-être expiré ou a déjà été utilisé.",
   "InvalidLinkText": "Il a peut-être expiré ou déjà été utilisé.",
   "InvalidLinkTitle": "Ce lien de connexion n’est pas valide",
