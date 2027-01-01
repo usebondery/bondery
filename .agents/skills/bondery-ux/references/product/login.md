@@ -29,3 +29,11 @@ Rules for the pages where a person proves who they are: `/login`, `/oauth/login`
 9. **The connect pages show two tiles and a line** (`ConnectArt`): the app, Bondery, and what happens between them. Dots run while they connect. The line closes and the middle becomes a green check, or a red cross.
 
 10. **After Approve, the page always says that it worked.** When the browser goes back to the app, the result shows for 1.4 seconds first. When the app is outside the browser (`cursor://`), the page stays and tells the person to go back.
+
+## Goodbye page
+
+After a person deletes their account they land on `/goodbye`, not on the login form. It uses the same shell: a name tag that loses its name, a title, one sentence and **Back to login**.
+
+- Say what is gone, and say thank you. Do not ask for a reason and do not try to win the person back.
+- Open it only after the deletion worked. A failed deletion stays in Settings with an error.
+- The email about the deletion has the same empty name tag as its icon.

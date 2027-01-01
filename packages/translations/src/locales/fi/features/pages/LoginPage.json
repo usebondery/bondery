@@ -42,6 +42,11 @@
   "EmailStepDescription": "Lähetämme sinulle kirjautumislinkin.",
   "EmailStepTitle": "Mikä on sähköpostiosoitteesi?",
   "FormTitle": "Tervetuloa",
+  "Goodbye": {
+    "BackToLogin": "Takaisin kirjautumiseen",
+    "Description": "Myös yhteystietosi ja muistiinpanosi on poistettu. Kiitos ajastasi kanssamme.",
+    "Title": "Tilisi on poistettu"
+  },
   "InvalidLinkBody": "Pyydä uusi kirjautumislinkki. Edellinen on ehkä vanhentunut tai jo käytetty.",
   "InvalidLinkText": "Se on ehkä vanhentunut tai jo käytetty.",
   "InvalidLinkTitle": "Tämä kirjautumislinkki on virheellinen",

@@ -22,6 +22,7 @@ export default function AccountDeletedEmail({
   chrome,
   copy = defaultAccountDeletedCopy,
   dir,
+  imageOrigin,
   lang,
   title,
   websiteUrl,
@@ -30,6 +31,8 @@ export default function AccountDeletedEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="account-deleted"
+      imageOrigin={imageOrigin}
       lang={lang}
       preview={copy.preview}
       title={title ?? copy.heading}

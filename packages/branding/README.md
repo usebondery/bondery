@@ -59,9 +59,10 @@ Use an icon only to name the product it stands for.
 
 ## Sign-in drawings (`src/assets/sign-in`)
 
-Our own drawings for the brand panel of the login, connect and confirm pages. They are white and light purple, so they need a purple background. They sit on a glass tile, which is a style and not part of the file.
+Our own drawings for the brand panel of the login, connect, confirm and goodbye pages. They are white and light purple, so they need a purple background. They sit on a glass tile, which is a style and not part of the file.
 
 - The canvas is 96 × 96. Corners and line ends are round, and the tints come from `BRAND_PRIMARY_SHADES`.
+- A drawing can move. Put the animation in the file, play it once, and rest on the last picture without `animation`, for reduced motion. `name-tag.svg` is an example.
 - A new drawing uses its own prefix for the `id` values, because several drawings can be on one page.
 
 `pnpm run wireframe -- login` shows all of them.
@@ -75,6 +76,10 @@ Our own drawings for the brand panel of the login, connect and confirm pages. Th
 - `anthropic.svg`, `openai.svg`, `grok.svg` and `hermes.svg` are the marks that Settings also uses.
 
 Bondery is not affiliated with or endorsed by these companies.
+
+## Email icons (`src/assets/email`)
+
+The drawings above the title of our emails, on a 96 px grid. `pnpm run generate:email-images` puts each one on the purple tile and writes a PNG in double size to `apps/webapp/public/email`, together with the logo. Emails link to these files, so never rename or delete one.
 
 ## Store badges (`src/assets/store-badges`)
 

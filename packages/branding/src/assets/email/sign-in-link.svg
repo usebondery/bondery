@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+<defs><linearGradient id="em-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient><linearGradient id="em-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a34bcb"/><stop offset="1" stop-color="#7a2aa0"/></linearGradient><linearGradient id="em-key" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="70"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient></defs>
+<path d="M36 60L77 19" stroke="url(#em-key)" stroke-width="12" stroke-linecap="round"/>
+<path d="M71 25l10.500 10.500M58.500 37.500L68 47" stroke="url(#em-key)" stroke-width="10.500" stroke-linecap="round"/>
+<circle cx="31" cy="65" r="22.500" fill="url(#em-light)"/>
+<circle cx="27" cy="69" r="8" fill="url(#em-ink)"/>
+<path transform="translate(25 22) scale(1.15)" d="M0-10C1.300-3 3-1.300 10 0 3 1.300 1.300 3 0 10-1.300 3-3 1.300-10 0-3-1.300-1.300-3 0-10z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(80 68) scale(0.85)" d="M0-10C1.300-3 3-1.300 10 0 3 1.300 1.300 3 0 10-1.300 3-3 1.300-10 0-3-1.300-1.300-3 0-10z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(50 11) scale(0.5)" d="M0-10C1.300-3 3-1.300 10 0 3 1.300 1.300 3 0 10-1.300 3-3 1.300-10 0-3-1.300-1.300-3 0-10z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+</svg>
