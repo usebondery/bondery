@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -7,6 +8,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   BIOME_WRITE_ARGS,
+  checkTranslations,
   collectSourceStrings,
   deeplEndpoint,
   formalityFor,
@@ -26,6 +28,8 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const BIOME_BIN = createRequire(join(ROOT, "package.json")).resolve("@biomejs/biome/bin/biome");
 const FORMAL_SENTENCES_PATTERN = /Sentences use `(?:vous|vy|вы|ви)`/u;
+const APPLIED_TEXT_PATTERN = /de: SharedTitle = Kontakt geteilt/u;
+const UNKNOWN_KEY_PATTERN = /NOT written: Unknown is not in the English catalog/u;
 const UNKNOWN_LOCALE_PATTERN = /Unknown locale/u;
 const MISSING_KEY_PATTERN = /does not exist/u;
 const BIOME_FORMAT_REMEDY = /Run: pnpm exec biome check --write --no-errors-on-unmatched/u;
@@ -193,6 +197,57 @@ describe("argument parsing", () => {
     assert.equal(args.values.file, "a.json");
     assert.equal(args.values.keys, "A.b");
     assert.equal(args.flags.has("dry-run"), true);
+  });
+});
+
+describe("checkTranslations", () => {
+  const englishLeaves = new Map([
+    ["Title", "Share with {name}"],
+    ["Done", "Person shared"],
+  ]);
+
+  it("accepts a good text and refuses a lost placeholder, English text and an unknown key", () => {
+    const { accepted, problems } = checkTranslations({
+      englishLeaves,
+      locale: "de",
+      translations: { Done: "Kontakt geteilt", Other: "x", Title: "Teilen" },
+    });
+    assert.deepEqual(accepted, [["Done", "Kontakt geteilt"]]);
+    assert.equal(problems.length, 2);
+
+    const english = checkTranslations({
+      englishLeaves,
+      locale: "de",
+      translations: { Done: "Person shared" },
+    });
+    assert.deepEqual(english.accepted, []);
+  });
+});
+
+describe("i18n:translate --apply", () => {
+  it("reads the English catalog and accepts a translation without a DeepL key", () => {
+    const dir = mkdtempSync(join(tmpdir(), "i18n-apply-"));
+    try {
+      const path = join(dir, "translations.json");
+      writeFileSync(path, JSON.stringify({ de: { SharedTitle: "Kontakt geteilt", Unknown: "x" } }));
+      const run = spawnSync(
+        process.execPath,
+        [
+          join(dirname(fileURLToPath(import.meta.url)), "deepl-translate.mjs"),
+          "--file",
+          "features/modals/ShareContactModal.json",
+          "--apply",
+          path,
+          "--dry-run",
+        ],
+        { encoding: "utf8" },
+      );
+      assert.match(run.stdout, APPLIED_TEXT_PATTERN);
+      assert.match(run.stdout, UNKNOWN_KEY_PATTERN);
+      assert.equal(run.status, 1);
+    } finally {
+      rmSync(dir, { force: true, recursive: true });
+    }
   });
 });
 

@@ -49,7 +49,7 @@ Before you open or edit a pull request, read `.agents/skills/bondery-pull-reques
 
 ## Translations: use DeepL
 
-Translate UI strings with the DeepL API, never from memory: `pnpm run i18n:translate -- --file <catalog file> --keys <a.b,c.d>`. Pull the key once with `pnpm run env:pull:dev` (it lands in the gitignored `.agents/tools/deepl.env.local`). Send English catalog strings only, never user data. Read `.agents/skills/bondery-i18n/references/deepl.md` first: DeepL cannot set the form of address for 18 locales, and the tool leaves those for you to translate by hand.
+Translate UI strings with the DeepL API, never from memory: `pnpm run i18n:translate -- --file <catalog file> --keys <a.b,c.d>`. Pull the key once with `pnpm run env:pull:dev` (it lands in the gitignored `.agents/tools/deepl.env.local`). Send English catalog strings only, never user data. When the DeepL quota is used up (456), translate with the cheapest model of your subscription (Claude: a Haiku subagent) and write the result with `--apply <json>`, which runs the same checks. Read `.agents/skills/bondery-i18n/references/deepl.md` first: DeepL cannot set the form of address for 18 locales, and the tool leaves those for you to translate by hand.
 
 ## Agent files: one source
 
