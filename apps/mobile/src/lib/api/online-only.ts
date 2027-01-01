@@ -1,6 +1,7 @@
 import { GEOCODE_SUGGEST_MIN_QUERY_LENGTH } from "@bondery/helpers/address";
 import { buildGeocodeSuggestQuery } from "@bondery/helpers/geocode";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
+import { withDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import type {
   Contact,
   ShareableField,
@@ -12,6 +13,9 @@ import { File, UploadTask, UploadType } from "expo-file-system";
 import { API_URL, normalizeMobileUrlForDevice } from "../config";
 import { apiRequest, getBearerHeaders, mobileFetch, throwApiResponseError } from "./transport";
 import { throwTransportUnavailableError } from "./transport-unavailable-error";
+
+/** A photo, over a slow phone connection. */
+const UPLOAD_TIMEOUT_MS = 120_000;
 
 const CONTENT_DISPOSITION_FILENAME_RE =
   /filename\*=UTF-8''(?<group1>[^;]+)|filename="(?<group2>[^"]+)"|filename=(?<group3>[^;]+)/iu;
@@ -118,17 +122,21 @@ export async function uploadContactPhoto(
   }
 
   const authHeaders = await getBearerHeaders();
-  const uploadTask = new UploadTask(new File(uri), `${API_URL}${API_ROUTES.CONTACTS}/${id}/photo`, {
-    fieldName: "file",
-    headers: authHeaders,
-    httpMethod: "POST",
-    mimeType,
-    uploadType: UploadType.MULTIPART,
-  });
 
   let result: Awaited<ReturnType<UploadTask["uploadAsync"]>>;
   try {
-    result = await uploadTask.uploadAsync();
+    result = await withDeadline(
+      (signal) =>
+        new UploadTask(new File(uri), `${API_URL}${API_ROUTES.CONTACTS}/${id}/photo`, {
+          fieldName: "file",
+          headers: authHeaders,
+          httpMethod: "POST",
+          mimeType,
+          signal,
+          uploadType: UploadType.MULTIPART,
+        }).uploadAsync(),
+      { timeoutMs: UPLOAD_TIMEOUT_MS },
+    );
   } catch (error) {
     throw await throwTransportUnavailableError(error);
   }

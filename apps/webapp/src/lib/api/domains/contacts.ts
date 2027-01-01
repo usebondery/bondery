@@ -19,6 +19,7 @@ import type {
   UpdateContactInput,
 } from "@bondery/schemas";
 import { applyTransportResponsePolicy, clientApiFetch, clientApiJson } from "@/lib/api/client";
+import { BULK_TIMEOUT_MS, UPLOAD_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import {
   buildContactDetailPath,
   buildContactGroupsPath,
@@ -57,11 +58,15 @@ import {
 import type { AvatarPreset } from "@/lib/contacts/avatarParams";
 
 async function postMergeContacts(body: Record<string, unknown>): Promise<MergeContactsResponse> {
-  return clientApiJson<MergeContactsResponse>(API_ROUTES.CONTACTS_MERGE, {
-    body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-  });
+  return clientApiJson<MergeContactsResponse>(
+    API_ROUTES.CONTACTS_MERGE,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export type {
@@ -180,30 +185,42 @@ export async function updateContact(id: string, patch: UpdateContactInput): Prom
 }
 
 export async function deleteContact(id: string): Promise<void> {
-  await clientApiJson(API_ROUTES.CONTACTS, {
-    body: JSON.stringify({ ids: [id] }),
-    headers: { "Content-Type": "application/json" },
-    method: "DELETE",
-  });
+  await clientApiJson(
+    API_ROUTES.CONTACTS,
+    {
+      body: JSON.stringify({ ids: [id] }),
+      headers: { "Content-Type": "application/json" },
+      method: "DELETE",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export async function deleteContacts(ids: string[]): Promise<{ deletedCount?: number }> {
-  return clientApiJson(API_ROUTES.CONTACTS, {
-    body: JSON.stringify({ ids }),
-    headers: { "Content-Type": "application/json" },
-    method: "DELETE",
-  });
+  return clientApiJson(
+    API_ROUTES.CONTACTS,
+    {
+      body: JSON.stringify({ ids }),
+      headers: { "Content-Type": "application/json" },
+      method: "DELETE",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export async function deleteContactsFiltered(payload: {
   filter: ContactsFilter;
   excludeIds?: string[];
 }): Promise<{ deletedCount?: number }> {
-  return clientApiJson(API_ROUTES.CONTACTS, {
-    body: JSON.stringify(payload),
-    headers: { "Content-Type": "application/json" },
-    method: "DELETE",
-  });
+  return clientApiJson(
+    API_ROUTES.CONTACTS,
+    {
+      body: JSON.stringify(payload),
+      headers: { "Content-Type": "application/json" },
+      method: "DELETE",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export async function mergeContacts(body: Record<string, unknown>): Promise<MergeContactsResponse> {
@@ -314,6 +331,7 @@ export async function uploadContactPhoto(
       body: formData,
       method: "POST",
     },
+    { timeoutMs: UPLOAD_TIMEOUT_MS },
   );
   return { avatarUrl: body.avatarUrl ?? null };
 }

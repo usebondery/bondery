@@ -1,6 +1,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import {
   DropdownOption,
   DropdownOptionMenu,
@@ -15,6 +16,8 @@ import { Button, Menu } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconBrandGithub, IconChevronDown, IconMarkdown } from "@tabler/icons-react";
 import { useRef } from "react";
+
+const MARKDOWN_TIMEOUT_MS = 15_000;
 
 interface DocsCopyMenuProps {
   githubUrl: string;
@@ -64,7 +67,9 @@ function DocsCopyMenu({ githubUrl, markdownUrl, pageUrl }: DocsCopyMenuProps) {
     }
 
     try {
-      const response = await fetch(markdownUrl);
+      const response = await fetchWithDeadline(markdownUrl, undefined, {
+        timeoutMs: MARKDOWN_TIMEOUT_MS,
+      });
       if (!response.ok) {
         throw new Error("Copy failed");
       }

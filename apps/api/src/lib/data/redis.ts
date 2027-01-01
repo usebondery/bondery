@@ -56,9 +56,16 @@ function trimRedisUrl(redisUrl?: string): string {
   return (redisUrl ?? process.env["BONDERY_PRIVATE_REDIS_URL"] ?? "").trim();
 }
 
+/**
+ * How long one command may wait for its reply. Redis answers in about a millisecond, and no
+ * command here blocks on purpose, so a longer wait means the connection is stuck.
+ */
+const REDIS_COMMAND_TIMEOUT_MS = 2000;
+
 function createRedisClient(url: string): Redis {
   return new Redis(url, {
     ...resolveRedisConnectionOptions(url),
+    commandTimeout: REDIS_COMMAND_TIMEOUT_MS,
     connectTimeout: 500,
     enableReadyCheck: true,
     lazyConnect: true,

@@ -1118,6 +1118,22 @@
       "node": "./dist/globals/webapp-query.test.js",
       "types": "./src/globals/webapp-query.test.ts"
     },
+    "./http/fetch-with-deadline": {
+      "@bondery/source": "./src/http/fetch-with-deadline.ts",
+      "development": "./src/http/fetch-with-deadline.ts",
+      "default": "./dist/http/fetch-with-deadline.js",
+      "import": "./dist/http/fetch-with-deadline.js",
+      "node": "./dist/http/fetch-with-deadline.js",
+      "types": "./src/http/fetch-with-deadline.ts"
+    },
+    "./http/fetch-with-deadline.test": {
+      "@bondery/source": "./src/http/fetch-with-deadline.test.ts",
+      "development": "./src/http/fetch-with-deadline.test.ts",
+      "default": "./dist/http/fetch-with-deadline.test.js",
+      "import": "./dist/http/fetch-with-deadline.test.js",
+      "node": "./dist/http/fetch-with-deadline.test.js",
+      "types": "./src/http/fetch-with-deadline.test.ts"
+    },
     "./ids/generate-id": {
       "@bondery/source": "./src/ids/generate-id.ts",
       "development": "./src/ids/generate-id.ts",

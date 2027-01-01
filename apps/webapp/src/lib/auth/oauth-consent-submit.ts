@@ -1,4 +1,6 @@
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import type { McpAccessLevel } from "./mcp-access";
 
 const MCP_ALWAYS_GRANTED_SCOPES = ["openid", "profile", "email", "offline_access", "mcp:read"];
@@ -54,12 +56,16 @@ async function submitOAuthConsent({
 }: OAuthConsentSubmission): Promise<string> {
   const scope =
     accept && isMcp ? grantedMcpScope(splitScopes(requestedScope), permission) : undefined;
-  const response = await fetch(`${apiBaseUrl}${BETTER_AUTH_BASE_PATH}/oauth2/consent`, {
-    body: JSON.stringify({ accept, oauth_query: oauthQuery, scope }),
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-  });
+  const response = await fetchWithDeadline(
+    `${apiBaseUrl}${BETTER_AUTH_BASE_PATH}/oauth2/consent`,
+    {
+      body: JSON.stringify({ accept, oauth_query: oauthQuery, scope }),
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+    { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
+  );
 
   if (!response.ok) {
     throw new Error(`OAuth consent failed with HTTP ${response.status}`);

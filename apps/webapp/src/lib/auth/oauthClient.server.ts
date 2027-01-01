@@ -1,3 +1,5 @@
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+import { SMALL_REQUEST_TIMEOUT_MS, TOKEN_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
@@ -62,7 +64,7 @@ function sessionEncryptionKey(): Uint8Array {
 async function requestToken(body: URLSearchParams): Promise<TokenResponse | null> {
   const payload = body.toString();
   try {
-    const response = await fetch(
+    const response = await fetchWithDeadline(
       joinApiUrl(resolveServerApiBaseUrl(), betterAuthPath("/oauth2/token")),
       {
         body: payload,
@@ -70,6 +72,7 @@ async function requestToken(body: URLSearchParams): Promise<TokenResponse | null
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         method: "POST",
       },
+      { timeoutMs: TOKEN_TIMEOUT_MS },
     );
 
     if (!response.ok) {
@@ -133,12 +136,13 @@ type UserInfoResponse = {
 
 /** Fetches profile claims from the AS's UserInfo endpoint using the access token. */
 async function fetchUserInfo(accessToken: string): Promise<UserInfoResponse> {
-  const response = await fetch(
+  const response = await fetchWithDeadline(
     joinApiUrl(resolveServerApiBaseUrl(), betterAuthPath("/oauth2/userinfo")),
     {
       cache: "no-store",
       headers: { Authorization: `Bearer ${accessToken}` },
     },
+    { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
   );
   if (!response.ok) {
     throw new Error(`userinfo request failed with status ${response.status}`);

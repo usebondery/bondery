@@ -16,6 +16,13 @@ import Stripe from "stripe";
 /** Stripe version this API is written against. A bump is a deliberate, tested change. */
 const STRIPE_API_VERSION = "2026-12-16.endive";
 
+/**
+ * Limits for one Stripe call. The library waits 80 s and tries three times by default, so a slow
+ * Stripe would hold a checkout request for minutes. Two attempts of 15 s fit in the 30 s that the
+ * webapp waits.
+ */
+const STRIPE_REQUEST_LIMITS = { maxNetworkRetries: 1, timeout: 15_000 };
+
 /** The Stripe values this deployment holds. Comes from the boot wiring, never from env here. */
 type BillingCredentials = {
   /** Price the embedded Checkout session is created for. */
@@ -46,7 +53,10 @@ export function configureBilling(credentials: BillingCredentials | null): void {
   handle = credentials
     ? {
         monthlyPriceId: credentials.monthlyPriceId,
-        stripe: new Stripe(credentials.secretKey, { apiVersion: STRIPE_API_VERSION }),
+        stripe: new Stripe(credentials.secretKey, {
+          ...STRIPE_REQUEST_LIMITS,
+          apiVersion: STRIPE_API_VERSION,
+        }),
         webhookSecret: credentials.webhookSecret,
       }
     : null;

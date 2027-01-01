@@ -1,4 +1,5 @@
 import { GITHUB_REPO_URL } from "@bondery/helpers";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { hrefAssert } from "@bondery/mantine-next";
 import { getLocalizedPath } from "next-i18next";
 import { routing } from "@/i18n.routing";
@@ -8,6 +9,9 @@ import { HeaderClient } from "./HeaderClient";
 import { LANDING_SECTION_IDS } from "./sectionIds";
 
 const FALLBACK_STARS = 3;
+
+/** The header waits for the count, so a slow GitHub gives the fallback instead. */
+const GITHUB_TIMEOUT_MS = 5000;
 
 type GithubRepoResponse = {
   stargazers_count?: number;
@@ -19,9 +23,11 @@ type GithubRepoResponse = {
  */
 async function getGithubStars(): Promise<number> {
   try {
-    const response = await fetch(GITHUB_REPO_URL, {
-      next: { revalidate: 3600 },
-    });
+    const response = await fetchWithDeadline(
+      GITHUB_REPO_URL,
+      { next: { revalidate: 3600 } },
+      { timeoutMs: GITHUB_TIMEOUT_MS },
+    );
 
     if (!response.ok) {
       return FALLBACK_STARS;

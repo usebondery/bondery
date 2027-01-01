@@ -1,4 +1,6 @@
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import {
   isFirstPartyOAuthClient,
   readOAuthPublicClientName,
@@ -60,7 +62,7 @@ async function fetchOAuthPublicClientName(
   oauthQuery: string,
 ): Promise<string | null> {
   try {
-    const prelogin = await fetch(
+    const prelogin = await fetchWithDeadline(
       `${apiBaseUrl}${BETTER_AUTH_BASE_PATH}/oauth2/public-client-prelogin`,
       {
         body: JSON.stringify({ client_id: clientId, oauth_query: oauthQuery }),
@@ -68,6 +70,7 @@ async function fetchOAuthPublicClientName(
         headers: { "Content-Type": "application/json" },
         method: "POST",
       },
+      { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
     );
     if (prelogin.ok) {
       return readOAuthPublicClientName(await prelogin.json());
@@ -77,9 +80,10 @@ async function fetchOAuthPublicClientName(
   }
 
   try {
-    const publicClient = await fetch(
+    const publicClient = await fetchWithDeadline(
       `${apiBaseUrl}${BETTER_AUTH_BASE_PATH}/oauth2/public-client?client_id=${encodeURIComponent(clientId)}`,
       { credentials: "include" },
+      { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
     );
     if (publicClient.ok) {
       return readOAuthPublicClientName(await publicClient.json());

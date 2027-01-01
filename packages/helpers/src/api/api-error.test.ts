@@ -10,6 +10,7 @@ import {
   isUnauthorizedApiError,
 } from "#api/index.js";
 import type { ApiErrorTranslateFn } from "#api/types.js";
+import { RequestTimeoutError } from "#http/fetch-with-deadline.js";
 
 function mockT(translations: Record<string, string>): ApiErrorTranslateFn {
   return ((key: string, options?: { defaultValue?: string }) =>
@@ -146,6 +147,15 @@ describe("getUserFacingError", () => {
     );
 
     assert.equal(message, "Request was cancelled.");
+  });
+
+  it("maps a passed deadline to requestFailed", () => {
+    const message = getUserFacingError(
+      new RequestTimeoutError(30),
+      mockT({ "errors.requestFailed": "Request failed." }),
+    );
+
+    assert.equal(message, "Request failed.");
   });
 
   it("maps generic errors to unknown", () => {

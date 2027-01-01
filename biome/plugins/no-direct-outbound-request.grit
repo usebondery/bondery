@@ -4,8 +4,11 @@
 // (server-side request forgery). fetch() connects to any address and follows redirects there.
 // The outbound module checks the address on the socket, each redirect, the time and the size.
 //
-// The Mapy.com client calls a host fixed in code, so its files are exempt. Add a file here only
-// when its host is fixed in code or in operator configuration. Read stored objects with
+// fetchWithDeadline() limits only the time, so it counts as a direct request.
+//
+// The Mapy.com client calls a host fixed in code, so its one file that sends is exempt. Add a file
+// here only when its host is fixed in code or in operator configuration. It still needs a deadline
+// (require-fetch-deadline.grit). Read stored objects with
 // getStorage().get(), not over HTTP.
 
 language js
@@ -13,6 +16,7 @@ language js
 or {
   `fetch($...)`,
   `globalThis.fetch($...)`,
+  `fetchWithDeadline($...)`,
   `http.get($...)`,
   `http.request($...)`,
   `https.get($...)`,
@@ -21,6 +25,6 @@ or {
   $filename <: r"(?:.*\W)?apps\Wapi\Wsrc\W.*",
   $filename <: not r".*\.test\.ts",
   $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wlib\Woutbound\W.*",
-  $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wlib\Wintegrations\Wmapy(?:-suggest)?\.ts",
+  $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wlib\Wintegrations\Wmapy-client\.ts",
   register_diagnostic(span=$call, message="Do not open a URL directly. Use fetchImage() or fetchUntrustedUrl() from apps/api/src/lib/outbound/. They refuse private addresses and limit redirects, time and size.", severity="error")
 }

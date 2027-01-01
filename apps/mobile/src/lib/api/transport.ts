@@ -1,8 +1,12 @@
 import { buildApiErrorFromResponse } from "@bondery/helpers/api";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { endLocalSession, readLocalAccessToken } from "../auth/local-session";
 import { AuthRequiredError } from "../auth/session";
 import { API_URL } from "../config";
 import { throwTransportUnavailableError } from "./transport-unavailable-error";
+
+/** How long an API call may take when its caller passes no `timeoutMs`. */
+const DEFAULT_TIMEOUT_MS = 30_000;
 
 export async function getBearerHeaders(): Promise<Record<string, string>> {
   const accessToken = await readLocalAccessToken();
@@ -16,9 +20,13 @@ export async function getBearerHeaders(): Promise<Record<string, string>> {
   };
 }
 
-export async function mobileFetch(url: string, init?: RequestInit): Promise<Response> {
+export async function mobileFetch(
+  url: string,
+  init?: RequestInit,
+  { timeoutMs = DEFAULT_TIMEOUT_MS }: { timeoutMs?: number } = {},
+): Promise<Response> {
   try {
-    return await fetch(url, init);
+    return await fetchWithDeadline(url, init, { timeoutMs });
   } catch (error) {
     throw await throwTransportUnavailableError(error);
   }

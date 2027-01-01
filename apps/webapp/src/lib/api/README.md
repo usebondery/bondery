@@ -14,6 +14,8 @@ Import from `@/lib/api/client`. Always use same-origin paths from `API_ROUTES` (
 
 **Never** import `API_URL` in `"use client"` files.
 
+Every call has a deadline. The defaults and the longer limits are in `requestTimeouts.ts`; pass one as `timeoutMs` in the domain function.
+
 ## Transport policy (401 + hop-down)
 
 | Runtime    | Policy module                | On 401                                    | On hop-down (502/503/504 / network)                        |

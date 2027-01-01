@@ -46,6 +46,25 @@ function errorBody(code: string): { error: { code: string; message: string } } {
   return { error: { code, message: code } };
 }
 
+describe("clientApiJson deadline", () => {
+  it("reports a timeout once and does not send the request again", async () => {
+    let calls = 0;
+    mock.method(globalThis, "fetch", (_input: string, init?: RequestInit) => {
+      calls += 1;
+      return new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+      });
+    });
+
+    await assert.rejects(
+      clientApiJson("/widgets", { body: "{}", method: "POST" }, { timeoutMs: 20 }),
+      { name: "TimeoutError" },
+    );
+
+    assert.equal(calls, 1);
+  });
+});
+
 describe("clientApiJson idempotency", () => {
   it("sends one UUIDv7 on POST and PATCH", async () => {
     const calls = stubFetch(() => jsonResponse(200, { ok: true }));

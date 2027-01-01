@@ -1,5 +1,7 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import type { UserSettingsResponse } from "@bondery/schemas";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { nonEmpty } from "../shared/nonEmpty";
 
 type ConsentAccount = {
@@ -27,9 +29,11 @@ async function resolveConsentAccount(
   const fallback = { avatarUrl: null, email: user.email, name: nonEmpty(user.name) ?? null };
 
   try {
-    const response = await fetch(`${apiBaseUrl}${API_ROUTES.ME_SETTINGS}`, {
-      credentials: "include",
-    });
+    const response = await fetchWithDeadline(
+      `${apiBaseUrl}${API_ROUTES.ME_SETTINGS}`,
+      { credentials: "include" },
+      { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
+    );
     if (!response.ok) {
       return fallback;
     }

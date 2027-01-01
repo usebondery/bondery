@@ -1,7 +1,12 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { IDEMPOTENCY_KEY_HEADER, toBffApiPath } from "@bondery/helpers/globals/paths";
+import {
+  fetchWithDeadline,
+  isRequestTimeoutError,
+} from "@bondery/helpers/http/fetch-with-deadline";
 import { generateId } from "@bondery/helpers/ids/generate-id";
 import { applyTransportErrorPolicy } from "@/lib/api/applyTransportErrorPolicy";
+import { CLIENT_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
 import { isSessionExpiredResponse } from "@/lib/auth/unauthorized";
 import {
@@ -17,12 +22,17 @@ import { parseApiJsonResponse, parseApiJsonResponseOrNull } from "./parseRespons
 interface ClientApiOptions {
   /** Default true. False sends no `Idempotency-Key` and disables automatic retries. */
   idempotency?: boolean;
+  /** How long one attempt may take, with its body. Default `CLIENT_TIMEOUT_MS`. */
+  timeoutMs?: number;
 }
 
 /**
  * One `clientApiJson` or `clientApiFetch` call is one attempt.
  * Retries inside that call reuse the same `Idempotency-Key` and the same body.
  * A later call mints a new key.
+ *
+ * A timeout is not retried: the user has waited the full time already, and the API may still be
+ * working on the first attempt.
  *
  * With `idempotency: false` the call sends no key and never retries. Use it only for a route
  * that refuses a key because its response holds a secret, such as a new device password: the
@@ -37,13 +47,19 @@ async function attemptClientApi(
   const requestInit = requestInitForAttempt(init, sendsKey);
   const replayable = sendsKey && canReplayRequestBody(requestInit.body);
   const url = toBffApiPath(path);
+  const timeoutMs = options?.timeoutMs ?? CLIENT_TIMEOUT_MS;
 
   for (let attempt = 0; attempt < IDEMPOTENCY_ATTEMPT_LIMIT; attempt += 1) {
     let response: Response;
     try {
-      response = await fetch(url, requestInit);
+      response = await fetchWithDeadline(url, requestInit, { timeoutMs });
     } catch (error) {
-      if (isAbortError(error) || !replayable || attempt >= IDEMPOTENCY_ATTEMPT_LIMIT - 1) {
+      if (
+        isAbortError(error) ||
+        isRequestTimeoutError(error) ||
+        !replayable ||
+        attempt >= IDEMPOTENCY_ATTEMPT_LIMIT - 1
+      ) {
         throw error;
       }
       await waitSeconds(idempotencyWaitSeconds(null, attempt), requestInit.signal);
@@ -163,8 +179,12 @@ export {
   applyTransportResponsePolicy,
 } from "./applyTransportErrorPolicy";
 
-export async function clientApiFetch(path: string, init?: RequestInit): Promise<Response> {
-  return attemptClientApi(path, init);
+export async function clientApiFetch(
+  path: string,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<Response> {
+  return attemptClientApi(path, init, options);
 }
 
 export async function clientApiJson<T>(
@@ -184,14 +204,18 @@ export async function clientApiJson<T>(
 }
 
 /** Returns null on network failure or non-2xx — for prefetch / graceful degradation. */
-export async function clientApiJsonOrNull<T>(path: string, init?: RequestInit): Promise<T | null> {
+export async function clientApiJsonOrNull<T>(
+  path: string,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<T | null> {
   try {
-    const response = await attemptClientApi(path, init);
+    const response = await attemptClientApi(path, init, options);
     if (await isSessionExpiredResponse(response)) {
       detachPromise(handleUnauthorizedSession());
       return null;
     }
-    return parseApiJsonResponseOrNull<T>(response);
+    return await parseApiJsonResponseOrNull<T>(response);
   } catch (error) {
     if (isAbortError(error)) {
       throw error;

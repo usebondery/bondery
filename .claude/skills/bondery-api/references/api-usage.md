@@ -74,6 +74,24 @@ Use when JSON helpers are insufficient:
 | Mobile         | `mobileFetch` (inside `apiRequest` for JSON) |
 | Extension      | `authenticatedFetch`                         |
 
+### Deadlines
+
+Every call has one. The wrappers set the default, and a call that the API needs more time for passes `timeoutMs`:
+
+| Client         | Default | Longer calls                                                               |
+| -------------- | ------- | -------------------------------------------------------------------------- |
+| Webapp browser | 30 s    | Imports 180 s, uploads and export 120 s, bulk deletes and merge 90 s       |
+| Webapp server  | 15 s    | The `/api` proxy: 190 s, headers only, because it streams the body         |
+| Mobile         | 30 s    | Photo upload 120 s, sync push 90 s, sync pull 60 s (the long poll is 25 s) |
+| Extension      | 30 s    | Enrichment 120 s                                                           |
+
+- The webapp limits are in `apps/webapp/src/lib/api/requestTimeouts.ts`. A longer limit must stay below `PROXY_TIMEOUT_MS`.
+- Set the longer limit in the domain function (`lib/api/domains/*`), not in a component.
+- A passed deadline throws `RequestTimeoutError` (`name` is `"TimeoutError"`), not `AbortError`. An `AbortError` means that the user cancelled, and the UI stays silent for it. Check with `isRequestTimeoutError`.
+- `clientApi*` does not retry a timeout. The API can still finish the work, so do not tell the user that nothing was saved.
+- Outside the wrappers, use `fetchWithDeadline(url, init, { timeoutMs })` from `@bondery/helpers/http/fetch-with-deadline`. Biome plugin `biome/plugins/require-fetch-deadline.grit` rejects a `fetch()` without a `signal`.
+- For calls that the API makes to other services, see [Outbound requests](../../bondery-security/references/outbound-requests.md).
+
 ---
 
 ## ApiError (`@bondery/helpers/api`)

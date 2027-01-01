@@ -1,10 +1,12 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import {
   buildSyncWsUrl,
   parseSyncWsServerMessage,
   type SyncWsBatchMessage,
   syncWsTicketResponseSchema,
 } from "@bondery/schemas/sync";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { getWebappRuntimeConfigSync } from "@/lib/platform/runtimeConfig.client";
 
 const MIN_RECONNECT_MS = 1000;
@@ -17,9 +19,11 @@ type SyncWakeWebClient = {
 let activeClient: SyncWakeWebClient | null = null;
 
 async function fetchWsTicket(): Promise<string> {
-  const response = await fetch("/api/sync/ws-ticket", {
-    credentials: "include",
-  });
+  const response = await fetchWithDeadline(
+    "/api/sync/ws-ticket",
+    { credentials: "include" },
+    { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
+  );
 
   if (!response.ok) {
     const text = await response.text();

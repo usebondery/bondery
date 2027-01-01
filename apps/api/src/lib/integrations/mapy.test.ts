@@ -88,6 +88,21 @@ function stubEmptyUpstream(): Stub {
   );
 }
 
+/** Mapy.com knowing the place, with `timezone` deciding what its second endpoint does. */
+function stubFoundPlace(timezone: () => Promise<Response>): Stub {
+  return stub(globalThis as unknown as Record<string, unknown>, "fetch", async (url: string) =>
+    url.includes("/v1/timezone/")
+      ? timezone()
+      : Response.json({ items: [{ name: "Prague", position: { lat: 50.08, lon: 14.42 } }] }),
+  );
+}
+
+/** Mapy.com failing: an error status, or no answer before the deadline. */
+const FAILURES: [string, () => Promise<Response>][] = [
+  ["an error status", async () => new Response("busy", { status: 503 })],
+  ["a timeout", () => Promise.reject(new DOMException("The operation timed out.", "TimeoutError"))],
+];
+
 /** A cache row from the days when this deployment still held a key. */
 const cachedPrague = {
   city: "Prague",
@@ -150,6 +165,54 @@ describe("cachedGeocodeLinkedInLocation with a Mapy.com key", () => {
     ];
     assert.equal(written.create.geocodeFound, false);
     assert.equal(written.create.placeKey, LOCATION.toLowerCase());
+  });
+
+  for (const [failure, answer] of FAILURES) {
+    it(`writes no cache row after ${failure}, so the next import asks again`, async () => {
+      configureMapsClient({ apiKey: "test-key", baseUrl: "https://maps.invalid" });
+      const cache = stubGeocodeCache();
+      stub(globalThis as unknown as Record<string, unknown>, "fetch", answer);
+
+      assert.equal(await cachedGeocodeLinkedInLocation(LOCATION), null);
+
+      assert.equal(cache.upsert.calls.length, 0);
+    });
+
+    it(`keeps the coordinates but caches nothing when the time zone ends in ${failure}`, async () => {
+      configureMapsClient({ apiKey: "test-key", baseUrl: "https://maps.invalid" });
+      const cache = stubGeocodeCache();
+      stubFoundPlace(answer);
+
+      const result = await cachedGeocodeLinkedInLocation("Prague, Czechia");
+
+      assert.equal(result?.geo.lat, 50.08);
+      assert.equal(result?.timezone, null);
+      assert.equal(cache.upsert.calls.length, 0);
+    });
+  }
+
+  it("caches a place together with its time zone", async () => {
+    configureMapsClient({ apiKey: "test-key", baseUrl: "https://maps.invalid" });
+    const cache = stubGeocodeCache();
+    stubFoundPlace(async () => Response.json({ timezone: { timezoneName: "Europe/Prague" } }));
+
+    const result = await cachedGeocodeLinkedInLocation("Prague, Czechia");
+
+    assert.equal(result?.timezone, "Europe/Prague");
+    assert.equal(cache.upsert.calls.length, 1);
+  });
+
+  it("gives every request a deadline", async () => {
+    configureMapsClient({ apiKey: "test-key", baseUrl: "https://maps.invalid" });
+    stubGeocodeCache();
+    const upstream = stubFoundPlace(async () => Response.json({}));
+
+    await cachedGeocodeLinkedInLocation("Prague, Czechia");
+
+    assert.equal(upstream.calls.length, 2);
+    for (const [, init] of upstream.calls as [string, RequestInit][]) {
+      assert.ok(init.signal instanceof AbortSignal);
+    }
   });
 
   it("sends the configured key and base url, and nothing of its own", async () => {

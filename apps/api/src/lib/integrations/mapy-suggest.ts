@@ -6,7 +6,7 @@
  */
 
 import logger from "../platform/logger.js";
-import { getMapsClient } from "./mapy-client.js";
+import { fetchMaps, getMapsClient } from "./mapy-client.js";
 
 /** How many suggestions the autocomplete asks Mapy.com for. */
 const SUGGEST_LIMIT = "8";
@@ -36,17 +36,12 @@ async function suggestPlaces(search: string, mode: MapsSuggestMode): Promise<unk
     return [];
   }
 
-  const upstream = new URL(`${client.baseUrl}/v1/suggest`);
-  upstream.searchParams.set("apikey", client.apiKey);
-  upstream.searchParams.set("query", trimmed);
-  upstream.searchParams.set("lang", "en");
-  upstream.searchParams.set("limit", SUGGEST_LIMIT);
-  upstream.searchParams.set("type", SUGGEST_TYPES[mode]);
-
   try {
-    const response = await fetch(upstream.toString(), {
-      headers: { Accept: "application/json" },
-      method: "GET",
+    const response = await fetchMaps(client, "/v1/suggest", {
+      lang: "en",
+      limit: SUGGEST_LIMIT,
+      query: trimmed,
+      type: SUGGEST_TYPES[mode],
     });
 
     if (!response.ok) {

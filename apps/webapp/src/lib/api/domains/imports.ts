@@ -13,22 +13,31 @@ import type {
   VCardParseResponse,
 } from "@bondery/schemas";
 import { clientApiJson } from "@/lib/api/client";
+import { IMPORT_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 
 export async function parseVCardImport(formData: FormData): Promise<VCardParseResponse> {
-  return clientApiJson<VCardParseResponse>(`${API_ROUTES.CONTACTS_IMPORT_VCARD}/parse`, {
-    body: formData,
-    method: "POST",
-  });
+  return clientApiJson<VCardParseResponse>(
+    `${API_ROUTES.CONTACTS_IMPORT_VCARD}/parse`,
+    {
+      body: formData,
+      method: "POST",
+    },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
+  );
 }
 
 export async function commitVCardImport(
   body: VCardImportCommitRequest,
 ): Promise<VCardImportCommitResponse> {
-  return clientApiJson<VCardImportCommitResponse>(`${API_ROUTES.CONTACTS_IMPORT_VCARD}/commit`, {
-    body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-  });
+  return clientApiJson<VCardImportCommitResponse>(
+    `${API_ROUTES.CONTACTS_IMPORT_VCARD}/commit`,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
+  );
 }
 
 export async function parseThunderbirdImport(
@@ -40,6 +49,7 @@ export async function parseThunderbirdImport(
       body: formData,
       method: "POST",
     },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
   );
 }
 
@@ -53,14 +63,19 @@ export async function commitThunderbirdImport(
       headers: { "Content-Type": "application/json" },
       method: "POST",
     },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
   );
 }
 
 export async function parseLinkedInImport(formData: FormData): Promise<LinkedInParseResponse> {
-  return clientApiJson<LinkedInParseResponse>(`${API_ROUTES.CONTACTS_IMPORT_LINKEDIN}/parse`, {
-    body: formData,
-    method: "POST",
-  });
+  return clientApiJson<LinkedInParseResponse>(
+    `${API_ROUTES.CONTACTS_IMPORT_LINKEDIN}/parse`,
+    {
+      body: formData,
+      method: "POST",
+    },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
+  );
 }
 
 export async function commitLinkedInImport(
@@ -73,14 +88,19 @@ export async function commitLinkedInImport(
       headers: { "Content-Type": "application/json" },
       method: "POST",
     },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
   );
 }
 
 export async function parseInstagramImport(formData: FormData): Promise<InstagramParseResponse> {
-  return clientApiJson<InstagramParseResponse>(`${API_ROUTES.CONTACTS_IMPORT_INSTAGRAM}/parse`, {
-    body: formData,
-    method: "POST",
-  });
+  return clientApiJson<InstagramParseResponse>(
+    `${API_ROUTES.CONTACTS_IMPORT_INSTAGRAM}/parse`,
+    {
+      body: formData,
+      method: "POST",
+    },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
+  );
 }
 
 export async function commitInstagramImport(
@@ -93,5 +113,6 @@ export async function commitInstagramImport(
       headers: { "Content-Type": "application/json" },
       method: "POST",
     },
+    { timeoutMs: IMPORT_TIMEOUT_MS },
   );
 }

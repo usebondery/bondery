@@ -23,10 +23,12 @@ describe("resolveConsentAccount", () => {
       email: USER.email,
       name: "Ada",
     });
-    assert.deepEqual(request.mock.calls[0]?.arguments, [
-      `${API}/me/settings`,
-      { credentials: "include" },
-    ]);
+    const [url, init] = (request.mock.calls[0]?.arguments ?? []) as unknown as [
+      string,
+      RequestInit,
+    ];
+    assert.equal(url, `${API}/me/settings`);
+    assert.equal(init.credentials, "include");
   });
 
   it("never shows the profile of another account", async () => {

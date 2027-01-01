@@ -3,6 +3,7 @@
 
 import { ApiError, getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
+import { isRequestTimeoutError } from "@bondery/helpers/http/fetch-with-deadline";
 import { CountChip, ModalFooter } from "@bondery/mantine-next";
 import { Alert, Button, Center, Group, Loader, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
@@ -26,8 +27,6 @@ import {
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useModalBlocking } from "@/lib/modals";
 
-const EXPORT_CLIENT_TIMEOUT_MS = 120_000;
-
 type ExportPhase = "error" | "generating" | "idle";
 type ExportErrorKind = "api" | "blocked" | "timeout";
 
@@ -39,7 +38,6 @@ export function BonderyExportModal({ modalId }: BonderyExportModalProps) {
   const t = useSettingsPageTranslations("DataManagement.Export");
   const tCommon = useCommonTranslations();
   const abortRef = useRef<AbortController | null>(null);
-  const abortReasonRef = useRef<"cancel" | "timeout" | null>(null);
   const [phase, setPhase] = useState<ExportPhase>("idle");
   const [errorKind, setErrorKind] = useState<ExportErrorKind>("api");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -100,7 +98,6 @@ export function BonderyExportModal({ modalId }: BonderyExportModalProps) {
 
   const handleCancel = () => {
     if (isGenerating) {
-      abortReasonRef.current = "cancel";
       abortRef.current?.abort();
       captureEvent("account_settings:export_cancel");
       setPhase("idle");
@@ -109,17 +106,11 @@ export function BonderyExportModal({ modalId }: BonderyExportModalProps) {
     closeModal();
   };
   const handleDownload = async () => {
-    abortReasonRef.current = null;
     const controller = new AbortController();
     abortRef.current = controller;
     setErrorMessage(null);
     setPhase("generating");
     captureEvent("account_settings:export_start");
-
-    const timeoutId = window.setTimeout(() => {
-      abortReasonRef.current = "timeout";
-      controller.abort();
-    }, EXPORT_CLIENT_TIMEOUT_MS);
 
     try {
       const result = await downloadBonderyExport({ signal: controller.signal });
@@ -127,11 +118,13 @@ export function BonderyExportModal({ modalId }: BonderyExportModalProps) {
       closeModal();
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") {
-        if (abortReasonRef.current === "timeout") {
-          setErrorKind("timeout");
-          setPhase("error");
-          captureEvent("account_settings:export_fail", { error_code: "timeout" });
-        }
+        return;
+      }
+
+      if (isRequestTimeoutError(error)) {
+        setErrorKind("timeout");
+        setPhase("error");
+        captureEvent("account_settings:export_fail", { error_code: "timeout" });
         return;
       }
 
@@ -148,7 +141,6 @@ export function BonderyExportModal({ modalId }: BonderyExportModalProps) {
       setPhase("error");
       captureEvent("account_settings:export_fail", { error_code: errorCode });
     } finally {
-      window.clearTimeout(timeoutId);
       abortRef.current = null;
     }
   };

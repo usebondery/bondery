@@ -1,3 +1,5 @@
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+import { SERVER_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import "server-only";
 
 import { isApiUnavailableResponseStatus } from "@/lib/api/availability";
@@ -37,12 +39,16 @@ export async function probeMeSessionWithAccessToken(
   accessToken: string,
 ): Promise<MeSessionProbeResult> {
   try {
-    const response = await fetch(joinApiUrl(resolveServerApiBaseUrl(), ME_SESSION_API_PATH), {
-      cache: "no-store",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
+    const response = await fetchWithDeadline(
+      joinApiUrl(resolveServerApiBaseUrl(), ME_SESSION_API_PATH),
+      {
+        cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
       },
-    });
+      { timeoutMs: SERVER_TIMEOUT_MS },
+    );
 
     return await probeMeSessionResponse(response);
   } catch {

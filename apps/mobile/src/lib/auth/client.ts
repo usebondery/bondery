@@ -49,10 +49,14 @@ async function rememberLastLoginMethod(method: string): Promise<void> {
 
 detachPromise(hydrateLastLoginMethod());
 
+/** Sign-in and session calls send no `signal`, so Better Auth needs the limit as an option. */
+const AUTH_TIMEOUT_MS = 30_000;
+
 const authClient = HAS_MOBILE_CONFIG
   ? createAuthClient({
       basePath: BETTER_AUTH_BASE_PATH,
       baseURL: API_URL,
+      fetchOptions: { timeout: AUTH_TIMEOUT_MS },
       plugins: [
         expoClient({
           scheme: AUTH_SCHEME,

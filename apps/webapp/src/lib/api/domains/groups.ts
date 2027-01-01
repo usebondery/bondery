@@ -1,6 +1,7 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import type { CreateGroupInput, Group, GroupWithCount, UpdateGroupInput } from "@bondery/schemas";
 import { clientApiJson } from "@/lib/api/client";
+import { BULK_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import {
   buildGroupDetailPath,
   buildGroupMembersPath,
@@ -74,11 +75,15 @@ export async function addContactsToGroup(
   groupId: string,
   contactIds: string[],
 ): Promise<{ addedCount?: number; skippedCount?: number }> {
-  return clientApiJson(`${API_ROUTES.GROUPS}/${groupId}/contacts`, {
-    body: JSON.stringify({ personIds: contactIds }),
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-  });
+  return clientApiJson(
+    `${API_ROUTES.GROUPS}/${groupId}/contacts`,
+    {
+      body: JSON.stringify({ personIds: contactIds }),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export async function removeContactsFromGroup(
@@ -86,11 +91,15 @@ export async function removeContactsFromGroup(
   input: RemoveContactsFromGroupInput,
 ): Promise<{ removedCount?: number }> {
   const body = Array.isArray(input) ? { personIds: input } : input;
-  return clientApiJson(`${API_ROUTES.GROUPS}/${groupId}/contacts`, {
-    body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
-    method: "DELETE",
-  });
+  return clientApiJson(
+    `${API_ROUTES.GROUPS}/${groupId}/contacts`,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "DELETE",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export async function duplicateGroup(

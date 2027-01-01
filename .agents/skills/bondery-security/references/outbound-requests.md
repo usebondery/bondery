@@ -44,9 +44,32 @@ Everything is in `apps/api/src/lib/outbound/`:
 - **An image:** `fetchImage(url, { purpose })`. It returns `null` for a refused URL, a failed request, or a body that is not an image.
 - **Other content:** `fetchUntrustedUrl(url, { accept, maxBytes })`.
 - **Our own stored files:** `getStorage().get()`. Do not fetch them over HTTP.
-- **A host fixed in code or operator configuration** (Mapy.com): a direct `fetch()` is fine. Add the file to the exceptions in the Biome plugin.
+- **A host fixed in code or operator configuration** (Mapy.com): a direct `fetch()` with a `signal` is fine. Put it in one client file with a default timeout, as `lib/integrations/mapy-client.ts` does, and add that file to the exceptions in the Biome plugin.
 
 The module checks the address on the socket after DNS, checks each redirect (3 at most, never from `https` to `http`), sets one deadline for all hops and the body, and counts bytes while it reads. `biome/plugins/no-direct-outbound-request.grit` rejects a direct request anywhere else in the API. It cannot see a request that a dependency sends, so review each new dependency that accepts a URL.
+
+## Every outbound call has a deadline
+
+This includes a host fixed in code. A trusted host can still hang, and a hung call holds the request, its memory and sometimes a database connection. The platform does not help: Node `fetch()` waits 5 minutes for the headers, Stripe 80 s for each attempt, Nodemailer 10 minutes on a silent socket, and Redis without end.
+
+- Set the default in the shared wrapper or client. A caller that needs longer overrides it there, with a comment that says why.
+- A call through a library needs the limit of that library. `fetch()` rules do not see it.
+- The deadline covers the body too. A streamed response is the exception: limit the time to the headers, and stop the stream when the client disconnects.
+- Treat a timeout as "unknown", not as "no". Do not cache it as a miss.
+- Do not make a network call inside a database transaction ([atomic writes](../../bondery-api/references/atomic-writes.md)).
+
+| Call                   | Limit                                  | Where                              |
+| ---------------------- | -------------------------------------- | ---------------------------------- |
+| Untrusted URL          | 8 s for all hops and the body          | `lib/outbound/outbound-fetch.ts`   |
+| Mapy.com               | 5 s                                    | `lib/integrations/mapy-client.ts`  |
+| Stripe                 | 15 s for each of 2 attempts            | `services/billing/stripe.ts`       |
+| Email                  | 10 s to connect, 60 s of silence       | `lib/notifications/transporter.ts` |
+| Redis                  | 0.5 s to connect, 2 s for each command | `lib/data/redis.ts`                |
+| Object storage         | 5 s to connect, 30 s of silence        | `lib/storage/s3.ts`                |
+| Chat title             | 15 s                                   | `services/chat/title.ts`           |
+| Chat answer (streamed) | Stops when the client disconnects      | `services/chat/agent.ts`           |
+
+`biome/plugins/require-fetch-deadline.grit` rejects a `fetch()` without a `signal` in app and package code, with no exempt files. For the clients of our own API, see [API usage](../../bondery-api/references/api-usage.md).
 
 ## Rules for callers
 
@@ -69,5 +92,6 @@ Design record: `docs/adr/0041-outbound-requests.mdx`.
 
 - [ ] Every URL the change opens is classified as fixed-host or untrusted
 - [ ] An untrusted URL goes through `lib/outbound/`
+- [ ] Every outbound call has a deadline, also to a fixed host and through a library
 - [ ] The response does not reveal why a fetch failed
 - [ ] A change to the module keeps the real-socket tests for HTTP **and** HTTPS (`outbound-fetch.test.ts`)

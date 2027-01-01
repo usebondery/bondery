@@ -1,0 +1,23 @@
+// Rejects a fetch() without a signal in app and package code.
+//
+// fetch() has no useful time limit of its own. Node waits five minutes for the headers, and a
+// browser waits as long as the connection stays open. A host fixed in code can hang too, so
+// there are no exempt files.
+//
+// fetchWithDeadline() from @bondery/helpers/http/fetch-with-deadline sets the limit and works in
+// every runtime. The rule sees that a signal is passed, not that it ever fires: a signal that
+// only the user aborts still needs a deadline, which fetchWithDeadline() adds to it.
+
+language js
+
+or {
+  `fetch($args)`,
+  `globalThis.fetch($args)`,
+  `window.fetch($args)`
+} as $call where {
+  $filename <: r"(?:.*\W)?(?:apps|packages)\W[^\\/]+\Wsrc\W.*",
+  $filename <: not r".*\.test\.tsx?",
+  $filename <: not r"(?:.*\W)?src\Wtest\W.*",
+  $args <: not contains `signal`,
+  register_diagnostic(span=$call, message="Give this request a deadline. Use the app's API wrapper, or fetchWithDeadline() from @bondery/helpers/http/fetch-with-deadline.", severity="error")
+}

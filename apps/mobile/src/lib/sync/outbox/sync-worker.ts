@@ -23,6 +23,9 @@ import {
 } from "./pending-mutations";
 import { errorFromSyncPushHttp, errorFromSyncPushRejected } from "./sync-displayed-error";
 
+/** A pushed delete can run for 60 s on the server. A timed-out push stays pending and is sent again. */
+const PUSH_TIMEOUT_MS = 90_000;
+
 let drainScheduledGeneration: PullSessionGeneration | null = null;
 let draining = false;
 
@@ -120,15 +123,19 @@ async function runDrainPendingMutations(generation: PullSessionGeneration): Prom
 
     let response: Response;
     try {
-      response = await mobileFetch(`${API_URL}${API_ROUTES.SYNC_PUSH}`, {
-        body: JSON.stringify({ deviceId, mutations }),
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          ...syncRequestHeaders(),
+      response = await mobileFetch(
+        `${API_URL}${API_ROUTES.SYNC_PUSH}`,
+        {
+          body: JSON.stringify({ deviceId, mutations }),
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+            ...syncRequestHeaders(),
+          },
+          method: "POST",
         },
-        method: "POST",
-      });
+        { timeoutMs: PUSH_TIMEOUT_MS },
+      );
     } catch (error) {
       if (!(await isCurrentDrainSession(generation, token))) {
         return;

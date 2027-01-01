@@ -6,6 +6,9 @@ import { API_URL } from "../config";
 import { syncRequestHeaders } from "./constants";
 import { type PullSessionGeneration, syncSessionGuard } from "./pull-session-guard";
 
+/** The server holds a long poll for 25 s before it answers, so the limit is well above that. */
+const PULL_TIMEOUT_MS = 60_000;
+
 type PullSession = {
   accessToken: string;
   generation: PullSessionGeneration;
@@ -59,13 +62,17 @@ async function syncFetch<T>(
     return null;
   }
 
-  const response = await mobileFetch(`${API_URL}${path}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      ...syncRequestHeaders(),
+  const response = await mobileFetch(
+    `${API_URL}${path}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...syncRequestHeaders(),
+      },
+      signal,
     },
-    signal,
-  });
+    { timeoutMs: PULL_TIMEOUT_MS },
+  );
 
   if (!(await isCurrentPullSession(session))) {
     return null;

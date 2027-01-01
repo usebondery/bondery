@@ -6,6 +6,7 @@ import {
   clientApiFetch,
   clientApiJsonOrNull,
 } from "@/lib/api/client";
+import { EXPORT_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 
 const FILENAME_PATTERN = /filename="(?<group1>[^"]+)"/iu;
 
@@ -24,7 +25,9 @@ export async function getExportSummary(init?: RequestInit): Promise<ExportSummar
 export async function downloadBonderyExport(
   init?: RequestInit,
 ): Promise<{ blob: Blob; filename: string }> {
-  const response = await clientApiFetch(API_ROUTES.ME_EXPORT, init);
+  const response = await clientApiFetch(API_ROUTES.ME_EXPORT, init, {
+    timeoutMs: EXPORT_TIMEOUT_MS,
+  });
   if (!response.ok) {
     await applyTransportResponsePolicy(response);
     const bodyText = await response.text();

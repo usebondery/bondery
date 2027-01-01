@@ -1,7 +1,9 @@
 "use client";
 
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { type WebappRuntimeConfig, webappRuntimeConfigSchema } from "@bondery/schemas";
 import { createContext, type ReactNode, useContext } from "react";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 
 declare global {
   interface Window {
@@ -67,7 +69,11 @@ export async function fetchWebappRuntimeConfig(): Promise<WebappRuntimeConfig> {
     return cachedFromWindow;
   }
 
-  const res = await fetch("/runtime-config.json", { cache: "no-store" });
+  const res = await fetchWithDeadline(
+    "/runtime-config.json",
+    { cache: "no-store" },
+    { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
+  );
   if (!res.ok) {
     throw new Error(`Failed to load runtime config: ${res.status}`);
   }

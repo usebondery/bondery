@@ -37,7 +37,14 @@ export const f = (url: string) => [http.get(url), http.request(url), https.get(u
     4,
   ],
   ["apps/api/src/lib/outbound/outbound-fetch.ts", "export const f = (u: string) => fetch(u);", 0],
-  ["apps/api/src/lib/integrations/mapy.ts", "export const f = (u: string) => fetch(u);", 0],
+  ["apps/api/src/lib/integrations/mapy-client.ts", "export const f = (u: string) => fetch(u);", 0],
+  ["apps/api/src/lib/integrations/mapy.ts", "export const f = (u: string) => fetch(u);", 1],
+  [
+    "apps/api/src/with-deadline.ts",
+    `import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+export const f = (url: string) => fetchWithDeadline(url, undefined, { timeoutMs: 1 });`,
+    1,
+  ],
   ["apps/api/src/lib/integrations/other.ts", "export const f = (u: string) => fetch(u);", 1],
   ["apps/api/src/x.test.ts", "export const f = (u: string) => fetch(u);", 0],
   [

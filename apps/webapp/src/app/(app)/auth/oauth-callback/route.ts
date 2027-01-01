@@ -1,5 +1,7 @@
 import { API_ROUTES, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { NextResponse } from "next/server";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { joinApiUrl, resolveServerApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import {
   BYPASS_ONBOARDING_ONCE_COOKIE,
@@ -43,14 +45,18 @@ async function postAuthApiRequest(
 ): Promise<void> {
   const url = joinApiUrl(resolveServerApiBaseUrl(), path);
 
-  await fetch(url, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      ...(init?.body ? { "Content-Type": "application/json" } : {}),
-      ...init?.headers,
+  await fetchWithDeadline(
+    url,
+    {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+        ...init?.headers,
+      },
     },
-  });
+    { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
+  );
 }
 
 async function initializeUserViaApi(accessToken: string): Promise<void> {

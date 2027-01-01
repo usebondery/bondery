@@ -1067,6 +1067,7 @@
     "./biome/plugins/no-unsafe-secret-compare.grit",
     "./biome/plugins/no-uncapped-multipart.grit",
     "./biome/plugins/no-direct-outbound-request.grit",
+    "./biome/plugins/require-fetch-deadline.grit",
     "./biome/plugins/no-raw-html-sink.grit",
     "./biome/plugins/no-html-tag-regex.grit",
     "./biome/plugins/no-unescaped-regexp-interpolation.grit",

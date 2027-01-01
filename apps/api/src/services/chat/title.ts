@@ -6,6 +6,9 @@
 import { generateText } from "ai";
 import { getChatModel } from "./provider.js";
 
+/** A title is a few words. Without one the session keeps its default name. */
+const TITLE_TIMEOUT_MS = 15_000;
+
 /**
  * Generate a short title for a chat session based on the user's first message.
  *
@@ -17,6 +20,7 @@ export async function generateSessionTitle(
   apiKey: string,
 ): Promise<string | null> {
   const { text } = await generateText({
+    abortSignal: AbortSignal.timeout(TITLE_TIMEOUT_MS),
     instructions:
       "Generate a very short title (3-6 words) for a chat conversation based on the user's first message. " +
       "The title should capture the main topic. Do not use quotes or punctuation at the end. " +

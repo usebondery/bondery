@@ -1,9 +1,11 @@
 "use client";
 
 import { WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { captureEvent, posthog } from "@/lib/analytics/client";
+import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { buildLoginUrl, getClientReturnPathForLogin } from "@/lib/auth/returnIntent";
 import { resetState } from "@/lib/extension/enrichBatchStore";
@@ -90,7 +92,11 @@ export async function endSession({ reason, redirectTo }: EndSessionOptions): Pro
     }
 
     try {
-      await fetch("/api/session/logout", { method: "POST" });
+      await fetchWithDeadline(
+        "/api/session/logout",
+        { method: "POST" },
+        { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
+      );
     } catch {
       // Continue teardown if BFF cookie clear fails.
     }

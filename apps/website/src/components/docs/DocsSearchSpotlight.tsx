@@ -1,6 +1,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { Kbd } from "@bondery/mantine-next";
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
@@ -14,6 +15,8 @@ import { useRef, useState } from "react";
 import { type DocsSearchResult, toSearchGroups } from "@/lib/docs-search";
 import { formatMessage } from "@/lib/i18n/message";
 import { routeAssert } from "@/lib/navigation/route/assert";
+
+const SEARCH_TIMEOUT_MS = 15_000;
 
 const RESULT_LIMIT = 24;
 
@@ -82,9 +85,11 @@ export function DocsSearchSpotlight() {
     setLoading(true);
 
     detachPromise(
-      fetch(`/api/search?query=${encodeURIComponent(trimmed)}`, {
-        signal: controller.signal,
-      })
+      fetchWithDeadline(
+        `/api/search?query=${encodeURIComponent(trimmed)}`,
+        { signal: controller.signal },
+        { timeoutMs: SEARCH_TIMEOUT_MS },
+      )
         .then(async (response) => {
           if (!response.ok) {
             throw new Error("Search failed");

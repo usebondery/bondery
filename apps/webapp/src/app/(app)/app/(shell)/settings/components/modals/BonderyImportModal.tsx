@@ -2,6 +2,7 @@
 
 import { ApiError, getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
+import { isRequestTimeoutError } from "@bondery/helpers/http/fetch-with-deadline";
 import { CountChip, ModalFooter, ModalTitle } from "@bondery/mantine-next";
 import { IMPORT_UPLOAD_MAX_BYTES, IMPORT_UPLOAD_MAX_MIB } from "@bondery/schemas/constants";
 import { Alert, Group, Stack, Text } from "@mantine/core";
@@ -33,8 +34,6 @@ import { useImporterNavigationProgress } from "../../hooks/useImporterNavigation
 import { ImportIntroStep } from "../import/ImportIntroStep";
 import { IMPORT_ZIP_ACCEPT, ImportZipUploadStep } from "../import/ImportZipUploadStep";
 import { ImportProcessingStep } from "../import/importModalProcessingSteps";
-
-const IMPORT_CLIENT_TIMEOUT_MS = 180_000;
 
 type ImportPhase = "checking" | "finished" | "importing" | "intro" | "review" | "upload";
 type ImportErrorKind =
@@ -68,7 +67,6 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
   const openRef = useRef<(() => void) | null>(null);
   const cancelledRef = useRef<boolean>(false);
   const abortRef = useRef<AbortController | null>(null);
-  const abortReasonRef = useRef<"cancel" | "timeout" | null>(null);
   const fileRef = useRef<File | null>(null);
 
   const [phase, setPhase] = useState<ImportPhase>("intro");
@@ -163,7 +161,6 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
       return;
     }
     if (isImporting) {
-      abortReasonRef.current = "cancel";
       abortRef.current?.abort();
       captureEvent("account_settings:import_cancel");
       setPhase("review");
@@ -224,17 +221,11 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
       return;
     }
 
-    abortReasonRef.current = null;
     const controller = new AbortController();
     abortRef.current = controller;
     clearError();
     setPhase("importing");
     captureEvent("account_settings:import_start");
-
-    const timeoutId = window.setTimeout(() => {
-      abortReasonRef.current = "timeout";
-      controller.abort();
-    }, IMPORT_CLIENT_TIMEOUT_MS);
 
     try {
       const formData = new FormData();
@@ -254,11 +245,13 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
       setPhase("finished");
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") {
-        if (abortReasonRef.current === "timeout") {
-          setError("timeout", t("TimeoutBody"));
-          captureEvent("account_settings:import_fail", { error_code: "timeout" });
-          setPhase("review");
-        }
+        return;
+      }
+
+      if (isRequestTimeoutError(error)) {
+        setError("timeout", t("TimeoutBody"));
+        captureEvent("account_settings:import_fail", { error_code: "timeout" });
+        setPhase("review");
         return;
       }
 
@@ -267,7 +260,6 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
       captureEvent("account_settings:import_fail", { error_code: errorCode });
       setPhase("review");
     } finally {
-      window.clearTimeout(timeoutId);
       abortRef.current = null;
     }
   };

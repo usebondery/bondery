@@ -142,6 +142,16 @@ describe("emailTransportOptions", () => {
     }
   });
 
+  it("limits how long a send can hang, also on a loopback host", () => {
+    for (const host of [baseConfig.host, "127.0.0.1"]) {
+      const options = emailTransportOptions({ ...baseConfig, host, port: 587 });
+
+      assert.equal(options.connectionTimeout, 10_000);
+      assert.equal(options.greetingTimeout, 10_000);
+      assert.equal(options.socketTimeout, 60_000);
+    }
+  });
+
   it("enables connection pooling with Plunk-safe defaults", () => {
     const options = emailTransportOptions({ ...baseConfig, port: 587 });
 

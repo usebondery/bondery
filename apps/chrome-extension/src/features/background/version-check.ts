@@ -1,7 +1,10 @@
 import { isVersionBelow } from "@bondery/helpers";
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { browser } from "wxt/browser";
 import { config } from "../../config";
 import { updateActionContextIndicator } from "./badge";
+
+const MANIFEST_TIMEOUT_MS = 15_000;
 
 /**
  * Fetches the public extension manifest and stores a non-blocking update nudge
@@ -10,7 +13,9 @@ import { updateActionContextIndicator } from "./badge";
  */
 export async function checkVersionCompatibility(): Promise<void> {
   try {
-    const response = await fetch(`${config.apiUrl}/extension/manifest`);
+    const response = await fetchWithDeadline(`${config.apiUrl}/extension/manifest`, undefined, {
+      timeoutMs: MANIFEST_TIMEOUT_MS,
+    });
     if (!response.ok) {
       return;
     }

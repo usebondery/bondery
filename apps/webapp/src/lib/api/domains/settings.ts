@@ -5,6 +5,7 @@ import type {
   UpdateUserSettingsInput,
 } from "@bondery/schemas";
 import { clientApiJson } from "@/lib/api/client";
+import { BULK_TIMEOUT_MS, UPLOAD_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import {
   parseSettingsQueryResult,
   SETTINGS_API_PATH,
@@ -60,19 +61,27 @@ export async function dismissGettingStarted(): Promise<void> {
 }
 
 export async function deleteAccount(stepUpToken: string): Promise<void> {
-  await clientApiJson(API_ROUTES.ME, {
-    headers: { [BONDERY_STEP_UP_HEADER]: stepUpToken },
-    method: "DELETE",
-  });
+  await clientApiJson(
+    API_ROUTES.ME,
+    {
+      headers: { [BONDERY_STEP_UP_HEADER]: stepUpToken },
+      method: "DELETE",
+    },
+    { timeoutMs: BULK_TIMEOUT_MS },
+  );
 }
 
 export async function uploadMePhoto(file: File): Promise<{ avatarUrl: string | null }> {
   const formData = new FormData();
   formData.append("file", file);
 
-  const body = await clientApiJson<{ data?: { avatarUrl?: string } }>(API_ROUTES.ME_PHOTO, {
-    body: formData,
-    method: "POST",
-  });
+  const body = await clientApiJson<{ data?: { avatarUrl?: string } }>(
+    API_ROUTES.ME_PHOTO,
+    {
+      body: formData,
+      method: "POST",
+    },
+    { timeoutMs: UPLOAD_TIMEOUT_MS },
+  );
   return { avatarUrl: body.data?.avatarUrl ?? null };
 }

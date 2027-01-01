@@ -47,6 +47,16 @@ type EmailReadiness = {
 const EMAIL_POOL_MAX_CONNECTIONS = 3;
 const EMAIL_POOL_MAX_MESSAGES = 100;
 const EMAIL_VERIFY_TIMEOUT_MS = 5000;
+/**
+ * Limits for sending. Nodemailer waits 2 minutes to connect and 10 minutes on a silent socket,
+ * and a sign-in email is sent while the user waits. `socketTimeout` counts silence, not the
+ * whole message, so a large email still goes through.
+ */
+const EMAIL_SEND_LIMITS = {
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 60_000,
+};
 /** Reuse boot-time SMTP verify for readiness probes (matches /health/ready cache TTL). */
 const EMAIL_READINESS_REUSE_MS = 60_000;
 
@@ -232,6 +242,7 @@ export function emailTransportOptions(config: EmailConfig) {
 
   if (useInsecureLoopback) {
     return {
+      ...EMAIL_SEND_LIMITS,
       auth: {
         pass: config.pass,
         user: config.user,
@@ -251,6 +262,7 @@ export function emailTransportOptions(config: EmailConfig) {
   }
 
   return {
+    ...EMAIL_SEND_LIMITS,
     auth: {
       pass: config.pass,
       user: config.user,

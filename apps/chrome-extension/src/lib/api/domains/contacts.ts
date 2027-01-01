@@ -3,6 +3,12 @@ import type { EnrichContactRequest, RedirectRequest, RedirectResponse } from "@b
 import { config } from "../../../config";
 import { authenticatedFetch } from "../transport";
 
+/**
+ * Saving a scraped profile. The API downloads and stores the photo and company logos before it
+ * answers.
+ */
+const ENRICH_TIMEOUT_MS = 120_000;
+
 export interface SocialLookupResult {
   contact?: {
     id: string;
@@ -14,11 +20,15 @@ export interface SocialLookupResult {
 }
 
 export async function addOrFindPerson(data: RedirectRequest): Promise<RedirectResponse> {
-  const response = await authenticatedFetch(`${config.apiUrl}${API_ROUTES.EXTENSION}`, {
-    body: JSON.stringify(data),
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-  });
+  const response = await authenticatedFetch(
+    `${config.apiUrl}${API_ROUTES.EXTENSION}`,
+    {
+      body: JSON.stringify(data),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+    { timeoutMs: ENRICH_TIMEOUT_MS },
+  );
 
   if (!response.ok) {
     const errorBody = await response.text();
@@ -88,6 +98,7 @@ export async function upsertLinkedInData(
       headers: { "Content-Type": "application/json" },
       method: "POST",
     },
+    { timeoutMs: ENRICH_TIMEOUT_MS },
   );
 
   if (!response.ok) {
@@ -107,6 +118,7 @@ export async function enrichPersonFromLinkedIn(
       headers: { "Content-Type": "application/json" },
       method: "POST",
     },
+    { timeoutMs: ENRICH_TIMEOUT_MS },
   );
 
   if (!response.ok) {

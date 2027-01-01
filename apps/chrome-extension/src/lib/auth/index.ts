@@ -2,6 +2,7 @@
  * OAuth Authentication Utilities for Chrome Extension (Better Auth AS on API).
  */
 
+import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { browser } from "wxt/browser";
 import { config, getOAuthResource, getOAuthTokenUrl } from "../../config";
 import { extLog } from "../log";
@@ -73,6 +74,12 @@ async function isAuthenticated(): Promise<boolean> {
 
 let refreshInFlight: Promise<StoredTokens | null> | null = null;
 
+/**
+ * Long for one small request, because the API rotates the refresh token. Giving up on an answer
+ * that is on its way loses the new token and signs the user out.
+ */
+const TOKEN_TIMEOUT_MS = 30_000;
+
 function buildTokenRequestBody(params: Record<string, string>): URLSearchParams {
   const body = new URLSearchParams({
     client_id: config.oauthClientId,
@@ -101,16 +108,20 @@ async function performTokenRefresh(): Promise<StoredTokens | null> {
   }
 
   try {
-    const response = await fetch(getOAuthTokenUrl(), {
-      body: buildTokenRequestBody({
-        grant_type: "refresh_token",
-        refresh_token: tokens.refreshToken,
-      }),
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
+    const response = await fetchWithDeadline(
+      getOAuthTokenUrl(),
+      {
+        body: buildTokenRequestBody({
+          grant_type: "refresh_token",
+          refresh_token: tokens.refreshToken,
+        }),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method: "POST",
       },
-      method: "POST",
-    });
+      { timeoutMs: TOKEN_TIMEOUT_MS },
+    );
 
     if (!response.ok) {
       extLog.error("[auth] Token refresh failed:", response.status);
@@ -196,18 +207,22 @@ async function exchangeCodeForTokens(
   redirectUri: string,
 ): Promise<StoredTokens | null> {
   try {
-    const response = await fetch(getOAuthTokenUrl(), {
-      body: buildTokenRequestBody({
-        code,
-        code_verifier: codeVerifier,
-        grant_type: "authorization_code",
-        redirect_uri: redirectUri,
-      }),
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
+    const response = await fetchWithDeadline(
+      getOAuthTokenUrl(),
+      {
+        body: buildTokenRequestBody({
+          code,
+          code_verifier: codeVerifier,
+          grant_type: "authorization_code",
+          redirect_uri: redirectUri,
+        }),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method: "POST",
       },
-      method: "POST",
-    });
+      { timeoutMs: TOKEN_TIMEOUT_MS },
+    );
 
     if (!response.ok) {
       const errorData = await response.text();

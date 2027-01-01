@@ -1,7 +1,9 @@
+import { withResponseDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import {
   applyServerTransportErrorPolicy,
   applyServerTransportResponsePolicy,
 } from "@/lib/api/applyServerTransportPolicy";
+import { SERVER_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { joinApiUrl, resolveServerApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import { handleServerUnauthorizedSession } from "@/lib/auth/handleServerUnauthorizedSession";
 import { resolveServerSession } from "@/lib/auth/resolveServerSession";
@@ -38,6 +40,10 @@ export type ServerApiFetchOptions = {
    * Set false for BFF routes and routing probes (getAppSession).
    */
   transportPolicy?: boolean;
+  /** How long the call may take. Default `SERVER_TIMEOUT_MS`. */
+  timeoutMs?: number;
+  /** `"headers"` for a response that is streamed on to the browser. Default `"body"`. */
+  deadlineCovers?: "body" | "headers";
 };
 
 export async function serverApiFetch(
@@ -45,17 +51,32 @@ export async function serverApiFetch(
   init?: RequestInit,
   options: ServerApiFetchOptions = {},
 ): Promise<Response> {
-  const { transportPolicy = true, next, cache } = options;
+  const {
+    cache,
+    deadlineCovers,
+    next,
+    timeoutMs = SERVER_TIMEOUT_MS,
+    transportPolicy = true,
+  } = options;
   const url = resolveServerUrl(path);
   const headers = await buildServerHeaders(init);
 
   try {
-    const response = await fetch(url, {
-      ...init,
-      headers,
-      ...(next !== undefined ? { next } : {}),
-      ...(cache !== undefined ? { cache } : {}),
-    });
+    const response = await withResponseDeadline(
+      (signal) =>
+        // The signal goes inside the Request. Next.js shares one response between equal GETs in
+        // a render, and a `signal` in the options of fetch() turns that off.
+        fetch(
+          new Request(url, {
+            ...init,
+            headers,
+            signal,
+            ...(cache !== undefined ? { cache } : {}),
+          }),
+          next !== undefined ? { next } : undefined,
+        ),
+      { covers: deadlineCovers, signal: init?.signal, timeoutMs },
+    );
 
     if (transportPolicy) {
       await applyServerTransportResponsePolicy(response);
@@ -102,7 +123,7 @@ export async function serverApiJsonOrNull<T>(
       await handleServerUnauthorizedSession();
     }
 
-    return parseApiJsonResponseOrNull<T>(response);
+    return await parseApiJsonResponseOrNull<T>(response);
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       throw error;

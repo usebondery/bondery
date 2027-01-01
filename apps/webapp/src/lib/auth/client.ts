@@ -8,6 +8,7 @@ import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import type { WebappRuntimeConfig } from "@bondery/schemas";
 import { createAuthClient } from "better-auth/client";
 import { lastLoginMethodClient, magicLinkClient } from "better-auth/client/plugins";
+import { TOKEN_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { getWebappRuntimeConfigSync } from "@/lib/platform/runtimeConfig.client";
 
 /**
@@ -34,6 +35,7 @@ export function createWebappAuthClient(config?: WebappRuntimeConfig) {
     baseURL: apiBaseUrl,
     fetchOptions: {
       credentials: "include",
+      timeout: TOKEN_TIMEOUT_MS,
     },
     plugins: [
       oauthProviderClient(),
