@@ -111,7 +111,7 @@ function chooseSection(kit, parts) {
       ),
       pick(
         {
-          note: "The check takes the second line, so no name breaks.",
+          note: "The check is below the text, so no name breaks.",
           title: "Small phone, 320px",
           width: 320,
         },
@@ -136,7 +136,10 @@ function stepsSection(kit, parts) {
         BACK,
       ),
       sheet(
-        { note: "One button copies and opens.", title: "Grok" },
+        {
+          note: "One button copies and opens. A failed copy shows the message of today.",
+          title: "Grok",
+        },
         "Connect Grok",
         [parts.art({ app: "grok" }), steps.grok()],
         primary("Copy link and open Grok", "Copy"),
@@ -188,16 +191,6 @@ function stepsSection(kit, parts) {
           box("address", "<code>http://192.168.1.20:3000/mcp</code>"),
         ],
         primary("Read the guide", "Book"),
-        BACK,
-      ),
-      sheet(
-        { note: "Grok does not open, so the message stays in view.", title: "The copy failed" },
-        "Connect Grok",
-        [
-          parts.art({ app: "grok" }),
-          steps.grok({ error: "Couldn’t copy. Press and hold the link to copy it." }),
-        ],
-        primary("Open Grok", "ExternalLink"),
         BACK,
       ),
     ),
