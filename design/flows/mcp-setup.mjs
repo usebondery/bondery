@@ -36,7 +36,7 @@ function detection(kit) {
 }
 
 export const title = "Connect an AI assistant";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
   const parts = createParts(kit);

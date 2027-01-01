@@ -487,6 +487,7 @@ export const EXAMPLE_MCP_CONSENT_LIST_ITEM = {
   id: EXAMPLE_USER_ID,
   logoUri: "https://claude.ai/favicon.ico",
   scopes: ["openid", "profile", "email", "offline_access", "mcp:read"],
+  updatedAt: EXAMPLE_ISO_TIMESTAMP,
 };
 
 export const EXAMPLE_MCP_CONSENTS_LIST_RESPONSE = {

@@ -1,63 +1,93 @@
 "use client";
 
-import { docHref } from "@bondery/helpers";
-import {
-  AnchorLink,
-  CopyableInput,
-  hrefAssert,
-  ModalFooter,
-  ModalScrollLayout,
-} from "@bondery/mantine-next";
-import { Stack, Text } from "@mantine/core";
-import { IconLink } from "@tabler/icons-react";
-import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useIsPhone } from "@bondery/mantine-next/utils/useIsPhone";
+import { Center, Loader, Stack, Text } from "@mantine/core";
+import { useOs } from "@mantine/hooks";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { type AssistantId, latestConnections, mcpServerUrl } from "@/lib/mcp/assistants";
 import { useModalDismiss } from "@/lib/modals";
-import { McpInstallLinks } from "./McpInstallLinks";
+import { routeSettings } from "@/lib/navigation/route/settings";
+import { useHasPeopleQuery } from "@/lib/query/hooks/useHome";
+import { useMcpConsentsQuery } from "@/lib/query/hooks/useMcpConsents";
+import { AssistantList } from "../mcp/AssistantList";
+import { AssistantPane } from "../mcp/AssistantPane";
+import classes from "../mcp/AssistantSetup.module.css";
 
-const TRAILING_SLASHES = /\/+$/u;
+/** The assistant beside the list before a person picks one. */
+const DEFAULT_ASSISTANT: AssistantId = "claude";
 
 interface McpModalProps {
   apiBaseUrl: string;
+  /** Opens at this assistant, for a person who comes from the link of their phone. */
+  initialAssistant: AssistantId | null;
   modalId: string;
 }
 
-function mcpServerUrl(apiBaseUrl: string): string {
-  return `${apiBaseUrl.replace(TRAILING_SLASHES, "")}/mcp`;
-}
-
-export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
+/**
+ * Connects an assistant. A phone shows the list, then one assistant. From `sm` up both are side by
+ * side. It looks for a new connection as long as it is open.
+ */
+export function McpModal({ apiBaseUrl, initialAssistant, modalId }: McpModalProps) {
   const t = useSettingsPageTranslations("AiAssistants");
-  const tCommon = useCommonTranslations();
+  const router = useRouter();
   const { closeModal } = useModalDismiss(modalId, false);
-  const url = mcpServerUrl(apiBaseUrl);
-  const docsUrl = docHref("bondery.mcp");
+  const isPhone = useIsPhone() ?? false;
+  const os = useOs({ getValueInEffect: false });
+  const { data: consents, isPending } = useMcpConsentsQuery({ isWatching: true });
+  const { data: hasPeople = true } = useHasPeopleQuery();
+  const [selected, setSelected] = useState(initialAssistant);
+
+  if (isPending) {
+    return (
+      <Center mih={240}>
+        <Loader />
+      </Center>
+    );
+  }
+
+  const isMobileOs = os === "ios" || os === "android";
+  const mcpUrl = mcpServerUrl(apiBaseUrl);
+  const connections = latestConnections(consents ?? []);
+  const active = selected ?? (isPhone ? null : DEFAULT_ASSISTANT);
+  const showsList = !isPhone || active === null;
 
   return (
-    <ModalScrollLayout
-      footer={<ModalFooter cancelLabel={tCommon("a11y.close")} mt={0} onCancel={closeModal} />}
-    >
-      <Stack gap="md">
+    <Stack gap="md">
+      {showsList ? (
         <Text c="dimmed" size="sm">
-          {t("Description")}
+          {t("SectionDescription")}
         </Text>
-
-        <McpInstallLinks mcpUrl={url} t={t} />
-
-        <Stack gap="sm">
-          <CopyableInput
-            copiedLabel={t("CopiedButton")}
-            copyFailedLabel={tCommon("feedback.couldNotCopy")}
-            copyLabel={t("CopyButton")}
-            isMonospace
-            label={t("McpUrlLabel")}
-            leftSection={<IconLink size={16} />}
-            value={url}
+      ) : null}
+      <div className={classes["panes"]}>
+        {showsList ? (
+          <AssistantList
+            active={active}
+            connections={connections}
+            isMobileOs={isMobileOs}
+            mcpUrl={mcpUrl}
+            onSelect={setSelected}
           />
-          <AnchorLink href={hrefAssert(docsUrl)} size="sm" target="_blank">
-            {t("LearnMoreMcpDocs")}
-          </AnchorLink>
-        </Stack>
-      </Stack>
-    </ModalScrollLayout>
+        ) : null}
+        {active ? (
+          <AssistantPane
+            assistant={active}
+            connection={connections.get(active)}
+            hasPeople={hasPeople}
+            isMobileOs={isMobileOs}
+            isPhone={isPhone}
+            key={active}
+            mcpUrl={mcpUrl}
+            onBack={isPhone ? () => setSelected(null) : undefined}
+            onDone={closeModal}
+            onImport={() => {
+              closeModal();
+              router.push(routeSettings("sources"));
+            }}
+          />
+        ) : null}
+      </div>
+    </Stack>
   );
 }

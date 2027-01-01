@@ -35,6 +35,7 @@ export interface ModalFooterProps {
   dangerLabel?: string;
   dangerLeftSection?: ReactNode;
   mt?: MantineSpacing;
+  /** With `actionHref` it runs when the link opens, for example to copy a value first. */
   onAction?: () => void;
   onBack?: () => void;
   onCancel?: () => void;
@@ -109,6 +110,7 @@ export function ModalFooter({
       <Button
         component="a"
         href={actionHref}
+        onClick={onAction}
         rel={actionRel}
         target={actionTarget}
         {...buttonLayoutProps}
