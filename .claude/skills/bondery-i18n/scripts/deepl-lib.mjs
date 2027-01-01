@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  englishSourceForKey,
   hasBrandName,
   isEnglishLeftover,
   KEEP_AS_IS,
@@ -303,6 +304,36 @@ function parseArgs(argv) {
 }
 
 /**
+ * Checks the translations of one locale that did not come from DeepL.
+ *
+ * @param englishLeaves Map of key path to English text.
+ * @returns {{ accepted: [string, string][], problems: string[] }}
+ */
+function checkTranslations({ englishLeaves, locale, translations }) {
+  const accepted = [];
+  const problems = [];
+  for (const [keyPath, raw] of Object.entries(translations)) {
+    const englishText = englishSourceForKey(englishLeaves, keyPath);
+    if (!englishText) {
+      problems.push(`${keyPath} is not in the English catalog`);
+      continue;
+    }
+    if (typeof raw !== "string" || raw.trim() === "") {
+      problems.push(`${keyPath} is empty`);
+      continue;
+    }
+    const text = normalizeTranslation(locale, raw);
+    const found = validateTranslation(englishText, text, { locale });
+    if (found.length > 0) {
+      problems.push(`${keyPath}: ${found.join("; ")}`);
+    } else {
+      accepted.push([keyPath, text]);
+    }
+  }
+  return { accepted, problems };
+}
+
+/**
  * Chooses the locales to translate. `requested` is a comma list or undefined for all.
  *
  * @throws For a code that is not a shipped locale or is `en`.
@@ -370,6 +401,7 @@ function formatWrittenCatalogs(paths, options) {
 export { KEEP_AS_IS } from "../../../../packages/translations/scripts/lib/i18n-quality.mjs";
 export {
   BIOME_WRITE_ARGS,
+  checkTranslations,
   collectLeaves,
   collectSourceStrings,
   DEEPL_CONTEXT,
