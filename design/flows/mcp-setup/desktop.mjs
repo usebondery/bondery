@@ -1,10 +1,11 @@
 /** The same dialog on a computer: the list and the steps side by side. */
-import { box, createSteps } from "./parts.mjs";
+import { ABOUT, box, createSteps, describeConnection } from "./parts.mjs";
 
 const TITLE = "Connect an assistant";
 
 export function desktopSection(kit, parts) {
   const steps = createSteps(parts);
+  const full = describeConnection({ access: "full", name: "ChatGPT" });
   const dialog = (screen, { active, connected }, body, ...buttons) =>
     kit.desktop(
       screen,
@@ -13,6 +14,7 @@ export function desktopSection(kit, parts) {
         box(
           "dialog",
           `<div class="wf-modal-title">${kit.icon("Sparkles", { size: 22 })}${TITLE}${kit.icon("X", { size: 20 })}</div>`,
+          `<p>${ABOUT}</p>`,
           box(
             "panes",
             `<div class="wf-hide-narrow">${parts.list({ active, connected, device: "desktop" })}</div>`,
@@ -22,7 +24,7 @@ export function desktopSection(kit, parts) {
       ),
     );
   return kit.section(
-    "5. Desktop: both screens at once",
+    "6. Desktop: both screens at once",
     "The list stays on the left, so changing your mind is one click and there is no Back. Below 768px it is the phone sheet.",
     dialog(
       {
@@ -52,15 +54,16 @@ export function desktopSection(kit, parts) {
       { icon: "ExternalLink", label: "Open ChatGPT again" },
     ),
     dialog(
-      { note: "The list shows it too.", theme: "dark", title: "Connected, dark" },
-      { active: "ChatGPT", connected: ["ChatGPT"] },
+      {
+        note: "With Full access. The list shows a check for each kind that is connected.",
+        theme: "dark",
+        title: "Connected, dark",
+      },
+      { active: "ChatGPT", connected: ["ChatGPT", "Claude"] },
       [
         parts.art({ app: "openai", state: "connected" }, 110),
-        parts.message(
-          "ChatGPT is connected",
-          "It can search and read your people. To let it save notes, connect again with Full access.",
-        ),
-        parts.question(),
+        parts.message("ChatGPT is connected", full.text),
+        ...full.asks.map((ask) => parts.question(ask)),
       ],
       { label: "Done" },
       { icon: "Copy", label: "Copy and open ChatGPT", tone: "primary" },

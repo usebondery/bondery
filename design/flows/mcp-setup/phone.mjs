@@ -1,9 +1,8 @@
 /** The phone screens, in the order in which a person sees them. */
-import { box, createSteps, MCP_URL } from "./parts.mjs";
+import { ABOUT, box, createSteps, describeConnection, MCP_URL } from "./parts.mjs";
 
 const PAGE = "Two-way connections";
 const ADD = "Connect an assistant";
-const ABOUT = "Ask Claude, ChatGPT and others about your people.";
 const CLAUDE = { app: "anthropic" };
 const BACK = { label: "Back" };
 
@@ -104,13 +103,20 @@ function chooseSection(kit, parts) {
       pick({ note: "Big rows for one thumb. X closes it.", title: "New" }),
       pick(
         {
-          note: "A connected one can be opened again.",
+          note: "A check for each kind with at least one connection.",
           theme: "dark",
-          title: "Dark, one connected",
+          title: "Dark, two kinds connected",
         },
-        { connected: ["Claude"] },
+        { connected: ["Claude", "Another assistant"] },
       ),
-      pick({ note: "Nothing is cut off.", title: "Small phone, 320px", width: 320 }),
+      pick(
+        {
+          note: "The check takes the second line, so no name breaks.",
+          title: "Small phone, 320px",
+          width: 320,
+        },
+        { connected: ["Claude", "Another assistant"] },
+      ),
     ),
   );
 }
@@ -153,15 +159,7 @@ function stepsSection(kit, parts) {
       sheet(
         { note: "The word MCP helps here, to find the right menu.", title: "Another assistant" },
         "Another assistant",
-        [
-          parts.art({}),
-          parts.steps(
-            `<b>Copy your link</b>${parts.copyField({ label: "MCP link" })}`,
-            "<b>Add it in your assistant</b><p>Look for <b>Connectors</b> or <b>MCP servers</b>. You don’t need a key.</p>",
-            "<b>Sign in to Bondery</b><p>Choose what it can do, and approve.</p>",
-          ),
-          "<p><u>Which assistants work?</u></p>",
-        ],
+        [parts.art({}), steps.another()],
         primary("Copy link", "Copy"),
         BACK,
       ),
@@ -173,6 +171,23 @@ function stepsSection(kit, parts) {
         "Connect Claude",
         [parts.art(CLAUDE), steps.claudeSelfHosted()],
         primary("Copy link and open Claude", "Copy"),
+        BACK,
+      ),
+      sheet(
+        {
+          note: "Same for ChatGPT and Grok. They connect from the internet, not from the phone.",
+          title: "Self-hosted, private address",
+        },
+        "Connect Claude",
+        [
+          parts.art({ ...CLAUDE, state: "failed" }),
+          parts.message(
+            "Claude can’t reach your Bondery",
+            "Its address works only in your own network. Give Bondery a public HTTPS address, then connect again.",
+          ),
+          box("address", "<code>http://192.168.1.20:3000/mcp</code>"),
+        ],
+        primary("Read the guide", "Book"),
         BACK,
       ),
       sheet(
@@ -215,32 +230,18 @@ function approveScreen(kit) {
   );
 }
 
-function resultSection(kit, parts) {
+function waitSection(kit, parts) {
   const sheet = createSheet(kit);
-  const connected = (screen, text, extra, ...buttons) =>
-    sheet(
-      screen,
-      "Connect Claude",
-      [
-        parts.art({ ...CLAUDE, state: "connected" }),
-        parts.message("Claude is connected", text),
-        extra,
-      ],
-      ...buttons,
-    );
-  const firstQuestion = [
-    "It can search and read your people. To let it save notes, connect again with Full access.",
-    parts.question(),
-    primary("Copy and open Claude", "Copy"),
-    { label: "Done" },
-  ];
   return kit.section(
-    "4. Approve, and see that it works",
+    "4. Approve, and wait",
     "Bondery waits while the person is in the other app, and looks again when they come back.",
     kit.row(
       approveScreen(kit),
       sheet(
-        { note: "Shown after “Open Claude”.", title: "Waiting" },
+        {
+          note: "It looks every 5 seconds, and at once when the person comes back.",
+          title: "Waiting",
+        },
         "Connect Claude",
         [
           parts.art(CLAUDE),
@@ -270,20 +271,76 @@ function resultSection(kit, parts) {
         { icon: "Book", label: "Read the guide" },
         BACK,
       ),
-      connected({ note: "It ends with something to do.", title: "Connected" }, ...firstQuestion),
-      connected(
-        {
-          note: "An assistant finds nobody in an empty Bondery.",
-          title: "Connected, no people yet",
-        },
-        "Bondery has no people yet, so Claude has nobody to find. Add them first.",
-        "",
-        primary("Import contacts", "FileImport"),
-        { label: "Done" },
-      ),
-      connected({ note: "", theme: "dark", title: "Connected, dark" }, ...firstQuestion),
     ),
   );
 }
 
-export const phoneSections = [pageSection, chooseSection, stepsSection, resultSection];
+function connectedSection(kit, parts) {
+  const sheet = createSheet(kit);
+  const connected = (screen, access, ...buttons) => {
+    const { asks, text } = describeConnection({ name: "Claude", ...access });
+    return sheet(
+      screen,
+      "Connect Claude",
+      [
+        parts.art({ ...CLAUDE, state: "connected" }),
+        parts.message("Claude is connected", text),
+        ...asks.map((ask) => parts.question(ask)),
+      ],
+      ...buttons,
+    );
+  };
+  const open = primary("Copy and open Claude", "Copy");
+  const done = { label: "Done" };
+  const importPeople = { icon: "FileImport", label: "Import contacts" };
+  return kit.section(
+    "5. Connected: the access level picks the words",
+    "Bondery knows what the person allowed, and if there are people yet. Both change the text, the question and the main button.",
+    kit.row(
+      connected(
+        { note: "A question that only reads.", title: "Read only" },
+        { access: "read" },
+        open,
+        done,
+      ),
+      connected(
+        { note: "A request that saves.", title: "Full access" },
+        { access: "full" },
+        open,
+        done,
+      ),
+      connected(
+        {
+          note: "From a checked row in the list.",
+          theme: "dark",
+          title: "Opened again, read only",
+        },
+        { access: "read" },
+        open,
+        { icon: "Refresh", label: "Connect again" },
+        BACK,
+      ),
+      connected(
+        { note: "A question would find nobody.", title: "Read only, no people yet" },
+        { access: "read", hasPeople: false },
+        { ...importPeople, tone: "primary" },
+        done,
+      ),
+      connected(
+        { note: "The assistant can add the first one.", title: "Full access, no people yet" },
+        { access: "full", hasPeople: false },
+        open,
+        importPeople,
+        done,
+      ),
+    ),
+  );
+}
+
+export const phoneSections = [
+  pageSection,
+  chooseSection,
+  stepsSection,
+  waitSection,
+  connectedSection,
+];

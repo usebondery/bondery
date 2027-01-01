@@ -1,5 +1,17 @@
-/** Styles of the parts that only this board has. */
-export const styles = `
+/** Styles of the parts that only this board has, and the stylesheet of `NumberedSteps`. */
+import { readFileSync } from "node:fs";
+
+const numberedSteps = readFileSync(
+  new URL("../../../packages/mantine-next/src/NumberedSteps/numberedSteps.css", import.meta.url),
+  "utf8",
+);
+
+export const styles = `${numberedSteps}
+.numberedSteps { --mantine-spacing-sm: 12px; --mantine-color-default-border: var(--wf-border); }
+.wf-screen .numberedStepBody p { font-size: 14px; color: var(--wf-text); }
+.mcp-step { display: flex; gap: 12px; align-items: flex-start; }
+.mcp-marker { display: grid; flex: none; place-items: center; inline-size: 28px; block-size: 28px; font-size: 14px; font-weight: 700; color: var(--wf-accent); background: color-mix(in srgb, var(--wf-primary) 12%, var(--wf-body)); border-radius: 50%; }
+.mcp-dialog > p { margin-block-start: -8px; }
 .wf-phone .wf-content, .wf-phone .wf-modal { grid-template-columns: minmax(0, 1fr); }
 .wf-screen u { color: var(--wf-accent); text-decoration: none; }
 .mcp-group p { font-size: 14px; }
@@ -17,7 +29,8 @@ export const styles = `
 .mcp-row > div { flex: 1; min-inline-size: 0; }
 .mcp-row p { font-size: 14px; }
 .mcp-row[data-active] { background: color-mix(in srgb, var(--wf-primary) 10%, var(--wf-body)); }
-.mcp-done { display: flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 500; color: color-mix(in srgb, rgb(47 158 68) 80%, var(--wf-text)); }
+.mcp-address { padding: 12px; text-align: center; background: var(--wf-muted); border-radius: 10px; }
+.mcp-done { display: flex; gap: 4px; align-items: center; margin-block-start: 2px; font-size: 14px; font-weight: 500; color: color-mix(in srgb, rgb(47 158 68) 80%, var(--wf-text)); }
 .mcp-access { display: inline-block; padding: 2px 10px; margin-block-start: 6px; font-size: 12px; font-weight: 500; background: var(--wf-muted); border-radius: 99px; }
 
 .mcp-today { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -26,13 +39,7 @@ export const styles = `
 .wf-screen code { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 
 .mcp-art { display: grid; place-items: center; padding-block: 8px; overflow: hidden; background: linear-gradient(160deg, var(--wf-panel-from), var(--wf-panel-to)); border-radius: 16px; }
-.mcp-steps { display: grid; gap: 16px; padding: 0; margin: 0; list-style: none; counter-reset: step; }
-.mcp-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; counter-increment: step; }
-.mcp-steps li::before { display: grid; place-items: center; inline-size: 28px; block-size: 28px; font-size: 14px; font-weight: 600; color: var(--wf-accent); content: counter(step); background: color-mix(in srgb, var(--wf-primary) 14%, var(--wf-body)); border-radius: 50%; }
-.mcp-steps li > div { padding-block-start: 2px; }
-.mcp-steps p { font-size: 15px; }
 .mcp-copy { margin-block-start: 8px; }
-.mcp-copy small { display: none; }
 .mcp-copy > div { display: flex; align-items: center; min-block-size: 44px; padding-inline-start: 12px; background: var(--wf-muted); border: 1px solid var(--wf-border); border-radius: 10px; }
 .mcp-copy code { flex: 1; min-inline-size: 0; }
 .mcp-copy span { display: flex; gap: 6px; align-items: center; padding-inline: 12px; font-size: 14px; font-weight: 600; color: var(--wf-accent); }
