@@ -14,7 +14,7 @@ import { openStandardConfirmModal } from "@/components/modals/openStandardConfir
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 import { betterAuthUnlinkAccountId } from "@/lib/auth/better-auth-unlink-account-id";
 import { createWebappAuthClient } from "@/lib/auth/client";
-import { endSession } from "@/lib/auth/endSession";
+import { deleteAccountAndEndSession } from "@/lib/auth/endSession";
 import { TypedTrans } from "@/lib/i18n/TypedTrans";
 import { INTEGRATION_PROVIDERS } from "@/lib/platform/config";
 
@@ -141,12 +141,10 @@ export function openDeleteAccountConfirm(options: {
           }),
         );
 
-        const token = await mintStepUpNonce();
-        await options.deleteAccount(token);
-
-        notifications.hide("delete-account");
-
-        await endSession({ reason: "account_deleted" });
+        // Ending the session also closes the loading notification.
+        await deleteAccountAndEndSession(async () => {
+          await options.deleteAccount(await mintStepUpNonce());
+        });
       } catch (error) {
         notifications.update(
           errorNotificationTemplate({
