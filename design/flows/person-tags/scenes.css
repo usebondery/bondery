@@ -46,22 +46,22 @@ body {
     0 0 0 4px var(--swatch);
 }
 
-/* No color yet: all of them, in the place of the checkerboard that Mantine shows. */
-.tagSwatchEmpty .mantine-ColorSwatch-alphaOverlay {
-  display: none;
+/* The color wheel. With a custom color, the wheel is a ring around that color. */
+.tagWheel .mantine-ColorSwatch-colorOverlay {
+  --hues: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+
+  background: radial-gradient(circle closest-side, white, transparent 85%), var(--hues);
 }
 
-.tagSwatchEmpty .mantine-ColorSwatch-colorOverlay {
-  background: conic-gradient(
-    from 90deg,
-    var(--mantine-color-red-6),
-    var(--mantine-color-yellow-6),
-    var(--mantine-color-green-6),
-    var(--mantine-color-cyan-6),
-    var(--mantine-color-indigo-6),
-    var(--mantine-color-grape-6),
-    var(--mantine-color-red-6)
-  );
+.tagWheel[data-custom] .mantine-ColorSwatch-colorOverlay {
+  background:
+    radial-gradient(
+      circle closest-side,
+      var(--swatch) 64%,
+      var(--mantine-color-body) 66% 76%,
+      transparent 78%
+    ),
+    var(--hues);
 }
 
 .phoneHeader {

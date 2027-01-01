@@ -263,7 +263,7 @@ const SCENES: Record<string, Scene> = {
     node: (
       <>
         <DesktopPage />
-        <EditorSheet isPhone={false} tag={MATHEMATICS} />
+        <EditorSheet tag={MATHEMATICS} />
       </>
     ),
   },
@@ -274,7 +274,7 @@ const SCENES: Record<string, Scene> = {
     node: (
       <>
         <DesktopPage />
-        <EditorSheet custom={CUSTOM} isPhone={false} tag={WOODWORKING} wrapCustom={withPicker} />
+        <EditorSheet custom={CUSTOM} tag={WOODWORKING} wrapCustom={withPicker} />
       </>
     ),
   },
@@ -290,7 +290,12 @@ const SCENES: Record<string, Scene> = {
       />,
     ),
   },
-  // biome-ignore assist/source/useSortedKeys: the order of the board
+  "edit-kept": {
+    ...PHONE,
+    node: onPhone(
+      <EditorSheet custom={CUSTOM} tag={{ ...WOODWORKING, color: MATHEMATICS.color }} />,
+    ),
+  },
   list: { ...PHONE, node: onPhone(list) },
   "list-create": {
     ...PHONE_KEYBOARD,
@@ -328,12 +333,16 @@ const SCENES: Record<string, Scene> = {
   "page-narrow": { ...NARROW, node: onPhone(undefined, MANY) },
   picker: { ...PHONE, node: onPhone(picker) },
   "picker-dark": { ...PHONE, node: onPhone(picker), theme: "dark" },
+  "picker-rgb": {
+    ...PHONE,
+    node: onPhone(<CustomColorSheet code="rgb(138, 109, 59)" tag={WOODWORKING} />),
+  },
   "picker-wrong": {
     ...PHONE,
     node: onPhone(
       <CustomColorSheet
-        code="#8a6d3"
-        error="Enter six digits, such as #8a6d3b."
+        code="rgb(138, 109"
+        error="Enter a full code, such as #8a6d3b or rgb(138, 109, 59)."
         tag={WOODWORKING}
       />,
     ),

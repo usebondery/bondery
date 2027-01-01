@@ -6,6 +6,51 @@ const scenes = new URL("./person-tags/scenes.tsx", import.meta.url);
 /** The size of the page scenes in `scenes.tsx`. */
 const PAGE = { height: 460 };
 
+/** The editor of a tag and its color picker. */
+function colorSections(kit, phone) {
+  return [
+    kit.section(
+      "3. Phone: edit the tag and its color",
+      "Thirteen colors, then a color wheel for your own. The pill at the top changes while you choose.",
+      kit.row(
+        phone(
+          "edit",
+          "No custom color yet",
+          "The last circle is a color wheel. It opens the picker.",
+        ),
+        phone(
+          "edit-custom",
+          "Custom color in use",
+          "The wheel becomes a ring around your color. The check shows that it is selected.",
+        ),
+        phone(
+          "edit-kept",
+          "Then another color",
+          "Your color stays in the ring while the sheet is open, ready to use again.",
+        ),
+        phone("edit-exists", "Name already used", "The error is at the field."),
+      ),
+    ),
+    kit.section(
+      "4. Phone: custom color",
+      "Opens from the color wheel. It starts on your custom color, or else on the color the tag has now.",
+      kit.row(
+        phone("picker", "Choose a color", "Move the picker, and the code follows as HEX."),
+        phone(
+          "picker-rgb",
+          "Another format",
+          "The picker and the pill follow the code. We save the color as HEX.",
+        ),
+        phone("picker-wrong", "Code not complete", "The pill keeps the last color that works."),
+      ),
+      kit.bullets(
+        "<b>Every common format.</b> HEX with three or six digits, with or without #. RGB and HSL, with commas or spaces.",
+        "<b>No transparency.</b> A tag has a solid color, so we leave that part of a code out.",
+      ),
+    ),
+  ];
+}
+
 function render(kit) {
   const shot = (scene, heading) => kit.capture("person-tags", scene, heading);
   const phone = (scene, heading, note, options = {}) =>
@@ -44,23 +89,9 @@ function render(kit) {
         phone("list-failed", "Couldn't save", "The check goes back, and the sheet stays open."),
       ),
     ),
+    ...colorSections(kit, phone),
     kit.section(
-      "3. Phone: edit the tag and its color",
-      "Thirteen colors, then your own. The pill at the top changes while you choose.",
-      kit.row(
-        phone("edit", "Edit tag", "The last circle has all colors, because none is set yet."),
-        phone(
-          "picker",
-          "Custom color",
-          "Opens from the last circle, and starts on the color the tag has now.",
-        ),
-        phone("edit-custom", "Custom color set", "The last circle keeps it. Tap it to change it."),
-        phone("picker-wrong", "Code not complete", "The pill keeps the last color that works."),
-        phone("edit-exists", "Name already used", "The error is at the field."),
-      ),
-    ),
-    kit.section(
-      "4. Phone: dark theme",
+      "5. Phone: dark theme",
       "",
       kit.row(
         phone("page-dark", "Page", "The same pills.", { ...PAGE, theme: "dark" }),
@@ -70,8 +101,8 @@ function render(kit) {
       ),
     ),
     kit.section(
-      "5. Desktop",
-      "The list is a popover at its button, and the color picker is a popover at the last circle.",
+      "6. Desktop",
+      "The list is a popover at its button, and the color picker is a popover at the color wheel.",
       desktop("desk-page", "On the page", "The same pills, and the button is in the heading."),
       desktop(
         "desk-list",

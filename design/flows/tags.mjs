@@ -93,11 +93,13 @@ function createParts(kit) {
       `<div class="tags-failed"><b>Couldn't load your tags</b><p>Check your connection and try again.</p>${kit.button({ icon: "Refresh", label: "Retry" })}</div>`,
     );
 
-  /** Thirteen colors, then the custom one. It opens the color picker: see the board `person-tags`. */
+  /** Thirteen colors, then the color wheel. It opens the color picker: see the board `person-tags`. */
   const swatches = (selected) => {
     const isCustom = !SWATCHES.includes(selected);
-    const customState = isCustom ? `style="--tag:${selected}" data-selected` : "data-empty";
-    const custom = `<span ${customState}>${kit.icon("ColorPicker")}</span>`;
+    const customState = isCustom
+      ? `data-wheel="custom" style="--tag:${selected}" data-selected`
+      : "data-wheel";
+    const custom = `<span ${customState}>${isCustom ? kit.icon("Check", { stroke: 3 }) : ""}</span>`;
     const items = SWATCHES.map((color) => {
       const isSelected = color === selected;
       const state = isSelected ? " data-selected" : "";
@@ -180,7 +182,7 @@ function createPhone(kit, parts) {
     );
   const people = (list, query) =>
     kit.modal(
-      { icon: "ArrowLeft", title: "People with this tag" },
+      { icon: "Users", title: "People with this tag" },
       parts.picker(list, query),
       kit.buttonStack({ align: "center" }, { label: "Done", tone: "primary" }),
     );
@@ -262,7 +264,7 @@ function editorSection(kit, phone) {
       ),
       kit.phone(
         {
-          note: "The last circle keeps your own color. Tap it to open the color picker.",
+          note: "The color wheel becomes a ring around your color. Tap it to change the color.",
           title: "Edit, custom color",
         },
         ...phone.behind,
@@ -293,7 +295,7 @@ function peopleSection(kit, parts, phone) {
   const detail = (options, ...body) => kit.phone({ ...options, isFit: true }, ...body);
   return kit.section(
     "3. Phone: people with this tag",
-    "A second step in the same drawer. The arrow and Done go back to the tag. Save then stores everything at once.",
+    "A second step in the same drawer. Done goes back to the tag. Save then stores everything at once.",
     kit.row(
       kit.phone(
         {
@@ -421,7 +423,7 @@ function desktopSection(kit, parts) {
       { note: "Same second step, in the same dialog.", title: "Choose people" },
       page(parts.list(TAGS)),
       kit.modal(
-        { icon: "ArrowLeft", title: "People with this tag" },
+        { icon: "Users", title: "People with this tag" },
         parts.picker(PEOPLE.slice(0, 5)),
         footer("", kit.button({ label: "Done", tone: "primary" })),
       ),
@@ -458,7 +460,7 @@ function decisionsSection(kit) {
     "",
     kit.bullets(
       "<b>Rows, not pills.</b> Pills hide how many people have a tag, and yellow text on a pale pill is hard to read. Pills stay on person pages.",
-      "<b>Thirteen colors, then your own.</b> The last circle opens the color picker. A new tag gets a color that no other tag has, not a random one.",
+      "<b>Thirteen colors, then your own.</b> The color wheel at the end opens the color picker. A new tag gets a color that no other tag has, not a random one.",
       "<b>People get their own step.</b> Today the editor loads 50 people at most, so in a bigger tag you cannot see or remove the rest.",
       "<b>One drawer at a time.</b> People and Delete replace its content, and never open a second one.",
       "<b>No search or sort for tags.</b> The list is short and already goes from A to Z.",
@@ -504,7 +506,8 @@ const styles = `
 .tags-fields[data-locked] { opacity: 0.55; }
 .tags-swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 0; justify-items: center; }
 .tags-swatches span { display: grid; place-items: center; inline-size: 44px; block-size: 44px; color: #fff; background: var(--tag); border: 4px solid var(--wf-body); border-radius: 50%; }
-.tags-swatches [data-empty] { background: conic-gradient(from 90deg, #fa5252, #fab005, #40c057, #15aabf, #4c6ef5, #be4bdb, #fa5252) border-box; }
+.tags-swatches [data-wheel] { --hues: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); background: radial-gradient(circle closest-side, #fff, transparent 85%), var(--hues); }
+.tags-swatches [data-wheel="custom"] { background: radial-gradient(circle closest-side, var(--tag) 64%, var(--wf-body) 66% 76%, transparent 78%), var(--hues); }
 .tags-swatches [data-selected] { box-shadow: 0 0 0 2px var(--tag); }
 .tags-people-field { gap: 12px; padding-inline-start: 20px; }
 .tags-people-field > svg:last-child { margin-inline-start: auto; color: var(--wf-dimmed); }

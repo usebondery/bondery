@@ -5,12 +5,14 @@ import {
   ActionIcon,
   Avatar,
   Center,
+  ColorInput,
   ColorPicker,
   ColorSwatch,
   DEFAULT_THEME,
   Group,
   Input,
   InputBase,
+  isLightColor,
   Modal,
   SimpleGrid,
   Stack,
@@ -21,7 +23,7 @@ import {
   IconArrowLeft,
   IconCheck,
   IconChevronRight,
-  IconColorPicker,
+  IconPalette,
   IconPencil,
   IconPlus,
   IconSearch,
@@ -55,6 +57,8 @@ const HUES = [
 const shade = (hue: (typeof HUES)[number]) => DEFAULT_THEME.colors[hue][6];
 const PRESETS = HUES.map(shade);
 const CUSTOM = "#8a6d3b";
+/** A lighter custom color than this gets a black check. */
+const LIGHT_COLOR = 0.6;
 const ROW_ICON = 18;
 const TOUCH = 44;
 
@@ -153,28 +157,21 @@ const asIs = (node: ReactNode) => node;
 function Sheet({
   children,
   icon,
-  onBack,
   size = "md",
   title,
 }: {
   children: ReactNode;
-  icon?: ReactNode;
-  onBack?: boolean;
+  icon: ReactNode;
   size?: string;
   title: string;
 }) {
-  const back = (
-    <ActionIcon aria-label="Back" color="gray" size="md" variant="subtle">
-      <IconArrowLeft size={22} />
-    </ActionIcon>
-  );
   return (
     <Modal
       centered
       onClose={noop}
       opened
       size={size}
-      title={<ModalTitle icon={onBack ? back : icon} text={title} />}
+      title={<ModalTitle icon={icon} text={title} />}
     >
       {children}
     </Modal>
@@ -209,7 +206,10 @@ function Preview({ tag }: { tag: Tag }) {
   );
 }
 
-/** Thirteen colors, then the custom one. It opens the color picker, with its own color if it has one. */
+/**
+ * Thirteen colors, then the color wheel, which opens the color picker. The wheel shows the custom
+ * color in its center, also while another color is selected.
+ */
 function ColorField({
   custom,
   wrapCustom = asIs,
@@ -223,15 +223,22 @@ function ColorField({
   const last = (
     <ColorSwatch
       aria-label="Custom color"
-      className={custom ? "tagSwatch" : "tagSwatch tagSwatchEmpty"}
-      color={custom ?? "transparent"}
+      className="tagSwatch tagWheel"
+      color={custom ?? "white"}
       component="button"
+      data-custom={custom ? true : undefined}
       data-selected={isCustom || undefined}
       size="100%"
       style={{ "--swatch": custom }}
       withShadow={false}
     >
-      <IconColorPicker color="white" size={20} />
+      {isCustom ? (
+        <IconCheck
+          color={isLightColor(value, LIGHT_COLOR) ? "black" : "white"}
+          size={18}
+          stroke={3}
+        />
+      ) : null}
     </ColorSwatch>
   );
   return (
@@ -310,13 +317,11 @@ function EditorSheet({
   custom?: string;
   wrapCustom?: (swatch: ReactNode) => ReactNode;
   error?: string;
-  isPhone?: boolean;
   tag: Tag;
 }) {
-  const { isPhone = true, ...rest } = fields;
   return (
-    <Sheet icon={<IconTag size={20} stroke={1.5} />} onBack={isPhone} title="Edit tag">
-      <EditorFields {...rest} />
+    <Sheet icon={<IconTag size={20} stroke={1.5} />} title="Edit tag">
+      <EditorFields {...fields} />
       <ModalFooter
         actionLabel="Save"
         cancelLabel="Cancel"
@@ -329,17 +334,20 @@ function EditorSheet({
   );
 }
 
-/** `code` is what the person typed. It can differ from the color while it is not valid. */
+/** `code` is what the person typed or pasted: another format, or a code that is not valid. */
 function CustomColor({ code, color, error }: { code?: string; color: string; error?: string }) {
   return (
     <Stack gap="md">
       <ColorPicker format="hex" fullWidth size="lg" value={color} />
-      <TextInput
+      <ColorInput
         defaultValue={code ?? color}
+        description={error ? undefined : "Paste a HEX, RGB or HSL code."}
         error={error}
+        fixOnBlur={false}
         label="Color code"
         leftSection={<ColorSwatch color={color} size={20} withShadow={false} />}
         size="md"
+        withPicker={false}
       />
     </Stack>
   );
@@ -347,12 +355,18 @@ function CustomColor({ code, color, error }: { code?: string; color: string; err
 
 function CustomColorSheet({ code, error, tag }: { code?: string; error?: string; tag: Tag }) {
   return (
-    <Sheet onBack title="Custom color">
+    <Sheet icon={<IconPalette size={20} stroke={1.5} />} title="Custom color">
       <Stack gap="md">
         <Preview tag={tag} />
         <CustomColor code={code} color={tag.color} error={error} />
       </Stack>
-      <ModalFooter actionDisabled={Boolean(error)} actionLabel="Use this color" />
+      <ModalFooter
+        actionDisabled={Boolean(error)}
+        actionLabel="Use this color"
+        backLabel="Back"
+        backLeftSection={<IconArrowLeft size={16} />}
+        onBack={noop}
+      />
     </Sheet>
   );
 }
