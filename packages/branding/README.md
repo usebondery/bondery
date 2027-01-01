@@ -79,7 +79,9 @@ Bondery is not affiliated with or endorsed by these companies.
 
 ## Email icons (`src/assets/email`)
 
-The drawings above the title of our emails, on a 96 px grid. `pnpm run generate:email-images` puts each one on the purple tile and writes a PNG in double size to `apps/webapp/public/email`, together with the logo. Emails link to these files, so never rename or delete one.
+The drawings above the title of our emails, on a 96 px grid. `pnpm run generate:email-images` puts each one on the purple tile and writes a PNG in double size to `apps/webapp/public/images/email`, together with the logo. It draws only new images.
+
+Sent emails link to these files, so never rename or delete one. `--replace <name>.png` draws one again and also changes the emails that people already have. `pnpm run check:email-images` compares the files with `email-images.json`. The rules are in the `bondery-emails` skill, in `references/templates-and-branding.md`.
 
 ## Store badges (`src/assets/store-badges`)
 

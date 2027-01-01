@@ -31,7 +31,13 @@ export const defaultEmailChromeCopy: EmailChromeCopy = {
   support: "support",
 };
 
-/** One image per name: `apps/webapp/public/email/<name>.png`, drawn in `@bondery/branding`. */
+/**
+ * Path of the images in the web app. Sent emails link to it, so it stays valid for years. Read
+ * "Change an image that emails link to" in the bondery-emails skill before you change it.
+ */
+export const EMAIL_IMAGES_PATH = "/images/email";
+
+/** One image per name: `<name>.png` in `EMAIL_IMAGES_PATH`, drawn in `@bondery/branding`. */
 export const EMAIL_ICON_NAMES = [
   "account-deleted",
   "feedback",
