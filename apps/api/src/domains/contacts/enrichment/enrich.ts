@@ -2,6 +2,7 @@ import type { Prisma } from "@bondery/db";
 import { cleanPersonName } from "@bondery/helpers/name";
 import type { EnrichContactRequest } from "@bondery/schemas";
 import { clampIdentityField } from "../../../lib/contacts/clamp-identity.js";
+import { setPersonLocationWithDb } from "../../../lib/data/contact-rpc.js";
 import {
   updateContactPhoto,
   uploadAllLinkedInLogos,
@@ -66,7 +67,7 @@ export async function enrichContact(
   }
 
   const fieldUpdates: Prisma.PeopleUpdateManyMutationInput = {};
-  let gisPointEwkt: string | null | undefined;
+  let point: { lat: number; lon: number } | null = null;
 
   if (profileImageUrl) {
     fieldUpdates.updatedAt = new Date();
@@ -103,7 +104,7 @@ export async function enrichContact(
         if (geo.formattedLabel) {
           fieldUpdates.location = geo.formattedLabel;
         }
-        gisPointEwkt = geo.locationEwkt;
+        point = { lat: geo.lat, lon: geo.lon };
         if (tz) {
           fieldUpdates.timezone = tz;
         }
@@ -134,7 +135,7 @@ export async function enrichContact(
       }
     }
 
-    if (Object.keys(fieldUpdates).length === 0 && gisPointEwkt === undefined) {
+    if (Object.keys(fieldUpdates).length === 0 && !point) {
       return;
     }
     fieldUpdates.updatedAt = new Date();
@@ -143,13 +144,8 @@ export async function enrichContact(
       where: { id: personId, userId: sw.userId },
     });
 
-    if (gisPointEwkt) {
-      await sw.db.$executeRaw`
-        UPDATE people
-        SET "gisPoint" = ST_GeogFromText(${gisPointEwkt}),
-            updated_at = NOW()
-        WHERE id = ${personId}::uuid AND user_id = ${sw.userId}::uuid
-      `;
+    if (point) {
+      await setPersonLocationWithDb(sw.db, sw.userId, personId, point.lat, point.lon);
     }
     sw.touch("people", [personId]);
   });

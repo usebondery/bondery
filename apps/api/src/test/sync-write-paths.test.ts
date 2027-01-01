@@ -180,7 +180,7 @@ describe("sign-in provider avatar", () => {
 });
 
 describe("enrichContact", () => {
-  it("writes headline, location, timezone, the geo point and the photo flag", async () => {
+  it("writes headline, location, timezone, the map pin and the photo flag", async () => {
     // Enrichment geocodes only when the deployment holds a maps key.
     configureMapsClient({ apiKey: "test-key" });
     setGeocoderForTests({
@@ -220,6 +220,13 @@ describe("enrichContact", () => {
     assert.equal(row?.["timezone"], "Europe/Prague");
     assert.equal(row?.["has_avatar"], true);
     await assertSyncLogMatchesBootstrap(user.id);
+
+    // The map reads these two columns, not the geo point.
+    const saved = await prisma.people.findUniqueOrThrow({
+      select: { latitude: true, longitude: true },
+      where: { id: created.data.personId },
+    });
+    assert.deepEqual(saved, { latitude: 50.0755, longitude: 14.4378 });
   });
 });
 
