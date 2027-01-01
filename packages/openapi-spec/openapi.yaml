@@ -271,8 +271,8 @@ components:
                 description: Display value of the address
               id:
                 type: string
-                format: uuid
                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                format: uuid
             required:
               - addressCity
               - addressCountry
@@ -307,8 +307,8 @@ components:
             properties:
               id:
                 type: string
-                format: uuid
                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                format: uuid
               preferred:
                 type: boolean
                 description: True when this is the contact's primary email address
@@ -473,8 +473,8 @@ components:
             properties:
               id:
                 type: string
-                format: uuid
                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                format: uuid
               preferred:
                 type: boolean
                 description: True when this is the contact's primary phone number
@@ -2486,8 +2486,8 @@ paths:
                             properties:
                               id:
                                 type: string
-                                format: uuid
                                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                format: uuid
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary email address
@@ -2591,8 +2591,8 @@ paths:
                             properties:
                               id:
                                 type: string
-                                format: uuid
                                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                format: uuid
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary phone number
@@ -2733,8 +2733,8 @@ paths:
                                 description: Display value of the address
                               id:
                                 type: string
-                                format: uuid
                                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                format: uuid
                             required:
                               - addressCity
                               - addressCountry
@@ -3046,8 +3046,8 @@ paths:
                         description: Display value of the address
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                     required:
                       - addressCity
                       - addressCountry
@@ -3077,8 +3077,8 @@ paths:
                     properties:
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary email address
@@ -3171,8 +3171,8 @@ paths:
                     properties:
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary phone number
@@ -5765,8 +5765,8 @@ paths:
                         description: Display value of the address
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                     required:
                       - addressCity
                       - addressCountry
@@ -5796,8 +5796,8 @@ paths:
                     properties:
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary email address
@@ -5889,8 +5889,8 @@ paths:
                     properties:
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary phone number
@@ -9151,8 +9151,8 @@ paths:
                     properties:
                       id:
                         type: string
-                        format: uuid
                         description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                        format: uuid
                       date:
                         description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                         type: string
@@ -18119,8 +18119,8 @@ paths:
                             properties:
                               id:
                                 type: string
-                                format: uuid
                                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                format: uuid
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary email address
@@ -18224,8 +18224,8 @@ paths:
                             properties:
                               id:
                                 type: string
-                                format: uuid
                                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                format: uuid
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary phone number
@@ -18366,8 +18366,8 @@ paths:
                                 description: Display value of the address
                               id:
                                 type: string
-                                format: uuid
                                 description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                format: uuid
                             required:
                               - addressCity
                               - addressCountry
@@ -29500,8 +29500,8 @@ paths:
                                       description: Display value of the address
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                   required:
                                     - addressCity
                                     - addressCountry
@@ -29531,8 +29531,8 @@ paths:
                                   properties:
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary email address
@@ -29625,8 +29625,8 @@ paths:
                                   properties:
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary phone number
@@ -29800,8 +29800,8 @@ paths:
                                       description: Display value of the address
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                   required:
                                     - addressCity
                                     - addressCountry
@@ -29831,8 +29831,8 @@ paths:
                                   properties:
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary email address
@@ -29924,8 +29924,8 @@ paths:
                                   properties:
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary phone number
@@ -30125,8 +30125,8 @@ paths:
                                   properties:
                                     id:
                                       type: string
-                                      format: uuid
                                       description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
+                                      format: uuid
                                     date:
                                       description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                                       type: string

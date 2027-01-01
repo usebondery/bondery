@@ -1,4 +1,5 @@
 import type { PrismaClient } from "@bondery/db";
+import { isValidUuid } from "@bondery/helpers/ids";
 import type { SyncTableKey } from "@bondery/schemas/sync";
 import { isUniqueViolation } from "../../domains/_shared/prisma-helpers.js";
 import { badRequest } from "../platform/errors/http-errors.js";
@@ -49,6 +50,10 @@ export async function saveContactList<Row extends { id: string }>(
   next: Row[],
 ): Promise<{ after: Row; before: Row }[]> {
   const owner = { personId, userId: sw.userId };
+  // A phone sends a change again after a 5xx, so a bad id must not reach the database.
+  if (next.some((row) => !isValidUuid(row.id))) {
+    throw badRequest("An entry id is not a UUID", "contact_invalid");
+  }
   const nextIds = new Set(next.map((row) => row.id));
   if (nextIds.size !== next.length) {
     throw badRequest("Two entries have the same id", "contact_invalid");
