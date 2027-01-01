@@ -12,11 +12,11 @@ function writeFileIfChanged(filePath: string, contents: Buffer): boolean {
   return true;
 }
 
-async function rasterizeIcon(svgPath: string, size: number, fileName: string): Promise<Buffer> {
+async function rasterizeIcon(svg: Buffer, size: number, fileName: string): Promise<Buffer> {
   const tempDir = mkdtempSync(join(tmpdir(), "bondery-icon-"));
   try {
     const tempFile = join(tempDir, fileName);
-    await sharp(svgPath).resize(size, size).toFile(tempFile);
+    await sharp(svg).resize(size, size).toFile(tempFile);
     return readFileSync(tempFile);
   } finally {
     rmSync(tempDir, { force: true, recursive: true });
@@ -25,6 +25,8 @@ async function rasterizeIcon(svgPath: string, size: number, fileName: string): P
 export interface IconConfig {
   /** `bimi` is the SVG that the BIMI DNS record points to. See `toBimiSvg`. */
   format: "png" | "ico" | "svg" | "bimi";
+  /** Fill the corners, for a phone that cuts the icon to its own shape. Only for `png`. */
+  isSquare?: boolean;
   name: string;
   outDir: string;
   size?: number;
@@ -77,7 +79,10 @@ export async function generateIcons(options: GenerateIconsOptions): Promise<Gene
       if (!size) {
         throw new Error(`Size is required for ${icon.format} format`);
       }
-      nextBytes = await rasterizeIcon(svgPath, size, icon.name);
+      const svg = icon.isSquare
+        ? Buffer.from(toBimiSvg(readFileSync(svgPath, "utf8")))
+        : readFileSync(svgPath);
+      nextBytes = await rasterizeIcon(svg, size, icon.name);
     }
 
     if (writeFileIfChanged(outputPath, nextBytes)) {

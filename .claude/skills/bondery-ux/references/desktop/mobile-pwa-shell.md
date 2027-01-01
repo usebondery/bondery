@@ -92,6 +92,24 @@ Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Cha
 
 ---
 
+## Install guide
+
+**Install the app** in Settings opens one guide per device. `useInstallPlatform` picks it from the Mantine `useOs` hook.
+
+| Device             | Drawing                        | Action                                                           |
+| ------------------ | ------------------------------ | ---------------------------------------------------------------- |
+| iPhone and iPad    | Share sheet, then home screen  | Three numbered steps. Safari has no install prompt, so no button |
+| Android            | Browser menu, then home screen | **Install** when the browser offered the prompt, else two steps  |
+| Computer, Chromium | Desktop window                 | **Install desktop app**                                          |
+| Computer, other    | Desktop window                 | A hint that names the browsers that can install                  |
+
+- Never show an install button that cannot install.
+- Read the prompt from `lib/pwa/installPrompt.ts`. A script in the `<head>` keeps it, because the browser fires it once, before Settings is open.
+- Hide the row in the installed app.
+- Step texts use the words of the phone menu in that language, such as "Zum Home-Bildschirm".
+
+---
+
 ## What to avoid
 
 - `PageHeader` burger (the shell owns the menu)

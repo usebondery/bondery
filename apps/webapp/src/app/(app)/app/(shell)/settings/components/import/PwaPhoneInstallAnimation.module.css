@@ -1,0 +1,275 @@
+/* One loop of 5s: tap the browser button, pick the install, and the icon lands on the home screen.
+   Without motion, the parts stay in the state that the base rules give them. */
+.scene {
+  --accent: var(--mantine-color-grape-6);
+  --line: var(--mantine-color-default-border);
+  --soft: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
+  --loop: 5s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 94px;
+  height: 168px;
+  overflow: hidden;
+  background: var(--mantine-color-body);
+  border: 3px solid light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3));
+  border-radius: 18px;
+}
+
+.scene[data-platform="android"] .phone {
+  border-radius: 12px;
+}
+
+.arrow {
+  flex: none;
+  color: var(--accent);
+}
+
+.arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 7px 6px;
+  background: var(--soft);
+}
+
+.bar[data-bottom] {
+  padding-bottom: 10px;
+}
+
+.address {
+  flex: 1;
+  height: 10px;
+  background: var(--mantine-color-body);
+  border-radius: 5px;
+}
+
+.tap {
+  flex: none;
+  color: var(--accent);
+}
+
+.line {
+  flex: 1;
+  height: 5px;
+  background: var(--soft);
+  border-radius: 3px;
+}
+
+.sheet,
+.dialog {
+  position: absolute;
+  background: var(--mantine-color-body);
+  border: 1px solid var(--line);
+  box-shadow: 0 -2px 12px rgb(0 0 0 / 14%);
+}
+
+.sheet {
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  padding: 9px 6px 12px;
+  border-width: 1px 0 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 6px;
+}
+
+.dialog {
+  inset: 52px 7px auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 6px;
+  align-items: center;
+  padding: 9px;
+  border-radius: 10px;
+}
+
+.button {
+  grid-column: 2;
+  justify-self: end;
+  width: 30px;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.choice {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.choice .line,
+.button.choice {
+  background: var(--accent);
+}
+
+.grid,
+.dock {
+  display: grid;
+  grid-template-columns: repeat(3, 20px);
+  gap: 10px 7px;
+  justify-content: center;
+}
+
+.grid {
+  flex: 1;
+  align-content: start;
+  padding-top: 20px;
+}
+
+.dock {
+  padding-block: 7px;
+  margin: 0 5px 5px;
+  background: color-mix(in srgb, var(--soft) 55%, transparent);
+  border-radius: 12px;
+}
+
+.tile,
+.app {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.scene[data-platform="android"] :is(.tile, .app) {
+  border-radius: 50%;
+}
+
+.tile {
+  background: var(--soft);
+}
+
+/* The icon on a home screen fills its tile, so the gradient of the logo goes to the edge. */
+.app {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgb(124 58 237), rgb(192 38 211));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tap {
+    animation: pwa-tap var(--loop);
+  }
+
+  .sheet {
+    animation: pwa-sheet var(--loop);
+  }
+
+  .dialog {
+    animation: pwa-dialog var(--loop);
+  }
+
+  .choice {
+    animation: pwa-choice var(--loop);
+  }
+
+  .app {
+    animation: pwa-app var(--loop);
+  }
+}
+
+@keyframes pwa-tap {
+  0%,
+  10%,
+  24%,
+  100% {
+    transform: none;
+  }
+
+  17% {
+    transform: scale(1.4);
+  }
+}
+
+@keyframes pwa-sheet {
+  0%,
+  20%,
+  66%,
+  100% {
+    transform: translateY(105%);
+  }
+
+  30%,
+  58% {
+    transform: none;
+  }
+}
+
+@keyframes pwa-dialog {
+  0%,
+  20%,
+  66%,
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  28%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pwa-choice {
+  0%,
+  42%,
+  54%,
+  100% {
+    scale: 1;
+  }
+
+  48% {
+    scale: 0.9;
+  }
+}
+
+@keyframes pwa-app {
+  0%,
+  62% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  76%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

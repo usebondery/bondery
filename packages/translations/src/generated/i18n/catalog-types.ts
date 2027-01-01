@@ -2932,7 +2932,6 @@ export type SettingsPageCatalog = {
     Connected: string;
     Connecting: string;
     CouldNotLink: string;
-    DesktopApp: string;
     ExtensionModalTitle: string;
     GitHub: string;
     InstallAction: string;
@@ -2947,15 +2946,23 @@ export type SettingsPageCatalog = {
     NotInstalled: string;
     ProviderUnavailable: string;
     PwaInstallModal: {
+      AndroidStepInstall: string;
+      AndroidStepMenu: string;
       Close: string;
       InstallButton: string;
       IntroDescription1: string;
       IntroDescription2: string;
       IntroDescription3: string;
       IntroTitle: string;
+      IosStepAdd: string;
+      IosStepConfirm: string;
+      IosStepShare: string;
       MenuInstallHint: string;
       MenuInstallHintTitle: string;
       NotSupportedHint: string;
+      PhoneDescription1: string;
+      PhoneDescription2: string;
+      PhoneTitle: string;
     };
     Unlink: string;
     UnlinkAccount: string;

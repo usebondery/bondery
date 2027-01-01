@@ -20,6 +20,7 @@ import { localeBodyFontStyle } from "@/lib/i18n/localeFont";
 import { resolveLocaleSettings } from "@/lib/i18n/resolveLocaleSettings";
 import { rootMetadata } from "@/lib/metadata/rootMetadata";
 import { resolveWebappRuntimeConfig } from "@/lib/platform/deploymentFeatures.server";
+import { INSTALL_PROMPT_SCRIPT } from "@/lib/pwa/installPrompt";
 import { computeColorScheme } from "@/lib/theme/computeColorScheme";
 import { resolveSsrColorScheme } from "@/lib/theme/resolveSsrColorScheme";
 
@@ -29,6 +30,7 @@ const lexend = Lexend({
 });
 
 const BONDERY_RUNTIME_CONFIG_SCRIPT_ID = "bondery-runtime-config";
+const INSTALL_PROMPT_SCRIPT_ID = "bondery-install-prompt";
 
 export const metadata = rootMetadata;
 
@@ -72,6 +74,9 @@ export default async function RootLayout({
         />
         <script id={BONDERY_RUNTIME_CONFIG_SCRIPT_ID} nonce={nonce}>
           {`window.__BONDERY_RUNTIME_CONFIG__=${runtimeConfigJson};`}
+        </script>
+        <script id={INSTALL_PROMPT_SCRIPT_ID} nonce={nonce}>
+          {INSTALL_PROMPT_SCRIPT}
         </script>
       </head>
       <body style={localeFontStyle}>
