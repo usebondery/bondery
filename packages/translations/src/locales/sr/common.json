@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Neispravan format slike naloga.",
+      "account_deleted": "Ovaj nalog je obrisan.",
       "account_failed_to_delete_account": "Nalog nije obrisan.",
       "account_failed_to_generate_avatar_url": "URL avatara nije generisan.",
       "account_failed_to_update_account": "Nalog nije ažuriran.",

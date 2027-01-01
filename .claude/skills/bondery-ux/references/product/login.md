@@ -35,5 +35,6 @@ Rules for the pages where a person proves who they are: `/login`, `/oauth/login`
 After a person deletes their account they land on `/goodbye`, not on the login form. It uses the same shell: a name tag that loses its name, a title, one sentence and **Back to login**.
 
 - Say what is gone, and say thank you. Do not ask for a reason and do not try to win the person back.
+- Every browser that is still signed in to the deleted account goes there too, not to login. The API says `account_deleted` for as long as its access token is valid (see `bondery-api`, Session teardown). A browser whose token has expired, or another tab of the browser that deleted the account, goes to login.
 - Open it only after the deletion worked. A failed deletion stays in Settings with an error.
 - The email about the deletion has the same empty name tag as its icon.

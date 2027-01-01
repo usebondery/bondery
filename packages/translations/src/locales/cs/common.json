@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Neplatný formát profilové fotografie.",
+      "account_deleted": "Tento účet byl smazán.",
       "account_failed_to_delete_account": "Odstranění účtu se nezdařilo.",
       "account_failed_to_generate_avatar_url": "Účet nedokázal vygenerovat URL avatara.",
       "account_failed_to_update_account": "Aktualizace účtu se nezdařila.",

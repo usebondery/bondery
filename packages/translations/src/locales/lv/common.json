@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Konta fotoattēla formāts nav derīgs.",
+      "account_deleted": "Šis konts ir dzēsts.",
       "account_failed_to_delete_account": "Kontu neizdevās izdzēst.",
       "account_failed_to_generate_avatar_url": "Kontam neizdevās ģenerēt iemiesojuma URL.",
       "account_failed_to_update_account": "Kontu neizdevās atjaunināt.",

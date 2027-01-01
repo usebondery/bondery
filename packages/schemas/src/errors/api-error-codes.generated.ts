@@ -10,6 +10,7 @@ export interface ApiErrorDefinition {
 }
 
 export const API_ERROR_CODE_ENTRIES = {
+  "account_deleted": { code: "account_deleted", type: "authentication_error", httpStatus: 401, docPath: "/docs/api/errors/account_deleted", messageTemplate: "Account Deleted" },
   "account_failed_to_delete_account": { code: "account_failed_to_delete_account", type: "api_error", httpStatus: 500, docPath: "/docs/api/errors/account_failed_to_delete_account", messageTemplate: "Account Failed To Delete Account" },
   "account_failed_to_generate_avatar_url": { code: "account_failed_to_generate_avatar_url", type: "api_error", httpStatus: 500, docPath: "/docs/api/errors/account_failed_to_generate_avatar_url", messageTemplate: "Account Failed To Generate Avatar Url" },
   "account_failed_to_update_account": { code: "account_failed_to_update_account", type: "api_error", httpStatus: 500, docPath: "/docs/api/errors/account_failed_to_update_account", messageTemplate: "Account Failed To Update Account" },

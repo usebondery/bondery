@@ -4,8 +4,8 @@ import { IDEMPOTENCY_KEY_HEADER, toBffApiPath } from "@bondery/helpers/globals/p
 import { generateId } from "@bondery/helpers/ids/generate-id";
 import type { z } from "zod";
 import { applyTransportErrorPolicy } from "@/lib/api/applyTransportErrorPolicy";
-import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
-import { isSessionExpiredResponse } from "@/lib/auth/unauthorized";
+import { endSession } from "@/lib/auth/endSession";
+import { sessionEndReasonFromResponse } from "@/lib/auth/unauthorized";
 import {
   canReplayRequestBody,
   IDEMPOTENCY_ATTEMPT_LIMIT,
@@ -219,8 +219,9 @@ export async function clientApiJsonOrNull<S extends z.ZodType>(
 ): Promise<z.output<S> | null> {
   try {
     const response = await attemptClientApi(path, init);
-    if (await isSessionExpiredResponse(response)) {
-      detachPromise(handleUnauthorizedSession());
+    const endReason = await sessionEndReasonFromResponse(response);
+    if (endReason) {
+      detachPromise(endSession({ reason: endReason }));
       return null;
     }
     return await parseApiJsonResponseOrNull(response, schema, requestSource(path, init?.method));

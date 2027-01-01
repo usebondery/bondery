@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "A profilkép formátuma érvénytelen.",
+      "account_deleted": "Ez a fiók törölve lett.",
       "account_failed_to_delete_account": "A fiók törlése nem sikerült.",
       "account_failed_to_generate_avatar_url": "Az avatár URL előállítása nem sikerült.",
       "account_failed_to_update_account": "A fiók frissítése nem sikerült.",

@@ -54,6 +54,7 @@ function userFacingMessage(code, template, locale, existing) {
       validation_error: "Einige der eingegebenen Angaben sind ungültig.",
     },
     en: {
+      account_deleted: "This account was deleted.",
       auth_required: "Please sign in to continue.",
       conflict: "That action conflicts with existing data.",
       contact_not_found: "This contact could not be found.",

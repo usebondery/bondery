@@ -1,9 +1,10 @@
+export type { SessionEndReason } from "#api/ApiError.js";
 export {
   ApiError,
   isApiError,
-  isSessionExpiredApiError,
-  isSessionExpiredErrorCode,
   isUnauthorizedApiError,
+  sessionEndReasonFromCode,
+  sessionEndReasonFromError,
 } from "#api/ApiError.js";
 export { getAuthUserFacingError } from "#api/get-auth-user-facing-error.js";
 export { getBetterAuthUserMessage } from "#api/get-better-auth-user-message.js";

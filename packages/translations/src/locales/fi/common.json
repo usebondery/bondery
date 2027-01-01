@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Tilin kuvan muoto on virheellinen.",
+      "account_deleted": "Tämä tili on poistettu.",
       "account_failed_to_delete_account": "Tilin poistaminen epäonnistui.",
       "account_failed_to_generate_avatar_url": "Avatar-URL:n luonti epäonnistui.",
       "account_failed_to_update_account": "Tilin päivitys epäonnistui.",

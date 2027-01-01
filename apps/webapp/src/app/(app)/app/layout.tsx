@@ -2,12 +2,9 @@ import { WEBAPP_NAME, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { BYPASS_ONBOARDING_ONCE_COOKIE } from "@/lib/auth/constants";
-import { getRequestSession } from "@/lib/auth/getRequestSession";
-import { signOutServerSession } from "@/lib/auth/resolveServerSession";
-import { getRequestReturnPathForLogin } from "@/lib/auth/returnIntent";
+import { requireRequestSession } from "@/lib/auth/requireRequestSession";
 import { redirectRoute } from "@/lib/navigation/redirect/route";
 import { routeAssert } from "@/lib/navigation/route/assert";
-import { routeLogin } from "@/lib/navigation/route/login";
 
 /** Sync fallback while per-route generateMetadata streams on client navigation. */
 export const metadata: Metadata = {
@@ -23,14 +20,7 @@ export const metadata: Metadata = {
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [cookieStore, headersList] = await Promise.all([cookies(), headers()]);
   const pathname = headersList.get("x-pathname") ?? "";
-  const returnPathForLogin = getRequestReturnPathForLogin(headersList);
-
-  const session = await getRequestSession();
-
-  if (session.kind === "anonymous") {
-    await signOutServerSession();
-    redirectRoute(routeLogin(returnPathForLogin));
-  }
+  const session = await requireRequestSession();
 
   if (pathname.startsWith(WEBAPP_ROUTES.UNAVAILABLE)) {
     redirectRoute(routeAssert(WEBAPP_ROUTES.HOME));

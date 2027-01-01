@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Fotografija računa je v neveljavni obliki.",
+      "account_deleted": "Ta račun je bil izbrisan.",
       "account_failed_to_delete_account": "Računa ni bilo mogoče izbrisati.",
       "account_failed_to_generate_avatar_url": "URL slike računa ni bilo mogoče ustvariti.",
       "account_failed_to_update_account": "Računa ni bilo mogoče posodobiti.",

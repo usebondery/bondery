@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Profil fotoğrafı biçimi geçersiz.",
+      "account_deleted": "Bu hesap silindi.",
       "account_failed_to_delete_account": "Hesap silinemedi.",
       "account_failed_to_generate_avatar_url": "Avatar URL’si oluşturulamadı.",
       "account_failed_to_update_account": "Hesap güncellenemedi.",

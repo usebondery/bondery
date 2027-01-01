@@ -16,7 +16,7 @@ export type AppSessionResult =
 export const getAppSession = cache(async (): Promise<AppSessionResult> => {
   const session = await getRequestSession();
 
-  if (session.kind === "anonymous") {
+  if (session.kind !== "authenticated") {
     return { status: "unauthorized" };
   }
 

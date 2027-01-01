@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Μη έγκυρη μορφή φωτογραφίας λογαριασμού.",
+      "account_deleted": "Αυτός ο λογαριασμός διαγράφηκε.",
       "account_failed_to_delete_account": "Δεν διαγράφηκε ο λογαριασμός.",
       "account_failed_to_generate_avatar_url": "Δεν δημιουργήθηκε η διεύθυνση URL avatar.",
       "account_failed_to_update_account": "Δεν ενημερώθηκε ο λογαριασμός.",

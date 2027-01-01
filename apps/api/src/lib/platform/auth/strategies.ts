@@ -16,14 +16,14 @@ import { betterAuthPath } from "@bondery/helpers/globals/paths";
 import type { ApiKeyPermission } from "@bondery/schemas";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { productPermissionFromBa } from "../../auth/api-key-permissions.js";
-import { BEARER_PREFIX, isJwtShapedToken } from "../../auth/bearer-token-format.js";
+import { BEARER_PREFIX } from "../../auth/bearer-token-format.js";
 import { auth } from "../../auth/index.js";
 import { unauthorized } from "../errors/http-errors.js";
 import type { AppFastifyInstance } from "../fastify-types.js";
 import { assertApiKeyAccess } from "./api-key-access.js";
 import { isApiKeyBearerToken } from "./api-keys.js";
 import { createVerifyDavAuth } from "./dav-auth.js";
-import { resolveOAuthBearerUser, resolveRequestAuthUser } from "./resolve-request-auth.js";
+import { requireRequestAuthUser } from "./resolve-request-auth.js";
 import { createVerifyServiceSecret } from "./service-secret.js";
 
 const TRAILING_SLASHES_PATTERN = /\/+$/u;
@@ -92,17 +92,7 @@ export function registerAuthStrategies(fastify: AppFastifyInstance): void {
   fastify.decorate(
     "verifySession",
     async (request: FastifyRequest, _reply: FastifyReply): Promise<void> => {
-      const bearerToken = extractBearerToken(request);
-      const user =
-        bearerToken && isJwtShapedToken(bearerToken)
-          ? await resolveOAuthBearerUser(bearerToken)
-          : await resolveRequestAuthUser(request);
-
-      if (!user) {
-        throw unauthorized("Unauthorized - Please log in", "auth_required");
-      }
-
-      await applyResolvedAuth(request, user);
+      await applyResolvedAuth(request, await requireRequestAuthUser(request));
     },
   );
 
@@ -144,12 +134,7 @@ export function registerAuthStrategies(fastify: AppFastifyInstance): void {
         return;
       }
 
-      const resolvedUser = await resolveRequestAuthUser(request);
-      if (!resolvedUser) {
-        throw unauthorized("Unauthorized - Please log in", "auth_required");
-      }
-
-      await applyResolvedAuth(request, resolvedUser);
+      await applyResolvedAuth(request, await requireRequestAuthUser(request));
     },
   );
 

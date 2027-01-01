@@ -1,75 +1,58 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ApiError } from "@bondery/helpers/api";
-import { isSessionExpiredApiError, isSessionExpiredResponse } from "./unauthorized.js";
+import { ApiError, sessionEndReasonFromError } from "@bondery/helpers/api";
+import { sessionEndReasonFromResponse } from "./unauthorized.js";
 
-function errorBody(code: string): string {
-  return JSON.stringify({ error: { code, message: "nope", type: "authentication_error" } });
+function refusal(code: string, status = 401): Response {
+  return new Response(
+    JSON.stringify({ error: { code, message: "nope", type: "authentication_error" } }),
+    { status },
+  );
 }
 
-describe("isSessionExpiredResponse", () => {
-  it("is true for a 401 that names the session code", async () => {
-    const response = new Response(errorBody("auth_required"), { status: 401 });
-
-    assert.equal(await isSessionExpiredResponse(response), true);
+describe("sessionEndReasonFromResponse", () => {
+  it("names the reason of each session code", async () => {
+    assert.equal(await sessionEndReasonFromResponse(refusal("auth_required")), "session_expired");
+    assert.equal(await sessionEndReasonFromResponse(refusal("account_deleted")), "account_deleted");
   });
 
-  it("is false for a 401 that names another code", async () => {
-    const response = new Response(errorBody("invalid_api_key"), { status: 401 });
-
-    assert.equal(await isSessionExpiredResponse(response), false);
+  it("is null for a 401 that names another code", async () => {
+    assert.equal(await sessionEndReasonFromResponse(refusal("invalid_api_key")), null);
   });
 
-  it("is false for a 401 with no readable code", async () => {
+  it("is null for a 401 with no readable code", async () => {
     const response = new Response("Unauthorized", { status: 401 });
 
-    assert.equal(await isSessionExpiredResponse(response), false);
+    assert.equal(await sessionEndReasonFromResponse(response), null);
   });
 
-  it("is false for an upstream provider failure", async () => {
-    const response = new Response(errorBody("upstream_provider_error"), { status: 502 });
-
-    assert.equal(await isSessionExpiredResponse(response), false);
+  it("is null for an upstream provider failure", async () => {
+    assert.equal(await sessionEndReasonFromResponse(refusal("upstream_provider_error", 502)), null);
   });
 
   it("leaves the body for the caller to read", async () => {
-    const body = errorBody("auth_required");
-    const response = new Response(body, { status: 401 });
+    const response = refusal("auth_required");
 
-    await isSessionExpiredResponse(response);
+    await sessionEndReasonFromResponse(response);
 
-    assert.equal(await response.text(), body);
+    assert.ok((await response.text()).includes("auth_required"));
   });
 });
 
-describe("isSessionExpiredApiError", () => {
-  it("is true for a 401 auth_required error", () => {
-    const error = new ApiError({
-      code: "auth_required",
-      developerMessage: "Unauthorized",
-      status: 401,
-    });
+describe("sessionEndReasonFromError", () => {
+  const error = (code: string, status: number) =>
+    new ApiError({ code, developerMessage: "nope", status });
 
-    assert.equal(isSessionExpiredApiError(error), true);
+  it("names the reason of each session code", () => {
+    assert.equal(sessionEndReasonFromError(error("auth_required", 401)), "session_expired");
+    assert.equal(sessionEndReasonFromError(error("account_deleted", 401)), "account_deleted");
   });
 
-  it("is false for a provider failure mapped to 502", () => {
-    const error = new ApiError({
-      code: "upstream_provider_error",
-      developerMessage: "Upstream provider request failed",
-      status: 502,
-    });
-
-    assert.equal(isSessionExpiredApiError(error), false);
+  it("is null for a provider failure mapped to 502", () => {
+    assert.equal(sessionEndReasonFromError(error("upstream_provider_error", 502)), null);
   });
 
-  it("is false for a 401 that carries no session code", () => {
-    const error = new ApiError({
-      code: "internal_server_error",
-      developerMessage: "HTTP 401",
-      status: 401,
-    });
-
-    assert.equal(isSessionExpiredApiError(error), false);
+  it("is null for a 401 that carries no session code", () => {
+    assert.equal(sessionEndReasonFromError(error("internal_server_error", 401)), null);
   });
 });
