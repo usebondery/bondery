@@ -7,6 +7,7 @@
  * external database. Nothing here ever fails a request or the boot: it only logs.
  */
 
+import { TLSSocket } from "node:tls";
 import type { DatabaseTlsDescription } from "@bondery/db";
 import { describeDatabaseTls } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
@@ -28,13 +29,14 @@ type DatabaseTlsInspection = {
   version: string | null;
 };
 
-type TlsStream = {
-  getPeerCertificate?: () => { valid_to?: string } | Record<string, never>;
-};
-
 function peerCertificateDaysLeft(client: PoolClient, now: Date): number | null {
-  const stream = (client as unknown as { connection?: { stream?: TlsStream } }).connection?.stream;
-  const validTo = stream?.getPeerCertificate?.()?.valid_to;
+  // `pg` does not type its `connection`. On TLS its stream is a `TLSSocket`.
+  const connection: unknown = Reflect.get(client, "connection");
+  const stream: unknown =
+    typeof connection === "object" && connection !== null
+      ? Reflect.get(connection, "stream")
+      : undefined;
+  const validTo = stream instanceof TLSSocket ? stream.getPeerCertificate().valid_to : undefined;
   if (!validTo) {
     return null;
   }

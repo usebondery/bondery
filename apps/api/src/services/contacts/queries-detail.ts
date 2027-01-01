@@ -318,9 +318,7 @@ export async function getContactVCardExport(
       { channelError },
       "Failed to attach contact channels/social media for vCard export",
     );
-    contactWithChannels = withEmptySocials(
-      withEmptyChannels([mappedContact]),
-    )[0] as unknown as Contact;
+    contactWithChannels = withEmptySocials(withEmptyChannels([mappedContact]))[0] as Contact;
   }
 
   let exportImportantDates: Array<{

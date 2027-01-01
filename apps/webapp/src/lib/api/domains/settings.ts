@@ -4,7 +4,8 @@ import type {
   UpdateAccountInput,
   UpdateUserSettingsInput,
 } from "@bondery/schemas";
-import { clientApiJson } from "@/lib/api/client";
+import { userSettingsResponseSchema } from "@bondery/schemas";
+import { clientApiJson, clientApiSend } from "@/lib/api/client";
 import {
   parseSettingsQueryResult,
   SETTINGS_API_PATH,
@@ -16,12 +17,12 @@ export type UserSettingsPayload = SettingsQueryResult;
 export type UpdateSettingsPatch = UpdateUserSettingsInput | UpdateAccountInput;
 
 export async function getSettings(): Promise<UserSettingsPayload> {
-  const raw = await clientApiJson<SettingsQueryResult>(SETTINGS_API_PATH);
+  const raw = await clientApiJson(SETTINGS_API_PATH, userSettingsResponseSchema);
   return parseSettingsQueryResult(raw);
 }
 
-export async function updateSettings(patch: UpdateSettingsPatch): Promise<UserSettingsPayload> {
-  return clientApiJson<UserSettingsPayload>(API_ROUTES.ME_SETTINGS, {
+export async function updateSettings(patch: UpdateSettingsPatch): Promise<void> {
+  await clientApiSend(API_ROUTES.ME_SETTINGS, {
     body: JSON.stringify(patch),
     headers: { "Content-Type": "application/json" },
     method: "PATCH",
@@ -29,7 +30,7 @@ export async function updateSettings(patch: UpdateSettingsPatch): Promise<UserSe
 }
 
 export async function submitFeedback(body: FeedbackFormInput): Promise<void> {
-  await clientApiJson(API_ROUTES.ME_FEEDBACK, {
+  await clientApiSend(API_ROUTES.ME_FEEDBACK, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "POST",
@@ -37,7 +38,7 @@ export async function submitFeedback(body: FeedbackFormInput): Promise<void> {
 }
 
 export async function completeOnboarding(): Promise<void> {
-  await clientApiJson(API_ROUTES.ME_ONBOARDING_COMPLETE, {
+  await clientApiSend(API_ROUTES.ME_ONBOARDING_COMPLETE, {
     method: "PATCH",
   });
 }
@@ -46,7 +47,7 @@ export async function updateImportFollowup(body: {
   status: "awaiting_export" | "dismissed";
   platform?: "linkedin" | "instagram";
 }): Promise<void> {
-  await clientApiJson(API_ROUTES.ME_ONBOARDING_IMPORT_FOLLOWUP, {
+  await clientApiSend(API_ROUTES.ME_ONBOARDING_IMPORT_FOLLOWUP, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "PATCH",
@@ -54,13 +55,13 @@ export async function updateImportFollowup(body: {
 }
 
 export async function dismissGettingStarted(): Promise<void> {
-  await clientApiJson(API_ROUTES.ME_SETTINGS_GETTING_STARTED_DISMISS, {
+  await clientApiSend(API_ROUTES.ME_SETTINGS_GETTING_STARTED_DISMISS, {
     method: "PATCH",
   });
 }
 
 export async function deleteAccount(stepUpToken: string): Promise<void> {
-  await clientApiJson(API_ROUTES.ME, {
+  await clientApiSend(API_ROUTES.ME, {
     headers: { [BONDERY_STEP_UP_HEADER]: stepUpToken },
     method: "DELETE",
   });

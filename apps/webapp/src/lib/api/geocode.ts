@@ -3,8 +3,8 @@ import { buildGeocodeSuggestQuery, buildGeocodeTimezoneQuery } from "@bondery/he
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   type GeocodeSuggestAddress,
-  parseGeocodeSuggestResponse,
-  parseGeocodeTimezoneResponse,
+  geocodeSuggestResponseSchema,
+  geocodeTimezoneResponseSchema,
 } from "@bondery/schemas/geocode";
 import { clientApiJsonOrNull } from "@/lib/api/client";
 
@@ -22,14 +22,12 @@ export async function fetchGeocodeSuggestions(
   }
 
   try {
-    const json = await clientApiJsonOrNull<unknown>(
+    const json = await clientApiJsonOrNull(
       `${API_ROUTES.GEOCODE_SUGGEST}?${buildGeocodeSuggestQuery(trimmed, mode)}`,
+      geocodeSuggestResponseSchema,
       { signal },
     );
-    if (!json) {
-      return [];
-    }
-    return parseGeocodeSuggestResponse(json);
+    return json?.addresses ?? [];
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       throw error;
@@ -51,14 +49,12 @@ export async function fetchTimezoneForCoordinates(
   }
 
   try {
-    const json = await clientApiJsonOrNull<unknown>(
+    const json = await clientApiJsonOrNull(
       `${API_ROUTES.GEOCODE_TIMEZONE}?${buildGeocodeTimezoneQuery(lat, lon)}`,
+      geocodeTimezoneResponseSchema,
       { signal },
     );
-    if (!json) {
-      return null;
-    }
-    return parseGeocodeTimezoneResponse(json);
+    return json?.timezone ?? null;
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       throw error;

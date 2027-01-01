@@ -4,6 +4,8 @@ import { SYNC_META_KEYS } from "../constants";
 import { getSyncDatabase } from "../db";
 import { generateUuid, isValidUuid } from "../ids";
 import { normalizeSyncDatetime } from "../sync-datetime";
+import { logSyncPushError } from "../sync-logger";
+import { type PendingMutationRow, parseStoredMutation } from "./stored-mutation";
 
 function getMeta(db: SQLiteDatabase, key: string): string | null {
   const row = db.getFirstSync<{ value: string }>("SELECT value FROM sync_meta WHERE key = ?", key);
@@ -57,14 +59,7 @@ export function enqueuePendingMutation(mutation: SyncMutation): void {
 
 export function listPendingMutations(limit = 50): SyncMutation[] {
   const db = getSyncDatabase();
-  const rows = db.getAllSync<{
-    id: string;
-    client_sequence: number;
-    mutation_type: string;
-    entity_id: string | null;
-    base_updated_at: string | null;
-    payload_json: string;
-  }>(
+  const rows = db.getAllSync<PendingMutationRow>(
     `SELECT id, client_sequence, mutation_type, entity_id, base_updated_at, payload_json
      FROM pending_mutations
      WHERE status = 'pending'
@@ -75,16 +70,16 @@ export function listPendingMutations(limit = 50): SyncMutation[] {
 
   const mutations: SyncMutation[] = [];
   for (const row of rows) {
-    const payload = JSON.parse(row.payload_json) as Record<string, unknown>;
-    const baseUpdatedAt = normalizeSyncDatetime(row.base_updated_at);
-    mutations.push({
-      clientSequence: row.client_sequence,
-      id: row.id,
-      payload,
-      type: row.mutation_type,
-      ...(baseUpdatedAt ? { baseUpdatedAt } : {}),
-      ...(row.entity_id ? { entityId: row.entity_id } : {}),
-    } as SyncMutation);
+    const mutation = parseStoredMutation(row);
+    if (mutation) {
+      mutations.push(mutation);
+    } else {
+      logSyncPushError("dropping unreadable pending mutation", {
+        mutationId: row.id,
+        type: row.mutation_type,
+      });
+      markMutationRejected(row.id, "Invalid local sync payload. Retry the change.");
+    }
   }
   return mutations;
 }

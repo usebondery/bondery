@@ -72,7 +72,7 @@ export function withDomainRoute<T extends DomainRouteSchemas>(
     return (async (request: FastifyRequest, reply: FastifyReply) => {
       const ctx = domainContextFromRequest(request);
       return await handler(ctx, { request }, reply);
-    }) as unknown as AppRouteHandler;
+    }) as AppRouteHandler;
   }
 
   const schemas = schemasOrHandler;
@@ -82,5 +82,5 @@ export function withDomainRoute<T extends DomainRouteSchemas>(
     const ctx = domainContextFromRequest(request);
     const route = parseDomainRouteInput(schemas, request);
     return await handler(ctx, route, reply);
-  }) as unknown as AppRouteHandler;
+  }) as AppRouteHandler;
 }

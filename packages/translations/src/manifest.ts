@@ -25,6 +25,7 @@ export interface TranslationManifest {
 }
 
 // The JSON import has a loose type. `scripts/validate-manifest.mjs` checks the shape on every build.
+// biome-ignore lint/plugin: the JSON module has the type of any JSON file, and the build script checks this one.
 export const manifest = manifestJson as unknown as TranslationManifest;
 export type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 

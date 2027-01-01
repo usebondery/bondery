@@ -1,6 +1,16 @@
+import { readJson, requestSource } from "@bondery/helpers/boundary";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { UserSettingsResponse } from "@bondery/schemas";
+import { z } from "zod";
 import { nonEmpty } from "../shared/nonEmpty";
+
+/** The part of `GET /me/settings` that the consent page shows. */
+const profileSchema = z.object({
+  data: z.object({
+    avatarUrl: z.string().nullable(),
+    email: z.string(),
+    name: z.string().nullable(),
+  }),
+});
 
 type ConsentAccount = {
   avatarUrl: string | null;
@@ -34,8 +44,8 @@ async function resolveConsentAccount(
       return fallback;
     }
 
-    const { data } = (await response.json()) as Partial<UserSettingsResponse>;
-    if (data?.email !== user.email) {
+    const { data } = await readJson(response, profileSchema, requestSource(API_ROUTES.ME_SETTINGS));
+    if (data.email !== user.email) {
       return fallback;
     }
 

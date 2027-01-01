@@ -1,6 +1,10 @@
 import { buildApiErrorFromResponse } from "@bondery/helpers/api";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import { buildBonderyExportFilename, type ExportSummaryResponse } from "@bondery/schemas";
+import {
+  buildBonderyExportFilename,
+  type ExportSummaryResponse,
+  exportSummaryResponseSchema,
+} from "@bondery/schemas";
 import {
   applyTransportResponsePolicy,
   clientApiFetch,
@@ -18,7 +22,7 @@ export function parseBonderyExportFilename(
 }
 
 export async function getExportSummary(init?: RequestInit): Promise<ExportSummaryResponse | null> {
-  return clientApiJsonOrNull<ExportSummaryResponse>(API_ROUTES.ME_EXPORT_SUMMARY, init);
+  return clientApiJsonOrNull(API_ROUTES.ME_EXPORT_SUMMARY, exportSummaryResponseSchema, init);
 }
 
 export async function downloadBonderyExport(

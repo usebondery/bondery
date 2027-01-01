@@ -13,7 +13,7 @@ function toRelationshipRow(row: {
   createdAt: Date;
   updatedAt: Date;
 }) {
-  const sync = toSyncRow(row as unknown as Record<string, unknown>);
+  const sync = toSyncRow(row);
   return {
     createdAt: String(sync["created_at"]),
     id: String(sync["id"]),

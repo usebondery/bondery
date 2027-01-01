@@ -1,6 +1,11 @@
 import "server-only";
 
 import type { Tag, TagWithCount } from "@bondery/schemas";
+import {
+  tagMembersListResponseSchema,
+  tagResponseSchema,
+  tagsListResponseSchema,
+} from "@bondery/schemas";
 
 import {
   buildTagDetailPath,
@@ -25,8 +30,9 @@ export async function getTagsListServer(
 
   options: TagReadOptions = {},
 ): Promise<TagWithCount[]> {
-  const raw = await serverApiJson<{ tags?: TagWithCount[] }>(
+  const raw = await serverApiJson(
     buildTagsListPath(params),
+    tagsListResponseSchema,
 
     undefined,
 
@@ -41,8 +47,9 @@ export async function getTagDetailServer(
 
   options: TagReadOptions = {},
 ): Promise<Tag> {
-  const raw = await serverApiJson<{ tag?: Tag }>(
+  const raw = await serverApiJson(
     buildTagDetailPath(id),
+    tagResponseSchema,
 
     undefined,
 
@@ -59,8 +66,9 @@ export async function getTagMembersServer(
 
   options: TagReadOptions = {},
 ): Promise<TagMembersResult> {
-  const raw = await serverApiJson<Record<string, unknown>>(
+  const raw = await serverApiJson(
     buildTagMembersPath(tagId, params),
+    tagMembersListResponseSchema,
 
     undefined,
 

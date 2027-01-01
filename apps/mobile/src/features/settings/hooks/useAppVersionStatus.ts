@@ -1,10 +1,16 @@
 import { API_ROUTES, isVersionBelow } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
+import { readJson } from "@bondery/helpers/boundary";
 import * as Network from "expo-network";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
+import { z } from "zod";
 import { API_URL } from "../../../lib/config";
 import { isDeviceOffline, STATUS_PROBE_TIMEOUT_MS } from "./probeNetwork";
+
+const manifestSchema = z.object({
+  mobile: z.object({ latestVersion: z.string().trim().min(1) }),
+});
 
 type AppVersionStatus = "checking" | "latest" | "offline" | "outdated" | "unreachable";
 
@@ -27,9 +33,8 @@ async function probeLatestAppVersion(): Promise<string | null> {
       return null;
     }
 
-    const body = (await response.json()) as { mobile?: { latestVersion?: string } };
-    const latestVersion = body.mobile?.latestVersion?.trim();
-    return latestVersion ? latestVersion : null;
+    const { mobile } = await readJson(response, manifestSchema, "GET /mobile/manifest");
+    return mobile.latestVersion;
   } catch {
     return null;
   } finally {

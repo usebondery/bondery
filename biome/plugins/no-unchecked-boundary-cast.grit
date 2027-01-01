@@ -1,0 +1,41 @@
+// Rejects data from outside the program that gets a type without a check.
+//
+// `JSON.parse(text) as T`, `(await response.json()) as T` and `value as unknown as T` tell the
+// compiler that the data has a shape. Nothing checks it. When the data changes, the wrong value
+// goes on and fails far from its source, or it overwrites good data.
+//
+// `parseJson`, `readJson` and `parseBoundary` from @bondery/helpers/boundary check the data against
+// a schema. The error names each bad path and no value, so it is safe in a log.
+//
+// A type guard is an option too. Write `JSON.parse(text) as unknown` or
+// `const data: unknown = JSON.parse(text)`, then narrow the value. `JSON.parse(JSON.stringify(x))`
+// passes, because it copies a value of the program.
+//
+// A bare `response.json()` needs no rule here: response-json.ts in the same folder makes it
+// `unknown`. TypeScript ignores the same override for `JSON.parse` in three apps, so this rule
+// covers it.
+//
+// Scope: `src` of each app and package, without tests. A real gap in the types of a library takes
+// `biome-ignore lint/plugin: <the gap>`.
+
+language js
+
+or {
+  `JSON.parse($text)` as $unchecked where {
+    $text <: not `JSON.stringify($...)`,
+    $unchecked <: not within or {
+      `JSON.parse($_) as unknown`,
+      `const $_: unknown = JSON.parse($_)`
+    }
+  },
+  `JSON.parse($_, $_)` as $unchecked,
+  `(await $_.json()) as $type` as $unchecked where { $type <: not `unknown` },
+  `await $_.json() as $type` as $unchecked where { $type <: not `unknown` },
+  `$_.json() as $type` as $unchecked where { $type <: not `Promise<unknown>` },
+  `$_ as unknown as $_` as $unchecked
+} where {
+  $filename <: r"(?:.*\W)?(?:apps|packages)\W[\w-]+\Wsrc\W.*",
+  $filename <: not r".*\.test\.tsx?",
+  $filename <: not r"(?:.*\W)?src\W(?:test|generated)\W.*",
+  register_diagnostic(span=$unchecked, message="Nothing checks this data, so a wrong shape goes on unseen. Read it with parseJson(), readJson() or parseBoundary() from @bondery/helpers/boundary and a schema, or keep it `unknown` and narrow it with a type guard.", severity="error")
+}

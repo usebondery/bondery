@@ -1,12 +1,12 @@
 import "server-only";
 
-import type { Activity } from "@bondery/schemas";
+import { interactionResponseSchema, interactionsListResponseSchema } from "@bondery/schemas";
 import {
   buildInteractionDetailPath,
   buildInteractionsListPath,
+  type InteractionDetail,
   type InteractionsListParams,
   type InteractionsListResult,
-  parseInteractionDetail,
   parseInteractionsList,
 } from "@/lib/api/resources/interactions";
 import { type ServerApiFetchOptions, serverApiJson } from "@/lib/api/server";
@@ -19,8 +19,9 @@ export async function getInteractionsListServer(
   params: InteractionsListParams = {},
   options: ReadOptions = {},
 ): Promise<InteractionsListResult> {
-  const raw = await serverApiJson<Record<string, unknown>>(
+  const raw = await serverApiJson(
     buildInteractionsListPath(params),
+    interactionsListResponseSchema,
     undefined,
     { ...INTERACTIONS_TAG, ...options },
   );
@@ -30,11 +31,12 @@ export async function getInteractionsListServer(
 export async function getInteractionDetailServer(
   id: string,
   options: ReadOptions = {},
-): Promise<Activity> {
-  const raw = await serverApiJson<{ interaction?: Activity }>(
+): Promise<InteractionDetail> {
+  const { interaction } = await serverApiJson(
     buildInteractionDetailPath(id),
+    interactionResponseSchema,
     undefined,
     { ...INTERACTIONS_TAG, ...options },
   );
-  return parseInteractionDetail(raw);
+  return interaction;
 }

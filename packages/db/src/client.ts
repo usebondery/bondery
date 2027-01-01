@@ -5,6 +5,7 @@ import { pgConnectionConfig } from "#connection/database-tls.js";
 import { PrismaClient as BasePrismaClient } from "#generated/prisma/client.js";
 import { injectCreateIds } from "#inject-create-ids.js";
 
+// biome-ignore lint/plugin: `globalThis` has no type for a property that only this module sets.
 const globalForPrisma = globalThis as unknown as {
   pool?: Pool;
 };
@@ -28,6 +29,7 @@ function createPrismaClientFromPool(pool: Pool): BasePrismaClient {
   // Prisma 7.10 `$extends` + `$allModels` query hooks drop later model
   // delegates from the inferred type (e.g. `passkey`). The extension is
   // query-only, so the public surface stays the generated client.
+  // biome-ignore lint/plugin: the comment above names the gap in the types of `$extends`.
   return new BasePrismaClient({ adapter }).$extends({
     query: {
       $allModels: {

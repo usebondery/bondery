@@ -418,6 +418,9 @@ importers:
       transliteration:
         specifier: ^2.7.0
         version: 2.7.0
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@bondery/typescript-config':
         specifier: workspace:*

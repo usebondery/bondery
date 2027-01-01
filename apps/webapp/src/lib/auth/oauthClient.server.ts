@@ -1,8 +1,10 @@
 import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
+import { parseBoundary, readJson } from "@bondery/helpers/boundary";
 import { BETTER_AUTH_BASE_PATH, betterAuthPath } from "@bondery/helpers/globals/paths";
 import { createRemoteJWKSet, EncryptJWT, jwtDecrypt, jwtVerify } from "jose";
+import { z } from "zod";
 import {
   joinApiUrl,
   resolvePublicApiBaseUrl,
@@ -32,12 +34,15 @@ const SESSION_COOKIE_TTL_SECONDS = 60 * 60 * 24 * 30;
 
 // matches refreshTokenExpiresIn default (30 days)
 
-type TokenResponse = {
-  access_token: string;
-  expires_in?: number;
-  id_token?: string;
-  refresh_token?: string;
-};
+/** An OAuth error can come back with status 200. Then there is no `access_token`, and no session. */
+const tokenResponseSchema = z.object({
+  access_token: z.string().min(1),
+  expires_in: z.number().optional(),
+  id_token: z.string().optional(),
+  refresh_token: z.string().optional(),
+});
+
+type TokenResponse = z.output<typeof tokenResponseSchema>;
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -76,7 +81,7 @@ async function requestToken(body: URLSearchParams): Promise<TokenResponse | null
       return null;
     }
 
-    return (await response.json()) as TokenResponse;
+    return await readJson(response, tokenResponseSchema, "POST /oauth2/token");
   } catch {
     return null;
   }
@@ -123,13 +128,15 @@ async function verifyIdTokenSubject(idToken: string): Promise<string> {
   return payload.sub;
 }
 
-type UserInfoResponse = {
-  email?: string;
-  email_verified?: boolean;
-  name?: string;
-  picture?: string;
-  sub: string;
-};
+const userInfoResponseSchema = z.object({
+  email: z.string().nullish(),
+  email_verified: z.boolean().nullish(),
+  name: z.string().nullish(),
+  picture: z.string().nullish(),
+  sub: z.string().min(1),
+});
+
+type UserInfoResponse = z.output<typeof userInfoResponseSchema>;
 
 /** Fetches profile claims from the AS's UserInfo endpoint using the access token. */
 async function fetchUserInfo(accessToken: string): Promise<UserInfoResponse> {
@@ -143,7 +150,7 @@ async function fetchUserInfo(accessToken: string): Promise<UserInfoResponse> {
   if (!response.ok) {
     throw new Error(`userinfo request failed with status ${response.status}`);
   }
-  return (await response.json()) as UserInfoResponse;
+  return readJson(response, userInfoResponseSchema, "GET /oauth2/userinfo");
 }
 
 async function resolveSessionUserFromTokens(
@@ -198,10 +205,14 @@ async function encryptPayload(
     .encrypt(sessionEncryptionKey());
 }
 
-async function decryptPayload<T>(token: string): Promise<T | null> {
+/** A cookie that an older release wrote in another shape gives `null`, as an expired one does. */
+async function decryptPayload<S extends z.ZodType>(
+  token: string,
+  schema: S,
+): Promise<z.output<S> | null> {
   try {
     const { payload } = await jwtDecrypt(token, sessionEncryptionKey());
-    return payload as unknown as T;
+    return parseBoundary(payload, schema, "encrypted cookie");
   } catch {
     return null;
   }
@@ -222,26 +233,30 @@ type CookieOptions = {
  * data fetching, obtained via a real Authorization Code + PKCE exchange.
  */
 
-export type WebappSessionUser = {
-  email: string;
-  emailVerified: boolean;
-  id: string;
-  image?: string | null;
-  name: string;
-};
+const webappSessionUserSchema = z.object({
+  email: z.string(),
+  emailVerified: z.boolean(),
+  id: z.string().min(1),
+  image: z.string().nullish(),
+  name: z.string(),
+});
 
-export type WebappSessionPayload = {
-  accessToken: string;
-  accessTokenExpiresAt: number; // unix seconds
-  refreshToken: string;
-  user: WebappSessionUser;
-};
+const webappSessionPayloadSchema = z.object({
+  accessToken: z.string().min(1),
+  accessTokenExpiresAt: z.number(), // unix seconds
+  refreshToken: z.string().min(1),
+  user: webappSessionUserSchema,
+});
 
-export type OAuthFlowPayload = {
-  codeVerifier: string;
-  redirectTo: string | null;
-  state: string;
-};
+const oauthFlowPayloadSchema = z.object({
+  codeVerifier: z.string().min(1),
+  redirectTo: z.string().nullable(),
+  state: z.string().min(1),
+});
+
+export type WebappSessionUser = z.output<typeof webappSessionUserSchema>;
+export type WebappSessionPayload = z.output<typeof webappSessionPayloadSchema>;
+export type OAuthFlowPayload = z.output<typeof oauthFlowPayloadSchema>;
 
 export function generateCodeVerifier(): string {
   return randomBytes(32).toString("base64url");
@@ -325,7 +340,7 @@ export function encryptWebappSession(payload: WebappSessionPayload): Promise<str
 }
 
 export function decryptWebappSession(token: string): Promise<WebappSessionPayload | null> {
-  return decryptPayload<WebappSessionPayload>(token);
+  return decryptPayload(token, webappSessionPayloadSchema);
 }
 
 export function encryptOAuthFlow(payload: OAuthFlowPayload): Promise<string> {
@@ -333,7 +348,7 @@ export function encryptOAuthFlow(payload: OAuthFlowPayload): Promise<string> {
 }
 
 export function decryptOAuthFlow(token: string): Promise<OAuthFlowPayload | null> {
-  return decryptPayload<OAuthFlowPayload>(token);
+  return decryptPayload(token, oauthFlowPayloadSchema);
 }
 
 export function webappSessionCookieOptions(secure: boolean): CookieOptions {

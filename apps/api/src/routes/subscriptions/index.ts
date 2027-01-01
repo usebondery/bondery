@@ -11,10 +11,8 @@
  */
 
 import type { SubscriptionStatus } from "@bondery/schemas";
-import { subscriptionStatusSchema } from "@bondery/schemas";
-import { EXAMPLE_SUBSCRIPTION_STATUS_RESPONSE } from "@bondery/schemas/openapi/fixtures/responses";
+import { subscriptionStatusResponseSchema } from "@bondery/schemas";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
-import { z } from "zod";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { withOkResponse } from "../../lib/platform/openapi/responses.js";
@@ -29,13 +27,6 @@ import {
   isAiQuotaEnforced,
   PREMIUM_MESSAGE_LIMIT,
 } from "../../services/chat/quota.js";
-
-const subscriptionStatusResponseSchema = z
-  .object({
-    data: subscriptionStatusSchema.describe("Subscription status for this account"),
-    success: z.boolean().describe("True when the request completed"),
-  })
-  .meta({ example: EXAMPLE_SUBSCRIPTION_STATUS_RESPONSE });
 
 const BILLING_STATUSES: NonNullable<SubscriptionStatus["billingStatus"]>[] = [
   "incomplete",

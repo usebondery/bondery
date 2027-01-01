@@ -32,11 +32,7 @@ export const PEOPLE_UPSERT_SQL = `INSERT INTO people (
       is_pending = 0`;
 
 export function applyPeopleShapeOp(db: SQLiteDatabase, message: ShapeRowMessage): void {
-  const { operation, value } = message;
-  const id = readString(value, "id");
-  if (!id) {
-    return;
-  }
+  const { id, operation, value } = message;
 
   if (operation === "delete") {
     db.runSync("DELETE FROM people WHERE id = ?", id);
