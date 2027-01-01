@@ -8,6 +8,7 @@ import { notifications } from "@mantine/notifications";
 import { IconArrowMerge, IconEye, IconEyeOff, IconRefresh } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { AddressMissList } from "@/components/address-pins/AddressMissList";
 import { MergeRecommendationCard } from "@/components/contacts/MergeRecommendationCard";
 import classes from "@/components/contacts/MergeRecommendationCard.module.css";
 import { EnrichRecommendationCard } from "@/components/extension/EnrichRecommendationCard";
@@ -21,6 +22,7 @@ import {
   useMergeWithModalTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { syncMergeRecommendationsAfterChange } from "@/lib/merge/syncMergeRecommendations";
+import { useAddressesWithoutPinQuery } from "@/lib/query/hooks/useAddressPins";
 import {
   useEnrichQueueCountQuery,
   useEnrichQueueStatusQuery,
@@ -48,6 +50,8 @@ export function FixClient() {
     useMergeRecommendationsQuery(showDeclined);
   const { data: eligibleCount = 0 } = useEnrichQueueCountQuery();
   const { data: queueStatus = null } = useEnrichQueueStatusQuery();
+  const addressMisses = useAddressesWithoutPinQuery(showDeclined);
+  const addressMissCount = addressMisses.data?.pages[0]?.pagination.totalCount ?? 0;
   const refreshMutation = useRefreshMergeRecommendationsMutation();
   const restoreMutation = useRestoreMergeRecommendationMutation();
 
@@ -109,13 +113,14 @@ export function FixClient() {
   };
 
   const isRefreshing = isListFetching || refreshMutation.isPending;
-  const hasNoDuplicates = !showDeclined && recommendations?.length === 0;
+  const isEmpty = recommendations?.length === 0 && addressMissCount === 0;
+  const hasNothingToFix = !showDeclined && isEmpty;
 
   const resolveValue = () => {
-    if (recommendations === null || recommendations === undefined) {
+    if (recommendations === null || recommendations === undefined || addressMisses.isLoading) {
       return null;
     }
-    if (hasNoDuplicates) {
+    if (hasNothingToFix) {
       return (
         <EmptyState
           action={{
@@ -135,7 +140,7 @@ export function FixClient() {
         />
       );
     }
-    if (recommendations.length === 0) {
+    if (isEmpty) {
       return (
         <EmptyState
           action={{
@@ -200,6 +205,7 @@ export function FixClient() {
             />
           ),
         )}
+        <AddressMissList isKept={showDeclined} key={showDeclined ? "kept" : "missing"} />
       </Stack>
     );
   };
@@ -232,7 +238,7 @@ export function FixClient() {
         onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
         value={showDeclined ? "hidden" : "active"}
       />
-      {hasNoDuplicates ? null : (
+      {hasNothingToFix ? null : (
         <ToolbarMenuButton
           icon={<IconRefresh size={16} />}
           loading={refreshMutation.isPending}

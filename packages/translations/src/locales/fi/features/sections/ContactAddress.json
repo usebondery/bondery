@@ -4,6 +4,7 @@
   "AddAddressTitle": "Lisää osoite",
   "AddressCopiedMessage": "Osoite kopioitu leikepöydälle",
   "AddressCopyFailedTitle": "Osoitetta ei voitu kopioida",
+  "ApproximatePin": "Karttanappi näyttää kaupungin tai alueen, ei tarkkaa osoitetta.",
   "CityLabel": "Kaupunki",
   "CopyAction": "Kopioi",
   "CopySuccessTitle": "Osoite kopioitu",

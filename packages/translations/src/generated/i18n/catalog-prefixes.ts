@@ -6,6 +6,8 @@ export type AccountDeletedEmailPrefix = never;
 
 export type AddPeopleToGroupSelectionModalPrefix = never;
 
+export type AddressPinsPrefix = never;
+
 export type AppNavigationPrefix = never;
 
 export type CommandPalettePrefix = never;
@@ -170,6 +172,7 @@ export interface NamespacePrefixes {
   "AboutPage": AboutPagePrefix;
   "AccountDeletedEmail": AccountDeletedEmailPrefix;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalPrefix;
+  "AddressPins": AddressPinsPrefix;
   "AppNavigation": AppNavigationPrefix;
   "CommandPalette": CommandPalettePrefix;
   "common": CommonPrefix;

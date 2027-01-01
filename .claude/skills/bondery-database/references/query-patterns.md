@@ -57,7 +57,8 @@ Sensitive fields to always exclude from API responses: `Account.accessToken`, `A
 Established patterns:
 
 - `createMany({ skipDuplicates: true })` for group/tag membership
-- `deleteMany` + `createMany` for replace-all child collections
+- `saveContactList` for phones, emails, addresses and important dates. It keeps the id of each row and writes only what changed (`docs/adr/0050-lasting-entry-ids-and-background-map-pins.mdx`)
+- Never `deleteMany` + `createMany` for rows that have an id: every save then gives them new ids, and nothing can point to them
 - `where: { id: { in: ids } }` then in-memory maps
 - `get_contact_extras(userId, uuid[])` RPC for batched contact enrichment
 
@@ -85,7 +86,7 @@ const updated = await client.tag.updateManyAndReturn({
 **When to use:**
 
 - Bulk insert where callers need assigned IDs (especially with UUIDv7 from the client extension)
-- Replace-all flows that must emit sync changes for each new row
+- Inserts that must emit sync changes for each new row
 - Batch updates where the response must reflect DB defaults/triggers
 
 **When not to use:**
@@ -98,12 +99,12 @@ Bulk methods (`createMany`, `createManyAndReturn`, `updateMany`, `updateManyAndR
 
 ## Transactions
 
-In `apps/api`, use `withSyncedWrite` or `runInTransaction`, not `$transaction`. [atomic-writes.md](../../bondery-api/references/atomic-writes.md) owns that choice, the locks and the retry rules. The Prisma call underneath, with a replace-all:
+In `apps/api`, use `withSyncedWrite` or `runInTransaction`, not `$transaction`. [atomic-writes.md](../../bondery-api/references/atomic-writes.md) owns that choice, the locks and the retry rules. The Prisma call underneath:
 
 ```typescript
 await client.$transaction(async (tx) => {
-  await tx.peopleAddress.deleteMany({ where: { personId, userId } });
-  await tx.peopleAddress.createMany({ data: rows });
+  await tx.peopleAddress.deleteMany({ where: { id: { in: removedIds }, personId, userId } });
+  await tx.peopleAddress.createMany({ data: addedRows });
 });
 ```
 

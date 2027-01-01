@@ -3,12 +3,18 @@ title: "Map view"
 description: Plot every contact whose location was geocoded, see where your network clusters, and find people in a city before you travel there in person.
 icon: MapPin
 docId: concepts.map
-last_updated: 2026-12-05
+last_updated: 2027-01-01
 ---
 
 ## Prerequisites
 
 A contact appears on the map only if their **location** field has been geocoded — that is, resolved to a latitude and longitude. When you type a location on a contact's page, Bondery suggests places as you type and stores the coordinates automatically. Contacts with a free-text location that was never geocoded will not appear.
+
+### Imported addresses
+
+An import of a contact file saves every address as the file has it. Bondery then adds the map pins in the background. A card at the bottom right shows the progress. You can keep working or close Bondery.
+
+When the map service does not know a street, the pin shows the city. When it does not know the address at all, the address stays as it is, and **Fix & merge** lists it under **Not on the map**. There you choose the place with **Find it**, or dismiss the card with **Keep as is**.
 
 ## Navigating the map
 

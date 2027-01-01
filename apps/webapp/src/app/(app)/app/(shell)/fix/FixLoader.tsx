@@ -3,6 +3,7 @@ import { getQueryClient } from "@/lib/query/client";
 
 import {
   fetchMergeRecommendations,
+  prefetchAddressesWithoutPin,
   prefetchEnrichQueueCount,
   prefetchEnrichQueueStatus,
 } from "@/lib/query/prefetch";
@@ -13,6 +14,7 @@ export async function FixLoader() {
 
   await Promise.all([
     fetchMergeRecommendations(queryClient, { declined: false }),
+    prefetchAddressesWithoutPin(queryClient),
     prefetchEnrichQueueCount(queryClient),
     prefetchEnrichQueueStatus(queryClient),
   ]);

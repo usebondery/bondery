@@ -4,6 +4,7 @@
   "AddAddressTitle": "Додати адресу",
   "AddressCopiedMessage": "Адреса скопійована в буфер обміну",
   "AddressCopyFailedTitle": "Не вдалося скопіювати адресу",
+  "ApproximatePin": "Позначка на карті показує місто або район, а не точну адресу.",
   "CityLabel": "Місто",
   "CopyAction": "Копіювати",
   "CopySuccessTitle": "Адреса скопійовано",

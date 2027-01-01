@@ -4,6 +4,7 @@
   "AddAddressTitle": "Adres ekle",
   "AddressCopiedMessage": "Adres panoya kopyalandı",
   "AddressCopyFailedTitle": "Adres kopyalanamadı",
+  "ApproximatePin": "Harita iğnesi tam adresi değil, şehri veya bölgeyi gösterir.",
   "CityLabel": "Şehir",
   "CopyAction": "Kopyala",
   "CopySuccessTitle": "Adres kopyalandı",

@@ -4,6 +4,7 @@
   "AddAddressTitle": "Pridėti adresą",
   "AddressCopiedMessage": "Adresas nukopijuotas į iškarpinę",
   "AddressCopyFailedTitle": "Nepavyko nukopijuoti adreso",
+  "ApproximatePin": "Žemėlapio žymeklis rodo miestą ar vietovę, o ne tikslų adresą.",
   "CityLabel": "Miestas",
   "CopyAction": "Kopijuoti",
   "CopySuccessTitle": "Adresas nukopijuotas",

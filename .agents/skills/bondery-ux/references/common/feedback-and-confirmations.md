@@ -45,7 +45,7 @@ Failures: the title says what failed (`Couldn't delete Anna`). The description s
 
 Loading: replace `notifications.hide(loading)` plus `show(result)` with `notifications.update`. When the result needs no notification, hide the loading one. Do not show a loading notification for work that is normally under one second and has a pending state on its own control.
 
-A notification with an action stays open for `ACTION_NOTIFICATION_AUTO_CLOSE_MS`. The action is a Mantine `Button`. On a phone the button sits under the text. From `xs` it sits at the end of the row. Pass the store `id` into the template, not beside the spread, so the button can call `notifications.hide(id)`.
+A notification with an action stays open for `ACTION_NOTIFICATION_AUTO_CLOSE_MS`. The action is a Mantine `Button`. On a phone the button sits under the text. From `xs` it sits at the end of the row. Pass the store `id` into the template, not beside the spread, so the button can call `notifications.hide(id)`. The button has a label and no icon.
 
 ---
 
@@ -63,6 +63,19 @@ A notification must never just vanish. The user should see that it will close an
 | **A notification that stays holds a slot.** Keep at most one of them open at a time.                                           | Three that never close fill the limit.                                                                                               |
 
 **Implementation:** both web apps render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next`. Mobile uses `apps/mobile/src/lib/toast/notifications` and does not follow stacking, progress line, or the typed template yet.
+
+---
+
+## Work in the background
+
+Work on the server that lasts longer than the page shows one card at the bottom right, made with `statusNotificationTemplate` in `statusNotificationsStore`.
+
+- While it works, the card has no close button and no icon. It shows a count and a progress bar, and says that the user can leave.
+- When the work waits, for example because a service is down, the card turns gray and can be closed.
+- When it ends, a `long-running` success notification replaces it, only in a tab that saw the work.
+- The color names the topic: blue is LinkedIn, green is the map. `RecommendationCard` uses the same colors, and yellow is duplicates.
+
+Examples: `AddressPinNotificationManager`, `EnrichStatusNotificationManager`.
 
 ---
 

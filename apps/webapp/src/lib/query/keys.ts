@@ -114,6 +114,12 @@ export const mergeRecommendationKeys = {
     [...mergeRecommendationKeys.all, "list", params ?? {}] as const,
 };
 
+export const addressPinKeys = {
+  all: ["address-pins"] as const,
+  missing: (isKept: boolean) => [...addressPinKeys.all, "missing", { isKept }] as const,
+  progress: () => [...addressPinKeys.all, "progress"] as const,
+};
+
 export const enrichQueueKeys = {
   all: ["enrich-queue"] as const,
   count: () => [...enrichQueueKeys.all, "count"] as const,

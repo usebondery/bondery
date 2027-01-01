@@ -1,6 +1,6 @@
 /** Map pins for imported addresses: saved first, pinned in the background, the misses on Fix & merge. */
 const title = "Map pins for imported addresses";
-const status = "proposed";
+const status = "built";
 const scenes = new URL("./address-pins/scenes.tsx", import.meta.url);
 
 /** The frames of this board: each one shows a scene of `scenes.tsx`. */

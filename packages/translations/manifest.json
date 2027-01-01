@@ -12,6 +12,10 @@
       "path": "features/modals/AddPeopleToGroupSelectionModal.json",
       "platforms": ["web"]
     },
+    "AddressPins": {
+      "path": "features/sections/AddressPins.json",
+      "platforms": ["web"]
+    },
     "AppNavigation": {
       "path": "platform/web/AppNavigation.json",
       "platforms": ["web"]
@@ -391,6 +395,7 @@
       "common",
       "validation",
       "glossary",
+      "AddressPins",
       "AppNavigation",
       "CommandPalette",
       "EmptyPage",

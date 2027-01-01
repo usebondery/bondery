@@ -4,6 +4,7 @@ export const namespacesByPlatform = {
   "web": [
     "AboutPage",
     "AddPeopleToGroupSelectionModal",
+    "AddressPins",
     "AppNavigation",
     "ChatPage",
     "Checkout",

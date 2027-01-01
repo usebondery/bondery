@@ -3,6 +3,7 @@
 import { Stack } from "@mantine/core";
 import { IconMap2 } from "@tabler/icons-react";
 import { useState } from "react";
+import { AddressPinMapCard } from "@/components/address-pins/AddressPinMapCard";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { useUserSession } from "@/components/shell/UserSessionProvider";
@@ -84,6 +85,8 @@ export function MapClient({ view }: MapClientProps) {
           selfLocation={selfLocation}
           view={view}
         />
+
+        <AddressPinMapCard />
 
         {mapReady ? (
           <MapPinsTable

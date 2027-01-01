@@ -4,6 +4,7 @@
   "AddAddressTitle": "Adres toevoegen",
   "AddressCopiedMessage": "Adres gekopieerd naar klembord",
   "AddressCopyFailedTitle": "Het adres kon niet worden gekopieerd",
+  "ApproximatePin": "The map pin shows the city or area, not the exact address.",
   "CityLabel": "Plaats",
   "CopyAction": "Kopiëren",
   "CopySuccessTitle": "Adres gekopieerd",

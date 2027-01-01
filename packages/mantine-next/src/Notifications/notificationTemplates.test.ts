@@ -9,6 +9,7 @@ import {
   ACTION_NOTIFICATION_AUTO_CLOSE_MS,
   BONDERY_NOTIFICATIONS_PROPS,
 } from "#Notifications/notificationsProps.js";
+import { statusNotificationTemplate } from "#Notifications/statusNotificationTemplate.js";
 import { successNotificationTemplate } from "#Notifications/successNotificationTemplate.js";
 import { warningNotificationTemplate } from "#Notifications/warningNotificationTemplate.js";
 
@@ -41,6 +42,14 @@ describe("notification templates and auto-close", () => {
       assert.equal(payload.loading, false);
       assert.equal(payload.autoClose, BONDERY_NOTIFICATIONS_PROPS.autoClose);
     }
+  });
+
+  it("gives a status notification a close button only on request", () => {
+    const status = { id: "pins", message: "128 / 430", title: "Adding map pins" };
+    assert.equal(statusNotificationTemplate(status).withCloseButton, false);
+    const waiting = statusNotificationTemplate({ ...status, color: "gray", isClosable: true });
+    assert.equal(waiting.withCloseButton, true);
+    assert.equal(waiting.autoClose, false);
   });
 
   it("gives an elsewhere success notification a longer time", () => {

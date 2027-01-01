@@ -13,6 +13,8 @@ last_updated: 2027-01-01
 - Webapp: one command list drives the palette, keyboard shortcuts, and header buttons. C, N, and F work on every page. A single-key shortcut does nothing while a dialog is open. Press ? for the shortcut list.
 - Web app, API and MCP: a group can have a description of up to 200 characters. Add it when you create or edit a group. It shows under the group name and is part of the data export.
 - Web app: install Bondery on your phone. **Install the app** in Settings shows a guide for the device you use: iPhone and iPad, Android, or a computer. On Android, the guide has an Install button when the browser offers the install. The app icon now fills its whole shape on the home screen. Before, a phone showed the guide for a computer and could not install.
+- Web app: imported addresses get their map pins in the background. A card shows the progress, and you can keep working or close Bondery. Fix & merge lists the addresses that the map does not know: pick the place, or keep the address as it is.
+- API: `GET /contacts/address-pins/progress` and `GET /contacts/address-pins/missing` show the state of the map pins. `PUT /contacts/address-pins/{id}` sets a pin, and `PATCH …/keep` and `…/restore` dismiss or restore an address.
 
 ### 🔄 Changed
 
@@ -70,6 +72,9 @@ last_updated: 2027-01-01
 
 ### 🐛 Fixed
 
+- Web app: an import no longer loses addresses when the map service is slow or down. Before, those addresses were left out without a word.
+- Web app: a contact enriched from LinkedIn shows on the map. Before, only its location text was saved.
+- API: phones, emails, addresses and important dates keep their id when you save a contact. Before, each save gave all of them new ids.
 - Web app: the number above the people on People and on a group counts everyone who matches the search and the filter. Before, it counted only the people loaded so far, 50 at first.
 - Web app: a tag filter without a match on People says that no people were found. Before, it said that you had not added any contacts yet.
 - Web app: after Select all, Edit groups and Merge no longer act on only the people you picked before it. Edit groups stays off until everyone is loaded.

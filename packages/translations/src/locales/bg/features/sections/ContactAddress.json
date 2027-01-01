@@ -4,6 +4,7 @@
   "AddAddressTitle": "Добавяне адрес",
   "AddressCopiedMessage": "Адресът е копиран в клипборда",
   "AddressCopyFailedTitle": "Адресът не можа да се копира",
+  "ApproximatePin": "Маркерът на картата показва града или района, а не точния адрес.",
   "CityLabel": "Град",
   "CopyAction": "Текст",
   "CopySuccessTitle": "Адресът е копиран",

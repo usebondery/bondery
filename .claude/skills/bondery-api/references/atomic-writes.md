@@ -117,11 +117,14 @@ A rule that must always hold needs a constraint. A `findFirst` before a `create`
 | Work                                         | When                                                      | If it fails                                    |
 | -------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------- |
 | Geocode, parse, download                     | Before the transaction                                    | The command fails or goes on without the value |
+| Slow work for many rows, such as map pins    | A queue row in the same transaction, and a pg-boss worker | The row stays pending and is tried again       |
 | Upload a file that a row will use            | Before the transaction                                    | The command fails, and no row changed          |
 | Delete a file that no row uses               | After the commit                                          | Log it. The command stays successful           |
 | Wake phones                                  | After the commit. `withSyncedWrite` does it               | Nothing is lost: the phone pulls the log later |
 | Analytics, recommendation refresh            | `runAfterCommit`                                          | Log it                                         |
 | Work that must happen, such as a Stripe call | After the commit, in a pg-boss job that is safe to repeat | pg-boss retries it                             |
+
+**Queue row:** write the work into a table in the same transaction as the data, then wake the worker after the commit. A sweep finds rows whose wake-up got lost. Keep "the service said no" apart from "the service gave no answer": only the first one ends the work. Example: `apps/api/src/domains/contacts/address-pins/`, ADR 0050.
 
 `runAfterCommit` and `awaitOrRunAfterCommit` are in `apps/api/src/domains/_shared/after-commit.ts`. Inside a joined transaction they wait for the outer commit.
 

@@ -4,6 +4,7 @@
   "AddAddressTitle": "Lisa aadress",
   "AddressCopiedMessage": "Aadress kopeeriti lõikelauale",
   "AddressCopyFailedTitle": "Aadressi ei õnnestunud kopeerida",
+  "ApproximatePin": "Kaardimarker näitab linna või piirkonda, mitte täpset aadressi.",
   "CityLabel": "Linn",
   "CopyAction": "Kopeeri",
   "CopySuccessTitle": "Aadress on kopeeritud",

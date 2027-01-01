@@ -11,13 +11,14 @@ import {
 } from "@/lib/i18n/generated/hooks";
 import { cardStyles as styles } from "./recommendationCardLayout";
 
-type RecommendationAccent = "blue" | "yellow";
+/** Blue is LinkedIn, green is the map, yellow is duplicates. */
+type RecommendationAccent = "blue" | "green" | "yellow";
 
 interface RecommendationCardProps {
   /** Accent for the left border and badge text. */
   accent: RecommendationAccent;
-  /** Action buttons. Share the row with the content on a wide card. */
-  actions: ReactNode;
+  /** Action buttons. Share the row with the content on a wide card. Leave them out for a card that only informs. */
+  actions?: ReactNode;
   /** Icon beside the badge label. Defaults to the duplicate icon. */
   badgeIcon?: ReactNode;
   /** Badge label above the people. Defaults to the duplicate badge. */
@@ -32,6 +33,7 @@ interface RecommendationCardProps {
 
 const ACCENT_COLOR: Record<RecommendationAccent, string> = {
   blue: "var(--mantine-color-blue-6)",
+  green: "var(--mantine-color-green-6)",
   yellow: "var(--mantine-color-yellow-6)",
 };
 
@@ -98,7 +100,7 @@ export function RecommendationCard({
           ) : null}
           {children}
         </div>
-        <div className={styles.actions}>{actions}</div>
+        {actions ? <div className={styles.actions}>{actions}</div> : null}
       </div>
     </Paper>
   );

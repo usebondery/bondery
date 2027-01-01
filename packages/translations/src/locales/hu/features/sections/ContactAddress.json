@@ -4,6 +4,7 @@
   "AddAddressTitle": "Cím hozzáadása",
   "AddressCopiedMessage": "A cím a vágólapra került",
   "AddressCopyFailedTitle": "Nem sikerült másolni a címet",
+  "ApproximatePin": "A térképpin a várost vagy a környéket mutatja, nem a pontos címet.",
   "CityLabel": "Város",
   "CopyAction": "Másolás",
   "CopySuccessTitle": "Cím másolva",

@@ -4,6 +4,7 @@
   "AddAddressTitle": "Pievienot adresi",
   "AddressCopiedMessage": "Adrese ir kopēta starpliktuvē",
   "AddressCopyFailedTitle": "Neizdevās nokopēt adresi",
+  "ApproximatePin": "Kartes spraudīte rāda pilsētu vai apkaimi, nevis precīzu adresi.",
   "CityLabel": "Pilsēta",
   "CopyAction": "Kopēt",
   "CopySuccessTitle": "Adrese ir kopēta",

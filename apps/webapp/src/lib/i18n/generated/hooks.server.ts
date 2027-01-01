@@ -14,6 +14,11 @@ export async function getAddPeopleToGroupSelectionModalTranslations() {
   return createServerNamespaceHook("AddPeopleToGroupSelectionModal");
 }
 
+export function getAddressPinsTranslations(): Promise<import("@bondery/translations").TranslateFn<"AddressPins">>;
+export async function getAddressPinsTranslations() {
+  return createServerNamespaceHook("AddressPins");
+}
+
 export function getAppNavigationTranslations(): Promise<import("@bondery/translations").TranslateFn<"AppNavigation">>;
 export async function getAppNavigationTranslations() {
   return createServerNamespaceHook("AppNavigation");

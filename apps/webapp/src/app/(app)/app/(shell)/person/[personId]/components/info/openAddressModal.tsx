@@ -9,13 +9,14 @@ import type {
   ContactAddressFields,
   ContactAddressType,
 } from "@bondery/schemas";
-import { Stack } from "@mantine/core";
+import { Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconMapPin } from "@tabler/icons-react";
 import { type FormEvent, useState } from "react";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
 import { useCommonTranslations, useContactAddressTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
+import { hasValidCoordinates } from "../../utils/contactAddressUtils";
 import { ContactTypePicker } from "./ContactTypePicker";
 import { useAddressTypeOptions } from "./useAddressTypeOptions";
 
@@ -55,6 +56,12 @@ function AddressForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { closeModal } = useModalDismiss(modalId, isSubmitting);
   const trimmedValue = value.trim();
+  /** A street address with the pin of its city. The saved text must still be in the field. */
+  const isApproximate =
+    Boolean(entry?.addressLine1) &&
+    entry?.addressGranularity !== "address" &&
+    hasValidCoordinates(entry?.latitude ?? null, entry?.longitude ?? null) &&
+    trimmedValue === entry?.value.trim();
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -93,6 +100,11 @@ function AddressForm({
           placeholder={t("LookupPlaceholder")}
           value={value}
         />
+        {isApproximate ? (
+          <Text c="dimmed" size="sm">
+            {t("ApproximatePin")}
+          </Text>
+        ) : null}
         <ContactTypePicker
           ariaLabel={t("TypeLabel")}
           disabled={isSubmitting}

@@ -1,6 +1,7 @@
 import type { MergeContactsResponse, MergeRecommendation } from "@bondery/schemas";
 import type { QueryClient } from "@tanstack/react-query";
 import {
+  addressPinKeys,
   chatKeys,
   contactKeys,
   enrichQueueKeys,
@@ -154,6 +155,11 @@ export async function invalidateEnrichQueueDomain(queryClient: QueryClient): Pro
   await queryClient.invalidateQueries({ queryKey: enrichQueueKeys.all }, { throwOnError: false });
 }
 
+/** Progress of the map pins and the addresses without one. */
+export async function invalidateAddressPins(queryClient: QueryClient): Promise<void> {
+  await queryClient.invalidateQueries({ queryKey: addressPinKeys.all }, { throwOnError: false });
+}
+
 /** Shell badge: merge + enrich count queries and related list/status caches. */
 export async function invalidateContactsAttention(queryClient: QueryClient): Promise<void> {
   await Promise.all([
@@ -205,9 +211,10 @@ export async function invalidateChatSessionMessages(
   await queryClient.invalidateQueries({ queryKey: chatKeys.messages(sessionId) });
 }
 
-/** Post-import burst: contacts, groups, tags, interactions, and merge recommendations. */
+/** Post-import burst: map pins, contacts, groups, tags, interactions, and merge recommendations. */
 export async function invalidateAfterImport(queryClient: QueryClient): Promise<void> {
   await Promise.all([
+    invalidateAddressPins(queryClient),
     invalidateContactDomain(queryClient),
     invalidateContactsAttention(queryClient),
     invalidateKeepInTouchCount(queryClient),

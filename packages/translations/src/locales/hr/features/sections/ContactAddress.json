@@ -4,6 +4,7 @@
   "AddAddressTitle": "Dodati adresu",
   "AddressCopiedMessage": "Adresa je kopirana u međuspremnik",
   "AddressCopyFailedTitle": "Nije moguće kopirati adresu",
+  "ApproximatePin": "Oznaka na karti pokazuje grad ili područje, a ne točnu adresu.",
   "CityLabel": "Grad",
   "CopyAction": "Kopirati",
   "CopySuccessTitle": "Adresa kopirana",

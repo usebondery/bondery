@@ -4,6 +4,7 @@
   "AddAddressTitle": "Προσθήκη διεύθυνσης",
   "AddressCopiedMessage": "Η διεύθυνση αντιγράφηκε στο πρόχειρο",
   "AddressCopyFailedTitle": "Δεν ήταν δυνατή η αντιγραφή της διεύθυνσης",
+  "ApproximatePin": "Η καρφίτσα δείχνει την πόλη ή την περιοχή, όχι την ακριβή διεύθυνση.",
   "CityLabel": "Πόλη",
   "CopyAction": "Αντιγραφή",
   "CopySuccessTitle": "Η διεύθυνση αντιγράφηκε",

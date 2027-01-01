@@ -1,0 +1,45 @@
+---
+title: "ADR 0050: Contact entries keep their id, and map pins come later"
+hidden: true
+last_updated: 2027-01-01
+---
+
+# ADR 0050: Contact entries keep their id, and map pins come later
+
+**Status:** Accepted
+**Date:** 2027-01-01
+
+## Context
+
+Phones, emails, addresses and important dates are rows with an id in their own tables. Three faults came from how we wrote them:
+
+- Every save of a contact deleted its rows and inserted new ones with new ids. Nothing could point to an address, because its id did not survive the next edit. Each save also wrote a delete and an insert to the sync log for rows that had not changed.
+- An import asked Mapy.com for each address before it saved the contact. When Mapy.com was slow or down, the import dropped the address, and the user never knew.
+- The tables had no index on `person_id`, so each lookup read more rows as the tables grew.
+
+## Decision
+
+1. **An entry keeps its id for its whole life.** The API returns the id, and every client sends it back. `saveContactList` in `apps/api/src/lib/contacts/save-contact-list.ts` is the one function that saves the four lists. It compares the sent list with the stored rows, then inserts, updates and deletes only what differs. Only changed rows enter the sync log.
+2. **The server checks the owner of an id.** An id that belongs to another person is refused. The id is required, because no released client sends entries without one. MCP and CardDAV have no ids, so the server matches their entries to the stored rows by content.
+3. **An import saves every address as it is written.** It calls no outside service.
+4. **The map pin is a job in a table.** `address_geocode_queue` has one row for each address, written in the same transaction as the address. So an address and its job exist together, or neither does.
+5. **pg-boss only wakes the worker.** A sweep every five minutes finds jobs whose wake-up got lost. The table is the truth, and the job in pg-boss holds no data.
+6. **A lookup has three ends.** `found` writes the pin. `not_found` means that the map service answered and does not know the place. No answer is neither: the job stays `pending` and the worker tries again, with a longer pause each time.
+7. **A person decides about a miss.** Fix & merge lists the `not_found` addresses. The user picks the place, or keeps the address as it is (`kept`). The saved text never changes.
+8. **`person_id` has an index** in all five contact detail tables.
+
+## Alternatives
+
+- **Columns on `people_addresses` in place of a queue table.** Retry times and leases would sit in a synced table, so each attempt would send a change to every phone.
+- **The address in the pg-boss payload.** pg-boss writes outside our transaction. A crash between the two writes loses the job, and the progress of an import cannot be counted in one query.
+- **Look up during the import, with more retries.** The user waits for a service that we do not control, and an outage still loses data.
+- **Keep new ids, and match the job by address text.** Two equal addresses are then one job, and an edit breaks the link.
+
+## Consequences
+
+- Other tables can point to an address, a phone number or a date.
+- An import needs only Postgres. Pins appear within minutes, and an outage only delays them.
+- A street address can have the pin of its city. The address form says so.
+- An edit that changes the place of an address removes its job.
+- Only imports of contact files add jobs. An address typed by hand gets its pin from the suggestion that the user picks.
+- A deployment without a Mapy.com key keeps the jobs and shows no progress. The worker starts when the operator adds a key.

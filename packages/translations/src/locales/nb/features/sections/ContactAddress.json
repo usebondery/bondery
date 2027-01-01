@@ -4,6 +4,7 @@
   "AddAddressTitle": "Legg til adresse",
   "AddressCopiedMessage": "Adresse kopiert til utklippstavlen",
   "AddressCopyFailedTitle": "Kunne ikke kopiere adressen",
+  "ApproximatePin": "Kartmarkøren viser byen eller området, ikke den nøyaktige adressen.",
   "CityLabel": "By",
   "CopyAction": "Kopier",
   "CopySuccessTitle": "Adresse kopiert",

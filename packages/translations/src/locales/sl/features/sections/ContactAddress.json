@@ -4,6 +4,7 @@
   "AddAddressTitle": "Dodati naslov",
   "AddressCopiedMessage": "Naslov je kopiran v odložišče",
   "AddressCopyFailedTitle": "Naslova ni bilo mogoče kopirati",
+  "ApproximatePin": "Oznaka na zemljevidu kaže mesto ali območje, ne natančnega naslova.",
   "CityLabel": "Mesto",
   "CopyAction": "Kopirati",
   "CopySuccessTitle": "Naslov je bil kopiran",

@@ -408,6 +408,9 @@ export function VCardImportModal({
       <ImportFinishedStep
         closeLabel={tCommon("a11y.close")}
         description={finishedStats ? t("ImportSuccess", finishedStats) : undefined}
+        hasPinsToAdd={importableContacts.some(({ addresses }) =>
+          addresses.some(({ latitude }) => latitude === null),
+        )}
         onClose={closeModal}
         onViewContacts={handleViewContacts}
         title={t("SuccessTitle")}

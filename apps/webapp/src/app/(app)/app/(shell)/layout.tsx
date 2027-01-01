@@ -2,6 +2,7 @@ import { WEBAPP_NAME, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { Suspense } from "react";
+import { AddressPinNotificationManager } from "@/components/address-pins/AddressPinNotificationManager";
 import { PaymentFailureModal } from "@/components/billing/PaymentFailureModal";
 import { EnrichResumeDetector } from "@/components/extension/EnrichResumeDetector";
 import { EnrichStatusNotificationManager } from "@/components/extension/EnrichStatusNotificationManager";
@@ -98,6 +99,7 @@ export default async function AppShellLayout({ children }: { children: React.Rea
         <ServiceWorkerRegistration />
         <ColorSchemeSync />
         <EnrichStatusNotificationManager />
+        <AddressPinNotificationManager />
         <EnrichResumeDetector />
         <ExtensionUpdateNotificationManager />
         <PaymentFailureModal />

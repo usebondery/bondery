@@ -4,6 +4,7 @@
   "AddAddressTitle": "Ajouter une adresse",
   "AddressCopiedMessage": "Adresse copiée",
   "AddressCopyFailedTitle": "Impossible de copier l'adresse",
+  "ApproximatePin": "The map pin shows the city or area, not the exact address.",
   "CityLabel": "Ville",
   "CopyAction": "Copier",
   "CopySuccessTitle": "Adresse copiée",

@@ -74,6 +74,40 @@ export type AddPeopleToGroupSelectionModalCatalog = {
   Title: string;
 };
 
+export type AddressPinsCatalog = {
+  AddPin: string;
+  CouldNotAddPin: string;
+  CouldNotKeep: string;
+  CouldNotRestore: string;
+  DelayedHint: string;
+  DelayedTitle: string;
+  DoneTitle_one: string;
+  DoneTitle_other: string;
+  FindIt: string;
+  FindLabel: string;
+  FindPlaceholder: string;
+  FindTitle: string;
+  ImportNote: string;
+  KeepAsIs: string;
+  MapWorkingBadge: string;
+  MissingBadge: string;
+  NotFoundDescription_one: string;
+  NotFoundDescription_other: string;
+  NotFoundTitle_one: string;
+  NotFoundTitle_other: string;
+  OpenMap: string;
+  ProgressCount: string;
+  Restore: string;
+  Review: string;
+  ReviewAddresses: string;
+  ShowMore_one: string;
+  ShowMore_other: string;
+  WaitingCount_one: string;
+  WaitingCount_other: string;
+  WorkingHint: string;
+  WorkingTitle: string;
+};
+
 export type AppNavigationCatalog = {
   Browse: string;
   Chat: string;
@@ -402,6 +436,7 @@ export type ContactAddressCatalog = {
   AddAddressTitle: string;
   AddressCopiedMessage: string;
   AddressCopyFailedTitle: string;
+  ApproximatePin: string;
   CityLabel: string;
   CopyAction: string;
   CopySuccessTitle: string;
@@ -3938,6 +3973,7 @@ export interface Catalog {
   "AboutPage": AboutPageCatalog;
   "AccountDeletedEmail": AccountDeletedEmailCatalog;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalCatalog;
+  "AddressPins": AddressPinsCatalog;
   "AppNavigation": AppNavigationCatalog;
   "CommandPalette": CommandPaletteCatalog;
   "common": CommonCatalog;

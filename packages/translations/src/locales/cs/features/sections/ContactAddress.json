@@ -4,6 +4,7 @@
   "AddAddressTitle": "Přidat adresu",
   "AddressCopiedMessage": "Adresa zkopírována do schránky",
   "AddressCopyFailedTitle": "Nepodařilo se zkopírovat adresu",
+  "ApproximatePin": "Značka na mapě ukazuje město nebo oblast, ne přesnou adresu.",
   "CityLabel": "Město",
   "CopyAction": "Kopírovat",
   "CopySuccessTitle": "Adresa zkopírována",

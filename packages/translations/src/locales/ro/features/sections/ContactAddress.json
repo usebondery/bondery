@@ -4,6 +4,7 @@
   "AddAddressTitle": "Adaugă adresă",
   "AddressCopiedMessage": "Adresa a fost copiată în clipboard",
   "AddressCopyFailedTitle": "Nu s-a putut copia adresa",
+  "ApproximatePin": "Marcajul de pe hartă arată orașul sau zona, nu adresa exactă.",
   "CityLabel": "Oraș",
   "CopyAction": "Copiază",
   "CopySuccessTitle": "Adresa a fost copiată",
