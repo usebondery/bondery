@@ -166,6 +166,11 @@ export interface DataTableProps<TRow, TSortKey extends string = string> {
   data: TRow[];
   /** Set of row IDs explicitly excluded from the "all total" selection */
   excludedIds?: Set<string>;
+  /**
+   * Id of the item that a row shows, when one item can have several rows. Its rows then count once
+   * in the totals. Without it, every row counts.
+   */
+  getCountId?: (row: TRow) => string;
   /** Function to extract unique ID from each row */
   getRowId: (row: TRow) => string;
   /** Custom aria-label generator for row selection checkbox */

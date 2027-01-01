@@ -762,6 +762,14 @@
       "node": "./dist/DataTable/SortableColumnItem.js",
       "types": "./src/DataTable/SortableColumnItem.tsx"
     },
+    "./DataTable/countItems": {
+      "@bondery/source": "./src/DataTable/countItems.ts",
+      "development": "./src/DataTable/countItems.ts",
+      "default": "./dist/DataTable/countItems.js",
+      "import": "./dist/DataTable/countItems.js",
+      "node": "./dist/DataTable/countItems.js",
+      "types": "./src/DataTable/countItems.ts"
+    },
     "./DataTable/dataTable.test": {
       "@bondery/source": "./src/DataTable/dataTable.test.ts",
       "development": "./src/DataTable/dataTable.test.ts",

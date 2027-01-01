@@ -22,6 +22,7 @@ import {
 import { IconChecks } from "@tabler/icons-react";
 import { type CSSProperties, type ReactElement, useRef, useState } from "react";
 import { ColumnVisibilityMenu } from "#DataTable/ColumnVisibilityMenu.js";
+import { countItems } from "#DataTable/countItems.js";
 import { DataTableRow } from "#DataTable/DataTableRow.js";
 import { PhoneList } from "#DataTable/PhoneList.js";
 import { PhoneListSummary } from "#DataTable/PhoneListSummary.js";
@@ -47,6 +48,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
   data,
   columns,
   getRowId,
+  getCountId,
   selectedIds,
   onSelectionChange,
   onSelectAll,
@@ -201,7 +203,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
   // and excludedIds tracks deselections, so selectedIds might not hold every ID.
   const effectiveSelectedCount = allTotalSelected
     ? (totalCount ?? 0) - (excludedIds?.size ?? 0)
-    : (selectedIds?.size ?? 0);
+    : countItems({ data, getCountId, getRowId, rowIds: selectedIds ?? [] });
 
   const showSelectAllTotal =
     onSelectAllTotal &&
@@ -229,7 +231,8 @@ export function DataTable<TRow, TSortKey extends string = string>({
     return null;
   };
   // `data` holds only the pages loaded so far. A caller that has every row passes no total.
-  const itemCount = totalCount ?? data.length;
+  const itemCount =
+    totalCount ?? countItems({ data, getCountId, getRowId, rowIds: data.map(getRowId) });
   const formatTotal = () => labels.formatTotalCount?.(itemCount) ?? `${itemCount} total items`;
   const resolveValue = () => {
     if (effectiveSelectedCount > 0) {

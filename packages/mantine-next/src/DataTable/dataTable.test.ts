@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { MantineProvider } from "@mantine/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { countItems } from "#DataTable/countItems.js";
 import { DataTable } from "#DataTable/DataTable.js";
 import { groupRows } from "#DataTable/groupRows.js";
 import type { DataTableProps, PhoneListOptions } from "#DataTable/types.js";
@@ -83,6 +84,25 @@ describe("data table", () => {
     const html = render({ data: [] });
     assert.equal(html.includes("No people found"), true);
     assert.equal(html.includes("Select<"), false);
+  });
+});
+
+describe("countItems", () => {
+  const rows = [
+    { id: "home", personId: "ada" },
+    { id: "work", personId: "ada" },
+    { id: "alan", personId: "alan" },
+  ];
+  const options = { data: rows, getRowId: (row: { id: string }) => row.id };
+
+  it("counts every row when rows are the items", () => {
+    assert.equal(countItems({ ...options, rowIds: ["home", "work"] }), 2);
+  });
+
+  it("counts an item with several rows once, and keeps a row that a search has hidden", () => {
+    const getCountId = (row: { personId: string }) => row.personId;
+    assert.equal(countItems({ ...options, getCountId, rowIds: ["home", "work", "alan"] }), 2);
+    assert.equal(countItems({ ...options, getCountId, rowIds: ["home", "grace"] }), 2);
   });
 });
 

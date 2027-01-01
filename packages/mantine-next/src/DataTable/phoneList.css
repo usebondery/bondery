@@ -33,6 +33,10 @@
   transition: var(--control-transition);
 }
 
+.phoneListCommand > .phoneListSwap {
+  justify-items: end;
+}
+
 .phoneListSwap > [inert] {
   opacity: 0;
 }

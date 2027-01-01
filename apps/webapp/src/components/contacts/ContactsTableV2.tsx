@@ -303,6 +303,7 @@ export default function ContactsTableV2({
       currentSort={sortOrderForMenu}
       data={contacts}
       excludedIds={excludedIds}
+      getCountId={(contact) => contact.id}
       getRowId={contactRowId}
       getRowSelectionAriaLabel={(contact) => `Select ${formatContactName(contact)}`}
       headerContent={null}
