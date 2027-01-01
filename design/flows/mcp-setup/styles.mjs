@@ -30,6 +30,7 @@ export const styles = `${numberedSteps}
 .mcp-row p { font-size: 14px; }
 .mcp-row[data-active] { background: color-mix(in srgb, var(--wf-primary) 10%, var(--wf-body)); }
 .mcp-address { padding: 12px; text-align: center; background: var(--wf-muted); border-radius: 10px; }
+.wf-desktop .mcp-done { margin: 0; white-space: nowrap; }
 .mcp-done { display: flex; gap: 4px; align-items: center; margin-block-start: 2px; font-size: 14px; font-weight: 500; color: color-mix(in srgb, rgb(47 158 68) 80%, var(--wf-text)); }
 .mcp-access { display: inline-block; padding: 2px 10px; margin-block-start: 6px; font-size: 12px; font-weight: 500; background: var(--wf-muted); border-radius: 99px; }
 
@@ -43,8 +44,6 @@ export const styles = `${numberedSteps}
 .mcp-copy > div { display: flex; align-items: center; min-block-size: 44px; padding-inline-start: 12px; background: var(--wf-muted); border: 1px solid var(--wf-border); border-radius: 10px; }
 .mcp-copy code { flex: 1; min-inline-size: 0; }
 .mcp-copy span { display: flex; gap: 6px; align-items: center; padding-inline: 12px; font-size: 14px; font-weight: 600; color: var(--wf-accent); }
-.mcp-copy[data-error] > div { border-color: rgb(224 49 49); }
-.mcp-copy em { display: block; margin-block-start: 6px; font-size: 14px; font-style: normal; color: color-mix(in srgb, rgb(224 49 49) 80%, var(--wf-text)); }
 
 .mcp-message { display: grid; gap: 8px; text-align: center; }
 .mcp-message h4 { font-size: 22px; font-weight: 600; text-wrap: balance; }

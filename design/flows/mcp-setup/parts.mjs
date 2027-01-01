@@ -45,11 +45,12 @@ function createParts(kit) {
     box(
       "list",
       ASSISTANTS.map((assistant) => {
-        // Once it is connected, how to set it up no longer matters, so the check takes that line.
-        const line = connected.includes(assistant.name)
+        // As in `ConnectionRow`: at the end of the row, and below the text on a phone.
+        const check = connected.includes(assistant.name)
           ? `<span class="mcp-done">${kit.icon("Check", { size: 16, stroke: 2.6 })}Connected</span>`
-          : `<p>${assistant[device]}</p>`;
-        return `<div class="mcp-row"${assistant.name === active ? " data-active" : ""}>${logo(assistant.logo)}<div><b>${assistant.name}</b>${line}</div><span class="wf-dim">${kit.icon("ChevronRight")}</span></div>`;
+          : "";
+        const isPhone = device === "phone";
+        return `<div class="mcp-row"${assistant.name === active ? " data-active" : ""}>${logo(assistant.logo)}<div><b>${assistant.name}</b><p>${assistant[device]}</p>${isPhone ? check : ""}</div>${isPhone ? "" : check}<span class="wf-dim">${kit.icon("ChevronRight")}</span></div>`;
       }),
     );
   const art = (connect, size = 96) => box("art", kit.connectArt({ ...connect, size }));
@@ -64,12 +65,10 @@ function createParts(kit) {
     );
     return `<ol class="numberedSteps" data-size="sm">${rows.join("")}${help}</ol>`;
   };
-  const copyField = ({ error, url = MCP_URL } = {}) => {
-    const remark = error ? `<em>${error}</em>` : "";
-    return `<div class="mcp-copy"${error ? " data-error" : ""}><div><code>${url}</code><span>${kit.icon("Copy", { size: 18 })}Copy</span></div>${remark}</div>`;
-  };
+  const copyField = (url = MCP_URL) =>
+    `<div class="mcp-copy"><div><code>${url}</code><span>${kit.icon("Copy", { size: 18 })}Copy</span></div></div>`;
   const message = (title, text) => box("message", `<h4>${title}</h4>`, `<p>${text}</p>`);
-  const question = (text) => box("question", "<small>Ask this first</small>", `<b>“${text}”</b>`);
+  const question = (text) => box("question", "<small>Try asking this:</small>", `<b>“${text}”</b>`);
   const connectedRow = ({ detail, level, logo: mark, name }) =>
     `<div class="mcp-row">${logo(mark)}<div><b>${name}</b><p>${detail}</p>${access(level)}</div><span class="wf-dim">${kit.icon("DotsVertical")}</span></div>`;
 
@@ -78,7 +77,7 @@ function createParts(kit) {
 
 /** The steps of one assistant, one sentence each, as in the import dialogs. */
 function createSteps(parts) {
-  const copy = (options) => `<p>Copy your Bondery link.</p>${parts.copyField(options)}`;
+  const copy = (url) => `<p>Copy your Bondery link.</p>${parts.copyField(url)}`;
   const approve = (name) => `<p>Sign in to Bondery, choose what ${name} can do, and approve.</p>`;
   return {
     another: () =>
@@ -101,13 +100,13 @@ function createSteps(parts) {
       ),
     claudeSelfHosted: () =>
       parts.steps(
-        copy({ url: SELF_HOSTED_URL }),
+        copy(SELF_HOSTED_URL),
         "<p>In Claude, open <b>Connectors</b>, tap <b>Add</b>, then <b>Add custom connector</b>. Paste the link.</p>",
         "<p>Tap <b>Connect</b>, sign in to Bondery, and approve.</p>",
       ),
-    grok: (options) =>
+    grok: () =>
       parts.steps(
-        copy(options),
+        copy(),
         "<p>In Grok, tap <b>New Connector</b>, then <b>Custom</b>. Paste the link.</p>",
         approve("Grok"),
       ),

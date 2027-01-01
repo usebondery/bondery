@@ -29,7 +29,7 @@ pnpm run wireframe -- login           # build and check one board, or several
 ```
 
 1. Read the rules of the area in [`bondery-ux`](../bondery-ux/SKILL.md), then `--list`. Change an existing board before you write a new one.
-2. List the cases: hosted and self-hosted, phone and computer, access level, no data, connected before, limits of the other app. Answer the questions in [references/cases.md](references/cases.md) before you draw.
+2. List the cases. Answer the questions in [references/cases.md](references/cases.md) before you draw.
 3. Write `design/flows/<name>.mjs` with the pieces of the kit — see [references/kit.md](references/kit.md).
 4. Run the command. It fails on cut-off content, a form behind the keyboard, a badge on a label, a board wider than the chat, and colors that change with the chat theme. Fix the cause, then run it again.
 5. Open the preview images that it names and look at them. The check does not see an ugly layout.
@@ -45,7 +45,7 @@ pnpm run wireframe -- login           # build and check one board, or several
 - Show the states, not only the normal case: first visit, coming back, loading, empty, failed, dark theme, keyboard open
 - Show a case of its own when self-hosted, a device, an access level or a plan changes what the person sees or does. Do not draw only the hosted, signed-in, full-access case
 - Draw a state only when the app can know it. Name the field or request that tells it, or say what is missing
-- Draw the component that the app has, such as `NumberedSteps`. Search `packages/mantine-next/src` before you draw your own
+- Draw the component that the app has. Search `packages/mantine-next/src` before you draw your own
 - Use sample people such as Ada Lovelace and `ada@example.com`. Never use a real contact
 - Write short notes that say why a screen looks that way. The heading of the screen says what it is
 - Add a piece to the kit only when a second board needs it. Until then it lives in the `styles` of the flow
