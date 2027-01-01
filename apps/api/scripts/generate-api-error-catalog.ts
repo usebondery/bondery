@@ -184,6 +184,7 @@ function httpStatusFor(code: string, meta: CodeMeta): number {
     return 404;
   }
   if (
+    code === "account_deleted" ||
     code === "auth_required" ||
     code === "invalid_api_key" ||
     code === "service_auth_required" ||

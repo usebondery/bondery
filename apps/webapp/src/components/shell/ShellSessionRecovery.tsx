@@ -31,7 +31,7 @@ export function ShellSessionRecovery() {
         refreshAppShell();
       }
       // Keep going after a refresh too: the API can fail again before the layout reads it.
-      if (result !== "unauthorized") {
+      if (result === "ok" || result === "unavailable") {
         schedule(Math.min(delay * 2, MAX_RETRY_MS));
       }
     };

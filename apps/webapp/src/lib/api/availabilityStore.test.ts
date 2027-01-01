@@ -12,9 +12,15 @@ describe("retryApiConnection", () => {
     assert.equal(await retryApiConnection(), "ok");
   });
 
-  it("classifies HTTP 401 as unauthorized", async () => {
+  it("classifies HTTP 401 without a code as an expired session", async () => {
     mock.method(globalThis, "fetch", async () => new Response(null, { status: 401 }));
-    assert.equal(await retryApiConnection(), "unauthorized");
+    assert.equal(await retryApiConnection(), "session_expired");
+  });
+
+  it("tells a deleted account from an expired session", async () => {
+    const body = JSON.stringify({ error: { code: "account_deleted" } });
+    mock.method(globalThis, "fetch", async () => new Response(body, { status: 401 }));
+    assert.equal(await retryApiConnection(), "account_deleted");
   });
 
   it("classifies HTTP 503 as unavailable", async () => {

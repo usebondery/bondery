@@ -21,6 +21,8 @@ import {
 const PATTERN_5B2E213F5D24_RE = /[.!?]$/u;
 
 const AGENT_RECOVERY_HINTS: Partial<Record<ApiErrorCode, string>> = {
+  account_deleted:
+    "The account of this access token was deleted. Do not retry. Remove the token and sign in with another account.",
   auth_required: "Reconnect the client and approve access, then retry the call.",
   bad_request:
     "Check the argument names and types against the tool input schema, then retry the call.",

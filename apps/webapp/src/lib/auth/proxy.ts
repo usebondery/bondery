@@ -31,10 +31,12 @@ export async function updateSession(request: NextRequest, requestHeaders?: Heade
       if (refreshed) {
         session = refreshed;
         refreshedCookie = await encryptWebappSession(refreshed);
-      } else {
+      } else if (session.accessTokenExpiresAt <= now) {
         session = null;
         sessionExpired = true;
       }
+      // Else keep the session. The access token still works, and only the API can say whether the
+      // account was deleted or the refresh failed for another reason.
     }
   }
 

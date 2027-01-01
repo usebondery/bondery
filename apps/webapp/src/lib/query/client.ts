@@ -1,6 +1,6 @@
+import { isUnauthorizedApiError } from "@bondery/helpers/api";
 import { environmentManager, QueryClient } from "@tanstack/react-query";
 import { isApiUnavailableError } from "@/lib/api/availability";
-import { isUnauthorizedApiError } from "@/lib/auth/unauthorized";
 
 let browserQueryClient: QueryClient | undefined;
 

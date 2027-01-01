@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Format fotografije računa nije valjan.",
+      "account_deleted": "Ovaj račun je izbrisan.",
       "account_failed_to_delete_account": "Brisanje računa nije uspjelo.",
       "account_failed_to_generate_avatar_url": "Generiranje URL-a avatara nije uspjelo.",
       "account_failed_to_update_account": "Ažuriranje računa nije uspjelo.",

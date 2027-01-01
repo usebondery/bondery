@@ -3,7 +3,7 @@ title: Authentication
 icon: Key
 docId: api.authentication
 description: API keys authenticate scripts and servers, session tokens authenticate the app, and AI assistants use OAuth. See the route and scope each one accepts.
-last_updated: 2026-11-06
+last_updated: 2027-01-01
 ---
 
 Every request needs one credential. Pick it from the work you are doing, not from the feature you want.
@@ -133,6 +133,7 @@ A valid API key on a session-only route returns **403** with `api_key_route_forb
 | HTTP | `code` | Cause |
 | --- | --- | --- |
 | `401` | `auth_required` | No credential on a protected route |
+| `401` | `account_deleted` | Valid access token of an account that was deleted |
 | `401` | `invalid_api_key` | Malformed key, wrong secret, or deleted key |
 | `403` | `api_key_route_forbidden` | Valid key on a session-only route |
 | `403` | `api_key_method_forbidden` | Read-only key used for a write |

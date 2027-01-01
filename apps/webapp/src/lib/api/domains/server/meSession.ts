@@ -10,10 +10,12 @@ import {
   parseMeSession,
 } from "@/lib/api/resources/meSession";
 import { serverApiFetch } from "@/lib/api/server";
+import { sessionEndReasonFromResponse } from "@/lib/auth/unauthorized";
 
 async function probeMeSessionResponse(response: Response): Promise<MeSessionProbeResult> {
   if (response.status === 401) {
-    return { status: "unauthorized" };
+    const reason = await sessionEndReasonFromResponse(response);
+    return { status: reason === "account_deleted" ? "account_deleted" : "unauthorized" };
   }
 
   if (isApiUnavailableResponseStatus(response.status)) {
@@ -36,7 +38,10 @@ async function probeMeSessionResponse(response: Response): Promise<MeSessionProb
 }
 
 export type MeSessionProbeResult =
-  { status: "ok"; session: MeSessionData } | { status: "unauthorized" } | { status: "unavailable" };
+  | { status: "account_deleted" }
+  | { status: "ok"; session: MeSessionData }
+  | { status: "unauthorized" }
+  | { status: "unavailable" };
 
 /** Routing probe with an explicit bearer token (avoids resolveServerSession recursion). */
 export async function probeMeSessionWithAccessToken(

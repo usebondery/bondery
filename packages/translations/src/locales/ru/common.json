@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Недопустимый формат фото аккаунта.",
+      "account_deleted": "Этот аккаунт был удалён.",
       "account_failed_to_delete_account": "Не удалось удалить аккаунт.",
       "account_failed_to_generate_avatar_url": "Не удалось сформировать URL аватара.",
       "account_failed_to_update_account": "Не удалось обновить аккаунт.",

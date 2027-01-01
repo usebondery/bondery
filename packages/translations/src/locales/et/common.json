@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Profiilipildi vorming on vigane.",
+      "account_deleted": "See konto on kustutatud.",
       "account_failed_to_delete_account": "Konto kustutamine ei õnnestunud.",
       "account_failed_to_generate_avatar_url": "Avatari URL-i loomine ei õnnestunud.",
       "account_failed_to_update_account": "Konto uuendamine ei õnnestunud.",

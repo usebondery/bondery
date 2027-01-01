@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Невалиден формат на снимката на акаунта.",
+      "account_deleted": "Този акаунт е изтрит.",
       "account_failed_to_delete_account": "Неуспешно изтриване на акаунта.",
       "account_failed_to_generate_avatar_url": "Неуспешно генериране на URL на аватара.",
       "account_failed_to_update_account": "Неуспешна актуализация на акаунта.",

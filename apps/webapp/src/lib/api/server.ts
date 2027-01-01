@@ -5,9 +5,9 @@ import {
   applyServerTransportResponsePolicy,
 } from "@/lib/api/applyServerTransportPolicy";
 import { joinApiUrl, resolveServerApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
-import { handleServerUnauthorizedSession } from "@/lib/auth/handleServerUnauthorizedSession";
+import { endServerSession } from "@/lib/auth/endServerSession";
 import { resolveServerSession } from "@/lib/auth/resolveServerSession";
-import { isSessionExpiredResponse } from "@/lib/auth/unauthorized";
+import { sessionEndReasonFromResponse } from "@/lib/auth/unauthorized";
 import { parseApiJsonResponse, parseApiJsonResponseOrNull } from "./parseResponse";
 
 function resolveServerUrl(path: string): string {
@@ -102,8 +102,9 @@ export async function serverApiJsonOrNull<S extends z.ZodType>(
       transportPolicy: false,
     });
 
-    if (await isSessionExpiredResponse(response)) {
-      await handleServerUnauthorizedSession();
+    const endReason = await sessionEndReasonFromResponse(response);
+    if (endReason) {
+      await endServerSession(endReason);
     }
 
     return await parseApiJsonResponseOrNull(response, schema, requestSource(path, init?.method));

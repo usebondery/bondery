@@ -141,7 +141,7 @@ Mobile `apiRequest` throws typed `ApiError` (same as webapp). UI shows `getUserF
 | **Shell chrome** | `UserSessionProvider`, locale, sidebar                      | Session-backed chrome. No outage banner, no `/health/ready` polling, no app-wide offline pill |
 | **Product data** | React Query + page / route `error.tsx`                      | Skeleton, stale cache, or inline error — never fake `?? {}` defaults, never app-wide chrome   |
 
-**Classification** (`lib/api/availability.ts`, `lib/auth/unauthorized.ts`) has no side effects. **Transport policy** (`applyTransportErrorPolicy` / `applyServerTransportPolicy`) handles 401 → login; hop-down is silent on the client and rethrown on the server.
+**Classification** (`lib/api/availability.ts`, `lib/auth/unauthorized.ts`) has no side effects. **Transport policy** (`applyTransportErrorPolicy` / `applyServerTransportPolicy`) handles a session 401 → login or goodbye; hop-down is silent on the client and rethrown on the server.
 
 **React Query** (`lib/query/client.ts`) owns cache config and retry rules only — not session or outage redirects.
 
@@ -151,7 +151,8 @@ Layout loads **session** (who you are, shell + locale inputs, onboarding guard).
 
 | Signal                                | Client action                                                          | Server action (RSC, `transportPolicy: true`)                             | Sign out?  |
 | ------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------- |
-| 401 / `auth_required`                 | `endSession` → `/login?redirect=…` (`session_expired` only)            | `handleServerUnauthorizedSession` → login with `redirect`                | Yes        |
+| 401 / `auth_required`                 | `endSession` → `/login?redirect=…` (`session_expired` only)            | `endServerSession` → login with `redirect`                               | Yes        |
+| 401 / `account_deleted`               | `endSession` → `/goodbye`                                              | `endServerSession` → `/goodbye`                                          | Yes        |
 | 502 / 503 / 504 / network `TypeError` | Silent at transport; query/page shows skeleton, stale, or inline error | Rethrow → route `error.tsx`                                              | No         |
 | `*JsonOrNull` outage                  | Return `null`                                                          | Return `null`                                                            | No         |
 | `*JsonOrNull` 401                     | Ends session                                                           | Signs out + redirects                                                    | Yes        |
@@ -197,15 +198,23 @@ See [api-mutations.md](./api-mutations.md): create/update endpoints return the f
 
 ## Session teardown (webapp)
 
-**Rule: one obvious way to end an authenticated client session.** Feature code must not call `supabase.auth.signOut()` or navigate to login directly. Use `endSession()` from `apps/webapp/src/lib/auth/endSession.ts`.
+**Rule: one obvious way to end an authenticated client session.** Feature code must not call `authClient.signOut()` or navigate to login directly. Use `endSession()` from `apps/webapp/src/lib/auth/endSession.ts`.
 
 ### When to use `endSession()`
 
-| Trigger                   | `reason`          | Supabase sign-out scope         |
-| ------------------------- | ----------------- | ------------------------------- |
-| Settings → Log out        | `user_initiated`  | global (revokes refresh tokens) |
-| API 401 / `auth_required` | `session_expired` | `local`                         |
-| Account deleted           | `account_deleted` | `local`                         |
+| Trigger                                         | `reason`          | Destination         |
+| ----------------------------------------------- | ----------------- | ------------------- |
+| Settings → Log out                              | `user_initiated`  | `/login`            |
+| API 401 / `auth_required`                       | `session_expired` | `/login?redirect=…` |
+| API 401 / `account_deleted`, or a deletion here | `account_deleted` | `/goodbye`          |
+
+The first call wins and the lock is never released, because a late 401 must not replace the destination. No order has to be protected: after a deletion every refusal says `account_deleted`, so each of them leads to the same page.
+
+### How the API knows that an account was deleted
+
+The access token is a signed JWT with its own expiry, so it outlives the user row. A valid signature with no user means a deleted account. Nothing is stored for this. Once the token expires, or for a credential that is a database row (Better Auth session, API key), the answer is `auth_required` or `invalid_api_key`. The proxy keeps a session whose refresh was refused until its access token expires, so that the API can still give the reason.
+
+On the server, `requireRequestSession()` returns the session or redirects. `/login` and `/goodbye` ask `getRequestSession()`, not the cookie alone. A cookie can outlive its account, and a page that trusts it sends the person in a circle.
 
 ### What `endSession()` clears
 
@@ -215,15 +224,15 @@ In order, each step is best-effort (failures do not block later steps):
 2. `enrichBatchStore` — `resetState()`
 3. Mantine notifications — default store and `statusNotificationsStore`
 4. Mantine modals — `closeAll()`
-5. Supabase session — `signOut()` per scope above
-6. Hard navigation — `window.location.replace` to login (never `router.push`). On `session_expired` only, append `?redirect=` with captured pathname + search (`lib/auth/returnIntent.ts`). User-initiated sign-out and account deletion use bare `/login`.
+5. The web app session cookie — `POST /api/session/logout`. A user-initiated sign-out also calls `authClient.signOut()`
+6. Hard navigation — `window.location.replace` to the destination above (never `router.push`). On `session_expired` only, append `?redirect=` with captured pathname + search (`lib/auth/returnIntent.ts`).
 
 ### 401 handling
 
-The **transport layer** detects expired sessions and delegates to session teardown:
+The **transport layer** detects ended sessions (`sessionEndReasonFromError`, `sessionEndReasonFromResponse`) and delegates to session teardown:
 
-- `clientApiJson` → `applyTransportErrorPolicy` → `handleUnauthorizedSession()` → `endSession({ reason: "session_expired" })` → `/login?redirect=…`
-- `serverApiJson` / `serverApiFetch` (default) → `applyServerTransportPolicy` → `handleServerUnauthorizedSession()` → `signOutServerSession` + redirect login with `redirect`
+- `clientApiJson` → `applyTransportErrorPolicy` → `endSession({ reason })`
+- `serverApiJson` / `serverApiFetch` (default) → `applyServerTransportPolicy` → `endServerSession(reason)` → `signOutServerSession` + redirect
 - `clientApiJsonOrNull` / `serverApiJsonOrNull` → 401 on response status (same session teardown)
 - Raw `clientApiFetch` callers → `applyTransportResponsePolicy(response)` when `!response.ok`
 - BFF routes → passthrough 401 JSON; browser transport handles teardown

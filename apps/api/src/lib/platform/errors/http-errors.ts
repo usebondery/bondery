@@ -6,6 +6,11 @@ export function unauthorized(message: string, code: ApiErrorCode): DomainError {
   return new DomainError(message, 401, code);
 }
 
+/** Only for a caller who proved that the account was theirs. See `resolve-request-auth.ts`. */
+export function accountDeleted(): DomainError {
+  return unauthorized("The account of this access token was deleted", "account_deleted");
+}
+
 export function forbidden(
   message: string,
   code: ApiErrorCode,

@@ -9,7 +9,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { retryApiConnection } from "@/lib/api/availabilityStore";
 import { OUTAGE_RESUME_DELAY_MS } from "@/lib/auth/constants";
-import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
+import { endSession } from "@/lib/auth/endSession";
 import { parseReturnIntent, routeFromReturn } from "@/lib/auth/returnIntent";
 import { useUnavailablePageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
@@ -47,16 +47,16 @@ export function UnavailableClient() {
 
   const probeSession = async (): Promise<boolean> => {
     const result = await retryApiConnection();
-    if (result === "unauthorized") {
-      detachPromise(handleUnauthorizedSession());
-      return false;
-    }
     if (result === "ok") {
       setSessionReachable(true);
       detachPromise(navigateBack());
       return true;
     }
-    setSessionReachable(false);
+    if (result === "unavailable") {
+      setSessionReachable(false);
+      return false;
+    }
+    detachPromise(endSession({ reason: result }));
     return false;
   };
 

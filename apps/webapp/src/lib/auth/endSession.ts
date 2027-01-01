@@ -1,16 +1,22 @@
 "use client";
 
+import type { SessionEndReason } from "@bondery/helpers/api";
 import { WEBAPP_ROUTES, WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { captureEvent, posthog } from "@/lib/analytics/client";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { buildLoginUrl, getClientReturnPathForLogin } from "@/lib/auth/returnIntent";
-import { createSessionEndGuard, type EndSessionReason } from "@/lib/auth/sessionEndGuard";
 import { resetState } from "@/lib/extension/enrichBatchStore";
 import { statusNotificationsStore } from "@/lib/extension/statusNotificationsStore";
 
-const sessionEndGuard = createSessionEndGuard();
+type EndSessionReason = SessionEndReason | "user_initiated";
+
+/**
+ * The first end wins. Stays true: the page lives on for a moment after the navigation starts, and a
+ * late 401 would replace its destination. The next document starts with a new value.
+ */
+let isEnding = false;
 
 function resolveRedirectTo(reason: EndSessionReason, redirectTo?: string): string {
   if (redirectTo !== undefined) {
@@ -36,12 +42,14 @@ export type EndSessionOptions = {
 /**
  * Ends the authenticated client session: cancels and clears caches, resets
  * module stores, dismisses UI chrome, signs out of Better Auth + the webapp
- * BFF session, and hard-navigates to login, or to the goodbye page after a deletion. Idempotent — safe to call more than once.
+ * BFF session, and hard-navigates to login, or to the goodbye page when the account is deleted.
+ * Idempotent — safe to call more than once.
  */
 export async function endSession({ reason, redirectTo }: EndSessionOptions): Promise<void> {
-  if (typeof window === "undefined" || !sessionEndGuard.claim(reason)) {
+  if (typeof window === "undefined" || isEnding) {
     return;
   }
+  isEnding = true;
 
   const destination = resolveRedirectTo(reason, redirectTo);
 
@@ -107,24 +115,4 @@ export async function endSession({ reason, redirectTo }: EndSessionOptions): Pro
   }
 
   window.location.replace(destination);
-}
-
-/**
- * Deletes the account, then ends the session on the goodbye page. Rethrows when the deletion fails,
- * except when the session ended meanwhile: then the person has to sign in again.
- */
-export async function deleteAccountAndEndSession(
-  deleteAccount: () => Promise<void>,
-): Promise<void> {
-  sessionEndGuard.startAccountDeletion();
-  try {
-    await deleteAccount();
-  } catch (error) {
-    if (!sessionEndGuard.abandonAccountDeletion()) {
-      throw error;
-    }
-    await endSession({ reason: "session_expired" });
-    return;
-  }
-  await endSession({ reason: "account_deleted" });
 }

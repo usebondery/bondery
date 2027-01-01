@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Ongeldig formaat voor accountfoto.",
+      "account_deleted": "Dit account is verwijderd.",
       "account_failed_to_delete_account": "Kan account niet verwijderen.",
       "account_failed_to_generate_avatar_url": "Kan avatar-URL niet genereren.",
       "account_failed_to_update_account": "Kan account niet bijwerken.",

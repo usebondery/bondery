@@ -13,8 +13,8 @@ import { deleteContact } from "../domains/contacts/delete-contact.js";
 import { deleteContacts } from "../domains/contacts/delete-contacts.js";
 import { mergeContacts } from "../domains/contacts/merge.js";
 import { deleteContactPhoto, uploadContactPhoto } from "../domains/contacts/photo.js";
+import { deleteUserWithTeardown } from "../lib/auth/delete-user.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
-import { deleteUserWithTeardown } from "../lib/auth/teardown-user.js";
 import {
   AVATARS_BUCKET,
   LINKEDIN_LOGOS_BUCKET,

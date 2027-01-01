@@ -1,6 +1,10 @@
 "use client";
 
-import { getAuthUserFacingError, getUserFacingError } from "@bondery/helpers/api";
+import {
+  getAuthUserFacingError,
+  getUserFacingError,
+  sessionEndReasonFromError,
+} from "@bondery/helpers/api";
 import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
@@ -14,7 +18,7 @@ import { openStandardConfirmModal } from "@/components/modals/openStandardConfir
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 import { betterAuthUnlinkAccountId } from "@/lib/auth/better-auth-unlink-account-id";
 import { createWebappAuthClient } from "@/lib/auth/client";
-import { deleteAccountAndEndSession } from "@/lib/auth/endSession";
+import { endSession } from "@/lib/auth/endSession";
 import { TypedTrans } from "@/lib/i18n/TypedTrans";
 import { INTEGRATION_PROVIDERS } from "@/lib/platform/config";
 
@@ -141,11 +145,14 @@ export function openDeleteAccountConfirm(options: {
           }),
         );
 
+        await options.deleteAccount(await mintStepUpNonce());
         // Ending the session also closes the loading notification.
-        await deleteAccountAndEndSession(async () => {
-          await options.deleteAccount(await mintStepUpNonce());
-        });
+        await endSession({ reason: "account_deleted" });
       } catch (error) {
+        // The transport already ends the session, for example after a deletion in another tab.
+        if (sessionEndReasonFromError(error)) {
+          return;
+        }
         notifications.update(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),

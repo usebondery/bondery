@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Format foto cont nevalid.",
+      "account_deleted": "Acest cont a fost șters.",
       "account_failed_to_delete_account": "Nu s-a putut șterge contul.",
       "account_failed_to_generate_avatar_url": "Nu s-a putut genera URL-ul avatarului.",
       "account_failed_to_update_account": "Nu s-a putut actualiza contul.",

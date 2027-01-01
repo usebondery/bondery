@@ -111,7 +111,8 @@ export async function deleteOAuthArtifactsForUser(
   );
 }
 
-export async function runUserDeleteBefore(
+/** The steps that need the user row, before the deletion removes it. */
+export async function prepareUserDeletion(
   user: UserDeletionSnapshot,
   log?: FastifyBaseLogger,
 ): Promise<void> {
@@ -122,7 +123,6 @@ export async function runUserDeleteBefore(
     ...user,
     language,
   });
-  await deleteOAuthArtifactsForUser(user.id);
   await cancelStripeSubscriptionIfAny(user.id, log);
 
   try {
@@ -131,6 +131,15 @@ export async function runUserDeleteBefore(
   } catch (error) {
     log?.warn({ err: error, userId: user.id }, "Failed to delete pending subscription row");
   }
+}
+
+/** Better Auth deletes the user itself, outside a transaction of ours, so the tokens go first. */
+export async function runUserDeleteBefore(
+  user: UserDeletionSnapshot,
+  log?: FastifyBaseLogger,
+): Promise<void> {
+  await prepareUserDeletion(user, log);
+  await deleteOAuthArtifactsForUser(user.id);
 }
 
 export async function runUserDeleteAfter(
@@ -155,20 +164,4 @@ export async function runUserDeleteAfter(
   } catch (error) {
     log?.error({ err: error, userId: user.id }, "Failed to send account-deleted email");
   }
-}
-
-export async function deleteUserWithTeardown(
-  user: UserDeletionSnapshot,
-  log?: FastifyBaseLogger,
-): Promise<void> {
-  await runUserDeleteBefore(user, log);
-
-  try {
-    await prisma.user.delete({ where: { id: user.id } });
-  } catch (error) {
-    log?.warn({ err: error, userId: user.id }, "Prisma user delete failed during account teardown");
-    throw error;
-  }
-
-  await runUserDeleteAfter(user, log);
 }

@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Nieprawidłowy format zdjęcia konta.",
+      "account_deleted": "To konto zostało usunięte.",
       "account_failed_to_delete_account": "Nie udało się usunąć konta.",
       "account_failed_to_generate_avatar_url": "Nie udało się wygenerować adresu awatara.",
       "account_failed_to_update_account": "Nie udało się zaktualizować konta.",

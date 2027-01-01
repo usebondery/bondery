@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Ugyldig format på kontobilde.",
+      "account_deleted": "Denne kontoen er slettet.",
       "account_failed_to_delete_account": "Kunne ikke slette kontoen.",
       "account_failed_to_generate_avatar_url": "Kunne ikke generere avatar-URL.",
       "account_failed_to_update_account": "Kunne ikke oppdatere kontoen.",

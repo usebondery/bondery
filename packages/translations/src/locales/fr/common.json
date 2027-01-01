@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Format de photo de compte non valide.",
+      "account_deleted": "Ce compte a été supprimé.",
       "account_failed_to_delete_account": "Impossible de supprimer le compte.",
       "account_failed_to_generate_avatar_url": "Impossible de générer l’URL d’avatar.",
       "account_failed_to_update_account": "Impossible de mettre à jour le compte.",

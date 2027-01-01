@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Kontobilden har felaktigt format.",
+      "account_deleted": "Det här kontot har raderats.",
       "account_failed_to_delete_account": "Det gick inte att radera kontot.",
       "account_failed_to_generate_avatar_url": "Kontot kunde inte generera en avatar-URL.",
       "account_failed_to_update_account": "Det gick inte att uppdatera kontot.",
