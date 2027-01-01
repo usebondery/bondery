@@ -145,7 +145,11 @@ export function PhoneList<TRow>({
         const [first] = group.rows;
         return (
           <section key={first ? getRowId(first.row) : "empty"}>
-            {group.label ? <h2 className="phoneListHeading">{group.label}</h2> : null}
+            {group.label ? (
+              <h2 className="phoneListHeading">
+                <span>{group.label}</span>
+              </h2>
+            ) : null}
             <ul className="phoneListRows">
               {group.rows.map(({ index, row }) => {
                 const rowId = getRowId(row);

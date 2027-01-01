@@ -47,32 +47,53 @@
   color: var(--mantine-primary-color-light-color);
 }
 
-/* `clip` and not `hidden`: a hidden overflow makes a scroll container, and then the headings would
-   stick to the list and not to the page. */
+/* Every section is a card of its own: the heading is its top and the rows are its bottom. */
 .phoneList {
-  overflow: clip;
-  background-color: var(--mantine-color-body);
-  border: 1px solid var(--mantine-color-default-border);
-  border-radius: var(--mantine-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
 }
 
+/* The heading stays in view while its rows scroll below it. Its box hides the rows in the corners
+   that the round card on top of it leaves open. The margin stops the heading above the round end of
+   the card, so both leave together as one small card. The rows take the margin back. */
 .phoneListHeading {
   position: sticky;
   inset-block-start: var(--phone-list-heading-top);
   z-index: 1;
-  padding: 0.375rem var(--mantine-spacing-md);
   margin: 0;
+  margin-block-end: var(--mantine-radius-lg);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.4;
   color: var(--mantine-color-dimmed);
+  background-color: var(--mantine-color-body);
+}
+
+.phoneListHeading > span {
+  display: block;
+  padding: 0.375rem var(--mantine-spacing-md);
   background-color: var(--mantine-color-default-hover);
+  border: 1px solid var(--mantine-color-default-border);
+  border-block-end: 0;
+  border-start-start-radius: var(--mantine-radius-lg);
+  border-start-end-radius: var(--mantine-radius-lg);
 }
 
 .phoneListRows {
   padding: 0;
   margin: 0;
+  overflow: clip;
   list-style: none;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.phoneListHeading + .phoneListRows {
+  margin-block-start: calc(-1 * var(--mantine-radius-lg));
+  border-block-start: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .phoneListRows > li + li {

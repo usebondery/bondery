@@ -32,7 +32,7 @@
   "SelectedCountTemplate": "{count} people selected",
   "SelectedSingularCountTemplate": "1 person selected",
   "ShareBulk": "Share",
-  "ShareSelectPersonTooltip": "Select person",
+  "ShareSelectPersonTooltip": "Exactly one contact must be selected.",
   "SortButton": "Sort",
   "SortCreatedAsc": "Oldest added",
   "SortCreatedDesc": "Newest added",

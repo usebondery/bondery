@@ -2,9 +2,9 @@
 "use client";
 
 import {
+  ActionIconGroup,
   Anchor,
   Box,
-  Button,
   Checkbox,
   Group,
   Stack,
@@ -20,6 +20,7 @@ import {
 } from "@mantine/core";
 import { IconChecks } from "@tabler/icons-react";
 import { type CSSProperties, type ReactElement, useRef, useState } from "react";
+import { ActionIconButton } from "#ActionIconButton/ActionIconButton.js";
 import { ColumnVisibilityMenu } from "#DataTable/ColumnVisibilityMenu.js";
 import { countItems } from "#DataTable/countItems.js";
 import { DataTableRow } from "#DataTable/DataTableRow.js";
@@ -27,7 +28,7 @@ import { PhoneList } from "#DataTable/PhoneList.js";
 import { PhoneListSummary } from "#DataTable/PhoneListSummary.js";
 import { SearchInput, type SearchInputHandle } from "#DataTable/SearchInput.js";
 import { SortMenu } from "#DataTable/SortMenu.js";
-import type { DataTableProps } from "#DataTable/types.js";
+import type { BulkAction, DataTableProps } from "#DataTable/types.js";
 import { useElementHeight } from "#DataTable/useElementHeight.js";
 import { PhoneActionBar } from "#PhoneActionBar/PhoneActionBar.js";
 import { useIsPhone } from "#utils/useIsPhone.js";
@@ -39,6 +40,39 @@ import { useIsPhone } from "#utils/useIsPhone.js";
 /** Checkbox icon that renders IconChecks (used when all items across all pages are selected) */
 function AllCheckedIcon({ className }: { indeterminate: boolean | undefined; className: string }) {
   return <IconChecks className={className} size={18} />;
+}
+
+/**
+ * One action on the selected rows: an icon with its name in a tooltip, and why it is off.
+ * `data-disabled` and not `disabled`, because a disabled button opens no tooltip and takes no focus.
+ */
+function BulkActionButton({ action, onRun }: { action: BulkAction; onRun: () => void }) {
+  const isDisabled = Boolean(action.disabled);
+  const disabledReason = isDisabled ? action.disabledTooltip : undefined;
+  return (
+    <Tooltip
+      events={{ focus: true, hover: true, touch: true }}
+      label={
+        <>
+          {action.label}
+          {disabledReason ? <Text size="xs">{disabledReason}</Text> : null}
+        </>
+      }
+    >
+      <ActionIconButton
+        aria-disabled={isDisabled}
+        aria-label={action.label}
+        c={isDisabled ? undefined : action.color}
+        className="no-scale"
+        data-disabled={isDisabled ? true : undefined}
+        icon={action.icon}
+        loading={action.loading}
+        onClick={isDisabled ? undefined : onRun}
+        size={36}
+        variant={action.variant ?? "default"}
+      />
+    </Tooltip>
+  );
 }
 
 export type { DataTableProps } from "#DataTable/types.js";
@@ -256,27 +290,15 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Stack>
 
       {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
-        <Box className="dataTableBulkActions" role="group">
+        <ActionIconGroup className="dataTableBulkActions">
           {bulkActions.map((action) => (
-            <Tooltip
-              disabled={!action.disabled || !action.disabledTooltip}
+            <BulkActionButton
+              action={action}
               key={action.key}
-              label={action.disabled ? action.disabledTooltip : undefined}
-            >
-              <Button
-                className="dataTableBulkAction no-scale"
-                color={action.color}
-                disabled={action.disabled}
-                leftSection={action.icon}
-                loading={action.loading}
-                onClick={() => action.onClick(selectedIds)}
-                variant={action.variant ?? "default"}
-              >
-                {action.label}
-              </Button>
-            </Tooltip>
+              onRun={() => action.onClick(selectedIds)}
+            />
           ))}
-        </Box>
+        </ActionIconGroup>
       ) : null}
     </Group>
   ) : null;

@@ -7,31 +7,11 @@
   background-color: var(--mantine-primary-color-light);
 }
 
-/*
- * The actions appear with the first selected row. They wrap when the table is too narrow for one row.
- * The gaps show the background, which draws the lines between the buttons on every row.
- */
+/* The actions appear with the first selected row. */
 .dataTableBulkActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  overflow: hidden;
-  background-color: var(--mantine-color-default-border);
-  border: 1px solid var(--mantine-color-default-border);
-  border-radius: var(--mantine-radius-default);
   transition: var(--control-transition);
 
   @starting-style {
     opacity: 0;
   }
-}
-
-.dataTableBulkActions .dataTableBulkAction.dataTableBulkAction {
-  flex-grow: 1;
-  /* The frame adds one pixel above and below. */
-  height: calc(var(--button-height) - 2px);
-  /* The frame cuts off what is outside it. */
-  outline-offset: -2px;
-  border: 0;
-  border-radius: 0;
 }

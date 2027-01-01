@@ -4,8 +4,8 @@ import { canShareVcardFile, createVcardFile, shareVcardFile } from "./vcardFile"
 
 const FILE = createVcardFile(new Blob(["BEGIN:VCARD"]), [{ firstName: "Ada", id: "1" }]);
 
-function browser({ isTouch = true, navigator = {} }: { isTouch?: boolean; navigator?: object }) {
-  return { matchMedia: () => ({ matches: isTouch }), navigator } as unknown as Window;
+function browser(navigator: object) {
+  return { navigator } as unknown as Window;
 }
 
 describe("createVcardFile", () => {
@@ -33,18 +33,17 @@ describe("createVcardFile", () => {
 describe("canShareVcardFile", () => {
   const canShare = () => true;
 
-  it("is true on a touch device that accepts the file", () => {
-    assert.equal(canShareVcardFile(browser({ navigator: { canShare } })), true);
+  it("is true in a browser that accepts the file", () => {
+    assert.equal(canShareVcardFile(browser({ canShare })), true);
   });
 
   it("is false in Chromium, which says yes and then refuses a vCard", () => {
-    assert.equal(canShareVcardFile(browser({ navigator: { canShare, userAgentData: {} } })), false);
+    assert.equal(canShareVcardFile(browser({ canShare, userAgentData: {} })), false);
   });
 
-  it("is false on a computer, without support, and when the file is not accepted", () => {
-    assert.equal(canShareVcardFile(browser({ isTouch: false, navigator: { canShare } })), false);
+  it("is false without support and when the file is not accepted", () => {
     assert.equal(canShareVcardFile(browser({})), false);
-    assert.equal(canShareVcardFile(browser({ navigator: { canShare: () => false } })), false);
+    assert.equal(canShareVcardFile(browser({ canShare: () => false })), false);
   });
 });
 

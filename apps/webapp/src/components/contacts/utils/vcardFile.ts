@@ -23,11 +23,10 @@ export function createVcardFile(content: Blob, people: readonly VcardPerson[]): 
 }
 
 /**
- * Whether the share sheet takes a vCard, which is so on iPhone and iPad.
+ * Whether the share sheet takes a vCard, which is so in Safari and in every browser on iPhone and iPad.
  *
  * Chromium shares only the file types on a fixed list, and a vCard is not on it. Its `canShare`
  * still returns true and `share` then fails, so `userAgentData`, which only Chromium has, decides.
- * A computer offers only the download.
  *
  * @see https://github.com/chromium/chromium/blob/main/components/browser_ui/webshare/android/java/src/org/chromium/components/browser_ui/webshare/ShareServiceImpl.java
  */
@@ -37,7 +36,7 @@ export function canShareVcardFile(browser: Window = window): boolean {
     return false;
   }
   const sample = new File([], "contact.vcf", { type: VCARD_MIME_TYPE });
-  return browser.matchMedia("(pointer: coarse)").matches && navigator.canShare({ files: [sample] });
+  return navigator.canShare({ files: [sample] });
 }
 
 /** Opens the share sheet. Closing it is a choice of the person and not an error. */
