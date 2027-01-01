@@ -74,7 +74,7 @@ Align with [destructive-actions.md](./destructive-actions.md):
 ## Buttons and labels
 
 - Prefer verbs for primary actions: Save, Add, Import, Retry.
-- Placeholders describe expected input, not instructions essays.
+- A placeholder shows an example or a format, never the label again — see [forms-validation.md](./forms-validation.md#placeholders).
 - `aria-label` when visible label is insufficient — see mobile phone field rules in [forms-validation.md](./forms-validation.md).
 
 ---
@@ -83,11 +83,12 @@ Align with [destructive-actions.md](./destructive-actions.md):
 
 Use `…` (U+2026), never three ASCII full stops (`...`). Biome plugins `no-three-dot-ellipsis` and `no-three-dot-ellipsis-json` reject the ASCII form.
 
-| Use                                         | Example       |
-| ------------------------------------------- | ------------- |
-| Work still running                          | "Saving…"     |
-| Action that needs more input before it runs | "Merge with…" |
-| Search placeholder                          | "Search…"     |
+| Use                                         | Example        |
+| ------------------------------------------- | -------------- |
+| Work still running                          | "Saving…"      |
+| Action that needs more input before it runs | "Merge with…"  |
+| Search placeholder                          | "Search…"      |
+| Picker placeholder                          | "Select date…" |
 
 Do not add an ellipsis only because the action asks for confirmation. The button stays "Delete".
 

@@ -14,6 +14,7 @@
   "ErrorTitle": "Die Termine konnten nicht gespeichert werden",
   "MaxDatesReached": "Maximal 5 Termine erlaubt",
   "NextOccurrence": "Nächstes Mal: {weekday}, {date}",
+  "NoteLabel": "Notiz",
   "NotePlaceholder": "Optionale Notiz",
   "NotifyDayBefore": "{count} Tag vorher benachrichtigen",
   "NotifyDaysBefore": "{count} Tage vorher benachrichtigen",

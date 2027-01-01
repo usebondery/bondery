@@ -6,6 +6,7 @@ import type { TagWithCount } from "@bondery/schemas";
 import { Button, Stack, Text } from "@mantine/core";
 import { IconPlus, IconRefresh } from "@tabler/icons-react";
 import { EmptyState } from "@/components/shell/message/EmptyState";
+import { openDeleteTagModal } from "@/components/tags/openDeleteTagModal";
 import { openTagEditorModal } from "@/components/tags/openTagEditorModal";
 import {
   useCommonTranslations,
@@ -28,13 +29,12 @@ function openTag(tag?: TagWithCount) {
   openTagEditorModal({
     mode: tag ? "edit" : "create",
     onCreated: ignoreTagEditorCallback,
-    onDeleted: ignoreTagEditorCallback,
     onUpdated: ignoreTagEditorCallback,
     ...(tag ? { tag } : {}),
   });
 }
 
-/** Every tag as a row that opens the editor. */
+/** Every tag as a row with a menu to edit or delete it. */
 export function TagsSection() {
   const t = useTagsSettingsTranslations();
   const tCommon = useCommonTranslations();
@@ -60,7 +60,14 @@ export function TagsSection() {
 
   const renderRows = () => {
     if (tags) {
-      return tags.map((tag) => <TagRow key={tag.id} onClick={() => openTag(tag)} tag={tag} />);
+      return tags.map((tag) => (
+        <TagRow
+          key={tag.id}
+          onDelete={() => openDeleteTagModal({ label: tag.label, tagId: tag.id })}
+          onEdit={() => openTag(tag)}
+          tag={tag}
+        />
+      ));
     }
     if (isError) {
       return (

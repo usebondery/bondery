@@ -14,6 +14,7 @@
   "ErrorTitle": "A dátumokat nem sikerült elmenteni",
   "MaxDatesReached": "Legfeljebb 5 dátum adható meg",
   "NextOccurrence": "Legközelebb: {weekday}, {date}",
+  "NoteLabel": "Megjegyzés",
   "NotePlaceholder": "Opcionális megjegyzés",
   "NotifyDayBefore": "Értesítés {count} nappal előtte",
   "NotifyDaysBefore": "Értesítés {count} nappal előtte",

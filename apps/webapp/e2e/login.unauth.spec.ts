@@ -78,6 +78,18 @@ test.describe("unauthenticated login", () => {
     await expect(page.getByTestId("login-email")).toBeFocused();
   });
 
+  test("changes the drawing in step with the email step", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.getByTestId("letter-art")).toHaveCount(0);
+
+    await page.getByTestId("login-email-submit").click();
+    await expect(page.getByTestId("letter-art")).not.toHaveAttribute("data-open");
+    await expect(page.getByTestId("login-email")).toBeFocused();
+
+    await page.getByTestId("login-email-back").click();
+    await expect(page.getByTestId("letter-art")).toHaveCount(0);
+  });
+
   test("goes back from the email step to the sign-in methods", async ({ page }) => {
     await page.goto("/login");
     await page.getByTestId("login-email-submit").click();

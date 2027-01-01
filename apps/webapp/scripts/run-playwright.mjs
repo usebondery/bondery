@@ -12,7 +12,9 @@ const SETUP = /(?:^|=)setup$/u;
 
 function main() {
   const webappRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const args = process.argv.slice(2);
+  // `pnpm run test:e2e -- --project=auth` passes the `--` on, and Playwright would then read every
+  // option after it as a file name.
+  const args = process.argv.slice(2).filter((arg, index) => index > 0 || arg !== "--");
 
   function resolvePlaywrightCli() {
     const candidates = [

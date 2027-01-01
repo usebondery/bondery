@@ -32,6 +32,10 @@ describe("parseStep", () => {
       target: "Zapier: more actions",
     });
     assert.deepEqual(parseStep("fill:Label=a=b"), { kind: "fill", target: "Label", value: "a=b" });
+    assert.deepEqual(parseStep("type:https://ada.dev"), {
+      kind: "type",
+      target: "https://ada.dev",
+    });
   });
 
   it("rejects an unknown step", () => {

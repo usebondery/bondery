@@ -14,6 +14,7 @@
   "ErrorTitle": "Nije moguće spremiti datume",
   "MaxDatesReached": "Dopušteno je najviše 5 datuma",
   "NextOccurrence": "Sljedeći put: {weekday}, {date}",
+  "NoteLabel": "Bilješka",
   "NotePlaceholder": "Neobavezna bilješka",
   "NotifyDayBefore": "Obavijesti {count} dan ranije",
   "NotifyDaysBefore": "Obavijesti {count} dana ranije",

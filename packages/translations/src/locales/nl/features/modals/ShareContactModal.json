@@ -26,7 +26,7 @@
   "InvalidEmailError": "Voer een geldig e-mailadres in.",
   "InvalidEmailsError": "Eén of meer e-mailadressen zijn ongeldig.",
   "MaxRecipientsError": "Je kunt met maximaal 10 ontvangers delen.",
-  "MessageLabel": "Bericht (optioneel)",
+  "MessageLabel": "Bericht",
   "MessagePlaceholder": "Voeg een persoonlijk bericht toe voor de ontvanger…",
   "ModalTitle": "Contact delen",
   "NoFieldsSelectedError": "Selecteer minstens één veld om te delen.",

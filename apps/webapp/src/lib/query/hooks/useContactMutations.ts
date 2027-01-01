@@ -8,6 +8,7 @@ import {
   createContact,
   createContactRelationship,
   deleteContact,
+  deleteContactPhoto,
   deleteContactRelationship,
   deleteContacts,
   deleteContactsFiltered,
@@ -46,6 +47,32 @@ function patchAffectsMapPins(patch: UpdateContactPatch): boolean {
     "gisPoint" in patch ||
     "addresses" in patch
   );
+}
+
+interface ContactPhotoMutationOptions {
+  syncSettings?: boolean;
+}
+
+/** Shows the new photo at once, then refreshes each place that has a copy of it. */
+async function applyContactPhoto(
+  queryClient: QueryClient,
+  contactId: string,
+  avatar: string | null,
+  options?: ContactPhotoMutationOptions,
+): Promise<void> {
+  queryClient.setQueryData<Contact | undefined>(contactKeys.detail(contactId), (current) =>
+    current ? { ...current, avatar } : current,
+  );
+  if (options?.syncSettings) {
+    refreshAppShell();
+  }
+  await Promise.all([
+    invalidateContactDetail(queryClient, contactId),
+    invalidateContactLists(queryClient),
+    // Interactions embed a participant snapshot with the avatar.
+    queryClient.invalidateQueries({ queryKey: interactionKeys.all }),
+    ...(options?.syncSettings ? [invalidateSettings(queryClient)] : []),
+  ]);
 }
 
 export type UpdateContactPatch = Parameters<typeof updateContact>[1];
@@ -100,27 +127,25 @@ export function useUpdateContactMutation(
   });
 }
 
-export function useUploadContactPhotoMutation(
+/** Takes the contact id with each call, because a new person has none until the create succeeds. */
+export function useUploadContactPhotoMutation(options?: ContactPhotoMutationOptions) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ contactId, file }: { contactId: string; file: File }) =>
+      uploadContactPhoto(contactId, file),
+    onSuccess: ({ avatarUrl }, { contactId }) =>
+      applyContactPhoto(queryClient, contactId, avatarUrl, options),
+  });
+}
+
+export function useDeleteContactPhotoMutation(
   contactId: string,
-  options?: { syncSettings?: boolean },
+  options?: ContactPhotoMutationOptions,
 ) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (file: File) => uploadContactPhoto(contactId, file),
-    onSuccess: async ({ avatarUrl }) => {
-      if (avatarUrl) {
-        queryClient.setQueryData<Contact | undefined>(contactKeys.detail(contactId), (current) =>
-          current ? { ...current, avatar: avatarUrl } : current,
-        );
-      }
-
-      await Promise.all([
-        invalidateContactDetail(queryClient, contactId),
-        options?.syncSettings
-          ? Promise.all([invalidateSettings(queryClient), Promise.resolve(refreshAppShell())])
-          : Promise.resolve(),
-      ]);
-    },
+    mutationFn: () => deleteContactPhoto(contactId),
+    onSuccess: () => applyContactPhoto(queryClient, contactId, null, options),
   });
 }
 

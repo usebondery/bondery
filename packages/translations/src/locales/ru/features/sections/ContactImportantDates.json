@@ -14,6 +14,7 @@
   "ErrorTitle": "Не удалось сохранить даты",
   "MaxDatesReached": "Можно добавить не более 5 дат",
   "NextOccurrence": "Следующий раз: {weekday}, {date}",
+  "NoteLabel": "Заметка",
   "NotePlaceholder": "Необязательная заметка",
   "NotifyDayBefore": "Уведомить за {count} день",
   "NotifyDaysBefore": "Уведомить за {count} дн.",

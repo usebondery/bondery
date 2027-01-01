@@ -41,11 +41,9 @@ export function EmojiPicker({
     <Input.Wrapper
       error={error}
       label={label}
-      required
       styles={{
         label: disabled ? { color: "var(--mantine-color-disabled-color)" } : undefined,
       }}
-      withAsterisk
     >
       <Popover
         onChange={(nextOpened) => {

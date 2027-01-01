@@ -317,3 +317,7 @@ export async function uploadContactPhoto(
   );
   return { avatarUrl: body.avatarUrl ?? null };
 }
+
+export async function deleteContactPhoto(contactId: string): Promise<void> {
+  await clientApiJson(`${API_ROUTES.CONTACTS}/${contactId}/photo`, { method: "DELETE" });
+}

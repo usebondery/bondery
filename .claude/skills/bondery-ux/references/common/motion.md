@@ -28,6 +28,26 @@ Do not write a new `transition:` list per component. Use `var(--control-transiti
 
 ---
 
+## Every state, both ways
+
+A component has more states than hover and disabled: a file over a dropzone, selected, open, loading, saved, error. Each change that the user can see needs a transition, in and out.
+
+1. **List the states** of the component, and the changes between them. Include the way back: the file leaves, the menu closes, the error goes.
+2. **Keep the layer mounted** and switch it with a data attribute, such as `data-drag-over`. `{isDragOver ? <Overlay /> : null}` cannot fade, because an element that is not there has no state to fade from. Use Mantine `Transition` when the layer is expensive or takes the focus.
+3. **Move all parts of one change together.** They use the same token and start at the same time. When one part takes the place of another, the first fades out while the second fades in.
+4. **Show one signal at a time.** A layer that covers a control hides the small marks on that control, such as a badge.
+5. **Interrupt it.** Start the change and go back before it ends. It must turn around from where it is, without a jump.
+
+A transition is not appropriate when the user waits for it or does not see it:
+
+- text that the user types, and the result of a keyboard shortcut that runs many times
+- a page or a list that replaces another one
+- a large movement when the system asks for reduced motion. Keep the fade.
+
+A screenshot does not show a missing transition. Watch each change in the browser, or check in a Playwright test that the layer is in the DOM at rest with `opacity: 0`.
+
+---
+
 ## Mantine
 
 Mantine `Button` swaps `color` and `background` to the `--mantine-color-disabled-*` values. It does not set opacity. With `--control-transition` on the root, that swap fades.

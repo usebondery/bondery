@@ -14,6 +14,7 @@
   "ErrorTitle": "Impossible d'enregistrer les dates",
   "MaxDatesReached": "5 dates maximum",
   "NextOccurrence": "Prochaine fois : {weekday}, {date}",
+  "NoteLabel": "Note",
   "NotePlaceholder": "Note facultative",
   "NotifyDayBefore": "Notifier {count} jour avant",
   "NotifyDaysBefore": "Notifier {count} jours avant",

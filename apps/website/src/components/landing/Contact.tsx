@@ -1,7 +1,8 @@
 import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@bondery/helpers";
 import { AnchorLink, type AppHref } from "@bondery/mantine-next";
-import { Container, Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconBrandDiscord, IconBrandReddit, IconMail } from "@tabler/icons-react";
+import { PageContainer } from "@/components/page-container";
 import { PageTopSpacer } from "@/components/page-top-spacer";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 
@@ -39,7 +40,7 @@ export async function Contact() {
   ];
 
   return (
-    <Container size="md">
+    <PageContainer size="md">
       <PageTopSpacer />
       <Stack align="center" gap="xl">
         <Stack align="center" gap="md">
@@ -80,6 +81,6 @@ export async function Contact() {
           </Stack>
         </Paper>
       </Stack>
-    </Container>
+    </PageContainer>
   );
 }

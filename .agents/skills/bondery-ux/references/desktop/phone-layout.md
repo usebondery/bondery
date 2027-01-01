@@ -8,7 +8,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 ## Rules
 
-1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. Settings puts its rows in cards, see rule 15. The Groups page has no section card at any width, because its tiles are the cards. A people table always sits in a card, on People, on a group and on Map. Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. Settings puts its rows in cards, see rule 15. The Groups page has no section card at any width, because its tiles are the cards. A people table always sits in a card, on People, on a group and on Map. A phone list draws its own card, so its page has none (rule 16). Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
@@ -50,7 +50,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions and the item bar while rows are selected. Both bars are `PhoneActionBar`.
 
-14. **A phone style must not wait for JavaScript.** The server does not know the screen width. A `useMediaQuery` branch paints the desktop style first, then jumps or slides. Put position, size and transform in a CSS media query.
+14. **A phone style must not wait for JavaScript.** The server does not know the screen width. A `useMediaQuery` branch paints the desktop style first, then jumps or slides. Put position, size and transform in a CSS media query. When a phone needs other elements, render both and let `hiddenFrom` and `visibleFrom` show one. `useIsPhone` (`packages/mantine-next/src/utils/useIsPhone.ts`) is null until the page has hydrated, and after that it removes the hidden one.
 
 15. **Settings has one page per topic.** `/app/settings` is the menu and `/app/settings/<section>` is one section. A phone and a tablet show the menu as grouped rows, and a section with a back button. From `lg` (75em) the same `SettingsMenu` element is a second sidebar beside the section, and `/app/settings` shows Profile there.
     - To add a section, add its id to `settingsSections.ts`. TypeScript then asks for its title, icon and content. Add it to a group in `SettingsMenu`.
@@ -64,6 +64,8 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
     - The icon is a `ThemeIcon` with `variant="plain"`: a glyph is black on light and white on dark, without a tile. A brand logo keeps its colors.
     - Tiles are cards already, so set `isPlain` on their group.
     - Link to a section with `routeSettings("sources")`, not with a hash.
+
+16. **People are a list on a phone, not a table.** Pass `phoneList` to `DataTable`. A row is 64px: photo, name, and one line that tells two people with one name apart. The whole row opens the person. Press and hold selects it, and the Select button does the same for people who do not know the gesture. Photos stay while you select, and only a selected row shows a check. The line above the rows is always there, so a filter or a selection never moves the list. The People page uses it. Group and Map still show the table.
 
 ---
 

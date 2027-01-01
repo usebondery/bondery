@@ -114,6 +114,7 @@
     "test:availability": "tsx --test src/lib/query/*.test.ts src/lib/api/isNotFoundApiError.test.ts src/lib/api/availabilityStore.test.ts src/lib/api/applyTransportErrorPolicy.test.ts src/lib/api/health.test.ts src/lib/api/resolveServerApiUrl.test.ts src/lib/api/isMissingContactError.test.ts src/lib/api/resources/subscription.test.ts",
     "test:carddav": "tsx --test src/lib/carddav/*.test.ts",
     "test:commands": "tsx --test src/lib/commands/*.test.ts",
+    "test:contacts": "tsx --test \"src/app/(app)/app/(shell)/people/components/modals/add-contact/*.test.ts\" src/lib/phone/*.test.ts",
     "test:e2e": "node scripts/run-playwright.mjs",
     "test:e2e:auth-setup": "node scripts/run-playwright.mjs --project=setup",
     "test:e2e:debug": "node scripts/run-playwright.mjs --debug",
@@ -122,7 +123,7 @@
     "test:e2e:install-deps": "node scripts/install-playwright-deps.mjs",
     "test:feedback": "tsx --test src/lib/clipboard/*.test.ts src/lib/analytics/*.test.ts src/components/tags/*.test.ts",
     "test:imports": "tsx --test \"src/app/(app)/app/(shell)/settings/components/import/*.test.ts\"",
-    "test:last-interaction": "tsx --test \"src/app/(app)/app/(shell)/keep-in-touch/utils/*.test.ts\" \"src/app/(app)/app/(shell)/chat/components/message/*.test.ts\" src/components/contacts/utils/formatLastInteractionCell.test.ts src/lib/dates/toIsoDateTime.test.ts",
+    "test:last-interaction": "tsx --test \"src/app/(app)/app/(shell)/keep-in-touch/utils/*.test.ts\" \"src/app/(app)/app/(shell)/chat/components/message/*.test.ts\" src/components/contacts/utils/*.test.ts src/lib/dates/toIsoDateTime.test.ts",
     "test:merge": "tsx --test src/lib/merge/*.test.ts",
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
     "test:reminders": "tsx --test src/components/home/upcomingReminderDates.test.ts src/lib/i18n/formatDaysLeft.test.ts src/components/map/markerBounds.test.ts \"src/app/(app)/app/(shell)/person/[[]personId]/utils/*.test.ts\"",
@@ -133,5 +134,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.3-rc.1"
+  "version": "1.12.3-rc.2"
 }

@@ -1,33 +1,20 @@
 /*
   Mobile first: the count sits below the name. From 48em (Mantine `sm`) the count and the faces are
-  columns, so they line up across rows. Literal breakpoint: custom properties are not valid in
+  columns, so they line up across rows. The menu column has a fixed width, so the skeleton, which
+  has no menu, keeps the same columns. Literal breakpoint: custom properties are not valid in
   media queries.
 */
 .tag {
   display: grid;
   grid-template-areas:
-    "dot name faces chevron"
-    "dot count faces chevron";
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+    "dot name faces menu"
+    "dot count faces menu";
+  grid-template-columns: auto minmax(0, 1fr) auto 2.75rem;
   column-gap: var(--mantine-spacing-sm);
   align-items: center;
   inline-size: 100%;
   min-block-size: 4.25rem;
   padding-block: var(--mantine-spacing-xs);
-}
-
-.tag:focus-visible {
-  outline-offset: -2px;
-}
-
-@media (hover: hover) {
-  button.tag:hover {
-    background-color: var(--mantine-color-default-hover);
-  }
-}
-
-button.tag:active {
-  background-color: var(--mantine-color-default-hover);
 }
 
 .dot {
@@ -46,19 +33,15 @@ button.tag:active {
   grid-area: faces;
 }
 
-.chevron {
-  grid-area: chevron;
-  color: var(--mantine-color-dimmed);
-}
-
-.chevron:dir(rtl) {
-  scale: -1 1;
+.menu {
+  grid-area: menu;
+  justify-self: end;
 }
 
 @media (min-width: 48em) {
   .tag {
-    grid-template-areas: "dot name count faces chevron";
-    grid-template-columns: auto minmax(0, 1fr) 10rem 4.5rem auto;
+    grid-template-areas: "dot name count faces menu";
+    grid-template-columns: auto minmax(0, 1fr) 10rem 4.5rem 2.75rem;
     min-block-size: 3.5rem;
   }
 }

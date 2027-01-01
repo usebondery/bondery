@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 type SignInArtName = "mail" | "mail-expired" | "mail-open" | "name-tag" | "shield";
 
@@ -23,13 +23,15 @@ const TILE_STYLE: CSSProperties = {
 };
 
 type SignInArtProps = {
+  /** Takes the place of the drawing file, for a drawing that moves. */
+  children?: ReactNode;
   name: SignInArtName;
   /** Edge of the square tile. The drawing fills 66% of it. */
   size: number | string;
 };
 
 /** Decorative drawing for a sign-in screen, on a glass tile. */
-function SignInArt({ name, size }: SignInArtProps): ReactElement {
+function SignInArt({ children, name, size }: SignInArtProps): ReactElement {
   return (
     <span style={{ ...TILE_STYLE, height: size, width: size }}>
       <span
@@ -39,11 +41,13 @@ function SignInArt({ name, size }: SignInArtProps): ReactElement {
           width: "66%",
         }}
       >
-        <img
-          alt=""
-          src={SIGN_IN_ART_SRC[name]}
-          style={{ display: "block", height: "100%", width: "100%" }}
-        />
+        {children ?? (
+          <img
+            alt=""
+            src={SIGN_IN_ART_SRC[name]}
+            style={{ display: "block", height: "100%", width: "100%" }}
+          />
+        )}
       </span>
     </span>
   );

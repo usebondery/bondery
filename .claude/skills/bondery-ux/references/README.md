@@ -31,7 +31,7 @@ Also see [mobile/forms.md](./mobile/forms.md) (technical RHF patterns for mobile
 | [feedback-and-confirmations.md](./common/feedback-and-confirmations.md) | Toasts: when to skip, stacking, auto-close progress              |
 | [destructive-actions.md](./common/destructive-actions.md)               | Friction calibrated to reversibility                             |
 | [progressive-disclosure.md](./common/progressive-disclosure.md)         | Start minimal, reveal on demand                                  |
-| [forms-validation.md](./common/forms-validation.md)                     | Disable submit until valid (shared rules)                        |
+| [forms-validation.md](./common/forms-validation.md)                     | Disable submit until valid, required and optional marks          |
 | [motion.md](./common/motion.md)                                         | One transition, disabled controls fade instead of snap           |
 
 ## Mobile (Expo native)
@@ -55,6 +55,7 @@ Webapp on a phone is **not** this folder — see [desktop/mobile-pwa-shell.md](.
 | [modals.md](./desktop/modals.md)                         | Web modals, loading jobs, `ModalFooter`, blocking dismiss, full-width fields |
 | [date-inputs.md](./desktop/date-inputs.md)               | Start and end dates must not cross. The field shows the selected day         |
 | [filter-menus.md](./desktop/filter-menus.md)             | Filter menus put Reset at the top and clear every filter in the menu         |
+| [cancel-button.md](./desktop/cancel-button.md)           | When a dialog needs Cancel, on desktop and on a phone                        |
 | [create-more.md](./desktop/create-more.md)               | Repeatable create modals, Create more switch                                 |
 | [tooltips.md](./desktop/tooltips.md)                     | Mantine Tooltip: theme `multiline`, `withArrow`, `w: 300`                    |
 | [pointer.md](./desktop/pointer.md)                       | Drag cursor: `grab` at rest, `grabbing` while dragging                       |

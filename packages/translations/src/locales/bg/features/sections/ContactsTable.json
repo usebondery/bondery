@@ -40,7 +40,6 @@
   "SortNameDesc": "Име Z→A",
   "SortSurnameAsc": "Фамилии от А до Я",
   "SortSurnameDesc": "Фамилия от Z до A",
-  "TotalCountTemplate": "Всего {count} човек",
   "VisibleColumnsButton": "Видими колони",
   "VisibleColumnsSection": "Видимо"
 }

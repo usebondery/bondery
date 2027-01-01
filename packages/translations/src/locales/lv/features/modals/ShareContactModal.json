@@ -26,7 +26,7 @@
   "InvalidEmailError": "ievadi derīgu e-pasta adresi.",
   "InvalidEmailsError": "Viena vai vairākas e-pasta adreses nav derīgas.",
   "MaxRecipientsError": "Vari kopīgot ne vairāk kā 10 adresātus.",
-  "MessageLabel": "Ziņojums (pēc izvēles)",
+  "MessageLabel": "Ziņojums",
   "MessagePlaceholder": "Pievienot adresātam personisku ziņojumu…",
   "ModalTitle": "Kopīgot kontaktu",
   "NoFieldsSelectedError": "Atlasīt vismaz vienu lauku, ko kopīgot.",

@@ -53,6 +53,9 @@ export const OAUTH_PROVIDER_SCOPES = [...OIDC_SCOPES, API_ACCESS_SCOPE] as const
 
 export const MCP_OAUTH_SCOPES = [...OIDC_SCOPES, MCP_READ_SCOPE, MCP_WRITE_SCOPE] as const;
 
+/** Name that people see for the MCP server: server info, OAuth resource and its metadata. */
+export const MCP_DISPLAY_NAME = "Bondery MCP";
+
 /** Better Auth CIMD `clientDiscoveryId` stored on discovered clients. */
 export const CIMD_CLIENT_DISCOVERY_ID = "cimd";
 

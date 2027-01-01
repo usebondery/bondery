@@ -26,7 +26,7 @@
   "InvalidEmailError": "Bitte gib eine gültige E-Mail-Adresse ein.",
   "InvalidEmailsError": "Eine oder mehrere E-Mail-Adressen sind ungültig.",
   "MaxRecipientsError": "Du kannst mit bis zu 10 Empfängern teilen.",
-  "MessageLabel": "Nachricht (optional)",
+  "MessageLabel": "Nachricht",
   "MessagePlaceholder": "Füge eine persönliche Nachricht für den Empfänger hinzu…",
   "ModalTitle": "Kontakt teilen",
   "NoFieldsSelectedError": "Wähle mindestens ein Feld zum Teilen aus.",

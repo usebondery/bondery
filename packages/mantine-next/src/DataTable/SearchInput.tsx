@@ -2,7 +2,11 @@
 
 import { TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, type Ref, useImperativeHandle, useState } from "react";
+
+export interface SearchInputHandle {
+  clear: () => void;
+}
 
 /**
  * Isolated search input that owns its own local state.
@@ -14,23 +18,27 @@ export function SearchInput({
   placeholder,
   onChange,
   loading,
+  ref,
 }: {
   initialValue: string;
   placeholder?: string;
   onChange: (value: string) => void;
   loading?: boolean;
+  ref?: Ref<SearchInputHandle>;
 }): ReactElement {
   const [value, setValue] = useState(initialValue);
+  const change = (nextValue: string) => {
+    setValue(nextValue);
+    onChange(nextValue);
+  };
+  useImperativeHandle(ref, () => ({ clear: () => change("") }));
   return (
     <TextInput
       aria-label={placeholder}
       className="toolbarSearch"
       leftSection={<IconSearch size={16} />}
       loading={loading}
-      onChange={(e) => {
-        setValue(e.currentTarget.value);
-        onChange(e.currentTarget.value);
-      }}
+      onChange={(event) => change(event.currentTarget.value)}
       placeholder={placeholder}
       value={value}
     />

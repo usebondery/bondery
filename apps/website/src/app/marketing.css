@@ -5,6 +5,15 @@
 @import "@mantine/spotlight/styles.css";
 @import "@bondery/mantine-next/styles";
 
+/* The card starts at the Mantine `sm` breakpoint (48em), with its padding. A card
+   on a phone adds a second side inset. */
+@media (max-width: 47.99em) {
+  .legalDoc {
+    border: 0;
+    box-shadow: none;
+  }
+}
+
 .legalDoc :where(h2, h3, h4) {
   scroll-margin-top: 120px;
 }

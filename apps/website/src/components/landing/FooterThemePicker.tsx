@@ -15,15 +15,15 @@ export function FooterThemePicker() {
 
   return (
     <ThemePicker
+      ariaLabel={tFooter("Theme.Aria")}
       labels={{
         dark: tFooter("Theme.Dark"),
         light: tFooter("Theme.Light"),
         system: tFooter("Theme.System"),
-        title: tFooter("Theme.Aria"),
+        title: null,
       }}
       onChange={setColorScheme}
       value={value}
-      variant="icons"
     />
   );
 }

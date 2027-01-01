@@ -44,7 +44,6 @@
   "SortNameDesc": "Назва Z→A",
   "SortSurnameAsc": "Прізвища від А до Я",
   "SortSurnameDesc": "Прізвище Z→A",
-  "TotalCountTemplate": "{count} загальна кількість осіб",
   "VisibleColumnsButton": "Видимі стовпці",
   "VisibleColumnsSection": "Видимі"
 }

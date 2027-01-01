@@ -42,7 +42,6 @@
   "SortNameDesc": "Jméno Z→A",
   "SortSurnameAsc": "Příjmení A→Z",
   "SortSurnameDesc": "Příjmení Z→A",
-  "TotalCountTemplate": "celkem {count} lidí",
   "VisibleColumnsButton": "Viditelné sloupce",
   "VisibleColumnsSection": "Viditelné"
 }

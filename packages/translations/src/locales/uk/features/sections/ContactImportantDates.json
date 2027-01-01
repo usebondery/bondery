@@ -14,6 +14,7 @@
   "ErrorTitle": "Не вдалося зберегти дати",
   "MaxDatesReached": "Можна додати не більше 5 дат",
   "NextOccurrence": "Наступного разу: {weekday}, {date}",
+  "NoteLabel": "Примітка",
   "NotePlaceholder": "Додаткова примітка",
   "NotifyDayBefore": "Повідомити {count} за день до",
   "NotifyDaysBefore": "Повідомляти за {count} днів до",

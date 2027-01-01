@@ -1,4 +1,4 @@
-import { Group, Paper, Skeleton, Stack } from "@mantine/core";
+import { Box, Group, Paper, Skeleton, Stack } from "@mantine/core";
 import { PageHeaderSkeleton } from "@/components/shell/PageHeaderSkeleton";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import type { ColumnKey } from "@/lib/contacts/table-types";
@@ -18,6 +18,38 @@ interface PeopleTableSkeletonProps {
    * what a first-time visitor sees.
    */
   columns?: ColumnKey[];
+  /** Match the phone list of the People page. Tables without one keep the table shape. */
+  hasPhoneList?: boolean;
+}
+
+/** Phone rows of the real height, so nothing moves when the people arrive. */
+function PeoplePhoneListSkeleton() {
+  return (
+    <Stack gap="md" hiddenFrom="sm" pt="md">
+      <Group gap="xs" wrap="nowrap">
+        <Skeleton height={44} style={{ flex: 1 }} />
+        <Skeleton height={44} width={44} />
+        <Skeleton height={44} width={44} />
+      </Group>
+      <Group h={44} justify="space-between">
+        <Skeleton height={14} width={90} />
+        <Skeleton height={14} width={50} />
+      </Group>
+      <div className="phoneList">
+        <ul className="phoneListRows">
+          {Array.from({ length: 9 }, (_, row) => row).map((row) => (
+            <li className="phoneListRow" key={row}>
+              <Skeleton circle height={44} />
+              <Stack gap="xs">
+                <Skeleton height={12} width={130} />
+                <Skeleton height={10} width={190} />
+              </Stack>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Stack>
+  );
 }
 
 /**
@@ -103,9 +135,10 @@ export function PeoplePageHeaderSkeleton() {
  */
 export function PeopleTableSkeleton({
   columns = DEFAULT_VISIBLE_COLUMNS,
+  hasPhoneList = false,
 }: PeopleTableSkeletonProps) {
-  return (
-    <Paper p="md" radius="md" shadow="sm" withBorder>
+  const table = (
+    <Paper p="md" radius="md" shadow="sm" visibleFrom={hasPhoneList ? "sm" : undefined} withBorder>
       {/* Toolbar: search + sort + columns button */}
       <Group justify="space-between" mb="md">
         <Skeleton height={36} radius="sm" width={280} />
@@ -153,6 +186,14 @@ export function PeopleTableSkeleton({
       </Stack>
     </Paper>
   );
+  return hasPhoneList ? (
+    <Box>
+      <PeoplePhoneListSkeleton />
+      {table}
+    </Box>
+  ) : (
+    table
+  );
 }
 
 /**
@@ -167,7 +208,7 @@ export function PeoplePageSkeleton() {
   return (
     <PageWrapper>
       <PeoplePageHeaderSkeleton />
-      <PeopleTableSkeleton />
+      <PeopleTableSkeleton hasPhoneList />
     </PageWrapper>
   );
 }

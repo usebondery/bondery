@@ -26,7 +26,7 @@
   "InvalidEmailError": "Zadajte platnú e-mailovú adresu.",
   "InvalidEmailsError": "Jedna alebo viac e-mailových adries je neplatná.",
   "MaxRecipientsError": "Môžete zdieľať najviac s 10 príjemcami.",
-  "MessageLabel": "Správa (voliteľná)",
+  "MessageLabel": "Správa",
   "MessagePlaceholder": "Pridajte osobnú správu…",
   "ModalTitle": "Zdieľať kontakt",
   "NoFieldsSelectedError": "Vyberte aspoň jedno pole na zdieľanie.",

@@ -26,7 +26,7 @@
   "InvalidEmailError": "Ange en giltig e-postadress.",
   "InvalidEmailsError": "En eller flera e-postadresser är ogiltiga.",
   "MaxRecipientsError": "Du kan dela med upp till 10 mottagare.",
-  "MessageLabel": "Meddelande (valfritt)",
+  "MessageLabel": "Meddelande",
   "MessagePlaceholder": "Lägg till ett personligt meddelande till mottagaren…",
   "ModalTitle": "Dela kontakt",
   "NoFieldsSelectedError": "Välj minst ett fält som du vill dela.",

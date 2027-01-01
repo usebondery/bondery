@@ -13,7 +13,6 @@ import {
   submitFeedback,
   updateImportFollowup,
   updateSettings,
-  uploadMePhoto,
 } from "@/lib/api/domains/settings";
 import { refreshAppShell } from "@/lib/app/refreshAppShell";
 import { invalidateSettings } from "@/lib/query/invalidation";
@@ -63,19 +62,6 @@ export function useUpdateSettingsMutation() {
     onSuccess: async (_data, patch) => {
       await invalidateSettings(queryClient);
       applySettingsPatchToShell(patch);
-    },
-  });
-}
-
-export function useUploadMePhotoMutation() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: uploadMePhoto,
-    onSuccess: async ({ avatarUrl }) => {
-      await invalidateSettings(queryClient);
-      if (avatarUrl) {
-        applyUserSessionFromRef({ avatarUrl });
-      }
     },
   });
 }

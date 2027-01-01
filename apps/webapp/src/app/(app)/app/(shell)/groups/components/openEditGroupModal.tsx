@@ -4,11 +4,12 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import {
   EmojiPicker,
   errorNotificationTemplate,
+  getRandomEmoji,
   ModalFooter,
   ModalTitle,
 } from "@bondery/mantine-next";
 import { updateGroupSchema } from "@bondery/schemas";
-import { Box, ColorInput, DEFAULT_THEME, Group, Stack, TextInput } from "@mantine/core";
+import { Box, ColorInput, Group, Stack, TextInput } from "@mantine/core";
 import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -18,23 +19,9 @@ import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/gen
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useUpdateGroupMutation } from "@/lib/query/hooks/useGroups";
+import { nonEmpty } from "@/lib/shared/nonEmpty";
 import { GroupDescriptionInput } from "./GroupDescriptionInput";
-
-// Predefined color swatches
-const COLOR_SWATCHES = [
-  ...DEFAULT_THEME.colors.red.slice(5, 8),
-  ...DEFAULT_THEME.colors.pink.slice(5, 8),
-  ...DEFAULT_THEME.colors.grape.slice(5, 8),
-  ...DEFAULT_THEME.colors.violet.slice(5, 8),
-  ...DEFAULT_THEME.colors.indigo.slice(5, 8),
-  ...DEFAULT_THEME.colors.blue.slice(5, 8),
-  ...DEFAULT_THEME.colors.cyan.slice(5, 8),
-  ...DEFAULT_THEME.colors.teal.slice(5, 8),
-  ...DEFAULT_THEME.colors.green.slice(5, 8),
-  ...DEFAULT_THEME.colors.lime.slice(5, 8),
-  ...DEFAULT_THEME.colors.yellow.slice(5, 8),
-  ...DEFAULT_THEME.colors.orange.slice(5, 8),
-];
+import { COLOR_SWATCHES, getRandomColor } from "./groupColors";
 
 type GroupFormFieldErrors = {
   emoji?: string;
@@ -69,15 +56,17 @@ function EditGroupForm({
   const { closeModal } = useModalDismiss(modalId, isBlocking);
 
   const form = useForm({
+    // An older group can lack a color or an emoji, and the form cannot be saved without them.
     initialValues: {
-      color: initialColor,
+      color: nonEmpty(initialColor) ?? getRandomColor(),
       description: initialDescription,
-      emoji: initialEmoji,
+      emoji: nonEmpty(initialEmoji) ?? getRandomEmoji(),
       label: initialLabel,
     },
     mode: "controlled",
     validate: schemaResolver(updateGroupSchema, { sync: true }),
   });
+  const canSubmit = updateGroupSchema.safeParse(form.values).success;
 
   const handleSubmit = async (values: typeof form.values) => {
     setIsSubmitting(true);
@@ -104,7 +93,7 @@ function EditGroupForm({
   };
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
       <Stack gap="md">
         <Group align="flex-start" gap="md">
           <Box style={{ width: 80 }}>
@@ -127,7 +116,6 @@ function EditGroupForm({
               label={t("EditGroupModal.LabelInput")}
               placeholder={t("EditGroupModal.LabelPlaceholder")}
               required
-              withAsterisk
               {...form.getInputProps("label")}
             />
           </Box>
@@ -147,12 +135,11 @@ function EditGroupForm({
           placeholder={t("EditGroupModal.ColorPlaceholder")}
           swatches={COLOR_SWATCHES}
           swatchesPerRow={9}
-          withAsterisk
           {...form.getInputProps("color")}
         />
 
         <ModalFooter
-          actionDisabled={isSubmitting}
+          actionDisabled={isSubmitting || !canSubmit}
           actionLabel={t("EditGroupModal.SaveChanges")}
           actionLeftSection={<IconCheck size={16} />}
           actionLoading={isSubmitting}

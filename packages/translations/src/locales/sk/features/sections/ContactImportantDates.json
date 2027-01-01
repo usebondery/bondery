@@ -14,6 +14,7 @@
   "ErrorTitle": "Nepodarilo sa uložiť dátumy",
   "MaxDatesReached": "Povolených je najviac 5 dátumov",
   "NextOccurrence": "Najbližšie: {weekday}, {date}",
+  "NoteLabel": "Poznámka",
   "NotePlaceholder": "Voliteľná poznámka",
   "NotifyDayBefore": "Upozorniť {count} deň vopred",
   "NotifyDaysBefore": "Upozorniť {count} dní vopred",

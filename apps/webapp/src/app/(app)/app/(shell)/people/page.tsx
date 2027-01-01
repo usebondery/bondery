@@ -79,7 +79,7 @@ export default async function PeoplePage({
         <PeopleHeaderClient />
 
         {/* Table streams in once contacts query prefetch resolves */}
-        <Suspense fallback={<PeopleTableSkeleton columns={visibleColumns} />}>
+        <Suspense fallback={<PeopleTableSkeleton columns={visibleColumns} hasPhoneList />}>
           <PeopleTableLoader filter={filter} savedColumnVisibility={savedColumnVisibility} />
         </Suspense>
       </Stack>

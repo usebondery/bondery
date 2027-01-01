@@ -1,13 +1,15 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 ## [Unreleased]
 
 ### ✨ Added
 
+- Web app: fit a photo in the circle before you save it. Drag to move it, zoom and turn it. Tap the photo of a person, or your own on Myself, to upload a new photo, adjust the current one or remove it. On a computer you can also drop a file on the photo. The size of the file no longer matters, because only the part in the circle is uploaded.
+- Web app: add a photo, phone numbers, email addresses and links when you create a person. The form starts with the name. Tap Phone, Email or Link to add a field. Paste a link to a profile, and Bondery picks the network and keeps only the username.
 - Webapp: one command list drives the palette, keyboard shortcuts, and header buttons. C, N, and F work on every page. A single-key shortcut does nothing while a dialog is open. Press ? for the shortcut list.
 - Web app, API and MCP: a group can have a description of up to 200 characters. Add it when you create or edit a group. It shows under the group name and is part of the data export.
 
@@ -16,12 +18,15 @@ last_updated: 2026-12-30
 - Web app: a link to a person, group, chat or settings page that does not exist opens a clear page with the app menu and one button that leads on. Before, most of these links opened a bare "404" with no way back. When the server is down, a group page says so and offers Retry. It no longer says that the group does not exist. After you delete a person or a group, Back does not return to it.
 - Website and docs: a page that does not exist has a new look, a chat in which the page reads our message and never answers. The website offers Back to Home and Contact us. The docs offer search, Getting started, How-to guides and Self-hosting.
 - Web app: People, Groups, a group without people, Interactions, Keep in touch, Graph and Fix & merge have a new page for when nothing is there yet. It has a drawing for that page, says what will appear there, and has a button for the first step. People offers to import your contacts first, and to create one person second. Before, most of them showed a gray line of text, and Interactions showed nothing.
-- Webapp: a success notification appears only when the result is off-screen, invisible, or long-running. Theme, timezone, a name edit, and a deleted row stay silent. Titles name the thing and what happened. Failures start with "Couldn't". The follow-up action sits in the same row as the title.
-- Web app on a phone: a dialog such as Create person or Log interaction slides up from the bottom of the screen. The main button is full width, and Cancel is below it.
+- Webapp: a success notification appears only when the result is off-screen, invisible, or long-running. Theme, timezone, a name edit, and a deleted row stay silent. Titles name the thing and what happened. Failures start with "Couldn't". The follow-up action sits in the same row as the title, in a fully rounded button.
+- Web app on a phone: a dialog such as Create person or Log interaction slides up from the bottom of the screen, and the main button is full width.
 - Web app on a phone: page actions such as Create person, Import contacts and Add people to group are round icon buttons at the bottom right. Filter, Sort and Visible columns show only their icon.
 - Web app on a phone: a person page shows the photo first, then the name, headline, location and larger contact buttons. Tap the name to edit it. Tap a contact button to open or edit that contact detail.
+- Web app: the photo of a person has a small camera at its edge, so you can see that you can change it. On a computer it shows when you point at the photo. When you drag a file over the photo, the drop circle fades in and out.
+- Web app: a new phone number, WhatsApp number or Signal number starts with the country code from your settings. On a phone, the number has a line of its own on a person page, with its type and buttons below it.
 - Web app: the Actions button on a person and on a chat is now a three-dot menu, and page titles are smaller.
 - Web app on a phone: a person, your own profile and a group have a floating bar with the three main actions. For a person these are Log interaction, Edit groups and Share. The three-dot button in the bar lists every action, and the menu at the top of the page is gone.
+- Web app on a phone: People is a list. Each row shows the photo, the name and the headline, and a tap anywhere on it opens the person. Letters or months split the list, depending on the sort. Press and hold a row to select it, or tap Select.
 - Web app on a phone: select people in a table and a bar at the bottom shows the count with Log interaction, Edit groups and Delete. The three-dot button lists every action.
 - Web app on a phone: the filter on People and on Interactions opens from the bottom of the screen, and the date picker fits the screen. In Settings, buttons and fields sit below the text at full width.
 - Web app: Keep in touch says how late you are, such as "12 days late", instead of the due date. Hover over it to see the date. On a phone each person has their own card with the frequency and Done at the bottom, and the page no longer slides sideways.
@@ -29,24 +34,30 @@ last_updated: 2026-12-30
 - Web app on a phone: a round search button at the bottom left opens search and the keyboard on every page except a chat. Search in the menu stays.
 - Web app: Settings has one page per topic: Profile, Preferences, Tags, Subscription, Advanced, Sources, Destinations and Two-way connections. On a phone, Settings is a list that opens each page. On a computer, the list is a second sidebar beside the page. Each setting has its own row, and old links to a part of Settings still work.
 - Web app: Sources holds the browser extension and the one-time imports, Destinations holds the export, and Two-way connections holds AI assistants (MCP), your phone and computer (CardDAV) and API keys. The product analytics switch is now under Advanced. Sign out and Delete account are at the end of Profile.
-- Web app: Tags in Settings is a list. Each row shows the color, the name, how many people have the tag and up to three of their photos. Tap a row to edit the tag. Create new tag is above the list. When the tags do not load, the page says so and offers Retry. Before, it looked as if you had no tags.
+- Web app: Tags in Settings is a list. Each row shows the color, the name, how many people have the tag and up to three of their photos. The three-dot menu on a row holds Edit and Delete. Create new tag is above the list. When the tags do not load, the page says so and offers Retry. Before, it looked as if you had no tags.
 - Web app: Two-way connections shows every connected assistant, device and API key on the page. Before, assistants and devices were inside dialogs. Passkeys, API keys and devices show their name and when you last used them, and the three-dot menu holds Rename and Delete.
+- Web app: Add device, for your phone and computer, opens with a short animation. Your contacts land on a phone, and then a call and a message show a name in place of a number. The page says that a contact you delete on your phone is also deleted in Bondery. The list of what syncs is in the docs.
 - Web app: group cards have a soft tint of the group color, with the emoji, the name, the number of people and their photos. A dashed tile at the end of the Groups page creates a group. On a phone, two cards fit side by side.
 - Web app: the groups on a person page show how many people are in each group. Before, only that person was counted.
 - Web app: a group page starts with the emoji, name and description of the group on a tint of its color. Edit, Duplicate and Delete are in the three-dot menu there. The Groups page no longer puts its content in a card.
 - Web app: the LinkedIn enrichment card looks the same on a person page and on Fix & merge, and its button is full width on a phone. On Fix & merge, Refresh is beside the Active and Hidden switch.
-- Web app: Log in, Confirm it's you and Connect an app have a new look. Email has its own step, and a picture shows where you are. The method you used last stands out, with a Last used label inside its button. The order of the methods stays the same on every visit. When a login link has expired, a page says so and offers a new one.
+- Web app: Log in, Confirm it's you and Connect an app have a new look. Email has its own step, and a picture shows where you are. The picture changes smoothly from step to step, and the envelope opens when the link is sent. During a passkey login the picture is a lock, which turns into a green check when you are in. Confirm it's you shows the same check when you come back from GitHub, LinkedIn or the email link. The method you used last stands out, with a Last used label inside its button. The order of the methods stays the same on every visit. When a login link has expired, a page says so and offers a new one.
 - Web app: important dates on a person page are rows with a calendar icon, the reminder, and a label that shows how soon the date is. Hover over the calendar icon to read the full date. Tap a row to edit it.
 - Web app: the addresses of a person share one card with a map. Tap an address to see it on the map. Each pin shows the emoji of its address, and its tooltip has the type and the address. The three-dot menu copies it, opens it in Google Maps, Mapy.com or Waze, or makes it the preferred one.
 - Web app: a person page has the buttons Add date, Add address and Add relationship. Each opens a form with Save, and nothing is added before you save.
-- Web app: before you connect an app, the page names the app and your account, and offers Read only or Full access with what each one allows. Known apps such as Claude, ChatGPT and Cursor show their logo. After you approve, a green check shows that the app is connected, and then you go back to it. If the app is outside the browser, the page stays and says so. On a phone, Approve and Deny are at the bottom of the screen. Confirm it's you says what you are about to do, and shows the account with its photo, name and email.
+- Web app: before you connect an app, the page names the app, shows your account with its photo, name and email, and offers Read only or Full access with what each one allows. Known apps such as Claude, ChatGPT and Cursor show their logo. After you approve, a green check shows that the app is connected, and then you go back to it. If the app is outside the browser, the page stays and says so. On a phone, Approve and Deny are at the bottom of the screen. Confirm it's you says what you are about to do, and shows the account with its photo, name and email.
+- Web app: when you create an API key, you choose Read only or Full access from the same cards as when you connect an app.
+- Web app: the MCP setup window shows the MCP URL and the install buttons. The mcp.json text is now only in the docs.
+- Website: every page starts at the same distance from the side of the screen. Before, the docs and the legal pages had a much larger gap on a phone than the landing page. The theme switch in the footer shows names beside the icons, as in the web app.
+- API and MCP: the MCP server now tells assistants its display name, Bondery MCP.
 - Web app: you can ask for a new login link after 20 seconds. Before, it was 30.
 - Web app and website: the loading ring has rounded ends.
 - Web app: the buttons in onboarding look and sit like the buttons in every other dialog.
 - Web app: a long name in an interaction ends with `…` and no longer runs past the edge.
 - Web app: the character count in a field lines up with the edge of the field.
-- Web app, website and Chrome extension: switches with two or more options side by side, such as Browse and Chats, have fully rounded ends and centered text. The keep-in-touch frequency has an activity icon.
+- Web app, website and Chrome extension: switches with two or more options side by side, such as Browse and Chats, have fully rounded ends and centered text. The line between two options has round ends too. The keep-in-touch frequency has an activity icon.
 - Map: the location search is larger and has no card behind it, and the Locations and Addresses switch is below it. A round my location button sits above the zoom buttons at the bottom right. On a phone the map spans the full screen width.
+- Web app: a form marks a field with an asterisk only when you can leave it empty and other fields are optional. Color and emoji have no asterisk, because they always have a value. Log interaction says that notes are optional. The main button in Create person, Create group, Edit group and Log interaction stays gray until the required fields are filled in, as in the other forms.
 - Copy: progress, search and incomplete-action text uses `…` instead of three full stops, in every locale. Contributors: Biome plugins `no-three-dot-ellipsis` and `no-three-dot-ellipsis-json` reject the ASCII form.
 - Web app and website: modals and search windows have rounder corners, and all of them share one corner size.
 - Web app: after you delete your account, a goodbye page confirms that your data is gone. Before, you landed on the login page without a word.
@@ -54,6 +65,11 @@ last_updated: 2026-12-30
 
 ### 🐛 Fixed
 
+- Web app: the number above the people on People and on a group counts everyone who matches the search and the filter. Before, it counted only the people loaded so far, 50 at first.
+- Web app: a tag filter without a match on People says that no people were found. Before, it said that you had not added any contacts yet.
+- Web app: after Select all, Edit groups and Merge no longer act on only the people you picked before it. Edit groups stays off until everyone is loaded.
+- Web app: closing the passkey window of the browser no longer shows an error.
+- Web app: you can change a saved phone number or email address without a stop after each character. Before, the field lost the cursor each time you typed.
 - Emails: the Bondery logo now shows in Gmail and Outlook. They remove the image format that we used before.
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
 - Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
