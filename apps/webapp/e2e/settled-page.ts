@@ -25,8 +25,22 @@ export async function waitForSettledPage(page: Page, timeout = 60_000): Promise<
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** Stops motion and hides the caret, toasts and dev tools, then lets the layout settle. */
-export async function cleanForCapture(page: Page): Promise<void> {
+/**
+ * Stops motion and hides the caret, notifications and dev tools, then lets the layout settle.
+ * `hasNotifications` keeps the notifications, for a shot that is about one.
+ */
+export async function cleanForCapture(
+  page: Page,
+  { hasNotifications = false }: { hasNotifications?: boolean } = {},
+): Promise<void> {
+  const hidden = [
+    "nextjs-portal",
+    ".tsqd-parent-container",
+    "[data-nextjs-toast]",
+    "[data-nextjs-dev-tools-button]",
+    "[data-next-badge-root]",
+    ...(hasNotifications ? [] : [".mantine-Notifications-root", ".mantine-Notification-root"]),
+  ];
   await page.addStyleTag({
     content: `
       *, *::before, *::after {
@@ -34,13 +48,7 @@ export async function cleanForCapture(page: Page): Promise<void> {
         caret-color: transparent !important;
         transition: none !important;
       }
-      nextjs-portal,
-      .tsqd-parent-container,
-      [data-nextjs-toast],
-      [data-nextjs-dev-tools-button],
-      [data-next-badge-root],
-      .mantine-Notifications-root,
-      .mantine-Notification-root { display: none !important; }
+      ${hidden.join(", ")} { display: none !important; }
     `,
   });
   await page.evaluate(

@@ -15,8 +15,8 @@ function framesOf(kit) {
     onMap: (scene, heading, note) =>
       kit.phone(
         { isFit: true, note, title: heading },
-        kit.image("person-facts/map-phone.png", "Map of London with two pins"),
         shot(scene, heading),
+        kit.image("person-facts/map-phone.png", "Map of London with two pins"),
       ),
     phone,
   };
@@ -87,7 +87,7 @@ function review(kit, { desktop, phone }) {
 function elsewhere(kit, { detail, onMap }) {
   return kit.section(
     "4. The map and the person",
-    "The map says why somebody is not there yet. The person page stays calm.",
+    "A card above the map says why somebody is not there yet. The person page stays calm.",
     kit.row(
       onMap("map-working", "Map, still working", "Goes away when the work is done."),
       onMap("map-missing", "Map, some not found", "Opens Fix & merge."),

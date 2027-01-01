@@ -213,7 +213,7 @@ async function capture(input: CaptureInput): Promise<ShotResult> {
     if (overflow > 0) {
       problems.push(`${overflow}px wider than the screen`);
     }
-    await cleanForCapture(page);
+    await cleanForCapture(page, { hasNotifications: options.hasNotifications });
     await page.screenshot({ animations: "disabled", path: join(outputDir, file) });
   } finally {
     await context.close();

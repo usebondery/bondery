@@ -91,3 +91,10 @@ describe("buildChatPage", () => {
     assert.ok(html.includes("&lt;b&gt;"));
   });
 });
+
+describe("--notifications", () => {
+  it("is off unless it is asked for", () => {
+    assert.equal(parsePageShotsOptions(["people"]).hasNotifications, false);
+    assert.equal(parsePageShotsOptions(["people", "--notifications"]).hasNotifications, true);
+  });
+});

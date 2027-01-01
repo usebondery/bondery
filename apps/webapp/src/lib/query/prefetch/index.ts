@@ -1,4 +1,4 @@
-export { prefetchAddressesWithoutPin } from "./addressPins";
+export { prefetchAddressesWithoutPin, prefetchAddressPinProgress } from "./addressPins";
 export { prefetchApiKeys } from "./apiKeys";
 export { prefetchCarddav } from "./carddav";
 export { fetchChatSessionMessages, prefetchChatSessions } from "./chat";

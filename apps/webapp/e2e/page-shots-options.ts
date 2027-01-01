@@ -99,6 +99,8 @@ function slug(path: string): string {
 }
 
 interface PageShotsOptions {
+  /** Keeps notifications in the picture. Without it, a passing toast covers no content. */
+  hasNotifications: boolean;
   isFull: boolean;
   isSignedOut: boolean;
   language: string | undefined;
@@ -117,6 +119,7 @@ function parsePageShotsOptions(argv: string[]): PageShotsOptions {
       do: { default: [], multiple: true, type: "string" },
       full: { default: false, type: "boolean" },
       lang: { type: "string" },
+      notifications: { default: false, type: "boolean" },
       "signed-out": { default: false, type: "boolean" },
       size: { default: "phone,desktop", type: "string" },
       theme: { default: "light", type: "string" },
@@ -174,6 +177,7 @@ function parsePageShotsOptions(argv: string[]): PageShotsOptions {
   }
 
   return {
+    hasNotifications: values.notifications,
     isFull: values.full,
     isSignedOut,
     language: values.lang,

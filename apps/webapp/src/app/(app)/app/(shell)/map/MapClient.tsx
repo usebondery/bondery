@@ -2,8 +2,7 @@
 
 import { Stack } from "@mantine/core";
 import { IconMap2 } from "@tabler/icons-react";
-import { useState } from "react";
-import { AddressPinMapCard } from "@/components/address-pins/AddressPinMapCard";
+import { type ReactNode, useState } from "react";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { useUserSession } from "@/components/shell/UserSessionProvider";
@@ -20,10 +19,11 @@ import { useMapTableColumns } from "./hooks/useMapTableColumns";
 import type { MapView } from "./utils/types";
 
 interface MapClientProps {
+  addressPinCard: ReactNode;
   view: MapView;
 }
 
-export function MapClient({ view }: MapClientProps) {
+export function MapClient({ addressPinCard, view }: MapClientProps) {
   const t = useMapPageTranslations();
   const { avatarUrl, displayName } = useUserSession();
 
@@ -65,6 +65,8 @@ export function MapClient({ view }: MapClientProps) {
           title={t("Title")}
         />
 
+        {addressPinCard}
+
         <MapCanvas
           avatarUrl={avatarUrl}
           displayName={displayName}
@@ -85,8 +87,6 @@ export function MapClient({ view }: MapClientProps) {
           selfLocation={selfLocation}
           view={view}
         />
-
-        <AddressPinMapCard />
 
         {mapReady ? (
           <MapPinsTable

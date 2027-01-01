@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getMapPageTranslations } from "@/lib/i18n/generated/hooks.server";
 import { staticPageTitle } from "@/lib/metadata/pageTitles";
-import { MapClient } from "./MapClient";
+import { MapLoader } from "./MapLoader";
 import type { MapView } from "./utils/types";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,5 +16,5 @@ export default async function MapPage({
 }) {
   const { view } = await searchParams;
   const resolvedView: MapView = view === "addresses" ? "addresses" : "locations";
-  return <MapClient view={resolvedView} />;
+  return <MapLoader view={resolvedView} />;
 }

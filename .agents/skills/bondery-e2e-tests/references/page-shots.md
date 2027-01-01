@@ -32,16 +32,17 @@ The script signs in as `page-shots@example.test` through Mailpit and imports the
 
 ## Options
 
-| Option         | Value                                                                         | Default         |
-| -------------- | ----------------------------------------------------------------------------- | --------------- |
-| `--size`       | `phone` (390), `narrow` (320), `tablet` (820), `desktop` (1280), or `412x915` | `phone,desktop` |
-| `--theme`      | `light`, `dark`                                                               | `light`         |
-| `--device`     | `iphone`, `android`. The browser says it is that phone, for a page that asks  | a computer      |
-| `--full`       | Captures the whole page. Leave it out for a dialog or a drawer                | off             |
-| `--lang`       | A UI locale such as `de`. The account returns to English after the run        | `en`            |
-| `--do`         | A step before the capture. Repeat it for more steps                           | none            |
-| `--signed-out` | Opens public pages                                                            | off             |
-| `--title`      | Title of the chat page                                                        | the paths       |
+| Option            | Value                                                                             | Default         |
+| ----------------- | --------------------------------------------------------------------------------- | --------------- |
+| `--size`          | `phone` (390), `narrow` (320), `tablet` (820), `desktop` (1280), or `412x915`     | `phone,desktop` |
+| `--theme`         | `light`, `dark`                                                                   | `light`         |
+| `--device`        | `iphone`, `android`. The browser says it is that phone, for a page that asks      | a computer      |
+| `--full`          | Captures the whole page. Leave it out for a dialog or a drawer                    | off             |
+| `--lang`          | A UI locale such as `de`. The account returns to English after the run            | `en`            |
+| `--notifications` | Keeps toasts and progress cards in the picture. Add a `wait:` step for their text | off             |
+| `--do`            | A step before the capture. Repeat it for more steps                               | none            |
+| `--signed-out`    | Opens public pages                                                                | off             |
+| `--title`         | Title of the chat page                                                            | the paths       |
 
 Steps run in order, in every shot:
 
