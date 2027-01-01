@@ -1,5 +1,4 @@
 import { BRAND_PRIMARY_COLOR } from "@bondery/branding";
-import { BonderyLogotypeBlack } from "@bondery/branding/react";
 import {
   formatLegalAddressLine,
   LEGAL_ENTITY,
@@ -13,6 +12,7 @@ import {
   Font,
   Head,
   Html,
+  Img,
   Link,
   Preview,
   pixelBasedPreset,
@@ -22,22 +22,29 @@ import {
 } from "react-email";
 import {
   clipEmailPreview,
+  DEFAULT_APP_URL,
   DEFAULT_WEBSITE_URL,
   defaultEmailChromeCopy,
+  EMAIL_IMAGES_PATH,
   type EmailChromeCopy,
   type EmailDocumentProps,
+  type EmailIconName,
 } from "#shared/chrome.js";
 import {
   chromeLinkStyle,
   EMAIL_CONTAINER_MAX_WIDTH,
   EMAIL_PAGE_BG,
   footerTextStyle,
+  iconStyle,
 } from "#shared/email-styles.js";
 import { interpolateNamedLinks } from "#shared/interpolate-named-links.js";
 
 function joinUrl(origin: string, path: string): string {
   return `${stripTrailingSlashes(origin)}${path}`;
 }
+
+/** Edges of the icon in CSS pixels. The file has twice as many. */
+const ICON_SIZE = 88;
 
 function EmailFooter({
   chrome,
@@ -83,6 +90,8 @@ export function EmailWrapper({
   children,
   chrome = defaultEmailChromeCopy,
   dir = "ltr",
+  icon,
+  imageOrigin = DEFAULT_APP_URL,
   lang = "en",
   manageNotificationsUrl,
   preview,
@@ -92,11 +101,14 @@ export function EmailWrapper({
   websiteUrl = DEFAULT_WEBSITE_URL,
 }: EmailDocumentProps & {
   children: ReactNode;
+  /** Decorative image above the title. */
+  icon: EmailIconName;
   preview: string;
 }): ReactElement {
   const origin = stripTrailingSlashes(websiteUrl);
   const supportHref = joinUrl(origin, WEBSITE_ROUTES.CONTACT);
   const docsHref = joinUrl(origin, WEBSITE_ROUTES.DOCS);
+  const imageUrl = (name: string) => joinUrl(imageOrigin, `${EMAIL_IMAGES_PATH}/${name}.png`);
   const clippedPreview = clipEmailPreview(preview);
   const documentTitle = title?.trim() || clippedPreview;
   const legalAddress = formatLegalAddressLine();
@@ -143,9 +155,17 @@ export function EmailWrapper({
                 style={{ display: "inline-block", textDecoration: "none" }}
                 title={chrome.logoAlt}
               >
-                <BonderyLogotypeBlack aria-hidden height={48} width={160} />
+                <Img alt={chrome.logoAlt} height={47} src={imageUrl("logotype")} width={160} />
               </Link>
             </Section>
+
+            <Img
+              alt=""
+              height={ICON_SIZE}
+              src={imageUrl(icon)}
+              style={iconStyle}
+              width={ICON_SIZE}
+            />
 
             {children}
 

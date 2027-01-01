@@ -22,8 +22,8 @@ export type EmojiGridRow = {
   items: Array<{ emoji: string; keywords: string[] }>;
 };
 
-export function chunkEmojiRows<T extends { emoji: string }>(
-  items: T[],
+export function chunkEmojiRows(
+  items: EmojiGridRow["items"],
   columns: number = EMOJI_PICKER_GRID_COLUMNS,
 ): EmojiGridRow[] {
   const rows: EmojiGridRow[] = [];
@@ -31,7 +31,7 @@ export function chunkEmojiRows<T extends { emoji: string }>(
   for (let index = 0; index < items.length; index += columns) {
     rows.push({
       id: `row-${items[index]?.emoji ?? index}`,
-      items: items.slice(index, index + columns) as unknown as EmojiGridRow["items"],
+      items: items.slice(index, index + columns),
     });
   }
 

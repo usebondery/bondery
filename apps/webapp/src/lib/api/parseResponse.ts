@@ -1,42 +1,43 @@
 import { buildApiErrorFromResponse } from "@bondery/helpers/api";
+import { parseJson } from "@bondery/helpers/boundary";
+import type { z } from "zod";
 
-export async function parseApiJsonResponse<T>(response: Response): Promise<T> {
+/** Throws `ApiError` for a non-2xx response. */
+export async function assertApiResponseOk(response: Response): Promise<void> {
   if (!response.ok) {
-    const text = await response.text();
     throw buildApiErrorFromResponse({
-      bodyText: text,
+      bodyText: await response.text(),
       status: response.status,
     });
   }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  const text = await response.text();
-  if (!text) {
-    return undefined as T;
-  }
-
-  return JSON.parse(text) as T;
 }
 
-export async function parseApiJsonResponseOrNull<T>(response: Response): Promise<T | null> {
+/**
+ * Reads a 2xx body against `schema`. Throws `ApiError` for a non-2xx response, and
+ * `BoundaryDataError` for a body of another shape.
+ */
+export async function parseApiJsonResponse<S extends z.ZodType>(
+  response: Response,
+  schema: S,
+  source: string,
+): Promise<z.output<S>> {
+  await assertApiResponseOk(response);
+  return parseJson(await response.text(), schema, source);
+}
+
+/** Like `parseApiJsonResponse`, but a failure of any kind gives `null`. */
+export async function parseApiJsonResponseOrNull<S extends z.ZodType>(
+  response: Response,
+  schema: S,
+  source: string,
+): Promise<z.output<S> | null> {
   if (!response.ok) {
     return null;
   }
 
-  if (response.status === 204) {
-    return null;
-  }
-
   const text = await response.text();
-  if (!text) {
-    return null;
-  }
-
   try {
-    return JSON.parse(text) as T;
+    return parseJson(text, schema, source);
   } catch {
     return null;
   }

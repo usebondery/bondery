@@ -171,6 +171,7 @@ export {
   CONTACT_SOCIAL_BRAND_COLORS,
   CONTACT_SOCIAL_FIELD_KEYS,
   createSocialUrl,
+  detectSocialLinkField,
   extractUsername,
   formatWhatsAppNumber,
   normalizePhoneSocialValue,

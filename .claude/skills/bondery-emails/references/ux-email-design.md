@@ -18,12 +18,15 @@ If a line only makes sense for an account holder (Settings, “your trial”), d
 
 1. **Preview text** — inbox snippet; completes the subject, does not repeat it
 2. **Header** — **always centered** linked Bondery logotype (via `EmailWrapper`). Never left-align the logo.
-3. **H1** — one headline; the main point; must not duplicate the CTA label
-4. **Description** — one short paragraph that sets context
-5. **Contents** — lists, fields, or extra detail when needed
-6. **Primary action** — one full-width centered button (`EmailCta`) if action is needed
-7. **Notes** — “why you got this”, expiry, or reply guidance below the CTA
-8. **Footer** — help (support + docs) or internal note; **“Manage these notifications”** only when that mail is configurable (digest); legal name and address **only** on marketing (`showLegalEntity`).
+3. **Icon** — one drawing that shows what the email is about, **centered**
+4. **H1** — one headline, **centered**; the main point; must not duplicate the CTA label
+5. **Description** — one short paragraph that sets context, **left-aligned**. Several centered lines are hard to read
+6. **Contents** — lists, fields, or extra detail when needed, left-aligned
+7. **Primary action** — one full-width centered button (`EmailCta`) if action is needed
+8. **Notes** — “why you got this”, expiry, or reply guidance below the CTA
+9. **Footer** — help (support + docs) or internal note; **“Manage these notifications”** only when that mail is configurable (digest); legal name and address **only** on marketing (`showLegalEntity`).
+
+Do not use an em dash in the text. Write two sentences.
 
 Do not open with a greeting (“Hi there,”). Put the useful title first.
 

@@ -1,8 +1,8 @@
 import "server-only";
 
-import { parseFeaturesResponse } from "@bondery/helpers/features/client";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import type { FeatureAvailability } from "@bondery/schemas/features";
+import { featuresResponseSchema } from "@bondery/schemas/features";
 import { serverApiJsonOrNull } from "@/lib/api/server";
 
 /**
@@ -22,9 +22,9 @@ import { serverApiJsonOrNull } from "@/lib/api/server";
  * it before a session exists.
  */
 export async function getDeploymentFeaturesServer(): Promise<FeatureAvailability[] | null> {
-  const raw = await serverApiJsonOrNull<unknown>(API_ROUTES.FEATURES, undefined, {
+  const raw = await serverApiJsonOrNull(API_ROUTES.FEATURES, featuresResponseSchema, undefined, {
     next: { revalidate: 60 },
     transportPolicy: false,
   });
-  return parseFeaturesResponse(raw);
+  return raw?.features ?? null;
 }

@@ -1,6 +1,13 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { CreateGroupInput, Group, GroupWithCount, UpdateGroupInput } from "@bondery/schemas";
-import { clientApiJson } from "@/lib/api/client";
+import type { CreateGroupInput, Group, UpdateGroupInput } from "@bondery/schemas";
+import {
+  addContactsToGroupResponseSchema,
+  groupContactsListResponseSchema,
+  groupResponseSchema,
+  groupsListResponseSchema,
+  removeGroupMembersResponseSchema,
+} from "@bondery/schemas";
+import { clientApiJson, clientApiSend } from "@/lib/api/client";
 import { BULK_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import {
   buildGroupDetailPath,
@@ -23,14 +30,12 @@ export type {
 } from "@/lib/api/resources/groups";
 
 export async function getGroupsList(params?: GroupsListParams): Promise<GroupsListResult> {
-  const raw = await clientApiJson<{ groups?: GroupWithCount[]; totalCount?: number }>(
-    buildGroupsListPath(params),
-  );
+  const raw = await clientApiJson(buildGroupsListPath(params), groupsListResponseSchema);
   return normalizeGroupsList(raw);
 }
 
 export async function getGroupDetail(id: string): Promise<Group> {
-  const raw = await clientApiJson<{ group?: Group }>(buildGroupDetailPath(id));
+  const raw = await clientApiJson(buildGroupDetailPath(id), groupResponseSchema);
   return parseGroupDetail(raw);
 }
 
@@ -38,12 +43,15 @@ export async function getGroupMembers(
   groupId: string,
   params?: GroupMembersParams,
 ): Promise<GroupMembersResult> {
-  const raw = await clientApiJson<Record<string, unknown>>(buildGroupMembersPath(groupId, params));
+  const raw = await clientApiJson(
+    buildGroupMembersPath(groupId, params),
+    groupContactsListResponseSchema,
+  );
   return parseGroupMembers(raw, params?.limit ?? 50);
 }
 
 export async function createGroup(input: CreateGroupInput): Promise<Group> {
-  const raw = await clientApiJson<{ group?: Group }>(API_ROUTES.GROUPS, {
+  const raw = await clientApiJson(API_ROUTES.GROUPS, groupResponseSchema, {
     body: JSON.stringify(input),
     headers: { "Content-Type": "application/json" },
     method: "POST",
@@ -52,7 +60,7 @@ export async function createGroup(input: CreateGroupInput): Promise<Group> {
 }
 
 export async function updateGroup(id: string, patch: UpdateGroupInput): Promise<Group> {
-  const raw = await clientApiJson<{ group?: Group }>(`${API_ROUTES.GROUPS}/${id}`, {
+  const raw = await clientApiJson(`${API_ROUTES.GROUPS}/${id}`, groupResponseSchema, {
     body: JSON.stringify(patch),
     headers: { "Content-Type": "application/json" },
     method: "PATCH",
@@ -61,7 +69,7 @@ export async function updateGroup(id: string, patch: UpdateGroupInput): Promise<
 }
 
 export async function deleteGroup(id: string) {
-  await clientApiJson(`${API_ROUTES.GROUPS}/${id}`, { method: "DELETE" });
+  await clientApiSend(`${API_ROUTES.GROUPS}/${id}`, { method: "DELETE" });
 }
 
 export type RemoveContactsFromGroupInput =
@@ -77,6 +85,7 @@ export async function addContactsToGroup(
 ): Promise<{ addedCount?: number; skippedCount?: number }> {
   return clientApiJson(
     `${API_ROUTES.GROUPS}/${groupId}/contacts`,
+    addContactsToGroupResponseSchema,
     {
       body: JSON.stringify({ personIds: contactIds }),
       headers: { "Content-Type": "application/json" },
@@ -93,6 +102,7 @@ export async function removeContactsFromGroup(
   const body = Array.isArray(input) ? { personIds: input } : input;
   return clientApiJson(
     `${API_ROUTES.GROUPS}/${groupId}/contacts`,
+    removeGroupMembersResponseSchema,
     {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },

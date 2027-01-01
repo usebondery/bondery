@@ -3,6 +3,9 @@
 @import "./Checkbox/checkbox.css";
 @import "./DataTable/phoneList.css";
 @import "./PhoneActionBar/phoneActionBar.css";
+@import "react-easy-crop/react-easy-crop.css";
+@import "./ImageCropper/imageCropper.css";
+@import "./PhotoButton/photoButton.css";
 @import "./DatePickerWithPresets/datePickerPresets.css";
 @import "./inputWrapper.css";
 @import "./segmentedControl.css";

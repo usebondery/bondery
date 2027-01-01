@@ -1,5 +1,7 @@
 import { API_ROUTES } from "@bondery/helpers";
-import type { EnrichContactRequest, RedirectRequest, RedirectResponse } from "@bondery/schemas";
+import { readJson } from "@bondery/helpers/boundary";
+import type { EnrichContactRequest, RedirectRequest } from "@bondery/schemas";
+import { z } from "zod";
 import { config } from "../../../config";
 import { authenticatedFetch } from "../transport";
 
@@ -9,17 +11,40 @@ import { authenticatedFetch } from "../transport";
  */
 const ENRICH_TIMEOUT_MS = 120_000;
 
-export interface SocialLookupResult {
-  contact?: {
-    id: string;
-    firstName: string;
-    lastName: string | null;
-    avatar: string | null;
-  };
-  exists: boolean;
-}
+/**
+ * The fields of a contact that the extension reads. An installed extension can be older or newer
+ * than the API, so it does not check fields that it does not use.
+ */
+const contactPreviewSchema = z.object({
+  avatar: z.string().nullish(),
+  firstName: z.string().nullish(),
+  id: z.string().min(1),
+  lastName: z.string().nullish(),
+});
 
-export async function addOrFindPerson(data: RedirectRequest): Promise<RedirectResponse> {
+const addPersonResponseSchema = z.object({
+  contact: contactPreviewSchema,
+  existed: z.boolean(),
+});
+
+const socialLookupSchema = z.object({
+  contact: z
+    .object({
+      avatar: z.string().nullable(),
+      firstName: z.string(),
+      id: z.string().min(1),
+      lastName: z.string().nullable(),
+    })
+    .optional(),
+  exists: z.boolean(),
+});
+
+const contactDetailSchema = z.object({ contact: contactPreviewSchema });
+
+export type AddPersonResponse = z.output<typeof addPersonResponseSchema>;
+export type SocialLookupResult = z.output<typeof socialLookupSchema>;
+
+export async function addOrFindPerson(data: RedirectRequest): Promise<AddPersonResponse> {
   const response = await authenticatedFetch(
     `${config.apiUrl}${API_ROUTES.EXTENSION}`,
     {
@@ -35,7 +60,7 @@ export async function addOrFindPerson(data: RedirectRequest): Promise<RedirectRe
     throw new Error(`API error ${response.status}: ${errorBody}`);
   }
 
-  return response.json();
+  return readJson(response, addPersonResponseSchema, "POST extension contact");
 }
 
 export async function findPersonBySocial(
@@ -55,7 +80,7 @@ export async function findPersonBySocial(
     throw new Error(`API error ${response.status}: ${errorBody}`);
   }
 
-  return response.json();
+  return readJson(response, socialLookupSchema, "GET contact by social");
 }
 
 export async function fetchPersonPreview(
@@ -69,13 +94,12 @@ export async function fetchPersonPreview(
     throw new Error(`API error ${response.status}`);
   }
 
-  const data = await response.json();
-  const contact = data.contact ?? data;
+  const { contact } = await readJson(response, contactDetailSchema, "GET contact");
 
   return {
     avatar: contact.avatar ?? null,
-    firstName: contact.firstName ?? contact.first_name ?? "Unknown",
-    lastName: contact.lastName ?? contact.last_name ?? null,
+    firstName: contact.firstName ?? "Unknown",
+    lastName: contact.lastName ?? null,
   };
 }
 

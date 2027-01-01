@@ -1,5 +1,7 @@
+import { requestSource } from "@bondery/helpers/boundary";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+import { stepUpTokenResponseSchema } from "@bondery/schemas";
 import { parseApiJsonResponse } from "@/lib/api/parseResponse";
 import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { getWebappRuntimeConfigSync } from "@/lib/platform/runtimeConfig.client";
@@ -12,15 +14,13 @@ export async function mintStepUpNonce(): Promise<string> {
   const apiBaseUrl = config.apiBaseUrl.replace(TRAILING_SLASHES, "");
   const response = await fetchWithDeadline(
     `${apiBaseUrl}${API_ROUTES.ME_STEP_UP}`,
-    {
-      credentials: "include",
-      method: "POST",
-    },
+    { credentials: "include", method: "POST" },
     { timeoutMs: SMALL_REQUEST_TIMEOUT_MS },
   );
-  const body = await parseApiJsonResponse<{ token: string }>(response);
-  if (typeof body.token !== "string" || body.token.length === 0) {
-    throw new Error("Step-up token missing");
-  }
+  const body = await parseApiJsonResponse(
+    response,
+    stepUpTokenResponseSchema,
+    requestSource(API_ROUTES.ME_STEP_UP, "POST"),
+  );
   return body.token;
 }

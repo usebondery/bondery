@@ -1,4 +1,5 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { readJson } from "@bondery/helpers/boundary";
 import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import {
   buildSyncWsUrl,
@@ -30,9 +31,8 @@ async function fetchWsTicket(): Promise<string> {
     throw new Error(text || `WS ticket request failed (${response.status})`);
   }
 
-  const json = await response.json();
-  const parsed = syncWsTicketResponseSchema.parse(json);
-  return parsed.ticket;
+  const { ticket } = await readJson(response, syncWsTicketResponseSchema, "GET /sync/ws-ticket");
+  return ticket;
 }
 
 function sendPong(socket: WebSocket): void {
@@ -66,7 +66,8 @@ export function startSyncWakeWebClient(onBatch: SyncWakeBatchHandler): SyncWakeW
 
       socket.onmessage = (event) => {
         try {
-          const raw = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+          const raw: unknown =
+            typeof event.data === "string" ? (JSON.parse(event.data) as unknown) : event.data;
           const message = parseSyncWsServerMessage(raw);
           if (message?.type === "ping" && socket) {
             sendPong(socket);

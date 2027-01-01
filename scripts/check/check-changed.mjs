@@ -217,6 +217,19 @@ const CHECKS = [
       ),
   },
   {
+    // Always, because a deleted image is not in the list of changed paths. It takes milliseconds.
+    args: (_files, base) => ["scripts/check/check-email-images.mjs", "--base", base],
+    command: "node",
+    name: "email-images",
+    when: () => true,
+  },
+  {
+    args: () => ["run", "test:emails"],
+    command: "pnpm",
+    name: "email-tests",
+    when: (files) => files.some((file) => file.startsWith("packages/emails/")),
+  },
+  {
     args: () => ["run", "check:diagnostic-messages"],
     command: "pnpm",
     name: "diagnostic-messages",

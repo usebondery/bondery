@@ -8,8 +8,11 @@ last_updated: 2027-01-01
 
 ### ✨ Added
 
+- Web app: fit a photo in the circle before you save it. Drag to move it, zoom and turn it. Tap the photo of a person, or your own on Myself, to upload a new photo, adjust the current one or remove it. On a computer you can also drop a file on the photo. The size of the file no longer matters, because only the part in the circle is uploaded.
+- Web app: add a photo, phone numbers, email addresses and links when you create a person. The form starts with the name. Tap Phone, Email or Link to add a field. Paste a link to a profile, and Bondery picks the network and keeps only the username.
 - Webapp: one command list drives the palette, keyboard shortcuts, and header buttons. C, N, and F work on every page. A single-key shortcut does nothing while a dialog is open. Press ? for the shortcut list.
 - Web app, API and MCP: a group can have a description of up to 200 characters. Add it when you create or edit a group. It shows under the group name and is part of the data export.
+- Web app: install Bondery on your phone. **Install the app** in Settings shows a guide for the device you use: iPhone and iPad, Android, or a computer. On Android, the guide has an Install button when the browser offers the install. The app icon now fills its whole shape on the home screen. Before, a phone showed the guide for a computer and could not install.
 
 ### 🔄 Changed
 
@@ -20,6 +23,8 @@ last_updated: 2027-01-01
 - Web app on a phone: a dialog such as Create person or Log interaction slides up from the bottom of the screen. The main button is full width, and Cancel is below it.
 - Web app on a phone: page actions such as Create person, Import contacts and Add people to group are round icon buttons at the bottom right. Filter, Sort and Visible columns show only their icon.
 - Web app on a phone: a person page shows the photo first, then the name, headline, location and larger contact buttons. Tap the name to edit it. Tap a contact button to open or edit that contact detail.
+- Web app: the photo of a person has a small camera at its edge, so you can see that you can change it. On a computer it shows when you point at the photo. When you drag a file over the photo, the drop circle fades in and out.
+- Web app: a new phone number, WhatsApp number or Signal number starts with the country code from your settings. On a phone, the number has a line of its own on a person page, with its type and buttons below it.
 - Web app: the Actions button on a person and on a chat is now a three-dot menu, and page titles are smaller.
 - Web app on a phone: a person, your own profile and a group have a floating bar with the three main actions. For a person these are Log interaction, Edit groups and Share. The three-dot button in the bar lists every action, and the menu at the top of the page is gone.
 - Web app on a phone: People is a list. Each row shows the photo, the name and the headline, and a tap anywhere on it opens the person. Letters or months split the list, depending on the sort. Press and hold a row to select it, or tap Select.
@@ -60,6 +65,8 @@ last_updated: 2027-01-01
 - Web app and website: modals and search windows have rounder corners, and all of them share one corner size.
 - Web app: the menu on an address says what each action changes: Set as preferred address, Set as contact's location and Set as contact's timezone. The new labels are in English.
 - Web app, website and Chrome extension: a checkbox fills from its center when you select it, and the check mark and the dot of a radio button grow in place. Before, they slid up from below. With reduced motion on, they change at once.
+- Web app: after you delete your account, a goodbye page confirms that your data is gone. Before, you landed on the login page without a word.
+- Emails: every email has an icon above a centered title, such as a key for the sign-in link and a bell for reminders. The welcome email has a new, shorter text.
 
 ### 🐛 Fixed
 
@@ -67,9 +74,17 @@ last_updated: 2027-01-01
 - Web app: a tag filter without a match on People says that no people were found. Before, it said that you had not added any contacts yet.
 - Web app: after Select all, Edit groups and Merge no longer act on only the people you picked before it. Edit groups stays off until everyone is loaded.
 - Web app: closing the passkey window of the browser no longer shows an error.
+- Web app: you can change a saved phone number or email address without a stop after each character. Before, the field lost the cursor each time you typed.
+- Emails: the Bondery logo now shows in Gmail and Outlook. They remove the image format that we used before.
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
 - Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
+- Mobile app: a damaged answer from the server no longer overwrites people on the phone. The app keeps what it has and asks again later.
+- Mobile app: one saved change that the server cannot read no longer holds back the changes after it.
+- Web app and Chrome extension: a login answer without a token no longer counts as a login. The login fails, and you can try again.
 
 ### 🤖 CI
 
+- Lint now rejects a cast on data from outside the program, such as `JSON.parse(text) as T`. Check the data with a schema from `@bondery/helpers/boundary`.
+- The Chrome extension tests and the web app tests for login and API calls run on every pull request.
+- Contributors: `pnpm run check:email-images` keeps the images that sent emails link to. It fails when an image is renamed, deleted, or changed without a record. CI now also runs the tests of the email templates.
 - Contributors: `pnpm run check:i18n` now fails when a language still holds English source text, the wrong script, an unused plural key, a dropped brand name, or a confirmed copy from another language.

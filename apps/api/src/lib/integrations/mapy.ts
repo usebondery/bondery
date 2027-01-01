@@ -1,7 +1,14 @@
 import { prisma } from "@bondery/db";
 import { formatPlaceLabel } from "@bondery/helpers/address";
+import { readJson } from "@bondery/helpers/boundary";
 import logger from "../platform/logger.js";
 import { fetchMaps, getMapsClient, type MapsClient } from "./mapy-client.js";
+import {
+  type GeocodeItem,
+  geocodeResponseSchema,
+  regionalPartsOf,
+  timezoneResponseSchema,
+} from "./mapy-responses.js";
 
 /** Cache entries older than this are refreshed from the upstream API. */
 const GEOCODE_CACHE_TTL_DAYS = 180;
@@ -94,17 +101,6 @@ function parseLinkedInLocation(location: string): { query: string; locality?: st
   return { locality, query };
 }
 
-type RegionalEntry = { isoCode?: string; name: string; type: string };
-
-/** The first result of a `/v1/geocode` answer. */
-type GeocodeItem = {
-  name?: string;
-  position?: { lat?: unknown; lon?: unknown };
-  regionalStructure?: RegionalEntry[];
-  type?: string;
-  zip?: unknown;
-};
-
 /**
  * Sends one geocode request and gives its first result.
  *
@@ -122,39 +118,27 @@ async function requestGeocode(
   if (!response.ok) {
     throw new Error(`Mapy.com geocode answered HTTP ${response.status}`);
   }
-  const payload: unknown = await response.json();
-  const items = (payload as { items?: unknown } | null)?.items;
-  return Array.isArray(items) ? ((items[0] as GeocodeItem | undefined) ?? null) : null;
+  const { items } = await readJson(response, geocodeResponseSchema, "Mapy.com geocode");
+  return items?.[0] ?? null;
 }
 
 function toGeocodeResult(item: GeocodeItem, query: string): GeocodeResult | null {
-  const lat = item.position?.lat;
-  const lon = item.position?.lon;
-  if (typeof lat !== "number" || typeof lon !== "number") {
+  if (!item.position) {
     return null;
   }
-
-  const regional = Array.isArray(item.regionalStructure) ? item.regionalStructure : [];
-  const city =
-    regional.find(
-      (entry) =>
-        (entry.type === "regional.municipality" || entry.type === "regional.municipality_part") &&
-        entry.name !== "",
-    )?.name ?? null;
-  const state = regional.filter((entry) => entry.type === "regional.region").at(-1)?.name ?? null;
-  const country = regional.filter((entry) => entry.type === "regional.country").at(-1);
-  const countryCode = country?.isoCode ?? null;
+  const { lat, lon } = item.position;
+  const { city, country, countryCode, state } = regionalPartsOf(item);
 
   return {
     city,
-    country: country?.name ?? null,
+    country,
     countryCode,
     formattedLabel: formatPlaceLabel({ city, countryCode, state }),
     lat,
     locationEwkt: `SRID=4326;POINT(${lon} ${lat})`,
     lon,
     name: item.name ?? query,
-    postalCode: typeof item.zip === "string" && item.zip.length > 0 ? item.zip : null,
+    postalCode: item.zip || null,
     state,
     stateCode: null,
   };
@@ -186,10 +170,8 @@ async function lookUpTimezone(
     throw new Error(`Mapy.com timezone lookup answered HTTP ${response.status}`);
   }
 
-  const payload = await response.json();
-  const timezoneName = payload?.timezone?.timezoneName;
-
-  return typeof timezoneName === "string" && timezoneName.length > 0 ? timezoneName : null;
+  const { timezone } = await readJson(response, timezoneResponseSchema, "Mapy.com timezone");
+  return timezone.timezoneName;
 }
 
 async function getTimezoneForCoordinates(lat: number, lon: number): Promise<string | null> {

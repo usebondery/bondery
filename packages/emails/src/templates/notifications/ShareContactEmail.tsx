@@ -109,6 +109,7 @@ export default function ShareContactEmail({
   headline,
   importantDates = PREVIEW_IMPORTANT_DATES,
   instagram,
+  imageOrigin,
   lang,
   linkedin = "jane-doe",
   location = "Prague, Czechia",
@@ -142,6 +143,8 @@ export default function ShareContactEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="shared-contact"
+      imageOrigin={imageOrigin}
       lang={lang}
       preview={preview}
       title={title ?? contactName}

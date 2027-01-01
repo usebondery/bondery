@@ -1,7 +1,8 @@
 import "server-only";
 
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { CarddavSettings, CarddavSettingsResponse } from "@bondery/schemas";
+import type { CarddavSettings } from "@bondery/schemas";
+import { carddavSettingsResponseSchema } from "@bondery/schemas";
 import { type ServerApiFetchOptions, serverApiJson } from "@/lib/api/server";
 
 type ReadOptions = Pick<ServerApiFetchOptions, "cache" | "next" | "transportPolicy">;
@@ -14,7 +15,7 @@ const DEFAULT_OPTIONS: ServerApiFetchOptions = {
 export async function getCarddavSettingsServer(
   options: ReadOptions = {},
 ): Promise<CarddavSettings> {
-  const raw = await serverApiJson<CarddavSettingsResponse>(API_ROUTES.ME_CARDDAV, undefined, {
+  const raw = await serverApiJson(API_ROUTES.ME_CARDDAV, carddavSettingsResponseSchema, undefined, {
     ...DEFAULT_OPTIONS,
     ...options,
   });

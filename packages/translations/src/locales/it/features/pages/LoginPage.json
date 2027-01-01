@@ -42,6 +42,11 @@
   "EmailStepDescription": "Ti invieremo un link di accesso.",
   "EmailStepTitle": "Qual è la tua email?",
   "FormTitle": "Benvenuto",
+  "Goodbye": {
+    "BackToLogin": "Torna all’accesso",
+    "Description": "Anche i tuoi contatti e le tue note sono stati eliminati. Grazie per il tempo passato con noi.",
+    "Title": "Il tuo account è stato eliminato"
+  },
   "InvalidLinkBody": "Richiedi un nuovo link di accesso. Quello precedente potrebbe essere scaduto o essere già stato utilizzato.",
   "InvalidLinkText": "Potrebbe essere scaduto o già stato usato.",
   "InvalidLinkTitle": "Questo link per l'accesso non è valido",

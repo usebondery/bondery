@@ -19,11 +19,7 @@ function applyGenericShapeOp(
   columns: ColumnSpec[],
   message: ShapeRowMessage,
 ): void {
-  const { operation, value } = message;
-  const id = readString(value, "id");
-  if (!id) {
-    return;
-  }
+  const { id, operation, value } = message;
 
   if (operation === "delete") {
     db.runSync(`DELETE FROM ${table} WHERE id = ?`, id);

@@ -1078,6 +1078,7 @@
   ],
   "plugins": [
     "./biome/plugins/no-unsafe-secret-compare.grit",
+    "./biome/plugins/no-unchecked-boundary-cast.grit",
     "./biome/plugins/no-uncapped-multipart.grit",
     "./biome/plugins/no-direct-outbound-request.grit",
     "./biome/plugins/require-fetch-deadline.grit",

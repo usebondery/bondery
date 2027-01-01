@@ -1,6 +1,11 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type { Activity, PaginationMeta } from "@bondery/schemas";
-import { missingResourceError } from "@/lib/api/missingResourceError";
+import type {
+  Activity,
+  InteractionsListResponse,
+  interactionResponseSchema,
+  PaginationMeta,
+} from "@bondery/schemas";
+import type { z } from "zod";
 import { normalizePaginatedList } from "@/lib/api/resources/pagination";
 import { buildAvatarQueryString } from "@/lib/contacts/avatarParams";
 import {
@@ -48,7 +53,7 @@ export function buildInteractionDetailPath(id: string): string {
 }
 
 export function parseInteractionsList(
-  raw: Record<string, unknown>,
+  raw: InteractionsListResponse,
   fallbackLimit = 50,
 ): InteractionsListResult {
   const { items, pagination } = normalizePaginatedList<Activity, "interactions">(
@@ -59,9 +64,5 @@ export function parseInteractionsList(
   return { activities: items, pagination };
 }
 
-export function parseInteractionDetail(raw: { interaction?: Activity }): Activity {
-  if (!raw.interaction) {
-    throw missingResourceError("interaction_not_found");
-  }
-  return raw.interaction;
-}
+/** One interaction as the detail route sends it. Unlike a list row, it has no `userId`. */
+export type InteractionDetail = z.output<typeof interactionResponseSchema>["interaction"];

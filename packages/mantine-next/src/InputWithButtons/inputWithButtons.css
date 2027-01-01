@@ -4,10 +4,13 @@
 .inputButtons {
   display: flex;
   flex-wrap: nowrap;
+  inline-size: 100%;
   block-size: 100%;
 }
 
 .inputButtons .inputButton {
+  flex: 1 1 0;
+  min-inline-size: 0;
   block-size: 100%;
   /* A thin line between the text and the first button, and between buttons. */
   border-inline-start: 1px solid var(--mantine-color-default-border);

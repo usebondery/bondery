@@ -10,21 +10,6 @@ const INSTAGRAM_NETWORK_MESSAGE_SOURCE = "bondery-instagram-network-interceptor"
 
 const TARGET_FRIENDLY_NAME = "PolarisProfilePageContentQuery";
 
-interface GraphqlUserNode {
-  address_street?: string;
-  biography?: string;
-  category?: string;
-  city_name?: string;
-  full_name?: string;
-  hd_profile_pic_url_info?: {
-    url?: string;
-  };
-  profile_pic_url?: string;
-  username?: string;
-  zip?: string;
-  [key: string]: unknown;
-}
-
 interface NetworkMetaPayload {
   addressStreet: string;
   category: string;
@@ -41,6 +26,15 @@ interface InterceptableXhr extends XMLHttpRequest {
   __bonderyRequestHeaders?: Record<string, string>;
   __bonderyRequestMethod?: string;
   __bonderyRequestUrl?: string;
+}
+
+/** This script runs in the page and must stay small, so it checks values without a schema. */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function textOf(value: unknown): string {
+  return typeof value === "string" ? value : "";
 }
 
 function emitProfileMeta(meta: NetworkMetaPayload | null): void {
@@ -89,21 +83,20 @@ function getRequestUrl(input: RequestInfo | URL): string {
 
 function extractProfileMetaFromResponse(jsonString: string): NetworkMetaPayload | null {
   try {
-    const data = JSON.parse(jsonString);
+    const data: unknown = JSON.parse(jsonString);
 
-    const findUser = (obj: unknown): GraphqlUserNode | null => {
-      if (!obj || typeof obj !== "object") {
+    const findUser = (obj: unknown): Record<string, unknown> | null => {
+      if (!isRecord(obj)) {
         return null;
       }
 
-      const record = obj as GraphqlUserNode;
+      const record = obj;
 
       if (
-        record.username &&
-        typeof record.username === "string" &&
-        (record.full_name !== undefined ||
-          record.biography !== undefined ||
-          record.profile_pic_url !== undefined)
+        textOf(record["username"]) &&
+        (record["full_name"] !== undefined ||
+          record["biography"] !== undefined ||
+          record["profile_pic_url"] !== undefined)
       ) {
         return record;
       }
@@ -119,19 +112,25 @@ function extractProfileMetaFromResponse(jsonString: string): NetworkMetaPayload 
     };
 
     const user = findUser(data);
-    if (!user?.username) {
+    const username = textOf(user?.["username"]);
+    if (!(user && username)) {
       return null;
     }
 
+    const hdPhoto = user["hd_profile_pic_url_info"];
     return {
-      addressStreet: user.address_street ?? "",
-      category: user.category ?? "",
-      cityName: user.city_name ?? "",
-      description: user.biography ?? "",
-      displayName: firstNonEmpty(user.full_name) ?? user.username,
-      photoUrl: firstNonEmpty(user.hd_profile_pic_url_info?.url, user.profile_pic_url) ?? "",
-      username: user.username,
-      zip: user.zip ?? "",
+      addressStreet: textOf(user["address_street"]),
+      category: textOf(user["category"]),
+      cityName: textOf(user["city_name"]),
+      description: textOf(user["biography"]),
+      displayName: firstNonEmpty(textOf(user["full_name"])) ?? username,
+      photoUrl:
+        firstNonEmpty(
+          isRecord(hdPhoto) ? textOf(hdPhoto["url"]) : undefined,
+          textOf(user["profile_pic_url"]),
+        ) ?? "",
+      username,
+      zip: textOf(user["zip"]),
     };
   } catch {
     return null;
@@ -159,8 +158,8 @@ function isTargetRequest(
 
     if (docId && variables) {
       try {
-        const vars = JSON.parse(variables);
-        if (vars.username || vars.user_id) {
+        const vars: unknown = JSON.parse(variables);
+        if (isRecord(vars) && (vars["username"] || vars["user_id"])) {
           return true;
         }
       } catch {
@@ -253,10 +252,8 @@ function installInstagramNetworkInterceptor(): void {
     }
   }
 
-  // biome-ignore lint/style/noRestrictedGlobals: this module patches the page's own XMLHttpRequest to observe Instagram's requests; fetch cannot intercept them.
-  (window as unknown as { XMLHttpRequest: typeof XMLHttpRequest }).XMLHttpRequest =
-    // biome-ignore lint/style/noRestrictedGlobals: this module patches the page's own XMLHttpRequest to observe Instagram's requests; fetch cannot intercept them.
-    PatchedXHR as unknown as typeof XMLHttpRequest;
+  // `PatchedXHR` has the prototype and the statics of the original, so page code sees no difference.
+  Reflect.set(window, "XMLHttpRequest", PatchedXHR);
 
   const originalFetch = window.fetch.bind(window);
 

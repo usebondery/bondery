@@ -10,7 +10,7 @@ export const styles = `${photoStyles}
 .create-number-keys span { inline-size: 118px; font-size: 20px; }
 .create-hint { overflow: hidden; color: var(--wf-dimmed); text-overflow: ellipsis; white-space: nowrap; }
 .create-caret { inline-size: 2px; block-size: 22px; margin-inline-start: -8px; background: var(--wf-primary); }
-.create-name { display: flex; gap: 14px; align-items: end; }
+.create-name { display: flex; gap: 14px; align-items: center; }
 .create-name .wf-field { flex: 1; min-inline-size: 0; }
 .create-face { position: relative; flex: none; inline-size: 72px; block-size: 72px; }
 .create-face > i { display: grid; place-items: center; inline-size: 100%; block-size: 100%; font-size: 26px; font-style: normal; font-weight: 600; color: ${PLUM}; background: color-mix(in srgb, ${PLUM} 16%, var(--wf-body)); border-radius: 50%; }
@@ -33,6 +33,8 @@ export const styles = `${photoStyles}
 .create-more[data-on] i { background: var(--wf-primary); }
 .create-more[data-on] i::before { margin-inline-start: 19px; }
 .create-locked { display: grid; gap: 16px; opacity: 0.5; }
+.create-problem { display: flex; gap: 10px; align-items: center; font-size: 15px; color: ${RED}; }
+.wf-screen[data-theme="dark"] .create-problem { color: #ff8787; }
 .create-added .wf-toast-icon { background: #40c057; }
 .create-added u { display: block; margin-block-start: 6px; font-weight: 600; color: var(--wf-accent); text-decoration: none; }
 .create-dialog { display: grid; gap: 18px; }

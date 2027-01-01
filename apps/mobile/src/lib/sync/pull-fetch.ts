@@ -1,4 +1,6 @@
 import { buildApiErrorFromResponse } from "@bondery/helpers/api";
+import { readJson, requestSource } from "@bondery/helpers/boundary";
+import type { z } from "zod";
 import { mobileFetch } from "../api/transport";
 import { endLocalSession, readLocalAccessToken } from "../auth/local-session";
 import { AuthRequiredError } from "../auth/session";
@@ -48,11 +50,12 @@ async function isCurrentPullSession(session: PullSession): Promise<boolean> {
   return syncSessionGuard.isCurrentSession(session.generation, session.accessToken, accessToken);
 }
 
-async function syncFetch<T>(
+async function syncFetch<S extends z.ZodType>(
   path: string,
+  schema: S,
   generation: PullSessionGeneration,
   signal?: AbortSignal,
-): Promise<{ payload: T; session: PullSession } | null> {
+): Promise<{ payload: z.output<S>; session: PullSession } | null> {
   const token = await getSyncAccessToken();
   if (!token) {
     throw new AuthRequiredError("missing_local_session");
@@ -92,7 +95,7 @@ async function syncFetch<T>(
   }
 
   return {
-    payload: (await response.json()) as T,
+    payload: await readJson(response, schema, requestSource(path)),
     session,
   };
 }

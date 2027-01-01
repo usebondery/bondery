@@ -9,6 +9,7 @@ import {
   IconBook,
   IconChevronRight,
   IconDeviceDesktopDown,
+  IconDeviceMobileDown,
   IconExternalLink,
   IconMail,
   IconMessageCircle,
@@ -19,6 +20,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useId } from "react";
 import { PageHeader } from "@/components/shell/PageHeader";
+import { useInstallPlatform } from "@/hooks/useInstallPlatform";
 import { usePWAInstall } from "@/hooks/usePWAInstall";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeSettings } from "@/lib/navigation/route/settings";
@@ -116,7 +118,8 @@ export function SettingsMenu() {
   const titles = useSettingsSectionTitles();
   const hasSubscription = useHasSubscriptionSection();
   const { websiteUrl } = useWebappRuntimeConfig();
-  const { install, isChromiumDesktop, isInstalledFromBrowser, isPWAInstalled } = usePWAInstall();
+  const { isInstalled } = usePWAInstall();
+  const installPlatform = useInstallPlatform();
   const { data: person } = useMePersonQuery("small");
   const { data: subscription } = useSubscriptionQuery();
   const { data: tags } = useTagsListQuery(SETTINGS_TAGS_PREVIEW);
@@ -196,13 +199,15 @@ export function SettingsMenu() {
         </MenuGroup>
 
         <MenuGroup title={t("Support.Title")}>
-          {isPWAInstalled || isInstalledFromBrowser ? null : (
+          {isInstalled ? null : (
             <li>
-              <UnstyledButton
-                className={styles.item}
-                onClick={() => openPwaInstallModal({ install, isChromiumDesktop })}
-              >
-                <MenuItemContent icon={IconDeviceDesktopDown} label={t("Navigation.InstallApp")} />
+              <UnstyledButton className={styles.item} onClick={openPwaInstallModal}>
+                <MenuItemContent
+                  icon={
+                    installPlatform === "desktop" ? IconDeviceDesktopDown : IconDeviceMobileDown
+                  }
+                  label={t("Navigation.InstallApp")}
+                />
               </UnstyledButton>
             </li>
           )}

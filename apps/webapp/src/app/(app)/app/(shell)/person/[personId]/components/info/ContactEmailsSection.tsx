@@ -9,7 +9,7 @@ import {
   firstZodErrorMessage,
   replaceEmailsSchema,
 } from "@bondery/schemas";
-import { Card, Group, Loader, Menu, Stack, TextInput, Tooltip } from "@mantine/core";
+import { Loader, Menu, Stack, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconCopy,
@@ -21,10 +21,13 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import { contactFieldStyles } from "@/components/shared/contact-fields/contactFieldStyles";
+import { EmailField } from "@/components/shared/contact-fields/EmailField";
 import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
 import { createDraftEmail, MAX_EMAIL_ENTRIES } from "../../utils/contactInfoUtils";
-import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
+import { ContactEntryRow } from "./ContactEntryRow";
+import type { ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactEmailsSectionProps {
   emails: EmailEntry[];
@@ -142,61 +145,40 @@ export function ContactEmailsSection({
   return (
     <Stack gap="sm" style={{ flex: "1 1 0", minWidth: 0 }}>
       {localEmails.map((email, index) => (
-        <Card
+        <ContactEntryRow
+          field={
+            <EmailField
+              aria-label={text.emailPlaceholder}
+              disabled={savingField === "emails"}
+              onBlur={saveCurrentEmails}
+              onChange={(value) => handleEmailChange(index, value)}
+              onEnter={saveCurrentEmails}
+              placeholder={text.emailPlaceholder}
+              rightSection={savingField === "emails" ? <Loader size="xs" /> : null}
+              value={email.value}
+            />
+          }
+          isPreferred={email.preferred}
           key={email.id}
-          p="sm"
-          radius="md"
-          style={{
-            borderColor: email.preferred ? "var(--mantine-color-orange-6)" : undefined,
-            overflow: "visible",
-            position: "relative",
-          }}
-          withBorder
-        >
-          <Group align="center" gap="xs" wrap="nowrap">
+          leading={
             <ActionIconLink
               ariaLabel={text.emailAddresses}
+              className={contactFieldStyles.touchIcon}
               color={email.preferred ? "orange" : "red"}
               disabled={!email.value}
               href={email.value ? `mailto:${email.value}` : undefined}
               icon={email.preferred ? <IconMailSpark /> : <IconMail />}
               variant="light"
             />
-
-            <TextInput
-              aria-label={text.emailPlaceholder}
-              dir="ltr"
-              disabled={savingField === "emails"}
-              onBlur={saveCurrentEmails}
-              onChange={(e) => handleEmailChange(index, e.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  saveCurrentEmails();
-                }
-              }}
-              placeholder={text.emailPlaceholder}
-              rightSection={savingField === "emails" ? <Loader size="xs" /> : null}
-              size="sm"
-              style={{ flex: 1 }}
-              value={email.value}
-            />
-
-            <ContactTypePicker
-              ariaLabel={text.typeLabel}
-              onChange={(value) => handleEmailTypeChange(index, value as ContactType)}
-              options={emailTypeOptions}
-              style={{ flex: "0 0 110px" }}
-              value={email.type}
-            />
-
+          }
+          menu={
             <Menu position="bottom-end" withinPortal>
               <Menu.Target>
                 <ActionIconButton
                   aria-label={text.emailActionsAriaLabel}
+                  className={contactFieldStyles.touchIcon}
                   disabled={savingField === "emails"}
                   icon={<IconDotsVertical />}
-                  ml="auto"
                   variant="subtle"
                 />
               </Menu.Target>
@@ -244,16 +226,33 @@ export function ContactEmailsSection({
                 </Menu.Item>
               </Menu.Dropdown>
             </Menu>
-          </Group>
-        </Card>
+          }
+          onTypeChange={(type) => handleEmailTypeChange(index, type as ContactType)}
+          type={email.type}
+          typeLabel={text.typeLabel}
+          typeOptions={emailTypeOptions}
+        />
       ))}
 
       {!isEmailLimitReached ? (
-        <Card p="sm" radius="md" withBorder>
-          <Group align="center" gap="xs" wrap="nowrap">
+        <ContactEntryRow
+          field={
+            <EmailField
+              aria-label={text.emailPlaceholder}
+              disabled={savingField === "emails"}
+              onBlur={handleCommitDraftEmail}
+              onChange={(value) => setDraftEmail((previous) => ({ ...previous, value }))}
+              onEnter={handleCommitDraftEmail}
+              placeholder={text.emailPlaceholder}
+              value={draftEmail.value}
+            />
+          }
+          isDisabled={savingField === "emails"}
+          leading={
             <Tooltip label={text.addEmail}>
               <ActionIconButton
                 aria-label={text.addEmail}
+                className={contactFieldStyles.touchIcon}
                 color="green"
                 disabled={savingField === "emails"}
                 icon={<IconPlus />}
@@ -261,42 +260,14 @@ export function ContactEmailsSection({
                 variant="light"
               />
             </Tooltip>
-
-            <TextInput
-              aria-label={text.emailPlaceholder}
-              dir="ltr"
-              disabled={savingField === "emails"}
-              onBlur={handleCommitDraftEmail}
-              onChange={(event) =>
-                setDraftEmail((previous) => ({ ...previous, value: event.target.value }))
-              }
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleCommitDraftEmail();
-                }
-              }}
-              placeholder={text.emailPlaceholder}
-              size="sm"
-              style={{ flex: 1 }}
-              value={draftEmail.value}
-            />
-
-            <ContactTypePicker
-              ariaLabel={text.typeLabel}
-              disabled={savingField === "emails"}
-              onChange={(value) =>
-                setDraftEmail((previous) => ({
-                  ...previous,
-                  type: value as ContactType,
-                }))
-              }
-              options={emailTypeOptions}
-              style={{ flex: "0 0 110px" }}
-              value={draftEmail.type}
-            />
-          </Group>
-        </Card>
+          }
+          onTypeChange={(type) =>
+            setDraftEmail((previous) => ({ ...previous, type: type as ContactType }))
+          }
+          type={draftEmail.type}
+          typeLabel={text.typeLabel}
+          typeOptions={emailTypeOptions}
+        />
       ) : null}
     </Stack>
   );

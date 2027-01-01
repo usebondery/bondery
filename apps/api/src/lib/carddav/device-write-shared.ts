@@ -1,10 +1,11 @@
 /** Helpers that the create, edit, delete and opaque paths of a device write share. */
-import type { Prisma, PrismaClient } from "@bondery/db";
+import type { PrismaClient } from "@bondery/db";
 import type { CardExtras } from "@bondery/vcard";
 import { replaceImportantDates } from "../../domains/contacts/important-dates.js";
 import { updateContact } from "../../domains/contacts/update-contact.js";
 import { attachContactAddresses } from "../contacts/addresses.js";
 import { attachContactChannels } from "../contacts/channels.js";
+import { toPrismaJson } from "../data/prisma-json.js";
 import type { DevicePatch, ExistingDate } from "./device-patch.js";
 import type { DeviceWriteActor, StoredCard } from "./device-write-types.js";
 import type { MergedFieldGroup } from "./merge.js";
@@ -34,7 +35,7 @@ async function storeExtras(
     await tx.peopleVcardExtras.deleteMany({ where: { personId, userId } });
     return;
   }
-  const properties = extras as unknown as Prisma.InputJsonValue;
+  const properties = toPrismaJson(extras);
   await tx.peopleVcardExtras.upsert({
     create: { personId, properties, userId },
     update: { properties },

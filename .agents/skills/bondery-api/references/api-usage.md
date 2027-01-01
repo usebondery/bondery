@@ -29,17 +29,21 @@ Chrome extension transport, import policy, and 401/426 client handling live in [
 
 ## Transport functions
 
+Each JSON function takes the Zod schema of the response. The return type comes from the schema, so a
+call site cannot state a type that the response does not have. Use the published schema from
+`@bondery/schemas` when there is one. A response that does not match throws `BoundaryDataError`.
+
 ### Throw-on-error JSON (`*Json`)
 
 Use when the caller **must** know success vs failure — mutations, form submits, detail views that show errors.
 
-| Client         | Function                                  |
-| -------------- | ----------------------------------------- |
-| Webapp browser | `clientApiJson<T>(path, init?)`           |
-| Webapp server  | `serverApiJson<T>(path, init?, options?)` |
-| Mobile         | `apiRequest<T>(path, init?)`              |
+| Client         | Function                                       | No response body needed      |
+| -------------- | ---------------------------------------------- | ---------------------------- |
+| Webapp browser | `clientApiJson(path, schema, init?, options?)` | `clientApiSend(path, init?)` |
+| Webapp server  | `serverApiJson(path, schema, init?, options?)` | —                            |
+| Mobile         | `apiRequest(path, schema, init?)`              | `apiSend(path, init?)`       |
 
-- Parses JSON on 2xx
+- Checks the JSON against the schema on 2xx
 - Throws on non-2xx (`ApiError` via `buildApiErrorFromResponse` on webapp and mobile)
 - Re-throws `AbortError` (webapp `*JsonOrNull` only)
 
@@ -47,10 +51,10 @@ Use when the caller **must** know success vs failure — mutations, form submits
 
 Use when failure should **not** break UX — search-as-you-type, geocode suggestions, chip prefetch, optional banners.
 
-| Client         | Function                 | On failure     |
-| -------------- | ------------------------ | -------------- |
-| Webapp browser | `clientApiJsonOrNull<T>` | Returns `null` |
-| Webapp server  | `serverApiJsonOrNull<T>` | Returns `null` |
+| Client         | Function                                   | On failure     |
+| -------------- | ------------------------------------------ | -------------- |
+| Webapp browser | `clientApiJsonOrNull(path, schema, init?)` | Returns `null` |
+| Webapp server  | `serverApiJsonOrNull(path, schema, init?)` | Returns `null` |
 
 **Do not** wrap `*JsonOrNull` in try/catch for expected failures — that is the point.
 
@@ -185,7 +189,7 @@ Use the **domain → query hooks** stack — do not call `clientApiJson` / `serv
 
 | Layer           | Location                                        | Responsibility                               |
 | --------------- | ----------------------------------------------- | -------------------------------------------- |
-| **Resources**   | `lib/api/resources/*`                           | Path builders, response normalizers          |
+| **Resources**   | `lib/api/resources/*`                           | Path builders, response schemas              |
 | **Domains**     | `lib/api/domains/*`, `lib/api/domains/server/*` | Typed fetch wrappers per feature             |
 | **Query hooks** | `lib/query/hooks/*`                             | TanStack Query keys, mutations, invalidation |
 

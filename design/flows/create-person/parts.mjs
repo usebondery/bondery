@@ -44,6 +44,7 @@ function createPersonParts(kit) {
       ),
     );
 
+  const inlineError = (text) => box("problem", kit.icon("AlertCircle", { size: 22 }), text);
   const sheet = (...content) => kit.modal({ icon: "UserPlus", title: EN.title }, ...content);
   /** Puts the next sheet on top of the keyboard. Add `kit.keyboard()` after the sheet. */
   const overKeys = '<div class="create-over-keys"></div>';
@@ -84,6 +85,7 @@ function createPersonParts(kit) {
     dialog,
     dialogFooter,
     footer,
+    inlineError,
     newPerson,
     numberKeys,
     overKeys,

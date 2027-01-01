@@ -22,6 +22,7 @@ export default function WelcomeEmail({
   chrome,
   copy = defaultWelcomeCopy,
   dir,
+  imageOrigin,
   lang,
   title,
   websiteUrl,
@@ -30,6 +31,8 @@ export default function WelcomeEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="welcome"
+      imageOrigin={imageOrigin}
       lang={lang}
       preview={copy.preview}
       title={title ?? copy.heading}

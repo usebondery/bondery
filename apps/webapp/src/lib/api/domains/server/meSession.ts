@@ -2,6 +2,8 @@ import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { SERVER_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import "server-only";
 
+import { readJson, requestSource } from "@bondery/helpers/boundary";
+import { userSessionResponseSchema } from "@bondery/schemas";
 import { isApiUnavailableResponseStatus } from "@/lib/api/availability";
 import { joinApiUrl, resolveServerApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import {
@@ -21,7 +23,11 @@ async function probeMeSessionResponse(response: Response): Promise<MeSessionProb
   }
 
   if (response.ok) {
-    const result = (await response.json()) as Parameters<typeof parseMeSession>[0];
+    const result = await readJson(
+      response,
+      userSessionResponseSchema,
+      requestSource(ME_SESSION_API_PATH),
+    );
     return {
       session: parseMeSession(result),
       status: "ok",

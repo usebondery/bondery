@@ -134,6 +134,10 @@ import {
 } from "#entities/settings/index.js";
 import { stepUpTokenResponseSchema } from "#entities/step-up/index.js";
 import {
+  checkoutResponseSchema,
+  subscriptionStatusResponseSchema,
+} from "#entities/subscription/index.js";
+import {
   addContactsToTagResponseSchema,
   contactTagBodySchema,
   contactTagListResponseSchema,
@@ -231,6 +235,8 @@ const RESPONSE_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "addContactsToTagResponseSchema", schema: addContactsToTagResponseSchema },
   { name: "removeContactsFromTagResponseSchema", schema: removeContactsFromTagResponseSchema },
   { name: "tagMembersListResponseSchema", schema: tagMembersListResponseSchema },
+  { name: "checkoutResponseSchema", schema: checkoutResponseSchema },
+  { name: "subscriptionStatusResponseSchema", schema: subscriptionStatusResponseSchema },
   { name: "contactTagListResponseSchema", schema: contactTagListResponseSchema },
   { name: "interactionsListResponseSchema", schema: interactionsListResponseSchema },
   { name: "interactionResponseSchema", schema: interactionResponseSchema },

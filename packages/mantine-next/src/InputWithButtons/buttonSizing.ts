@@ -13,12 +13,13 @@ function inputButtonSize(size: InputSize): string {
 
 /**
  * Width of the right section for `count` square buttons, as the input's own height times the
- * count. `--input-height` follows the input `size`, so the buttons stay square at every size.
+ * count. `--input-height` follows the input `size`, so the buttons stay square at every size. Where
+ * CSS makes the input taller, such as for touch, set `--input-button-size` to that height.
  *
  * @returns Undefined for no buttons, so Mantine keeps its default section width.
  */
 function buttonSectionWidth(count: number): string | undefined {
-  return count > 0 ? `calc(var(--input-height) * ${count})` : undefined;
+  return count > 0 ? `calc(var(--input-button-size, var(--input-height)) * ${count})` : undefined;
 }
 
 export { buttonSectionWidth, type InputSize, inputButtonSize };

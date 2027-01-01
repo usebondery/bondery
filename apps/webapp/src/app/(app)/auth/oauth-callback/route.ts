@@ -1,6 +1,8 @@
+import { parseJson } from "@bondery/helpers/boundary";
 import { API_ROUTES, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { SMALL_REQUEST_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { joinApiUrl, resolveServerApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import {
@@ -18,21 +20,17 @@ import {
 import { isSafeReturnPath, shouldBypassOnboardingForReturnPath } from "@/lib/auth/returnIntent";
 import { getWebappPublicOrigin, readWebappPublicUrls } from "@/lib/platform/runtimeConfig.server";
 
-function parseLocalePrefs(
-  raw: string | undefined,
-): { timezone: string; timeFormat: "12h" | "24h" } | null {
+const localePrefsSchema = z.object({
+  timeFormat: z.enum(["12h", "24h"]),
+  timezone: z.string().trim().min(1),
+});
+
+function parseLocalePrefs(raw: string | undefined): z.output<typeof localePrefsSchema> | null {
   if (!raw) {
     return null;
   }
   try {
-    const parsed = JSON.parse(decodeURIComponent(raw));
-    const timezone = typeof parsed.timezone === "string" ? parsed.timezone.trim() : null;
-    const timeFormat =
-      parsed.timeFormat === "12h" || parsed.timeFormat === "24h" ? parsed.timeFormat : null;
-    if (!timezone || !timeFormat) {
-      return null;
-    }
-    return { timeFormat, timezone };
+    return parseJson(decodeURIComponent(raw), localePrefsSchema, "locale cookie");
   } catch {
     return null;
   }

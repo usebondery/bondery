@@ -4,11 +4,12 @@ import { CONTACT_LIMITS, type EmailEntry, type PhoneEntry } from "@bondery/schem
 export const MAX_PHONE_ENTRIES = CONTACT_LIMITS.maxPhones;
 export const MAX_EMAIL_ENTRIES = CONTACT_LIMITS.maxEmails;
 
+/** The empty prefix stands for the default country of the user. */
 export function createDraftPhone(): PhoneEntry {
   return {
     id: generateId(),
     preferred: false,
-    prefix: "+1",
+    prefix: "",
     type: "mobile",
     value: "",
   };

@@ -61,6 +61,7 @@ export default function ReminderDigestEmail({
   copy = defaultReminderDigestCopy,
   dir,
   formattedHeadingDate = "January 1",
+  imageOrigin,
   lang,
   manageNotificationsUrl = `${DEFAULT_APP_URL}${WEBAPP_ROUTES.SETTINGS_PREFERENCES}`,
   reminders = previewReminderDigestItems,
@@ -88,6 +89,8 @@ export default function ReminderDigestEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="reminder"
+      imageOrigin={imageOrigin}
       lang={lang}
       manageNotificationsUrl={manageNotificationsUrl}
       preview={preview}

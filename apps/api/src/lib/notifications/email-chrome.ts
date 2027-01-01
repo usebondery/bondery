@@ -40,6 +40,7 @@ export function loadEmailChrome(lng: SupportedLocale): EmailChromeCopy {
 export function emailDocumentProps(lng: SupportedLocale, title: string) {
   return {
     chrome: loadEmailChrome(lng),
+    imageOrigin: resolveAppOrigin(),
     lang: lng,
     title,
     websiteUrl: resolveWebsiteOrigin(),

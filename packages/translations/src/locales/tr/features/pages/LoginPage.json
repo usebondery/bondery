@@ -42,6 +42,11 @@
   "EmailStepDescription": "Sana bir oturum açma bağlantısı göndereceğiz.",
   "EmailStepTitle": "E-posta adresin nedir?",
   "FormTitle": "Bondery’ye hoş geldin",
+  "Goodbye": {
+    "BackToLogin": "Oturum açmaya dön",
+    "Description": "Kişilerin ve notların da silindi. Bizimle geçirdiğin zaman için teşekkür ederiz.",
+    "Title": "Hesabın silindi"
+  },
   "InvalidLinkBody": "Yeni bir oturum açma bağlantısı iste. Önceki süresi dolmuş veya kullanılmış olabilir.",
   "InvalidLinkText": "Süresi dolmuş ya da daha önce kullanılmış olabilir.",
   "InvalidLinkTitle": "Bu oturum açma bağlantısı geçersiz",

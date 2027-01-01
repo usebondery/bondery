@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+<defs><linearGradient id="em-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient><linearGradient id="em-tint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edd9f7"/><stop offset="1" stop-color="#d8b1ea"/></linearGradient><linearGradient id="em-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a34bcb"/><stop offset="1" stop-color="#7a2aa0"/></linearGradient></defs>
+<path d="M24 14h48v11c0 10-6 15.500-13.500 20.500a3 3 0 0 0 0 5C66 55.500 72 61 72 71v11H24V71c0-10 6-15.500 13.500-20.500a3 3 0 0 0 0-5C30 40.500 24 35 24 25z" fill="url(#em-light)"/>
+<path d="M33 30h30c-2 5-6.500 8-11 11.500a6.500 6.500 0 0 0-2.500 4.500h-3a6.500 6.500 0 0 0-2.500-4.500C39.500 38 35 35 33 30z" fill="url(#em-ink)"/>
+<path d="M32 78c0-9 8-15 16-15s16 6 16 15z" fill="url(#em-ink)"/>
+<path d="M48 46v16" stroke-width="3.400" stroke="#7a2aa0"/>
+<rect x="17" y="7" width="62" height="12" rx="6" fill="url(#em-tint)"/>
+<rect x="17" y="77" width="62" height="12" rx="6" fill="url(#em-tint)"/>
+</svg>

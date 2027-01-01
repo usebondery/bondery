@@ -50,7 +50,7 @@ Root [`biome.json`](../../../../biome.json) enforces:
 - Biome domains `next`, `react`, `tailwind`, `test`, `tanstackQuery`, `project`, and `types` are `"all"` (nursery included). `noPrivateImports`, `noUntrustedLicenses`, `useArraySortCompare`, and `useConsistentEnumValueType` are on. Also on: `noUndeclaredVariables`, `noUselessCall`, `noUselessSplice`, `noVar`, `useVarsOnTop`, `noForIn`, `useGuardForIn`, `noEqualsToNull`, `noAlert`, `noBitwiseOperators`, `useNamedFunction`, `useConsistentArrayType`, `useConsistentArrowReturn`, `useConsistentMemberAccessibility`, `useConsistentMethodSignatures`. Drizzle stays off (Prisma is the data layer). The `types` domain turns on Biome’s type inference. `useDisposables`, `useRegexpExec`, and `useStrictBooleanExpressions` stay off.
 - These are `error`, above the recommended `warn` or `info` default: `noExplicitAny`, `noNonNullAssertion`, `noTsIgnore`, `noBannedTypes`, `useParseIntRadix`, `noJsonUnsafeValues`, `noExtraNonNullAssertion`, `noConfusingVoidType`, `noSubtractionComparison`, `noArraySortForMinMax`, `noConfusingArraySplice`, `noDocumentCookie`, `noUnusedImports`, `noInvalidFileInputAccept`, `noExtendNative`, `noDuplicateDependencies`, `noDuplicateSelectors`. `check:changed` fails on errors, so these stop an agent before CI.
   - `javascript.globals` lists `__DEV__` for Expo. Do not add `chrome` there; the extension uses `browser` from `wxt/browser`.
-  - `noUnsafeTypeAssertion` stays **off**. It bans every `as T` except `as const`. This tree has over a thousand of those at JSON.parse, Prisma rows, OpenAPI YAML, DOM scrape, and `as unknown as` bridges. Replacing them needs a guard or a schema at each boundary, not a bulk rewrite. `noUselessTypeAssertion` already rejects assertions that do no work.
+  - `noUnsafeTypeAssertion` stays **off**. It bans every `as T` except `as const`. This tree has over a thousand of those at Prisma rows, OpenAPI YAML, and DOM scrape. The casts that hide outside data have their own plugin: see `no-unchecked-boundary-cast.grit` below. `noUselessTypeAssertion` already rejects assertions that do no work.
 - React domain rules that stay **on**: `noDuplicatedSpreadProps`, `noJsxLeakedDollar`, `noLeakedRender`, `noUnknownAttribute`, `useReactCompiler`, `useUniqueElementIds`.
 - Rules that stay **off** (do not enable them later without a new decision):
   - `noJsxPropsBind` flags inline arrow functions, function expressions, and `.bind()` in JSX props. That is a legacy re-render concern. It produces noise in modern React, and more so with the React Compiler.
@@ -85,6 +85,17 @@ Root [`biome.json`](../../../../biome.json) enforces:
   `@bondery/helpers/date`. Biome plugin
   [`use-local-calendar-date.grit`](../../../../biome/plugins/use-local-calendar-date.grit)
   rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}`.
+- Data from outside the program gets its type from a check, not from a cast. Outside data is a
+  response, stored JSON, a cookie, a queue or socket message. Use `readJson`, `parseJson` or
+  `parseBoundary` from `@bondery/helpers/boundary` with a Zod schema. The error names the path of
+  each fault and never the value. Biome plugin
+  [`no-unchecked-boundary-cast.grit`](../../../../biome/plugins/no-unchecked-boundary-cast.grit)
+  rejects a `JSON.parse()` that is not `unknown`, a cast of `.json()`, and `as unknown as T` in
+  `apps/*/src` and `packages/*/src`. Tests are exempt. For a cast that is correct, such as a wrong
+  type in a library, add `// biome-ignore lint/plugin: <reason>`.
+- In a client, a schema lists only the fields that the client reads. The installed app or extension
+  can be older or newer than the API, so a strict schema would refuse a good response.
+- A Prisma JSON column is written with `toPrismaJson()` from `apps/api/src/lib/data/prisma-json.ts`.
 
 When a code-structure rule has no native Biome rule, add a GritQL plugin in `biome/plugins/`. Prefer GritQL where one file decides the rule. Do not add a `scripts/check` script for a pattern GritQL can match. See [`adding-a-check.md`](../../bondery-verification-loop/references/adding-a-check.md).
 

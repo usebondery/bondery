@@ -24,6 +24,7 @@ export default function TrialEndingEmail({
   copy = defaultTrialEndingCopy,
   dir,
   formattedEndDate = "January 1, 2026",
+  imageOrigin,
   lang,
   settingsUrl = `${DEFAULT_APP_URL}${WEBAPP_ROUTES.SETTINGS_SUBSCRIPTION}`,
   title,
@@ -36,6 +37,8 @@ export default function TrialEndingEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="trial-ending"
+      imageOrigin={imageOrigin}
       lang={lang}
       preview={copy.preview}
       title={title ?? heading}

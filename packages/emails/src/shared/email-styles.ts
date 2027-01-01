@@ -7,12 +7,20 @@ export const EMAIL_MUTED = "#4b5563";
 /** Inbox-safe content width. Matches the React Email `Container` default. */
 export const EMAIL_CONTAINER_MAX_WIDTH = 600;
 
+/** `display: block` with automatic margins centers an image. `text-align` does not. */
+export const iconStyle: CSSProperties = {
+  display: "block",
+  margin: "0 auto 20px",
+};
+
+/** Centered below the icon. The text below it stays at the start of the line. */
 export const headingStyle: CSSProperties = {
   color: EMAIL_TEXT,
   fontSize: "24px",
   fontWeight: 700,
   lineHeight: "32px",
-  margin: "0 0 12px",
+  margin: "0 0 16px",
+  textAlign: "center",
 };
 
 export const descriptionStyle: CSSProperties = {

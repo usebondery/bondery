@@ -1,0 +1,22 @@
+/* The library positions its own parts absolutely, so the viewport sets the size. */
+.imageCropperViewport {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: var(--mantine-color-default-hover);
+  border-radius: var(--mantine-radius-lg);
+  transition: var(--control-transition);
+}
+
+.imageCropperViewport[inert] {
+  opacity: var(--disabled-opacity);
+}
+
+.imageCropperViewport .reactEasyCrop_CropArea {
+  border: 2px solid white;
+}
+
+.imageCropperViewport .reactEasyCrop_CropArea:focus-visible {
+  outline: 3px solid var(--mantine-primary-color-filled);
+  outline-offset: -5px;
+}

@@ -21,7 +21,6 @@ function desktop(kit, parts) {
         phone(),
         email(),
         link({ icon: "BrandLinkedin", value: "ada-lovelace" }),
-        addRow(),
         dialogFooter(),
       ),
     ),

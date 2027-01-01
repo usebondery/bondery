@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { ApiError } from "@bondery/helpers/api";
+import { BoundaryDataError } from "@bondery/helpers/boundary";
 import { TransportUnavailableError } from "../api/transport-unavailable-error.ts";
 import { AuthRequiredError } from "../auth/session.ts";
 import {
@@ -26,6 +27,10 @@ describe("decidePullLoopFailure", () => {
   it("signs out once on HTTP 401", () => {
     assert.equal(decidePullLoopFailure(new AuthRequiredError("session_revoked")), "sign_out");
     assert.equal(decidePullLoopFailure(apiErrorWithStatus(401, "auth_required")), "sign_out");
+  });
+
+  it("does not retry data of another shape", () => {
+    assert.equal(decidePullLoopFailure(new BoundaryDataError("sync row", ["id"])), "stop");
   });
 
   it("does not resurrect an aborted pull", () => {

@@ -4,10 +4,12 @@
  *
  * The Fetch bridge lives in fetch-bridge.ts (shared with POST /mcp).
  */
+
 import {
   oauthProviderAuthServerMetadata,
   oauthProviderOpenIdConfigMetadata,
 } from "@better-auth/oauth-provider";
+import { readJson } from "@bondery/helpers/boundary";
 import {
   API_ROUTES,
   BETTER_AUTH_BASE_PATH,
@@ -17,6 +19,7 @@ import {
   betterAuthProtectedResourceMetadataPaths,
 } from "@bondery/helpers/globals/paths";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
 import { assertFeatureAvailable } from "../platform/require-feature.js";
 import { MCP_DISPLAY_NAME } from "./auth-public.js";
 import { CANONICAL_ORIGIN, sendFetchResponse, toFetchRequest } from "./fetch-bridge.js";
@@ -56,7 +59,11 @@ async function withMcpResourceName(response: Response): Promise<Response> {
     return response;
   }
 
-  const metadata = (await response.json()) as Record<string, unknown>;
+  const metadata = await readJson(
+    response,
+    z.record(z.string(), z.unknown()),
+    "MCP resource metadata",
+  );
   const headers = new Headers(response.headers);
   headers.delete("content-length");
   return new Response(JSON.stringify({ resource_name: MCP_DISPLAY_NAME, ...metadata }), {

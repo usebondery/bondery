@@ -32,6 +32,10 @@ describe("parseStep", () => {
       target: "Zapier: more actions",
     });
     assert.deepEqual(parseStep("fill:Label=a=b"), { kind: "fill", target: "Label", value: "a=b" });
+    assert.deepEqual(parseStep("type:https://ada.dev"), {
+      kind: "type",
+      target: "https://ada.dev",
+    });
   });
 
   it("rejects an unknown step", () => {
@@ -52,6 +56,23 @@ describe("parsePageShotsOptions", () => {
     const { shots } = parsePageShotsOptions(["people", "--size", "412x915"]);
     assert.equal(shots[0].width, 412);
     assert.throws(() => parsePageShotsOptions(["people", "--size", "watch"]), NOT_ONE_OF);
+  });
+
+  it("captures each page as each device, and as a computer without one", () => {
+    const { shots } = parsePageShotsOptions([
+      "login",
+      "--size",
+      "phone",
+      "--device",
+      "iphone,android",
+    ]);
+    assert.deepEqual(
+      shots.map((shot) => shot.device),
+      ["iphone", "android"],
+    );
+    assert.equal(shots[0].name, "app-login-phone-iphone-light");
+    assert.equal(parsePageShotsOptions(["login"]).shots[0].device, undefined);
+    assert.throws(() => parsePageShotsOptions(["login", "--device", "nokia"]), NOT_ONE_OF);
   });
 
   it("stops before a run that the chat cannot show", () => {

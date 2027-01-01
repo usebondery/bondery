@@ -42,6 +42,11 @@
   "EmailStepDescription": "Küldünk neked egy bejelentkezési linket.",
   "EmailStepTitle": "Mi az e-mail-címed?",
   "FormTitle": "Üdvözöl a Bondery",
+  "Goodbye": {
+    "BackToLogin": "Vissza a bejelentkezéshez",
+    "Description": "A kapcsolataidat és a jegyzeteidet is töröltük. Köszönjük, hogy velünk voltál.",
+    "Title": "A fiókodat töröltük"
+  },
   "InvalidLinkBody": "Kérj új bejelentkezési linket. Az előző lejárhatott, vagy már felhasználták.",
   "InvalidLinkText": "Lehet, hogy lejárt, vagy már felhasználták.",
   "InvalidLinkTitle": "Ez a bejelentkezési link érvénytelen",

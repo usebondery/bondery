@@ -1,6 +1,6 @@
 "use client";
 
-import { WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
+import { WEBAPP_ROUTES, WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
 import { fetchWithDeadline } from "@bondery/helpers/http/fetch-with-deadline";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -26,6 +26,10 @@ function resolveRedirectTo(reason: EndSessionReason, redirectTo?: string): strin
     return buildLoginUrl(getClientReturnPathForLogin());
   }
 
+  if (reason === "account_deleted") {
+    return WEBAPP_ROUTES.GOODBYE;
+  }
+
   return WEBSITE_ROUTES.LOGIN;
 }
 
@@ -39,7 +43,7 @@ export type EndSessionOptions = {
 /**
  * Ends the authenticated client session: cancels and clears caches, resets
  * module stores, dismisses UI chrome, signs out of Better Auth + the webapp
- * BFF session, and hard-navigates to login. Idempotent — safe to call more than once.
+ * BFF session, and hard-navigates to login, or to the goodbye page after a deletion. Idempotent — safe to call more than once.
  */
 export async function endSession({ reason, redirectTo }: EndSessionOptions): Promise<void> {
   if (typeof window === "undefined" || isEndingSession) {

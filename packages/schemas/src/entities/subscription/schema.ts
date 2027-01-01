@@ -68,3 +68,14 @@ export const subscriptionStatusSchema: z.ZodType<SubscriptionStatus> = z.object(
   trialEndsAt: nullableDateTimeSchema.describe("When the trial ends"),
   upgradesEnabled: z.boolean().describe("True when the account can change plan"),
 });
+
+/** `GET /subscriptions` response. */
+export const subscriptionStatusResponseSchema = z.object({
+  data: subscriptionStatusSchema.describe("Subscription status for this account"),
+  success: z.boolean().describe("True when the request completed"),
+});
+
+/** `POST /subscriptions/checkout` response. */
+export const checkoutResponseSchema = z.object({
+  clientSecret: z.string().describe("Stripe Checkout client secret for the payment session"),
+});

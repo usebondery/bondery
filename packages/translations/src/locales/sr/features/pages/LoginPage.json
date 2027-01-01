@@ -42,6 +42,11 @@
   "EmailStepDescription": "Poslaćemo ti poveznicu za prijavu.",
   "EmailStepTitle": "Koja ti je e-pošta?",
   "FormTitle": "Dobrodošao",
+  "Goodbye": {
+    "BackToLogin": "Nazad na prijavu",
+    "Description": "Obrisani su i tvoji kontakti i beleške. Hvala ti na vremenu provedenom s nama.",
+    "Title": "Tvoj nalog je obrisan"
+  },
   "InvalidLinkBody": "Zatraži novu poveznicu za prijavu. Prethodna je možda istekla ili je već korištena.",
   "InvalidLinkText": "Možda je istekla ili je već korišćena.",
   "InvalidLinkTitle": "Ova poveznica za prijavu nije valjana",

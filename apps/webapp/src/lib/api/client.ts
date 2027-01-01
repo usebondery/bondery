@@ -1,10 +1,12 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { requestSource } from "@bondery/helpers/boundary";
 import { IDEMPOTENCY_KEY_HEADER, toBffApiPath } from "@bondery/helpers/globals/paths";
 import {
   fetchWithDeadline,
   isRequestTimeoutError,
 } from "@bondery/helpers/http/fetch-with-deadline";
 import { generateId } from "@bondery/helpers/ids/generate-id";
+import type { z } from "zod";
 import { applyTransportErrorPolicy } from "@/lib/api/applyTransportErrorPolicy";
 import { CLIENT_TIMEOUT_MS } from "@/lib/api/requestTimeouts";
 import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
@@ -17,7 +19,11 @@ import {
   methodSendsIdempotencyKey,
   readIdempotencyErrorCode,
 } from "./idempotencyAttempt";
-import { parseApiJsonResponse, parseApiJsonResponseOrNull } from "./parseResponse";
+import {
+  assertApiResponseOk,
+  parseApiJsonResponse,
+  parseApiJsonResponseOrNull,
+} from "./parseResponse";
 
 interface ClientApiOptions {
   /** Default true. False sends no `Idempotency-Key` and disables automatic retries. */
@@ -27,7 +33,7 @@ interface ClientApiOptions {
 }
 
 /**
- * One `clientApiJson` or `clientApiFetch` call is one attempt.
+ * One `clientApiJson`, `clientApiSend` or `clientApiFetch` call is one attempt.
  * Retries inside that call reuse the same `Idempotency-Key` and the same body.
  * A later call mints a new key.
  *
@@ -187,14 +193,16 @@ export async function clientApiFetch(
   return attemptClientApi(path, init, options);
 }
 
-export async function clientApiJson<T>(
+/** Reads the response against `schema`. Use `clientApiSend` when the caller ignores the body. */
+export async function clientApiJson<S extends z.ZodType>(
   path: string,
+  schema: S,
   init?: RequestInit,
   options?: ClientApiOptions,
-): Promise<T> {
+): Promise<z.output<S>> {
   try {
     const response = await attemptClientApi(path, init, options);
-    return await parseApiJsonResponse<T>(response);
+    return await parseApiJsonResponse(response, schema, requestSource(path, init?.method));
   } catch (error) {
     if (!isAbortError(error)) {
       applyTransportErrorPolicy(error);
@@ -203,19 +211,36 @@ export async function clientApiJson<T>(
   }
 }
 
-/** Returns null on network failure or non-2xx — for prefetch / graceful degradation. */
-export async function clientApiJsonOrNull<T>(
+/** Sends a request whose response body nobody reads. Throws `ApiError` for a non-2xx response. */
+export async function clientApiSend(
   path: string,
   init?: RequestInit,
   options?: ClientApiOptions,
-): Promise<T | null> {
+): Promise<void> {
+  try {
+    await assertApiResponseOk(await attemptClientApi(path, init, options));
+  } catch (error) {
+    if (!isAbortError(error)) {
+      applyTransportErrorPolicy(error);
+    }
+    throw error;
+  }
+}
+
+/** Returns null on network failure, non-2xx, or a body of another shape — for prefetch / graceful degradation. */
+export async function clientApiJsonOrNull<S extends z.ZodType>(
+  path: string,
+  schema: S,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<z.output<S> | null> {
   try {
     const response = await attemptClientApi(path, init, options);
     if (await isSessionExpiredResponse(response)) {
       detachPromise(handleUnauthorizedSession());
       return null;
     }
-    return await parseApiJsonResponseOrNull<T>(response);
+    return await parseApiJsonResponseOrNull(response, schema, requestSource(path, init?.method));
   } catch (error) {
     if (isAbortError(error)) {
       throw error;

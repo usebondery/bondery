@@ -83,6 +83,14 @@
       "node": "./dist/shared/chrome.test.js",
       "types": "./src/shared/chrome.test.ts"
     },
+    "./shared/email-images.test": {
+      "@bondery/source": "./src/shared/email-images.test.ts",
+      "development": "./src/shared/email-images.test.ts",
+      "default": "./dist/shared/email-images.test.js",
+      "import": "./dist/shared/email-images.test.js",
+      "node": "./dist/shared/email-images.test.js",
+      "types": "./src/shared/email-images.test.ts"
+    },
     "./shared/email-styles": {
       "@bondery/source": "./src/shared/email-styles.ts",
       "development": "./src/shared/email-styles.ts",
@@ -277,5 +285,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.3-rc.1"
+  "version": "1.12.3-rc.3"
 }

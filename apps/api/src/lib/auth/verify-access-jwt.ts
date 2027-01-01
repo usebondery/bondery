@@ -9,6 +9,7 @@
  * same JWKS in-process.
  */
 
+import { readJson } from "@bondery/helpers/boundary";
 import { betterAuthPath } from "@bondery/helpers/globals/paths";
 import {
   createInsufficientScopeError,
@@ -17,9 +18,13 @@ import {
 } from "better-auth/oauth2";
 import { APIError } from "better-call";
 import { type JSONWebKeySet, type JWTPayload, errors as joseErrors } from "jose";
+import { z } from "zod";
 import { auth, resolveBetterAuthIssuerUrl, resolveOAuthIssuerIdentifier } from "./index.js";
 
 const AUTH_JWKS_CACHE_KEY = {};
+
+/** `jose` checks the parameters of each key when it imports it. */
+const jwksSchema = z.object({ keys: z.array(z.looseObject({ kty: z.string() })) });
 
 async function fetchAuthJwks(): Promise<JSONWebKeySet> {
   const url = `${resolveBetterAuthIssuerUrl()}${betterAuthPath("/jwks")}`;
@@ -29,7 +34,7 @@ async function fetchAuthJwks(): Promise<JSONWebKeySet> {
   if (!response.ok) {
     throw new APIError("UNAUTHORIZED", { message: "invalid access token" });
   }
-  return (await response.json()) as JSONWebKeySet;
+  return readJson(response, jwksSchema, "GET /jwks");
 }
 
 function assertRequiredScopes(payload: JWTPayload, requiredScopes: readonly string[]): void {

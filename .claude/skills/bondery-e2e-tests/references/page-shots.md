@@ -36,6 +36,7 @@ The script signs in as `page-shots@example.test` through Mailpit and imports the
 | -------------- | ----------------------------------------------------------------------------- | --------------- |
 | `--size`       | `phone` (390), `narrow` (320), `tablet` (820), `desktop` (1280), or `412x915` | `phone,desktop` |
 | `--theme`      | `light`, `dark`                                                               | `light`         |
+| `--device`     | `iphone`, `android`. The browser says it is that phone, for a page that asks  | a computer      |
 | `--full`       | Captures the whole page. Leave it out for a dialog or a drawer                | off             |
 | `--lang`       | A UI locale such as `de`. The account returns to English after the run        | `en`            |
 | `--do`         | A step before the capture. Repeat it for more steps                           | none            |
@@ -48,7 +49,7 @@ Steps run in order, in every shot:
 pnpm run shots -- groups --size phone --do "click:Add group" --do "fill:Name=Family"
 ```
 
-`click:` and `hover:` take the exact accessible name of a visible control. `fill:` takes a field label, an equals sign and the text. `press:` takes a key such as `Escape`. `wait:` takes a text that must appear.
+`click:` and `hover:` take the exact accessible name of a visible control. `fill:` takes a field label, an equals sign and the text. `press:` takes a key such as `Escape`. `type:` types its text in the field that has the focus, for a label that several fields share. `wait:` takes a text that must appear.
 
 ## What it reports
 

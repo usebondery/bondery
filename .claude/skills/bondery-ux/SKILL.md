@@ -8,7 +8,7 @@ description: >
   interaction patterns, including create more, repeatable create, stay open after create, PWA sidebar menu,
   or when designing how an AI agent recovers from a tool error or reports a defect.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   namespace: bondery
 ---
 
@@ -46,11 +46,13 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - A webapp calendar day is local `YYYY-MM-DD` from `@bondery/helpers/date`. Biome plugin `use-local-calendar-date` rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}` — see [date-inputs.md](references/desktop/date-inputs.md)
 - A toggle, count, or loading label must not move siblings. Disable unused items. Do not remove them if removal shifts the layout — see [layout-stability.md](references/common/layout-stability.md)
 - An interactive control uses `var(--control-transition)` and `var(--disabled-opacity)`. Enable and disable fades. Do not hardcode an opacity — see [motion.md](references/common/motion.md)
+- Each state change that the user can see has a transition, in and out: drag over, selected, open, error. Keep the layer mounted, because conditional rendering cannot fade — see [motion.md](references/common/motion.md#every-state-both-ways)
 - Keyboard shortcut display uses `Kbd` from `@bondery/mantine-next` — not `@mantine/core`
 - Mark a required or optional field only when the form mixes the two. Use an asterisk or "(optional)", never both — see [forms-validation.md](references/common/forms-validation.md#required-and-optional-marks)
 - Every field has a visible label. A placeholder is an example ("e.g. …") or a picker action ("Select date…") — see [forms-validation.md](references/common/forms-validation.md#placeholders)
 - `avatar: null` means show initials — no phantom image requests
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
+- Each dialog has one clear way out. A form on a phone has X and no Cancel, a confirm dialog always has Cancel — see [cancel-button.md](references/desktop/cancel-button.md)
 - Webapp phone/PWA opens the existing sidebar via a thin `AppShellHeader` menu — never Expo tabs/FAB, never a `PageHeader` burger — see [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)
 - Webapp below `sm`: page actions float as icon buttons, toolbars show only icons, modals are bottom sheets, item menus are a kebab — see [phone-layout.md](references/desktop/phone-layout.md)
 - The sign-in methods keep one fixed order. The last used method is filled and has a badge inside the button. It never moves — see [login.md](references/product/login.md)
@@ -72,6 +74,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Avatars                                         | [references/common/avatars.md](references/common/avatars.md)                                                                     |
 | Links that open in a new tab                    | [references/common/links.md](references/common/links.md)                                                                         |
 | Web modals / command palette                    | [references/desktop/modals.md](references/desktop/modals.md), [global-find.md](references/desktop/global-find.md)                |
+| Cancel button: when to show it                  | [references/desktop/cancel-button.md](references/desktop/cancel-button.md)                                                       |
 | Webapp phone page layout                        | [references/desktop/phone-layout.md](references/desktop/phone-layout.md)                                                         |
 | Webapp phone / PWA shell nav                    | [references/desktop/mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)                                                 |
 | Create more / stay-open after create            | [references/desktop/create-more.md](references/desktop/create-more.md)                                                           |
@@ -104,6 +107,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] Required and optional marks follow [forms-validation.md](references/common/forms-validation.md#required-and-optional-marks). A form with a `required` field has `noValidate`
 - [ ] Labels and placeholders follow [forms-validation.md](references/common/forms-validation.md#placeholders)
 - [ ] Destructive actions have confirmation per [destructive-actions.md](references/common/destructive-actions.md)
+- [ ] The footer shows Cancel only where [cancel-button.md](references/desktop/cancel-button.md) asks for it
 - [ ] Repetitive create modals: Create more switch per create-more.md (or explicit `repeatable: false`)
 - [ ] Create more ON shows an `elsewhere` success notification with an action to the new record — see [create-more.md](references/desktop/create-more.md) and [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
 - [ ] Success feedback follows the six-question framework in [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md). `successNotificationTemplate` always has `reason`. Do not toast theme, timezone, name edit, or a deleted row.
@@ -112,4 +116,5 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] Start and end date fields cannot cross. The other field disables days outside the bound, and the input shows the selected day. See [date-inputs.md](references/desktop/date-inputs.md)
 - [ ] A control that updates a number, label, or sibling content does not move other controls. Disable unused items instead of removing them. See [layout-stability.md](references/common/layout-stability.md)
 - [ ] A control that can enable or disable fades through `var(--control-transition)` and uses `var(--disabled-opacity)`. See [motion.md](references/common/motion.md)
+- [ ] You listed the states of the component and watched each change in the browser, in and out. No layer appears or goes in one frame, unless [motion.md](references/common/motion.md#every-state-both-ways) says that it can
 - [ ] A filter menu has Reset at the top. Reset clears every filter in that menu. See [filter-menus.md](references/desktop/filter-menus.md)

@@ -1,4 +1,6 @@
+import { requestSource } from "@bondery/helpers/boundary";
 import { withResponseDeadline } from "@bondery/helpers/http/fetch-with-deadline";
+import type { z } from "zod";
 import {
   applyServerTransportErrorPolicy,
   applyServerTransportResponsePolicy,
@@ -91,14 +93,15 @@ export async function serverApiFetch(
   }
 }
 
-export async function serverApiJson<T>(
+export async function serverApiJson<S extends z.ZodType>(
   path: string,
+  schema: S,
   init?: RequestInit,
   options: ServerApiFetchOptions = {},
-): Promise<T> {
+): Promise<z.output<S>> {
   try {
     const response = await serverApiFetch(path, init, options);
-    return await parseApiJsonResponse<T>(response);
+    return await parseApiJsonResponse(response, schema, requestSource(path, init?.method));
   } catch (error) {
     if (options.transportPolicy !== false) {
       await applyServerTransportErrorPolicy(error);
@@ -107,12 +110,13 @@ export async function serverApiJson<T>(
   }
 }
 
-/** Returns null on network failure or non-2xx — for prefetch / graceful degradation. */
-export async function serverApiJsonOrNull<T>(
+/** Returns null on network failure, non-2xx, or a body of another shape — for prefetch / graceful degradation. */
+export async function serverApiJsonOrNull<S extends z.ZodType>(
   path: string,
+  schema: S,
   init?: RequestInit,
   options: ServerApiFetchOptions = {},
-): Promise<T | null> {
+): Promise<z.output<S> | null> {
   try {
     const response = await serverApiFetch(path, init, {
       ...options,
@@ -123,7 +127,7 @@ export async function serverApiJsonOrNull<T>(
       await handleServerUnauthorizedSession();
     }
 
-    return await parseApiJsonResponseOrNull<T>(response);
+    return await parseApiJsonResponseOrNull(response, schema, requestSource(path, init?.method));
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       throw error;
