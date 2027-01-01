@@ -397,6 +397,7 @@ export default interface Resources {
     "SendCopyCheckbox": "Send me a copy",
     "SendCopyTooltip": "You'll always receive a copy for your records.",
     "SendingButton": "Sending…",
+    "SharedDescription": "You received a copy in your email.",
     "SharedTitle": "Person shared",
     "SubmitButton": "Send",
     "SubmitButtonWithCount_one": "Send to {count} person",
