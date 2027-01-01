@@ -1,12 +1,22 @@
+import { parseJson } from "@bondery/helpers/boundary";
+import { syncTableKeySchema } from "@bondery/schemas/sync";
 import type { Redis } from "ioredis";
+import { z } from "zod";
 import type { SyncWakeBus, SyncWakeEvent } from "./types.js";
 
 const WAKE_BROADCAST_CHANNEL = "sync:wake";
 
-type WakeBusEnvelope = {
-  userId: string;
-  event: SyncWakeEvent;
-};
+/** Every API instance that uses this Redis can write to the channel, and so can an older release. */
+const wakeBusEnvelopeSchema = z.object({
+  event: z.object({
+    affectedTables: z.array(syncTableKeySchema),
+    serverSequence: z.number(),
+    sourceDeviceId: z.string().optional(),
+  }),
+  userId: z.string().min(1),
+});
+
+type WakeBusEnvelope = z.output<typeof wakeBusEnvelopeSchema>;
 
 async function connectRedisIfNeeded(client: Redis): Promise<void> {
   if (client.status === "ready" || client.status === "connecting") {
@@ -22,12 +32,8 @@ export class RedisSyncWakeBus implements SyncWakeBus {
       return;
     }
     try {
-      // The message comes from Redis, so it can be any JSON value, including `null`.
-      const envelope = JSON.parse(message) as WakeBusEnvelope | null;
-      if (!envelope?.userId || !envelope.event) {
-        return;
-      }
-      this.handler?.(envelope.userId, envelope.event);
+      const { event, userId } = parseJson(message, wakeBusEnvelopeSchema, "sync wake channel");
+      this.handler?.(userId, event);
     } catch {
       // Ignore malformed messages
     }

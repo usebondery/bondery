@@ -1,6 +1,18 @@
 import { API_ROUTES } from "@bondery/helpers";
+import { readJson } from "@bondery/helpers/boundary";
+import { z } from "zod";
 import { config } from "../../../config";
 import { authenticatedFetch } from "../transport";
+
+/** Only the fields that the popup shows. */
+const userSettingsSchema = z.object({
+  data: z.object({
+    avatarUrl: z.string().nullish(),
+    email: z.string().nullish(),
+    id: z.string().nullish(),
+    name: z.string().nullish(),
+  }),
+});
 
 export interface UserSettingsProfile {
   avatarUrl: string | null;
@@ -18,8 +30,7 @@ export async function fetchUserSettings(): Promise<UserSettingsProfile> {
     throw new Error(`API error ${response.status}`);
   }
 
-  const result = await response.json();
-  const settings = result?.data ?? {};
+  const { data: settings } = await readJson(response, userSettingsSchema, "GET settings");
 
   return {
     avatarUrl: settings.avatarUrl ?? null,

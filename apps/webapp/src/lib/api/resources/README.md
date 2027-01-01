@@ -1,6 +1,6 @@
-# API resources (path + parse)
+# API resources (path + schema)
 
-Pure modules: URL builders and response parsers. **No** React, **no** `clientApiJson` / `serverApiJson`.
+Pure modules: URL builders and response schemas, with the types that come from them. **No** React, **no** `clientApiJson` / `serverApiJson`.
 
 | Layer                      | Imports from resources                   |
 | -------------------------- | ---------------------------------------- |

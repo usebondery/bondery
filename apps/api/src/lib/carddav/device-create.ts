@@ -1,8 +1,9 @@
 /** The create path of a device `PUT`: a new person and its card in one transaction. */
-import type { Prisma, PrismaClient } from "@bondery/db";
+import type { PrismaClient } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
 import { createContact } from "../../domains/contacts/create-contact.js";
 import { replaceImportantDates } from "../../domains/contacts/important-dates.js";
+import { toPrismaJson } from "../data/prisma-json.js";
 import { buildDevicePatch } from "./device-patch.js";
 import { domainContext, findUidHolder, storeExtras } from "./device-write-shared.js";
 import type {
@@ -11,7 +12,7 @@ import type {
   PutTransactionResult,
   StoredCard,
 } from "./device-write-types.js";
-import { type PersonCardState, readPersonCardState, toJson } from "./fold-persons.js";
+import { type PersonCardState, readPersonCardState } from "./fold-persons.js";
 import type { MergedFieldGroup } from "./merge.js";
 import type { LockedBook } from "./reconcile.js";
 import { takeNextRevision } from "./take-next-revision.js";
@@ -35,7 +36,7 @@ async function writeNewCard(
     kind: "person" as const,
     personId,
     photoVersion: state.photoVersion,
-    projection: toJson(state.projection),
+    projection: toPrismaJson(state.projection),
     rawVcard: null,
     revision,
     uid: card.uid,
@@ -58,8 +59,8 @@ async function writeNewCard(
       {
         cardId,
         etag: state.etag,
-        extras: state.extras as unknown as Prisma.InputJsonValue,
-        projection: toJson(state.projection),
+        extras: toPrismaJson(state.extras),
+        projection: toPrismaJson(state.projection),
       },
     ],
     skipDuplicates: true,

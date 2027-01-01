@@ -2,17 +2,23 @@
 
 import { CHROME_EXTENSION_URL, isVersionBelow } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
+import { readJson } from "@bondery/helpers/boundary";
 import { statusNotificationTemplate } from "@bondery/mantine-next";
 import { Button, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconPuzzle } from "@tabler/icons-react";
 import { useEffect } from "react";
+import { z } from "zod";
 import { clientApiFetch } from "@/lib/api/client";
 import { detectBonderyChromeExtension } from "@/lib/extension/detectBonderyChromeExtension";
 import { statusNotificationsStore } from "@/lib/extension/statusNotificationsStore";
 import { useExtensionVersionCheckTranslations } from "@/lib/i18n/generated/hooks";
 
 const EXTENSION_UPDATE_ID = "extension-update";
+
+const extensionManifestSchema = z.object({
+  extension: z.object({ latestVersion: z.string().optional(), minVersion: z.string() }),
+});
 
 /**
  * Detects the installed Chrome extension version on mount, compares it
@@ -40,13 +46,12 @@ export function ExtensionUpdateNotificationManager() {
           return;
         }
 
-        const data = await res.json();
-        const latestVersion: string | undefined =
-          data?.extension?.latestVersion ?? data?.extension?.minVersion;
-        if (!latestVersion) {
-          return;
-        }
-
+        const { extension } = await readJson(
+          res,
+          extensionManifestSchema,
+          "GET /api/extension/manifest",
+        );
+        const latestVersion = extension.latestVersion ?? extension.minVersion;
         if (cancelled) {
           return;
         }

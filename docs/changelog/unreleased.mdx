@@ -74,7 +74,12 @@ last_updated: 2026-12-31
 - Emails: the Bondery logo now shows in Gmail and Outlook. They remove the image format that we used before.
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
 - Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
+- Mobile app: a damaged answer from the server no longer overwrites people on the phone. The app keeps what it has and asks again later.
+- Mobile app: one saved change that the server cannot read no longer holds back the changes after it.
+- Web app and Chrome extension: a login answer without a token no longer counts as a login. The login fails, and you can try again.
 
 ### 🤖 CI
 
+- Lint now rejects a cast on data from outside the program, such as `JSON.parse(text) as T`. Check the data with a schema from `@bondery/helpers/boundary`.
+- The Chrome extension tests and the web app tests for login and API calls run on every pull request.
 - Contributors: `pnpm run check:i18n` now fails when a language still holds English source text, the wrong script, an unused plural key, a dropped brand name, or a confirmed copy from another language.

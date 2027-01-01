@@ -80,7 +80,7 @@ export const syncWsRoutes: AppRoutePlugin = async (fastify): Promise<void> => {
       socket.on("message", (raw: RawData) => {
         try {
           const text = typeof raw === "string" ? raw : raw.toString("utf8");
-          const message = parseSyncWsClientMessage(JSON.parse(text));
+          const message = parseSyncWsClientMessage(JSON.parse(text) as unknown);
           if (message?.type === "pong") {
             runtime.hub.onPong(wakeSocket);
           }

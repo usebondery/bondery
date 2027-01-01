@@ -32,6 +32,7 @@ describe("applyPeopleShapeOp", () => {
     } as unknown as SQLiteDatabase;
 
     applyPeopleShapeOp(db, {
+      id: "person-1",
       operation: "update",
       value: {
         avatar_local_updated_at: "should-not-write",

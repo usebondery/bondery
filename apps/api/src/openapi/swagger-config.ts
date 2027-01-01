@@ -1,6 +1,7 @@
 /** Static OpenAPI document metadata for @fastify/swagger. */
 
 import { DEV_URLS, PROJECT_OPENAPI_LICENSE } from "@bondery/schemas/constants";
+import type { OpenAPIV3 } from "openapi-types";
 
 export const swaggerOpenApiConfig = {
   components: {
@@ -107,4 +108,4 @@ export const swaggerOpenApiConfig = {
       name: "Internal",
     },
   ],
-};
+} satisfies Partial<OpenAPIV3.Document>;

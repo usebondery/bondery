@@ -1,7 +1,13 @@
 import { prisma } from "@bondery/db";
 import { formatPlaceLabel } from "@bondery/helpers/address";
+import { readJson } from "@bondery/helpers/boundary";
 import logger from "../platform/logger.js";
 import { getMapsClient, isMapsConfigured } from "./mapy-client.js";
+import {
+  geocodeResponseSchema,
+  regionalPartsOf,
+  timezoneResponseSchema,
+} from "./mapy-responses.js";
 
 /** Cache entries older than this are refreshed from the upstream API. */
 const GEOCODE_CACHE_TTL_DAYS = 180;
@@ -121,44 +127,15 @@ export async function geocodeLinkedInLocation(location: string): Promise<Geocode
       return null;
     }
 
-    const payload = await response.json();
-    const items = Array.isArray(payload?.items) ? payload.items : [];
-
-    if (items.length === 0) {
+    const { items } = await readJson(response, geocodeResponseSchema, "Mapy.com geocode");
+    const item = items?.[0];
+    if (!item?.position) {
       return null;
     }
-
-    const [item] = items;
     const { position } = item;
 
-    if (!position || typeof position.lat !== "number" || typeof position.lon !== "number") {
-      return null;
-    }
-
-    const regional: Array<{ name: string; type: string; isoCode?: string }> = Array.isArray(
-      item.regionalStructure,
-    )
-      ? item.regionalStructure
-      : [];
-
-    let city: string | null = null;
-    let state: string | null = null;
+    const { city, country, countryCode, state } = regionalPartsOf(item);
     const stateCode: string | null = null;
-    let country: string | null = null;
-    let countryCode: string | null = null;
-
-    for (const entry of regional) {
-      if (entry.type === "regional.municipality" || entry.type === "regional.municipality_part") {
-        if (city === null || city === "") {
-          city = entry.name;
-        }
-      } else if (entry.type === "regional.region") {
-        state = entry.name;
-      } else if (entry.type === "regional.country") {
-        country = entry.name;
-        countryCode = entry.isoCode ?? null;
-      }
-    }
 
     return {
       city,
@@ -169,7 +146,7 @@ export async function geocodeLinkedInLocation(location: string): Promise<Geocode
       locationEwkt: `SRID=4326;POINT(${position.lon} ${position.lat})`,
       lon: position.lon,
       name: item.name ?? query,
-      postalCode: typeof item.zip === "string" && item.zip.length > 0 ? item.zip : null,
+      postalCode: item.zip || null,
       state,
       stateCode,
     };
@@ -203,10 +180,8 @@ export async function getTimezoneForCoordinates(lat: number, lon: number): Promi
       return null;
     }
 
-    const payload = await response.json();
-    const timezoneName = payload?.timezone?.timezoneName;
-
-    return typeof timezoneName === "string" && timezoneName.length > 0 ? timezoneName : null;
+    const { timezone } = await readJson(response, timezoneResponseSchema, "Mapy.com timezone");
+    return timezone.timezoneName;
   } catch (error) {
     logger.error({ err: error }, "[mapy] Timezone lookup error");
     return null;
@@ -244,21 +219,14 @@ export async function validateStreetAddress(
       return null;
     }
 
-    const payload = await response.json();
-    const items = Array.isArray(payload?.items) ? payload.items : [];
-
-    if (items.length === 0) {
+    const { items } = await readJson(response, geocodeResponseSchema, "Mapy.com geocode");
+    const item = items?.[0];
+    if (!item?.position) {
       return null;
     }
-
-    const [item] = items;
     const { position } = item;
 
-    if (!position || typeof position.lat !== "number" || typeof position.lon !== "number") {
-      return null;
-    }
-
-    const resultType: string = item.type ?? "";
+    const resultType = item.type ?? "";
     const ADMIN_REGION_TYPES = new Set([
       "regional.municipality",
       "regional.municipality_part",
@@ -270,30 +238,8 @@ export async function validateStreetAddress(
       return null;
     }
 
-    const regional: Array<{ name: string; type: string; isoCode?: string }> = Array.isArray(
-      item.regionalStructure,
-    )
-      ? item.regionalStructure
-      : [];
-
-    let city: string | null = null;
-    let state: string | null = null;
+    const { city, country, countryCode, state } = regionalPartsOf(item);
     const stateCode: string | null = null;
-    let country: string | null = null;
-    let countryCode: string | null = null;
-
-    for (const entry of regional) {
-      if (entry.type === "regional.municipality" || entry.type === "regional.municipality_part") {
-        if (city === null || city === "") {
-          city = entry.name;
-        }
-      } else if (entry.type === "regional.region") {
-        state = entry.name;
-      } else if (entry.type === "regional.country") {
-        country = entry.name;
-        countryCode = entry.isoCode ?? null;
-      }
-    }
 
     if (expectedCity && city) {
       const normalizedExpected = expectedCity.trim().toLowerCase();
@@ -315,7 +261,7 @@ export async function validateStreetAddress(
       locationEwkt: `SRID=4326;POINT(${position.lon} ${position.lat})`,
       lon: position.lon,
       name: item.name ?? trimmed,
-      postalCode: typeof item.zip === "string" && item.zip.length > 0 ? item.zip : null,
+      postalCode: item.zip || null,
       state,
       stateCode,
     };

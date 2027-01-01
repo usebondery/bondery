@@ -2,15 +2,12 @@
  * OAuth Authentication Utilities for Chrome Extension (Better Auth AS on API).
  */
 
+import { readJson } from "@bondery/helpers/boundary";
 import { browser } from "wxt/browser";
 import { config, getOAuthResource, getOAuthTokenUrl } from "../../config";
 import { extLog } from "../log";
-
-interface StoredTokens {
-  accessToken: string;
-  expiresAt: number;
-  refreshToken: string;
-}
+import type { StoredTokens } from "./token-response";
+import { storedTokensSchema, tokenResponseSchema, toStoredTokens } from "./token-response";
 
 interface TokenUser {
   email: string;
@@ -56,7 +53,8 @@ async function setTokens(tokens: StoredTokens): Promise<void> {
 
 async function getTokens(): Promise<StoredTokens | null> {
   const result = await browser.storage.local.get(STORAGE_KEY);
-  return (result[STORAGE_KEY] as StoredTokens | undefined) ?? null;
+  // An entry that an older version wrote in another shape means signed out.
+  return storedTokensSchema.safeParse(result[STORAGE_KEY]).data ?? null;
 }
 
 async function clearTokens(): Promise<void> {
@@ -120,13 +118,13 @@ async function performTokenRefresh(): Promise<StoredTokens | null> {
       return null;
     }
 
-    const data = await response.json();
-
-    const newTokens: StoredTokens = {
-      accessToken: data.access_token,
-      expiresAt: Math.floor(Date.now() / 1000) + (data.expires_in ?? 3600),
-      refreshToken: data.refresh_token ?? tokens.refreshToken,
-    };
+    const newTokens = toStoredTokens(
+      await readJson(response, tokenResponseSchema, "token refresh"),
+      tokens.refreshToken,
+    );
+    if (!newTokens) {
+      return null;
+    }
 
     await setTokens(newTokens);
     return newTokens;
@@ -215,13 +213,11 @@ async function exchangeCodeForTokens(
       return null;
     }
 
-    const data = await response.json();
-
-    const tokens: StoredTokens = {
-      accessToken: data.access_token,
-      expiresAt: Math.floor(Date.now() / 1000) + (data.expires_in ?? 3600),
-      refreshToken: data.refresh_token,
-    };
+    const tokens = toStoredTokens(await readJson(response, tokenResponseSchema, "code exchange"));
+    if (!tokens) {
+      extLog.error("[auth] Code exchange gave no refresh token");
+      return null;
+    }
 
     await setTokens(tokens);
     return tokens;
@@ -231,7 +227,8 @@ async function exchangeCodeForTokens(
   }
 }
 
-export type { StoredTokens, TokenUser };
+export type { StoredTokens } from "./token-response";
+export type { TokenUser };
 export {
   clearTokens,
   decodeJwtPayload,

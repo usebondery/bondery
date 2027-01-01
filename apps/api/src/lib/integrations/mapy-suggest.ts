@@ -5,8 +5,10 @@
  * it caches nothing, and a failure gives back an empty list rather than an error.
  */
 
+import { readJson } from "@bondery/helpers/boundary";
 import logger from "../platform/logger.js";
 import { getMapsClient } from "./mapy-client.js";
+import { suggestResponseSchema } from "./mapy-responses.js";
 
 /** How many suggestions the autocomplete asks Mapy.com for. */
 const SUGGEST_LIMIT = "8";
@@ -54,16 +56,8 @@ async function suggestPlaces(search: string, mode: MapsSuggestMode): Promise<unk
       return [];
     }
 
-    const payload = await response.json();
-
-    // Mapy.com has answered under all three names. Accept whichever arrives.
-    for (const key of ["items", "result", "results"] as const) {
-      const candidate = payload?.[key];
-      if (Array.isArray(candidate)) {
-        return candidate;
-      }
-    }
-    return [];
+    const payload = await readJson(response, suggestResponseSchema, "Mapy.com suggest");
+    return payload.items ?? payload.result ?? payload.results ?? [];
   } catch (error) {
     logger.error({ err: error, mode }, "[mapy] Suggest error");
     return [];

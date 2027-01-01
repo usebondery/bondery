@@ -142,7 +142,7 @@ export function TagsInput({
         combobox.openDropdown();
         combobox.updateSelectedOptionIndex("active");
       } else {
-        (combobox as unknown as { selectNextOption: () => void }).selectNextOption();
+        combobox.selectNextOption();
       }
       return;
     }
@@ -153,7 +153,7 @@ export function TagsInput({
         combobox.openDropdown();
         combobox.updateSelectedOptionIndex("active");
       } else {
-        (combobox as unknown as { selectPreviousOption: () => void }).selectPreviousOption();
+        combobox.selectPreviousOption();
       }
       return;
     }

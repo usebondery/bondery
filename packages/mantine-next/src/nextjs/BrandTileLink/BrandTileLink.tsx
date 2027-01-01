@@ -45,6 +45,7 @@ const TILE_SHADOW = [
 ].join(", ");
 
 /** NodeNext resolves `next/image.js` as a module namespace; cast for JSX usage. */
+// biome-ignore lint/plugin: `next/image` has no exports map, so NodeNext gives it the type of a module namespace.
 const Image = NextImage as unknown as (props: {
   alt: string;
   fill: boolean;

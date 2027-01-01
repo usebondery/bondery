@@ -2,23 +2,47 @@ import { buildApiErrorFromResponse, isApiError } from "@bondery/helpers/api";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import type {
   Activity,
-  AddressPin,
   Contact,
   ContactRelationshipWithPeople,
   ContactSharePreviewResponse,
   ContactsFilter,
   CreateContactInput,
+  DeleteContactsResponse,
   GroupWithCount,
   ImportantDate,
   LinkedInDataResponse,
-  MapPin,
   MergeAvatarIdentityResponse,
   MergeContactsResponse,
   RelationshipType,
   Tag,
   UpdateContactInput,
 } from "@bondery/schemas";
-import { applyTransportResponsePolicy, clientApiFetch, clientApiJson } from "@/lib/api/client";
+import {
+  contactGroupsResponseSchema,
+  contactRelationshipsResponseSchema,
+  contactResponseSchema,
+  contactSharePreviewResponseSchema,
+  contactsListResponseSchema,
+  contactsSelectableListResponseSchema,
+  contactTagListResponseSchema,
+  createContactResponseSchema,
+  deleteContactsResponseSchema,
+  importantDatesListResponseSchema,
+  interactionsListResponseSchema,
+  linkedInDataResponseSchema,
+  mapAddressPinsResponseSchema,
+  mapPinsResponseSchema,
+  mergeAvatarIdentityResponseSchema,
+  mergeContactsResponseSchema,
+  photoUploadResponseSchema,
+  relationshipGraphResponseSchema,
+} from "@bondery/schemas";
+import {
+  applyTransportResponsePolicy,
+  clientApiFetch,
+  clientApiJson,
+  clientApiSend,
+} from "@/lib/api/client";
 import {
   buildContactDetailPath,
   buildContactGroupsPath,
@@ -32,10 +56,8 @@ import {
   buildMapPinsPath,
   buildRelationshipGraphPath,
   type ContactInteractionsParams,
-  type ContactsApiResponse,
   type ContactsDataResult,
   type ContactsListParams,
-  type ContactsSelectableApiResponse,
   type ContactsSelectableDataResult,
   type MapAddressPinsResult,
   type MapContactPinsResult,
@@ -57,7 +79,7 @@ import {
 import type { AvatarPreset } from "@/lib/contacts/avatarParams";
 
 async function postMergeContacts(body: Record<string, unknown>): Promise<MergeContactsResponse> {
-  return clientApiJson<MergeContactsResponse>(API_ROUTES.CONTACTS_MERGE, {
+  return clientApiJson(API_ROUTES.CONTACTS_MERGE, mergeContactsResponseSchema, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "POST",
@@ -76,14 +98,17 @@ export type {
 } from "@/lib/api/resources/contacts";
 
 export async function getContactsList(params: ContactsListParams): Promise<ContactsDataResult> {
-  const raw = await clientApiJson<ContactsApiResponse>(buildContactsListPath(params));
+  const raw = await clientApiJson(buildContactsListPath(params), contactsListResponseSchema);
   return normalizeContactsList(raw, params.limit ?? 50);
 }
 
 export async function getContactsSelectableList(
   params: ContactsListParams,
 ): Promise<ContactsSelectableDataResult> {
-  const raw = await clientApiJson<ContactsSelectableApiResponse>(buildContactsSelectPath(params));
+  const raw = await clientApiJson(
+    buildContactsSelectPath(params),
+    contactsSelectableListResponseSchema,
+  );
   return normalizeContactsSelectableList(raw, params.limit ?? 50);
 }
 
@@ -91,7 +116,7 @@ export async function getContactDetail(
   id: string,
   avatarPreset: AvatarPreset = "large",
 ): Promise<Contact> {
-  const raw = await clientApiJson<{ contact?: Contact }>(buildContactDetailPath(id, avatarPreset));
+  const raw = await clientApiJson(buildContactDetailPath(id, avatarPreset), contactResponseSchema);
   return parseContactDetail(raw);
 }
 
@@ -99,23 +124,27 @@ export async function getContactRelationships(
   id: string,
   avatarPreset: AvatarPreset = "small",
 ): Promise<ContactRelationshipWithPeople[]> {
-  const raw = await clientApiJson<{ relationships?: ContactRelationshipWithPeople[] }>(
+  const raw = await clientApiJson(
     buildContactRelationshipsPath(id, avatarPreset),
+    contactRelationshipsResponseSchema,
   );
   return parseContactRelationships(raw);
 }
 
 export async function getContactImportantDates(id: string): Promise<ImportantDate[]> {
-  const raw = await clientApiJson<{ dates?: ImportantDate[] }>(buildContactImportantDatesPath(id));
+  const raw = await clientApiJson(
+    buildContactImportantDatesPath(id),
+    importantDatesListResponseSchema,
+  );
   return parseContactImportantDates(raw);
 }
 
 export async function getContactLinkedInData(id: string): Promise<LinkedInDataResponse> {
-  return clientApiJson<LinkedInDataResponse>(buildContactLinkedInDataPath(id));
+  return clientApiJson(buildContactLinkedInDataPath(id), linkedInDataResponseSchema);
 }
 
 export async function getContactTags(id: string): Promise<Tag[]> {
-  const raw = await clientApiJson<{ tags?: Tag[] }>(buildContactTagsPath(id));
+  const raw = await clientApiJson(buildContactTagsPath(id), contactTagListResponseSchema);
   return parseContactTags(raw);
 }
 
@@ -123,8 +152,9 @@ export async function getContactInteractions(
   contactId: string,
   params: ContactInteractionsParams = {},
 ): Promise<Activity[]> {
-  const raw = await clientApiJson<Record<string, unknown>>(
+  const raw = await clientApiJson(
     buildContactInteractionsPath(contactId, params),
+    interactionsListResponseSchema,
   );
   return parseContactInteractions(raw, params.limit ?? 50);
 }
@@ -141,28 +171,30 @@ export async function getMapPins(
   mode: MapPinsMode,
   bounds: MapPinsBounds,
 ): Promise<MapContactPinsResult | MapAddressPinsResult> {
-  const raw = await clientApiJson<{ pins?: MapPin[] | AddressPin[] }>(
-    buildMapPinsPath(mode, bounds),
-  );
   return mode === "contact"
-    ? parseMapContactPins(raw as { pins?: MapPin[] })
-    : parseMapAddressPins(raw as { pins?: AddressPin[] });
+    ? parseMapContactPins(
+        await clientApiJson(buildMapPinsPath(mode, bounds), mapPinsResponseSchema),
+      )
+    : parseMapAddressPins(
+        await clientApiJson(buildMapPinsPath(mode, bounds), mapAddressPinsResponseSchema),
+      );
 }
 
 export async function getRelationshipGraph(focus: string | null): Promise<RelationshipGraphResult> {
-  const raw = await clientApiJson<{ graph?: RelationshipGraphResult }>(
+  const raw = await clientApiJson(
     buildRelationshipGraphPath(focus),
+    relationshipGraphResponseSchema,
   );
   return parseRelationshipGraph(raw);
 }
 
 export async function getContactGroups(contactId: string): Promise<GroupWithCount[]> {
-  const raw = await clientApiJson<{ groups?: GroupWithCount[] }>(buildContactGroupsPath(contactId));
+  const raw = await clientApiJson(buildContactGroupsPath(contactId), contactGroupsResponseSchema);
   return parseContactGroups(raw);
 }
 
 export async function createContact(input: CreateContactInput): Promise<Contact> {
-  const data = await clientApiJson<{ contact?: Contact }>(API_ROUTES.CONTACTS, {
+  const data = await clientApiJson(API_ROUTES.CONTACTS, createContactResponseSchema, {
     body: JSON.stringify(input),
     headers: { "Content-Type": "application/json" },
     method: "POST",
@@ -171,7 +203,7 @@ export async function createContact(input: CreateContactInput): Promise<Contact>
 }
 
 export async function updateContact(id: string, patch: UpdateContactInput): Promise<Contact> {
-  const data = await clientApiJson<{ contact?: Contact }>(`${API_ROUTES.CONTACTS}/${id}`, {
+  const data = await clientApiJson(`${API_ROUTES.CONTACTS}/${id}`, createContactResponseSchema, {
     body: JSON.stringify(patch),
     headers: { "Content-Type": "application/json" },
     method: "PATCH",
@@ -180,15 +212,15 @@ export async function updateContact(id: string, patch: UpdateContactInput): Prom
 }
 
 export async function deleteContact(id: string): Promise<void> {
-  await clientApiJson(API_ROUTES.CONTACTS, {
+  await clientApiSend(API_ROUTES.CONTACTS, {
     body: JSON.stringify({ ids: [id] }),
     headers: { "Content-Type": "application/json" },
     method: "DELETE",
   });
 }
 
-export async function deleteContacts(ids: string[]): Promise<{ deletedCount?: number }> {
-  return clientApiJson(API_ROUTES.CONTACTS, {
+export async function deleteContacts(ids: string[]): Promise<DeleteContactsResponse> {
+  return clientApiJson(API_ROUTES.CONTACTS, deleteContactsResponseSchema, {
     body: JSON.stringify({ ids }),
     headers: { "Content-Type": "application/json" },
     method: "DELETE",
@@ -198,8 +230,8 @@ export async function deleteContacts(ids: string[]): Promise<{ deletedCount?: nu
 export async function deleteContactsFiltered(payload: {
   filter: ContactsFilter;
   excludeIds?: string[];
-}): Promise<{ deletedCount?: number }> {
-  return clientApiJson(API_ROUTES.CONTACTS, {
+}): Promise<DeleteContactsResponse> {
+  return clientApiJson(API_ROUTES.CONTACTS, deleteContactsResponseSchema, {
     body: JSON.stringify(payload),
     headers: { "Content-Type": "application/json" },
     method: "DELETE",
@@ -223,18 +255,26 @@ export async function getMergeAvatarIdentity(
   init?: RequestInit,
 ): Promise<MergeAvatarIdentityResponse> {
   const params = new URLSearchParams({ leftPersonId, rightPersonId });
-  return clientApiJson(`${API_ROUTES.CONTACTS_MERGE_AVATARS}?${params.toString()}`, init);
+  return clientApiJson(
+    `${API_ROUTES.CONTACTS_MERGE_AVATARS}?${params.toString()}`,
+    mergeAvatarIdentityResponseSchema,
+    init,
+  );
 }
 
 export async function getContactSharePreview(
   id: string,
   init?: RequestInit,
 ): Promise<ContactSharePreviewResponse> {
-  return clientApiJson(`${API_ROUTES.CONTACTS}/${id}/share-preview`, init);
+  return clientApiJson(
+    `${API_ROUTES.CONTACTS}/${id}/share-preview`,
+    contactSharePreviewResponseSchema,
+    init,
+  );
 }
 
 export async function shareContact(body: Record<string, unknown>): Promise<void> {
-  await clientApiJson(API_ROUTES.CONTACTS_SHARE, {
+  await clientApiSend(API_ROUTES.CONTACTS_SHARE, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "POST",
@@ -257,7 +297,7 @@ export async function createContactRelationship(
   contactId: string,
   body: { relationshipType: RelationshipType; relatedPersonId: string },
 ): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS}/${contactId}/relationships`, {
+  await clientApiSend(`${API_ROUTES.CONTACTS}/${contactId}/relationships`, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "POST",
@@ -269,7 +309,7 @@ export async function updateContactRelationship(
   relationshipId: string,
   body: { relationshipType: RelationshipType; relatedPersonId: string },
 ): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS}/${contactId}/relationships/${relationshipId}`, {
+  await clientApiSend(`${API_ROUTES.CONTACTS}/${contactId}/relationships/${relationshipId}`, {
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
     method: "PATCH",
@@ -280,7 +320,7 @@ export async function deleteContactRelationship(
   contactId: string,
   relationshipId: string,
 ): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS}/${contactId}/relationships/${relationshipId}`, {
+  await clientApiSend(`${API_ROUTES.CONTACTS}/${contactId}/relationships/${relationshipId}`, {
     method: "DELETE",
   });
 }
@@ -294,7 +334,7 @@ export async function putContactImportantDates(
   contactId: string,
   dates: ImportantDateInput[],
 ): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS}/${contactId}/important-dates`, {
+  await clientApiSend(`${API_ROUTES.CONTACTS}/${contactId}/important-dates`, {
     body: JSON.stringify({ dates }),
     headers: { "Content-Type": "application/json" },
     method: "PUT",
@@ -308,8 +348,9 @@ export async function uploadContactPhoto(
   const formData = new FormData();
   formData.append("file", file);
 
-  const body = await clientApiJson<{ avatarUrl?: string | null }>(
+  const body = await clientApiJson(
     `${API_ROUTES.CONTACTS}/${contactId}/photo`,
+    photoUploadResponseSchema,
     {
       body: formData,
       method: "POST",
@@ -319,5 +360,5 @@ export async function uploadContactPhoto(
 }
 
 export async function deleteContactPhoto(contactId: string): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS}/${contactId}/photo`, { method: "DELETE" });
+  await clientApiSend(`${API_ROUTES.CONTACTS}/${contactId}/photo`, { method: "DELETE" });
 }

@@ -22,10 +22,11 @@ Tier-2 (settings) and tier-3 (photos, geocode, share, account delete) stay in `l
 
 1. First sync (or `last_server_sequence === 0`): `GET /api/sync/bootstrap` loads all tier-1 tables for the user.
 2. Steady state: `GET /api/sync/pull?since=N` returns batched changelog entries from `sync_change_log`.
-3. Mobile applies each batch in one SQLite transaction (server always wins — no client skip of incoming rows).
-4. The materializer reports the tables that it applied.
-5. Active matching views reread SQLite in the same turn; inactive matching views are removed.
-6. Cursor `last_server_sequence` advances only after successful local apply.
+3. Mobile checks the whole response against `materializer/row-schemas.ts` before the first write. A bad row stops the pull: the tables and the cursor stay as they were.
+4. Mobile applies each batch in one SQLite transaction (server always wins — no client skip of incoming rows).
+5. The materializer reports the tables that it applied.
+6. Active matching views reread SQLite in the same turn; inactive matching views are removed.
+7. Cursor `last_server_sequence` advances only after successful local apply.
 
 ## Write path — unified outbox
 
@@ -54,7 +55,7 @@ Domain writes (REST + push) run in `withSyncedWrite`, which commits the rows and
 ## Adding a new replicated entity
 
 1. Add Postgres table + mobile SQLite DDL; bump `SQLITE_SCHEMA_VERSION` if needed.
-2. Add materializer in `apps/mobile/src/lib/sync/materializer/`.
+2. Add materializer in `apps/mobile/src/lib/sync/materializer/`, and the required columns in `row-schemas.ts`.
 3. Write the table inside `withSyncedWrite` (`apps/api/src/lib/sync/synced-write.ts`) and mark the rows with `sw.touch` or `sw.remove`. Do not write the log after the transaction: that is a second commit.
 4. Include table in `SYNC_TABLE_KEYS` (`packages/schemas/src/sync/tables.ts`) and bootstrap query.
 5. Add optimistic writer + push mutation type on API.
@@ -75,6 +76,8 @@ Domain writes (REST + push) run in `withSyncedWrite`, which commits the rows and
 | `X-Bondery-SQLite-Schema: 3` | Local DDL version    |
 
 Mismatch → **426** — force resync / app update.
+
+A new table or a new enum value in a synced row must raise the version. Installed apps refuse a table or a value that they do not know, and the pull stops.
 
 ## UI hooks and view cache
 
