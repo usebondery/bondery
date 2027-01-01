@@ -1,0 +1,30 @@
+// Rejects a module-level regex that has the `g` or `y` flag and is used with `.test()` or `.exec()`.
+//
+// Such a regex keeps `lastIndex` between calls, so the same input can match once and
+// fail the next time. `useTopLevelRegex` skips these flags for that reason: the regex
+// belongs inside the function, or it does not need the flag.
+//
+// `matchAll`, `replace`, `replaceAll`, `match`, and `split` do not keep that state, so a
+// module-level constant is safe there. The rule sees uses in the same file only.
+//
+// Suppress with `// biome-ignore lint/plugin/no-stateful-regex-constant: <why the state is safe>`.
+
+language js
+
+or {
+  or {
+    `const $name = $regex`,
+    `const $name: $_ = $regex`
+  } where { $regex <: r"(?s)/.*/[a-z]*[gy][a-z]*" },
+  or {
+    `const $name = new RegExp($_, $flags)`,
+    `const $name: $_ = new RegExp($_, $flags)`
+  } where { $flags <: r"[\"'`][a-z]*[gy][a-z]*[\"'`]" }
+} as $declaration where {
+  $declaration <: not within JsFunctionBody(),
+  $program <: contains or {
+    `$name.test($_)`,
+    `$name.exec($_)`
+  },
+  register_diagnostic(span=$declaration, message="Remove the `g` or `y` flag, or create this regex inside the function that uses it. A module-level regex with that flag keeps `lastIndex` between `.test()` and `.exec()` calls, so the next call can miss a match.", severity="error")
+}

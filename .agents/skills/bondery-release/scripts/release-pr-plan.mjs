@@ -263,7 +263,7 @@ function checkRelease({ body, changes, commits, version }) {
   const text = body.replace(HTML_COMMENT_RE, "");
   for (const commit of commits) {
     const reference = referenceOf(commit);
-    if (!new RegExp(`${reference}(?![0-9a-f])`, "u").test(text)) {
+    if (!new RegExp(`${RegExp.escape(reference)}(?![0-9a-f])`, "u").test(text)) {
       problems.push(
         `${reference} is merged but not in the description: "${commit.subject}". Add it to the list of changes.`,
       );

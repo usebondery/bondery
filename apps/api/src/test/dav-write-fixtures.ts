@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { prisma } from "@bondery/db";
+import { escapeRegExp } from "@bondery/helpers/text";
 import { updateContact } from "../domains/contacts/update-contact.js";
 import { reconcileAddressBook } from "../lib/carddav/reconcile.js";
 import type { Device, useDavHarness } from "./dav-route-harness.js";
@@ -71,14 +72,14 @@ function groupCard(uid: string, members: string[] = []): string {
 
 /** Replaces the first line that starts with `name` (or `name;`), or adds it before `END`. */
 function setLine(card: string, name: string, line: string): string {
-  const pattern = new RegExp(`^${name}[;:][^\\r\\n]*`, "mu");
+  const pattern = new RegExp(`^${escapeRegExp(name)}[;:][^\\r\\n]*`, "mu");
   return pattern.test(card)
     ? card.replace(pattern, line)
     : card.replace("END:VCARD", `${line}\r\nEND:VCARD`);
 }
 
 function dropLine(card: string, name: string): string {
-  return card.replace(new RegExp(`^${name}[;:][^\\r\\n]*\\r?\\n`, "mu"), "");
+  return card.replace(new RegExp(`^${escapeRegExp(name)}[;:][^\\r\\n]*\\r?\\n`, "mu"), "");
 }
 
 /** Creates the first contact with the fields a device edits, and folds it into the card. */

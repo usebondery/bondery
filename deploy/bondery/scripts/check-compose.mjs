@@ -167,7 +167,7 @@ function main() {
   function serviceBlock(name, source = text) {
     // `name` is one of the fixed service names this script passes in.
     // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
-    const start = source.search(new RegExp(`^  ${name}:\\s*$`, "mu"));
+    const start = source.search(new RegExp(`^  ${RegExp.escape(name)}:\\s*$`, "mu"));
     if (start === -1) {
       errors.push(`Missing service "${name}"`);
       return "";
@@ -384,7 +384,11 @@ function main() {
   }
 
   for (const name of ["seaweedfs-master", "seaweedfs-volume", "seaweedfs-filer"]) {
-    if (!new RegExp(`BONDERY_INFRA_TRAEFIK_PREFIX:-bondery\\}-${name}`, "u").test(seaweedText)) {
+    if (
+      !new RegExp(`BONDERY_INFRA_TRAEFIK_PREFIX:-bondery\\}-${RegExp.escape(name)}`, "u").test(
+        seaweedText,
+      )
+    ) {
       errors.push(`${name} must publish a unique internal alias from BONDERY_INFRA_TRAEFIK_PREFIX`);
     }
   }

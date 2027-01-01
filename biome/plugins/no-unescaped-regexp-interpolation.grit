@@ -1,0 +1,42 @@
+// Rejects `new RegExp(...)` built from a value that is not escaped.
+//
+// A `.` or `(` in the value changes what the pattern matches, or makes the
+// constructor throw. A value from a user can also make the match very slow.
+//
+// Allowed in the pattern:
+//   - `RegExp.escape(value)` in scripts and Node tools, and `escapeRegExp(value)` from
+//     `@bondery/helpers/text` in code that Hermes or a browser also runs
+//   - `OTHER_RE.source`, which is already a pattern
+//   - an UPPER_CASE constant, which is a pattern fragment that the author wrote
+//   - a call with one number, such as `chr(0x1f)`
+//
+// A hand-written `.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")` is not allowed. Escape at the
+// place where the value enters the pattern, so that a reader sees it.
+//
+// Suppress with `// biome-ignore lint/plugin/no-unescaped-regexp-interpolation: <why this value is a pattern>`.
+
+language js
+
+// The two-argument forms come first: `RegExp($pattern)` also matches a list of two arguments, and a
+// variable `flags` would then count as part of the pattern.
+or {
+  `new RegExp($pattern, $flags)`,
+  `RegExp($pattern, $flags)`,
+  `new RegExp($pattern)`,
+  `RegExp($pattern)`
+} as $call where {
+  $pattern <: contains or {
+    JsThisExpression() as $id,
+    JsIdentifierExpression() as $id where {
+      $id <: not r"[A-Z][A-Z0-9_]*|String",
+      $id <: not within `$id.source`
+    }
+  } where {
+    $id <: not within or {
+      `RegExp.escape($_)`,
+      `escapeRegExp($_)`
+    },
+    $id <: not within `$_($number)` where { $number <: JsNumberLiteralExpression() }
+  },
+  register_diagnostic(span=$call, message="Escape the value in this pattern. Use `RegExp.escape(value)` in a script, or `escapeRegExp(value)` from `@bondery/helpers/text` in app and package code. Name a constant pattern fragment in UPPER_CASE.", severity="error")
+}

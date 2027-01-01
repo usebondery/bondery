@@ -3,6 +3,7 @@ export {
   trimEndCharacters,
   trimStartCharacters,
 } from "@bondery/schemas/text/trim-characters";
+export { escapeRegExp } from "#text/escape-reg-exp.js";
 export type { InlineToken, InlineTokenType } from "#text/inline-tokens.js";
 export {
   BP_TOKEN_RE,

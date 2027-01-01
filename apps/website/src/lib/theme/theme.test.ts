@@ -93,7 +93,7 @@ describe("color scheme script for the cookie preference", () => {
   it("falls back to the cookie preference and never reads the old localStorage key", () => {
     for (const preference of THEME_PREFERENCES) {
       const script = html(preference);
-      assert.match(script, new RegExp(`: "${preference}";`, "u"));
+      assert.ok(script.includes(`: "${preference}";`));
       assert.equal(script.includes("mantine-color-scheme-value"), false);
       assert.match(script, NONCE_ATTRIBUTE_RE);
     }

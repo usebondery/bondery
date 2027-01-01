@@ -44,7 +44,7 @@ function main() {
   function serviceBlock(name) {
     // `name` is the fixed service name this script passes in.
     // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
-    const start = text.search(new RegExp(`^  ${name}:\\s*$`, "mu"));
+    const start = text.search(new RegExp(`^  ${RegExp.escape(name)}:\\s*$`, "mu"));
     if (start === -1) {
       errors.push(`Missing service "${name}"`);
       return "";

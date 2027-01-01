@@ -101,7 +101,7 @@ function checkDomainReadImports(rel: string, content: string): Violation[] {
   for (const match of content.matchAll(domainImportRe)) {
     const imported = match[1] ?? "";
     for (const name of DOMAIN_READ_EXPORTS) {
-      const nameRe = new RegExp(`\\b${name}\\b`, "u");
+      const nameRe = new RegExp(`\\b${RegExp.escape(name)}\\b`, "u");
       if (nameRe.test(imported)) {
         violations.push({
           detail: `Feature imports tier-1 read ${name} from lib/domains — use lib/sync/hooks instead`,
@@ -177,7 +177,7 @@ function checkFile(absPath: string): Violation[] {
 
   for (const name of BANNED_IMPORTS) {
     const importRe = new RegExp(
-      `import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*["'][^"']*lib/api/client["']`,
+      `import\\s*\\{[^}]*\\b${RegExp.escape(name)}\\b[^}]*\\}\\s*from\\s*["'][^"']*lib/api/client["']`,
       "u",
     );
     if (importRe.test(content)) {

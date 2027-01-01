@@ -1,10 +1,8 @@
 import { SOCIAL_PLATFORM_URL_DETAILS } from "#globals/social-platform-urls.js";
 import { combinePhoneNumber, normalizePhoneSocialStorage } from "#phone/index.js";
 import { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
+import { escapeRegExp } from "#text/escape-reg-exp.js";
 
-function escapeRegexValue(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-}
 export interface SocialPlatformConfig {
   baseUrl: string;
   name: string;
@@ -16,7 +14,7 @@ export const socialPlatforms: Record<string, SocialPlatformConfig> = {
     baseUrl: SOCIAL_PLATFORM_URL_DETAILS.facebook.profileBaseUrl,
     name: "Facebook",
     urlPattern: new RegExp(
-      `(?:https?:\\/\\/)?(?:www\\.)?${escapeRegexValue(SOCIAL_PLATFORM_URL_DETAILS.facebook.domain)}\\/([^\\/\\?]+)`,
+      `(?:https?:\\/\\/)?(?:www\\.)?${escapeRegExp(SOCIAL_PLATFORM_URL_DETAILS.facebook.domain)}\\/([^\\/\\?]+)`,
       "iu",
     ),
   },
@@ -24,7 +22,7 @@ export const socialPlatforms: Record<string, SocialPlatformConfig> = {
     baseUrl: SOCIAL_PLATFORM_URL_DETAILS.instagram.profileBaseUrl,
     name: "Instagram",
     urlPattern: new RegExp(
-      `(?:https?:\\/\\/)?(?:www\\.)?${escapeRegexValue(SOCIAL_PLATFORM_URL_DETAILS.instagram.domain)}\\/([^\\/\\?]+)`,
+      `(?:https?:\\/\\/)?(?:www\\.)?${escapeRegExp(SOCIAL_PLATFORM_URL_DETAILS.instagram.domain)}\\/([^\\/\\?]+)`,
       "iu",
     ),
   },
@@ -32,7 +30,7 @@ export const socialPlatforms: Record<string, SocialPlatformConfig> = {
     baseUrl: SOCIAL_PLATFORM_URL_DETAILS.linkedin.profileBaseUrl,
     name: "LinkedIn",
     urlPattern: new RegExp(
-      `(?:https?:\\/\\/)?(?:www\\.)?${escapeRegexValue(SOCIAL_PLATFORM_URL_DETAILS.linkedin.domain)}\\/in\\/([^\\/\\?]+)`,
+      `(?:https?:\\/\\/)?(?:www\\.)?${escapeRegExp(SOCIAL_PLATFORM_URL_DETAILS.linkedin.domain)}\\/in\\/([^\\/\\?]+)`,
       "iu",
     ),
   },

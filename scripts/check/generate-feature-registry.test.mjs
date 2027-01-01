@@ -26,7 +26,7 @@ const DESCRIPTION_RE = /^description: (?<text>.*)$/mu;
 const ADD_ENTRY_RE = /Add an entry for sso/u;
 const NO_STATE_TEXT_RE = /no text for the state "paused"/u;
 const GENERATE_FIX_RE = /pnpm run generate:feature-registry/u;
-const PAGE_PATH_RE = new RegExp(PAGE_PATH.replace(".", "\\."), "u");
+const PAGE_PATH_RE = new RegExp(RegExp.escape(PAGE_PATH), "u");
 const LAST_UPDATED_RE = /^last_updated: .*$/mu;
 
 let root;

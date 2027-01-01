@@ -137,6 +137,7 @@
           }
         },
         "useOptionalChain": "error",
+        "useRegexLiterals": "error",
         "useRegexpTest": "error"
       },
       "correctness": {
@@ -1068,6 +1069,8 @@
     "./biome/plugins/no-direct-outbound-request.grit",
     "./biome/plugins/no-raw-html-sink.grit",
     "./biome/plugins/no-html-tag-regex.grit",
+    "./biome/plugins/no-unescaped-regexp-interpolation.grit",
+    "./biome/plugins/no-stateful-regex-constant.grit",
     "./biome/plugins/use-cn-for-classname.grit",
     "./biome/plugins/use-clipboard-helper.grit",
     "./biome/plugins/use-external-link.grit",

@@ -65,8 +65,7 @@ function isKeepAsIs(value, allowlist, locale) {
   if (allowed.has(value) || FORMAT_VALUE_PATTERN.test(value)) {
     return true;
   }
-  const hadFilename = FILENAME_PATTERN.test(value);
-  FILENAME_PATTERN.lastIndex = 0;
+  const hadFilename = value.search(FILENAME_PATTERN) !== -1;
   let stripped = value
     .replaceAll(PLACEHOLDER_PATTERN, "")
     .replaceAll(MARKUP_TAG_PATTERN, "")

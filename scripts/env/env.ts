@@ -325,7 +325,7 @@ function _upsertEnvFile(path, updates) {
   let content = readFileSync(path, "utf-8");
   for (const [key, value] of Object.entries(updates)) {
     const line = `${key}=${quoteEnvValue(value)}`;
-    const re = new RegExp(`^${key}=.*$`, "mu");
+    const re = new RegExp(`^${RegExp.escape(key)}=.*$`, "mu");
     if (re.test(content)) {
       content = content.replace(re, line);
     } else {

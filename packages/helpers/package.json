@@ -1662,6 +1662,22 @@
       "node": "./dist/sync/affected-tables.test.js",
       "types": "./src/sync/affected-tables.test.ts"
     },
+    "./text/escape-reg-exp": {
+      "@bondery/source": "./src/text/escape-reg-exp.ts",
+      "development": "./src/text/escape-reg-exp.ts",
+      "default": "./dist/text/escape-reg-exp.js",
+      "import": "./dist/text/escape-reg-exp.js",
+      "node": "./dist/text/escape-reg-exp.js",
+      "types": "./src/text/escape-reg-exp.ts"
+    },
+    "./text/escape-reg-exp.test": {
+      "@bondery/source": "./src/text/escape-reg-exp.test.ts",
+      "development": "./src/text/escape-reg-exp.test.ts",
+      "default": "./dist/text/escape-reg-exp.test.js",
+      "import": "./dist/text/escape-reg-exp.test.js",
+      "node": "./dist/text/escape-reg-exp.test.js",
+      "types": "./src/text/escape-reg-exp.test.ts"
+    },
     "./text/inline-tokens": {
       "@bondery/source": "./src/text/inline-tokens.ts",
       "development": "./src/text/inline-tokens.ts",

@@ -9,6 +9,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { after, afterEach, before, describe, it } from "node:test";
 import { prisma } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
+import { escapeRegExp } from "@bondery/helpers/text";
 import { loginEmailFormSchema } from "@bondery/schemas";
 import type { FastifyInstance } from "fastify";
 import { hashMagicLinkStoredIdentifier } from "../lib/auth/magic-link-redis.js";
@@ -49,10 +50,6 @@ function generatePkcePair(): { challenge: string; verifier: string } {
   const verifier = base64url(randomBytes(32));
   const challenge = createHash("sha256").update(verifier).digest("base64url");
   return { challenge, verifier };
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 }
 
 function extractSetCookieHeader(header: string | string[] | undefined): string {

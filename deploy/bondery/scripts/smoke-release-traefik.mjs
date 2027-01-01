@@ -91,12 +91,12 @@ function traefikTransportFailures(yaml, check) {
   const failures = [];
   // `name` is a transport name fixed in this script's table of checks.
   // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
-  if (!new RegExp(`^ {4}${name}:$`, "mu").test(yaml)) {
+  if (!new RegExp(`^ {4}${RegExp.escape(name)}:$`, "mu").test(yaml)) {
     failures.push(`no serversTransport named ${name}`);
   }
   // `name` is a transport name fixed in this script's table of checks.
   // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
-  if (!new RegExp(`^ {6}serverName: ${name}$`, "mu").test(yaml)) {
+  if (!new RegExp(`^ {6}serverName: ${RegExp.escape(name)}$`, "mu").test(yaml)) {
     failures.push(`serverName is not ${name}`);
   }
   if (INLINE_CLIENT_CERT_RE.test(yaml)) {

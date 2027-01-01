@@ -41,7 +41,7 @@ function readEnvAssignment(path, key) {
   }
   // `key` is the one env variable name this script passes in.
   // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
-  const pattern = new RegExp(`^${key}=(.*)$`, "mu");
+  const pattern = new RegExp(`^${RegExp.escape(key)}=(.*)$`, "mu");
   const match = readFileSync(path, "utf-8").match(pattern);
   if (!match) {
     return;

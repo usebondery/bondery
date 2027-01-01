@@ -134,40 +134,68 @@ function applyImportRewrites(source) {
 
   // Sibling relative imports: ./module.schema.js → ../module/schema.js
   for (const name of ALL_MODULE_NAMES) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
     content = content
       .replace(
-        new RegExp(`from "\\./${escaped}\\.schema\\.js"`, "gu"),
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.schema\\.js"`, "gu"),
         `from "../${name}/schema.js"`,
       )
       .replace(
-        new RegExp(`from '\\./${escaped}\\.schema\\.js'`, "gu"),
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.schema\\.js'`, "gu"),
         `from '../${name}/schema.js'`,
       )
-      .replace(new RegExp(`from "\\./${escaped}\\.types\\.js"`, "gu"), `from "../${name}/types.js"`)
-      .replace(new RegExp(`from '\\./${escaped}\\.types\\.js'`, "gu"), `from '../${name}/types.js'`)
       .replace(
-        new RegExp(`from "\\./${escaped}\\.contract\\.js"`, "gu"),
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.types\\.js"`, "gu"),
+        `from "../${name}/types.js"`,
+      )
+      .replace(
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.types\\.js'`, "gu"),
+        `from '../${name}/types.js'`,
+      )
+      .replace(
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.contract\\.js"`, "gu"),
         `from "../${name}/contract.js"`,
       )
       .replace(
-        new RegExp(`from '\\./${escaped}\\.contract\\.js'`, "gu"),
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.contract\\.js'`, "gu"),
         `from '../${name}/contract.js'`,
       )
-      .replace(new RegExp(`from "\\./${escaped}\\.js"`, "gu"), `from "../${name}/index.js"`)
-      .replace(new RegExp(`from '\\./${escaped}\\.js'`, "gu"), `from '../${name}/index.js'`);
+      .replace(
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.js"`, "gu"),
+        `from "../${name}/index.js"`,
+      )
+      .replace(
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.js'`, "gu"),
+        `from '../${name}/index.js'`,
+      );
   }
 
   // Inside a module folder: ./module.types.js → ./types.js
   for (const name of ALL_MODULE_NAMES) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
     content = content
-      .replace(new RegExp(`from "\\./${escaped}\\.types\\.js"`, "gu"), 'from "./types.js"')
-      .replace(new RegExp(`from '\\./${escaped}\\.types\\.js'`, "gu"), "from './types.js'")
-      .replace(new RegExp(`from "\\./${escaped}\\.schema\\.js"`, "gu"), 'from "./schema.js"')
-      .replace(new RegExp(`from '\\./${escaped}\\.schema\\.js'`, "gu"), "from './schema.js'")
-      .replace(new RegExp(`from "\\./${escaped}\\.contract\\.js"`, "gu"), 'from "./contract.js"')
-      .replace(new RegExp(`from '\\./${escaped}\\.contract\\.js'`, "gu"), "from './contract.js'");
+      .replace(
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.types\\.js"`, "gu"),
+        'from "./types.js"',
+      )
+      .replace(
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.types\\.js'`, "gu"),
+        "from './types.js'",
+      )
+      .replace(
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.schema\\.js"`, "gu"),
+        'from "./schema.js"',
+      )
+      .replace(
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.schema\\.js'`, "gu"),
+        "from './schema.js'",
+      )
+      .replace(
+        new RegExp(`from "\\./${RegExp.escape(name)}\\.contract\\.js"`, "gu"),
+        'from "./contract.js"',
+      )
+      .replace(
+        new RegExp(`from '\\./${RegExp.escape(name)}\\.contract\\.js'`, "gu"),
+        "from './contract.js'",
+      );
   }
 
   // Fix accidental double replacements
