@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test as it } from "node:test";
 import { listFlows, loadFlow } from "../../design/kit/flows.mjs";
 import { listImages } from "../../design/kit/images.mjs";
@@ -15,6 +15,22 @@ const UNKNOWN_ICON = /no icon "NoSuchIcon"/u;
 const UNKNOWN_DRAWING = /No drawing "nothing"/u;
 const NEEDS_STATUS = /needs a status/u;
 
+const CAPTURE = /\/captures\/(?<flow>[\w-]+)\/(?<scene>[\w-]+)\.png$/u;
+
+/**
+ * The command takes the image of a scene on each run, and Git ignores it. So a clean checkout has
+ * the scene in the source of the board, but not its image.
+ */
+function assertScene(flow, name, capture) {
+  assert.equal(capture.flow, name, "a board shows only its own scenes");
+  assert.ok(flow.scenes, `${name} does not export scenes`);
+  const lines = readFileSync(flow.scenes, "utf8").split("\n");
+  const hasScene = lines.some((line) =>
+    [`"${capture.scene}":`, `${capture.scene}:`].some((key) => line.trim().startsWith(key)),
+  );
+  assert.ok(hasScene, `${name} has no scene "${capture.scene}"`);
+}
+
 for (const name of listFlows()) {
   it(`the board "${name}" builds`, async () => {
     const flow = await loadFlow(name);
@@ -23,6 +39,11 @@ for (const name of listFlows()) {
     assert.ok(Buffer.byteLength(page) < MAX_PAGE_BYTES, "the page is too large for a chat");
     assert.doesNotMatch(page, BROKEN_VALUE);
     for (const path of listImages(page)) {
+      const capture = CAPTURE.exec(path)?.groups;
+      if (capture) {
+        assertScene(flow, name, capture);
+        continue;
+      }
       const file = new URL(`../../design/flows/${path}`, import.meta.url);
       assert.ok(existsSync(file), `${path} does not exist`);
     }
