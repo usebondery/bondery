@@ -10,12 +10,22 @@ import { INTERACTIONS_TIMELINE, SELECTABLE_CONTACTS } from "@/lib/query/sharedLi
 
 const HOME_RECENT_LIMIT = 5;
 
-export function useHomeStatsQuery() {
-  const listParams = { limit: 1, offset: 0 };
+/** The smallest list request. It also returns the totals. */
+const STATS_LIST_PARAMS = { limit: 1, offset: 0 };
 
+/** Whether the person has anybody in Bondery. A failure stays in `error`, so a dialog can go on. */
+export function useHasPeopleQuery() {
   return useQuery({
-    queryFn: () => getContactsList(listParams),
-    queryKey: contactKeys.list(listParams),
+    queryFn: () => getContactsList(STATS_LIST_PARAMS),
+    queryKey: contactKeys.list(STATS_LIST_PARAMS),
+    select: (data) => data.stats.totalContacts > 0,
+  });
+}
+
+export function useHomeStatsQuery() {
+  return useQuery({
+    queryFn: () => getContactsList(STATS_LIST_PARAMS),
+    queryKey: contactKeys.list(STATS_LIST_PARAMS),
     select: (data) => data.stats,
     throwOnError: throwIfPageCannotRender,
   });

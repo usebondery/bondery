@@ -6,6 +6,8 @@ export interface McpConsentListItem {
   /** HTTPS `logo_uri` from OAuth client metadata when present. */
   logoUri: string | null;
   scopes: string[];
+  /** When access was last approved. A new approval of the same client keeps `createdAt`. */
+  updatedAt: string;
 }
 
 export interface McpConsentsListResponse {
