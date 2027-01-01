@@ -113,5 +113,5 @@
     "test:sync": "tsx --test \"src/lib/sync/**/*.test.ts\"",
     "test:ui": "tsx --test \"src/components/**/*.test.ts\" \"src/lib/forms/*.test.ts\" \"src/lib/*.test.ts\""
   },
-  "version": "1.12.3-rc.2"
+  "version": "1.12.3-rc.3"
 }
