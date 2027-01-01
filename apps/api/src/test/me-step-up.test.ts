@@ -15,13 +15,7 @@ import type { MagicLinkSendPayload } from "../lib/auth/send-magic-link.js";
 import { SESSION_FRESH_AGE_SECONDS } from "../lib/auth/session-freshness.js";
 import { consumeStepUpToken, mintStepUpToken } from "../lib/auth/step-up-redis.js";
 import { requireRedisCommands, shutdownRedis } from "../lib/data/redis.js";
-import {
-  AVATARS_BUCKET,
-  resetStorageForTests,
-  setStorageForTests,
-} from "../lib/storage/get-storage.js";
 import { loadTestEnv } from "./load-test-env.js";
-import { createMemoryStorage } from "./memory-storage.js";
 
 const AUTH_START_PATTERN = /\/auth\/start/u;
 const NEWLINE_OR_COMMA_PATTERN = /[\n,]/u;
@@ -34,6 +28,10 @@ const CONFIRM_ACTION_DELETE_ACCOUNT_HAS_RETURNED_PATTERN =
 loadTestEnv();
 
 const { createTestApp } = await import("./create-test-app.js");
+const { requireDatabaseUrl } = await import("../lib/data/database-url.js");
+const { ACCOUNT_CLEANUP_QUEUE } = await import("../lib/jobs/account-cleanup-jobs.js");
+const { getBoss, startBoss, stopBoss } = await import("../lib/jobs/boss.js");
+const { ensureJobQueues } = await import("../lib/jobs/schedules.js");
 const { setMagicLinkSendCaptureForTests } = await import("../lib/auth/send-magic-link.js");
 
 const WEBAPP_URL = (process.env["BONDERY_PUBLIC_WEBAPP_URL"] ?? "").replace(/\/+$/u, "");
@@ -90,11 +88,13 @@ describe("me step-up", () => {
   let lastSend: MagicLinkSendPayload | null = null;
 
   before(async () => {
+    // An account deletion writes its cleanup jobs in the same transaction.
+    await startBoss(requireDatabaseUrl());
+    await ensureJobQueues({ isCarddavEnabled: false });
     app = await createTestApp();
   });
 
   afterEach(() => {
-    resetStorageForTests();
     lastSend = null;
     setMagicLinkSendCaptureForTests(null);
   });
@@ -102,6 +102,7 @@ describe("me step-up", () => {
   after(async () => {
     setMagicLinkSendCaptureForTests(null);
     await app.close();
+    await stopBoss();
     if (createdUserIds.length > 0) {
       await prisma.user.deleteMany({ where: { id: { in: createdUserIds } } });
     }
@@ -284,10 +285,6 @@ describe("me step-up", () => {
   });
 
   it("requires the step-up header on DELETE /me", async () => {
-    // Account deletion removes the stored photos too.
-    const storage = createMemoryStorage();
-    setStorageForTests(storage);
-
     const { id: userId } = await createTestUser();
     createdUserIds.push(userId);
     const bearer = await createNativeSession(userId);
@@ -308,7 +305,6 @@ describe("me step-up", () => {
     const email = `step-up-delete-${generateId()}@example.test`;
     const { cookie, user } = await signInWithMagicLink(email);
     const deleteBearer = await createNativeSession(user.id);
-    await storage.put(AVATARS_BUCKET, `${user.id}/photo.jpg`, Buffer.from("photo"));
 
     const mint = await app.inject({
       headers: {
@@ -330,7 +326,11 @@ describe("me step-up", () => {
       url: "/me",
     });
     assert.equal(firstDelete.statusCode, 200, firstDelete.body);
-    assert.deepEqual(await storage.listKeys(AVATARS_BUCKET, user.id), []);
+    // The files go in a job. `account-cleanup.test.ts` covers what the job does.
+    const jobs = await getBoss().findJobs(ACCOUNT_CLEANUP_QUEUE, {
+      data: { kind: "delete_files", userId: user.id },
+    });
+    assert.equal(jobs.length, 1);
 
     const replay = await app.inject({
       headers: {
