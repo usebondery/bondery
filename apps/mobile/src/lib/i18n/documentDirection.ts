@@ -1,8 +1,15 @@
+import { parseJson } from "@bondery/helpers/boundary";
 import { dirForLocale } from "@bondery/schemas/locale";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DevSettings, I18nManager, Platform } from "react-native";
+import { z } from "zod";
 
 const PREFERENCES_KEY = "mobile-preferences";
+
+const storedPreferencesSchema = z.object({
+  state: z.object({ locale: z.string().optional() }).optional(),
+});
+
 export type DocumentDirection = "ltr" | "rtl";
 
 export function resolveDocumentDirection(locale: string): DocumentDirection {
@@ -35,8 +42,8 @@ export async function bootstrapDocumentDirectionFromStorage(): Promise<void> {
       applyNativeTextDirection("ltr");
       return;
     }
-    const parsed = JSON.parse(raw) as { state?: { locale?: string } };
-    const locale = parsed.state?.locale ?? "en";
+    const { state } = parseJson(raw, storedPreferencesSchema, "stored preferences");
+    const locale = state?.locale ?? "en";
     applyNativeTextDirection(resolveDocumentDirection(locale));
   } catch {
     applyNativeTextDirection("ltr");

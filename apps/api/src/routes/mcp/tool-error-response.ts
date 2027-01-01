@@ -169,7 +169,7 @@ export async function rewriteMcpFetchResponse(
   const text = await response.text();
   let payload: unknown;
   try {
-    payload = JSON.parse(text);
+    payload = JSON.parse(text) as unknown;
   } catch {
     return new Response(text, {
       headers: response.headers,

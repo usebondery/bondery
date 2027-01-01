@@ -49,7 +49,7 @@ export function DocsApiParameters() {
             {PARAMETER_GROUP_TITLE[group.in]}
           </Text>
           <Stack gap="md">
-            {(group.items as unknown as ParameterLike[]).map((parameter, index) => (
+            {(group.items as ParameterLike[]).map((parameter, index) => (
               <Box key={parameter.name}>
                 {index > 0 ? <Divider mb="md" /> : null}
                 <DocsApiParameterItem

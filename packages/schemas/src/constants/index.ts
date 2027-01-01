@@ -74,6 +74,9 @@ export const IMPORTANT_DATE_NOTIFY_DAYS = [
 /** Maximum number of tag ids accepted by a contact filter and by `tag_ids` on the people list query. */
 export const MAX_TAG_FILTER_IDS = 20;
 
+/** Maximum number of people in one exported vCard file. */
+export const MAX_VCARD_EXPORT_CONTACTS = 50;
+
 /** Maximum number of tool activities stored on one chat message. */
 export const CHAT_MESSAGE_MAX_ACTIVITIES = 20;
 

@@ -210,7 +210,6 @@ async function handleAddPerson(
 
     const { contact } = result;
     const contactId = contact.id;
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: response.json() is not validated at runtime, so a missing firstName must still fall back to the scraped name
     const firstName = contact.firstName ?? payload.firstName ?? payload.handle;
 
     extLog.debug("[background] addOrFindPerson result", {

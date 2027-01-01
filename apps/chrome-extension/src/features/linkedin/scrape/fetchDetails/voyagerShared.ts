@@ -214,7 +214,7 @@ function extractLivePageJsonBlocks(): unknown[] {
     const jsonStr = commentMatch?.[1] ?? raw;
 
     try {
-      const parsed = JSON.parse(jsonStr);
+      const parsed: unknown = JSON.parse(jsonStr);
       blocks.push(parsed);
     } catch {
       // Not valid JSON — skip
@@ -309,6 +309,11 @@ function logEntityTypes(entities: VoyagerEntity[], label: string): void {
 
 // ─── 2. Voyager dash API caller ─────────────────────────────────────────────
 
+/** Every field of `VoyagerEntity` is optional, so each JSON object is one. A reader checks a field. */
+function isVoyagerEntity(value: unknown): value is VoyagerEntity {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 async function voyagerFetch(path: string): Promise<VoyagerEntity | null> {
   const csrfToken = getCsrfToken();
   if (!csrfToken) {
@@ -343,7 +348,11 @@ async function voyagerFetch(path: string): Promise<VoyagerEntity | null> {
       return null;
     }
 
-    const body = (await response.json()) as VoyagerEntity;
+    const body: unknown = await response.json();
+    if (!isVoyagerEntity(body)) {
+      logVoyagerExchange({ path, status: response.status });
+      return null;
+    }
     logVoyagerExchange({ body, path, status: response.status });
     return body;
   } catch (error) {

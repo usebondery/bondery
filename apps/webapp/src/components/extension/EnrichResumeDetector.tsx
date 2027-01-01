@@ -2,6 +2,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
+import { enrichQueueStatusCountsSchema } from "@bondery/schemas";
 import { useEffect } from "react";
 import { clientApiJsonOrNull } from "@/lib/api/client";
 import { getState, setPendingQueueStatus } from "@/lib/extension/enrichBatchStore";
@@ -28,11 +29,10 @@ export function EnrichResumeDetector() {
     detachPromise(
       (async () => {
         try {
-          const data = await clientApiJsonOrNull<{
-            pending: number;
-            completed: number;
-            failed: number;
-          }>(`${API_ROUTES.CONTACTS}/enrich-queue/status`);
+          const data = await clientApiJsonOrNull(
+            `${API_ROUTES.CONTACTS}/enrich-queue/status`,
+            enrichQueueStatusCountsSchema,
+          );
 
           if (data && data.pending > 0) {
             setPendingQueueStatus(data);

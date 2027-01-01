@@ -41,6 +41,12 @@ const EXPORT_TIER = {
   timeWindow: "10 minutes",
 } as const;
 
+/** vCard files of up to 50 people, with a storage read for each photo. */
+const VCARD_EXPORT_TIER = {
+  max: 30,
+  timeWindow: "10 minutes",
+} as const;
+
 const NOT_FOUND_TIER = {
   max: 60,
   timeWindow: "60 seconds",
@@ -106,6 +112,7 @@ const POLICY_NAME_BY_TIER = new WeakMap<object, string>([
   [IMPORT_TIER, "import"],
   [MCP_TIER, "mcp"],
   [NOT_FOUND_TIER, "not_found"],
+  [VCARD_EXPORT_TIER, "vcard_export"],
 ]);
 
 function timeWindowToSeconds(timeWindow: unknown): number {
@@ -302,4 +309,5 @@ export {
   registerDraftRateLimitHeaders,
   registerNotFoundRateLimit,
   registerRateLimit,
+  VCARD_EXPORT_TIER,
 };

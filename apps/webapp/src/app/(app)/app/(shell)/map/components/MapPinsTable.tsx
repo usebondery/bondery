@@ -1,8 +1,8 @@
 "use client";
 
-import type { Contact } from "@bondery/schemas";
-import { Badge, Group, Paper, Text, Tooltip } from "@mantine/core";
+import { Badge, Group, Text, Tooltip } from "@mantine/core";
 import type { Dispatch, SetStateAction } from "react";
+import { ContactsTableCard } from "@/components/contacts/ContactsTableCard";
 import ContactsTable, {
   type ColumnConfig,
   type ContactTableRow,
@@ -12,6 +12,9 @@ import type { useMapPinsTable } from "../hooks/useMapPinsTable";
 import { ADDRESS_TYPE_COLOR } from "../utils/mapConstants";
 import { buildPinRowActions } from "../utils/pinRowActions";
 import type { MapView } from "../utils/types";
+
+/** On a map the place tells people apart, so it comes before the headline. */
+const MAP_PHONE_DETAIL_FIELDS = ["location", "headline"] as const;
 
 interface MapPinsTableProps {
   columns: ColumnConfig[];
@@ -57,8 +60,8 @@ export function MapPinsTable({
   const t = useMapPageTranslations();
   const {
     allSelected,
-    filteredAddressRows,
-    filteredPins,
+    clearSelection,
+    contacts,
     handleBulkDelete,
     handleDeleteContact,
     handleSelectAll,
@@ -68,14 +71,14 @@ export function MapPinsTable({
     selectedIds,
     setSortOrder,
     someSelected,
+    sortKeys,
     sortOrder,
   } = table;
 
   const isAddressView = view === "addresses";
-  const contacts = isAddressView ? filteredAddressRows : (filteredPins as Contact[]);
 
   return (
-    <Paper p="md" radius="md" shadow="sm" withBorder>
+    <ContactsTableCard>
       <ContactsTable
         allSelected={allSelected}
         columnsForMenu={columns}
@@ -85,9 +88,11 @@ export function MapPinsTable({
         noContactsMatchSearch={t(
           isAddressView ? "NoAddressesMatchSearch" : "NoContactsMatchSearch",
         )}
+        onClearSelection={clearSelection}
         onSearchChange={handleTableSearch}
         onSelectAll={handleSelectAll}
         onSelectOne={handleSelectOne}
+        phoneDetailFields={MAP_PHONE_DETAIL_FIELDS}
         renderLocationCell={isAddressView ? renderAddressLocationCell : undefined}
         searchLoading={isFetching}
         selectedIds={selectedIds}
@@ -95,6 +100,7 @@ export function MapPinsTable({
         setSortOrderForMenu={setSortOrder}
         showSelection
         someSelected={someSelected}
+        sortKeys={sortKeys}
         sortOrderForMenu={sortOrder}
         standardActions={buildPinRowActions({
           contacts,
@@ -106,6 +112,6 @@ export function MapPinsTable({
         })}
         visibleColumns={visibleColumns}
       />
-    </Paper>
+    </ContactsTableCard>
   );
 }

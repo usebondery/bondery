@@ -62,7 +62,7 @@ const expoAvatarFs: AvatarFs = {
 const avatarFs: AvatarFs = expoAvatarFs;
 
 function getAvatarDb(): AvatarSqlite {
-  return getSyncDatabase() as unknown as AvatarSqlite;
+  return getSyncDatabase();
 }
 
 function getLocalAvatarFileUri(personId: string): string | null {

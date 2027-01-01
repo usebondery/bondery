@@ -762,6 +762,14 @@
       "node": "./dist/DataTable/SortableColumnItem.js",
       "types": "./src/DataTable/SortableColumnItem.tsx"
     },
+    "./DataTable/countItems": {
+      "@bondery/source": "./src/DataTable/countItems.ts",
+      "development": "./src/DataTable/countItems.ts",
+      "default": "./dist/DataTable/countItems.js",
+      "import": "./dist/DataTable/countItems.js",
+      "node": "./dist/DataTable/countItems.js",
+      "types": "./src/DataTable/countItems.ts"
+    },
     "./DataTable/dataTable.test": {
       "@bondery/source": "./src/DataTable/dataTable.test.ts",
       "development": "./src/DataTable/dataTable.test.ts",
@@ -801,6 +809,14 @@
       "import": "./dist/DataTable/types.js",
       "node": "./dist/DataTable/types.js",
       "types": "./src/DataTable/types.ts"
+    },
+    "./DataTable/useElementHeight": {
+      "@bondery/source": "./src/DataTable/useElementHeight.ts",
+      "development": "./src/DataTable/useElementHeight.ts",
+      "default": "./dist/DataTable/useElementHeight.js",
+      "import": "./dist/DataTable/useElementHeight.js",
+      "node": "./dist/DataTable/useElementHeight.js",
+      "types": "./src/DataTable/useElementHeight.ts"
     },
     "./DatePickerWithPresets/DatePickerInputWithLeadingColumn": {
       "@bondery/source": "./src/DatePickerWithPresets/DatePickerInputWithLeadingColumn.tsx",

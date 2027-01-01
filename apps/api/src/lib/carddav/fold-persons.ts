@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import type { Prisma, PrismaClient } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
 import { type CardExtras, type CardProjection, projectCard, projectionEtag } from "@bondery/vcard";
+import { toPrismaJson } from "../data/prisma-json.js";
 import { parseStoredExtras, photoVersionOf, toCardInput } from "./person-input.js";
 
 /** `myself` is nullable, and `NOT (myself = true)` would drop the NULL rows. */
@@ -104,11 +105,6 @@ interface CardWrites {
   versions: VersionRow[];
 }
 
-function toJson(projection: CardProjection): Prisma.InputJsonValue {
-  // `CardProjection` is plain JSON data. The cast only drops its interface type.
-  return projection as unknown as Prisma.InputJsonValue;
-}
-
 /**
  * Decides which cards to create, update or tombstone for `sortedIds`. Cards change only when
  * the ETag changes (or a tombstone comes back to life), and each change takes the next revision.
@@ -166,7 +162,7 @@ async function planCardWrites(
         kind: "person",
         personId,
         photoVersion,
-        projection: toJson(projection),
+        projection: toPrismaJson(projection),
         revision: writes.revision,
         uid: `urn:uuid:${personId}`,
         userId,
@@ -183,7 +179,7 @@ async function planCardWrites(
           deletedAt: null,
           etag,
           photoVersion,
-          projection: toJson(projection),
+          projection: toPrismaJson(projection),
           revision: writes.revision,
         },
         id: card.id,
@@ -225,8 +221,8 @@ async function applyCardWrites(tx: PrismaClient, writes: CardWrites): Promise<vo
       data: writes.versions.slice(index, index + WRITE_BATCH_SIZE).map((version) => ({
         cardId: version.cardId,
         etag: version.etag,
-        extras: version.extras as unknown as Prisma.InputJsonValue,
-        projection: toJson(version.projection),
+        extras: toPrismaJson(version.extras),
+        projection: toPrismaJson(version.projection),
       })),
       skipDuplicates: true,
     });
@@ -256,4 +252,4 @@ async function foldPersons(
 }
 
 export type { FoldBook, PersonCardState };
-export { foldPersons, NOT_MYSELF, readPersonCardState, toJson };
+export { foldPersons, NOT_MYSELF, readPersonCardState };

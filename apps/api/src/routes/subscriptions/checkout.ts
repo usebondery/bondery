@@ -9,11 +9,10 @@
 
 import { WEBAPP_ROUTES } from "@bondery/helpers";
 import { IDEMPOTENCY_KEY_HEADER } from "@bondery/helpers/globals/paths";
+import { checkoutResponseSchema } from "@bondery/schemas";
 import { conflictResponse } from "@bondery/schemas/http/responses";
-import { EXAMPLE_CHECKOUT_RESPONSE } from "@bondery/schemas/openapi/fixtures/responses";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
-import { z } from "zod";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
 import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
 import {
@@ -24,12 +23,6 @@ import { withOkResponse } from "../../lib/platform/openapi/responses.js";
 import { registerFeatureGate } from "../../lib/platform/require-feature.js";
 import { getBilling } from "../../services/billing/stripe.js";
 import { getUserSubscription } from "../../services/billing/subscription.js";
-
-const checkoutResponseSchema = z
-  .object({
-    clientSecret: z.string().describe("Stripe Checkout client secret for the payment session"),
-  })
-  .meta({ example: EXAMPLE_CHECKOUT_RESPONSE });
 
 export async function subscriptionCheckoutRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("onRoute", (routeOptions) => {

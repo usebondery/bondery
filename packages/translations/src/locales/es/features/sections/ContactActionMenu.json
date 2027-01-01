@@ -6,5 +6,7 @@
   "DownloadVCard": "Descargar vCard",
   "ExportError": "No se ha podido descargar la vCard",
   "ExportErrorDescription": "No se ha podido exportar el contacto. Inténtalo de nuevo.",
-  "ExportSuccessDescription": "vCard descargada"
+  "ExportSuccessDescription": "vCard descargada",
+  "ShareVCard": "Compartir vCard…",
+  "ShareVCardError": "No se ha podido compartir el contacto"
 }

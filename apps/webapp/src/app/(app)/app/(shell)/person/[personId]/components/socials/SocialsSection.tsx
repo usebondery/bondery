@@ -13,6 +13,7 @@ import {
   IconPhone,
   IconWorld,
 } from "@tabler/icons-react";
+import { CHANNEL_COLORS } from "@/lib/contacts/channelColors";
 import {
   useContactInfoTranslations,
   useSocialsTranslations,
@@ -75,7 +76,6 @@ export function SocialsSection({
 
   const socialFieldConfig: SocialPopoverFieldConfig[] = [
     {
-      color: "blue",
       field: "linkedin",
       icon: <IconBrandLinkedin />,
       kind: "handle",
@@ -85,7 +85,6 @@ export function SocialsSection({
       tooltipLabel: getSocialActionTooltip("linkedin", contact.firstName),
     },
     {
-      color: "pink",
       field: "instagram",
       icon: <IconBrandInstagram />,
       kind: "handle",
@@ -95,7 +94,6 @@ export function SocialsSection({
       tooltipLabel: getSocialActionTooltip("instagram", contact.firstName),
     },
     {
-      color: "blue",
       field: "facebook",
       icon: <IconBrandFacebook />,
       kind: "handle",
@@ -105,7 +103,6 @@ export function SocialsSection({
       tooltipLabel: getSocialActionTooltip("facebook", contact.firstName),
     },
     {
-      color: "green",
       field: "whatsapp",
       icon: <IconBrandWhatsapp />,
       kind: "phone",
@@ -115,7 +112,6 @@ export function SocialsSection({
       tooltipLabel: getSocialActionTooltip("whatsapp", contact.firstName),
     },
     {
-      color: "cyan",
       field: "signal",
       icon: <IconBrandSignal />,
       kind: "phone",
@@ -124,7 +120,6 @@ export function SocialsSection({
       tooltipLabel: getSocialActionTooltip("signal", contact.firstName),
     },
     {
-      color: "indigo",
       field: "website",
       icon: <IconWorld />,
       kind: "handle",
@@ -181,7 +176,7 @@ export function SocialsSection({
       <Group align="center" className={styles.socials} gap="xs" wrap="wrap">
         <SocialPopoverButton
           ariaLabel={t("AriaPhone")}
-          color="blue"
+          color={CHANNEL_COLORS.phone}
           disabled={!preferredPhoneHref}
           field="phone"
           href={preferredPhoneHref}
@@ -200,7 +195,7 @@ export function SocialsSection({
 
         <SocialPopoverButton
           ariaLabel={t("AriaEmail")}
-          color="red"
+          color={CHANNEL_COLORS.email}
           disabled={!preferredEmailHref}
           field="email"
           href={preferredEmailHref}

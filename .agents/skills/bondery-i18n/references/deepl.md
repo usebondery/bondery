@@ -11,6 +11,18 @@ Use the DeepL API to translate catalog strings. Do not write translations from m
 
 Never print, log, or commit the key.
 
+## When the DeepL quota is used up
+
+DeepL answers 456 and the tool stops. Do not wait for the next quota, and do not translate with an expensive model.
+
+1. Use the cheapest model of the subscription you run on. Claude: a subagent with `model: haiku`. Another tool: its smallest model.
+2. Give that model the English strings, where they appear, and what they mean. Tell it to read [locale-profiles.md](./locale-profiles.md) and [translation-quality.md](./translation-quality.md), and to reuse the words of the strings next to them in the catalog.
+3. Let it write one JSON file in `.temp/`: `{ "de": { "SharedTitle": "Kontakt geteilt" } }`.
+4. Run `pnpm run i18n:translate -- --file <catalog file> --apply .temp/<name>.json --dry-run`, then without `--dry-run`. The tool makes the same checks as for a DeepL answer and needs no key.
+5. Read every line against the locale profile. A small model mixes up the form of address and the glossary more often than DeepL. Name the model in the pull request.
+
+Use DeepL again when it answers. Privacy rules stay the same: English UI strings only.
+
 ## Translate
 
 ```bash

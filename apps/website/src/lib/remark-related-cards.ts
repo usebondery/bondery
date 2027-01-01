@@ -14,13 +14,8 @@ type MdxAttribute = {
   value: string;
 };
 
-type MdxElement = {
-  attributes: MdxAttribute[];
-  children: RootContent[];
-  name: string;
-  type: "mdxJsxFlowElement";
-};
-
+/** The MDX packages add this node to the `mdast` tree types. */
+type MdxElement = Extract<RootContent, { type: "mdxJsxFlowElement" }>;
 function plainText(node: Parent | Link | ListItem | undefined): string {
   if (!node) {
     return "";
@@ -154,7 +149,12 @@ function cardsFromItem(item: ListItem, filePath: string | undefined): MdxElement
 }
 
 function attribute(card: MdxElement, name: string): string | undefined {
-  return card.attributes.find((attr) => attr.name === name)?.value;
+  for (const attr of card.attributes) {
+    if (attr.type === "mdxJsxAttribute" && attr.name === name) {
+      return typeof attr.value === "string" ? attr.value : undefined;
+    }
+  }
+  return undefined;
 }
 
 /** Markdown form of a card, with the link target already resolved. */
@@ -187,11 +187,11 @@ export function remarkRelatedCards() {
       const plain = items.filter((item) => linksIn(item).length === 0);
       const block: MdxElement = {
         attributes: [],
-        children: cards as unknown as RootContent[],
+        children: cards,
         name: "Cards",
         type: "mdxJsxFlowElement",
       };
-      const replacement: RootContent[] = [block as unknown as RootContent];
+      const replacement: RootContent[] = [block];
       if (plain.length > 0) {
         replacement.push({ ...(list as List), children: plain });
       }

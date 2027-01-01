@@ -394,6 +394,8 @@ export type ContactActionMenuCatalog = {
   ExportError: string;
   ExportErrorDescription: string;
   ExportSuccessDescription: string;
+  ShareVCard: string;
+  ShareVCardError: string;
 };
 
 export type ContactAddressCatalog = {
@@ -639,6 +641,8 @@ export type ContactsTableCatalog = {
   SelectAllTotalTemplate: string;
   SelectedCountTemplate: string;
   SelectedSingularCountTemplate: string;
+  ShareBulk: string;
+  ShareSelectPersonTooltip: string;
   SortButton: string;
   SortCreatedAsc: string;
   SortCreatedDesc: string;

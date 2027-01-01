@@ -3,9 +3,10 @@ import { describe, it } from "node:test";
 import { MantineProvider } from "@mantine/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { countItems } from "#DataTable/countItems.js";
 import { DataTable } from "#DataTable/DataTable.js";
 import { groupRows } from "#DataTable/groupRows.js";
-import type { DataTableProps } from "#DataTable/types.js";
+import type { DataTableProps, PhoneListOptions } from "#DataTable/types.js";
 
 interface Row {
   id: string;
@@ -17,7 +18,7 @@ const ROWS: Row[] = [
   { id: "2", name: "Alan" },
   { id: "3", name: "Grace" },
 ];
-const PHONE_LIST: DataTableProps<Row>["phoneList"] = {
+const PHONE_LIST: PhoneListOptions<Row> = {
   getGroupLabel: (row) => row.name.slice(0, 1),
   getHref: (row) => `/people/${row.id}`,
   getTitle: (row) => row.name,
@@ -44,6 +45,7 @@ function render(props: Partial<DataTableProps<Row>> = {}): string {
       sort: { buttonLabel: "" },
     },
     onSelectOne: () => undefined,
+    phoneList: PHONE_LIST,
     selectedIds: new Set<string>(),
     ...props,
   });
@@ -61,23 +63,46 @@ describe("data table", () => {
     assert.equal(render().includes("3 people"), true);
   });
 
-  it("stays a table on a phone without a phone list", () => {
-    const html = render();
-    assert.equal(html.includes("<table"), true);
-    assert.equal(html.includes("phoneList"), false);
+  it("keeps the photo under the check, so that a selection can fade", () => {
+    const html = render({
+      phoneList: { ...PHONE_LIST, renderAvatar: (row) => `photo-${row.id}` },
+      selectedIds: new Set(["2"]),
+    });
+    assert.equal(html.match(/class="phoneListRow" data-selected="true"/gu)?.length, 1);
+    assert.equal(html.match(/phoneListCheck/gu)?.length, ROWS.length);
+    assert.equal(html.includes("photo-2"), true);
   });
 
   it("puts both layouts in the server HTML, so CSS alone decides the first paint", () => {
-    const html = render({ phoneList: PHONE_LIST });
+    const html = render();
     assert.equal(html.includes("<table"), true);
     assert.equal(html.includes('href="/people/3"'), true);
     assert.equal(html.match(/phoneListHeading/gu)?.length, 2);
   });
 
   it("offers no selection when there is nobody to select", () => {
-    const html = render({ data: [], phoneList: PHONE_LIST });
+    const html = render({ data: [] });
     assert.equal(html.includes("No people found"), true);
     assert.equal(html.includes("Select<"), false);
+  });
+});
+
+describe("countItems", () => {
+  const rows = [
+    { id: "home", personId: "ada" },
+    { id: "work", personId: "ada" },
+    { id: "alan", personId: "alan" },
+  ];
+  const options = { data: rows, getRowId: (row: { id: string }) => row.id };
+
+  it("counts every row when rows are the items", () => {
+    assert.equal(countItems({ ...options, rowIds: ["home", "work"] }), 2);
+  });
+
+  it("counts an item with several rows once, and keeps a row that a search has hidden", () => {
+    const getCountId = (row: { personId: string }) => row.personId;
+    assert.equal(countItems({ ...options, getCountId, rowIds: ["home", "work", "alan"] }), 2);
+    assert.equal(countItems({ ...options, getCountId, rowIds: ["home", "grace"] }), 2);
   });
 });
 

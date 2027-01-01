@@ -1,10 +1,11 @@
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
-import type {
-  MergeRecommendation,
-  MergeRecommendationsResponse,
-  RefreshMergeRecommendationsResponse,
+import type { MergeRecommendation, RefreshMergeRecommendationsResponse } from "@bondery/schemas";
+import {
+  mergeRecommendationsCountResponseSchema,
+  mergeRecommendationsResponseSchema,
+  refreshMergeRecommendationsResponseSchema,
 } from "@bondery/schemas";
-import { clientApiJson } from "@/lib/api/client";
+import { clientApiJson, clientApiSend } from "@/lib/api/client";
 import {
   buildMergeRecommendationsPath,
   MERGE_RECOMMENDATIONS_COUNT_PATH,
@@ -18,32 +19,37 @@ export type { MergeRecommendationsParams } from "@/lib/api/resources/mergeRecomm
 export async function getMergeRecommendations(
   params?: MergeRecommendationsParams,
 ): Promise<MergeRecommendation[]> {
-  const raw = await clientApiJson<MergeRecommendationsResponse>(
+  const raw = await clientApiJson(
     buildMergeRecommendationsPath(params),
+    mergeRecommendationsResponseSchema,
   );
   return parseMergeRecommendations(raw);
 }
 
 export async function getMergeRecommendationsCount(): Promise<number> {
-  const raw = await clientApiJson<{ activeCount: number }>(MERGE_RECOMMENDATIONS_COUNT_PATH);
+  const raw = await clientApiJson(
+    MERGE_RECOMMENDATIONS_COUNT_PATH,
+    mergeRecommendationsCountResponseSchema,
+  );
   return parseMergeRecommendationsCount(raw);
 }
 
 export async function refreshMergeRecommendations(): Promise<RefreshMergeRecommendationsResponse> {
-  return clientApiJson<RefreshMergeRecommendationsResponse>(
+  return clientApiJson(
     API_ROUTES.CONTACTS_MERGE_RECOMMENDATIONS_REFRESH,
+    refreshMergeRecommendationsResponseSchema,
     { method: "POST" },
   );
 }
 
 export async function restoreMergeRecommendation(recommendationId: string): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS_MERGE_RECOMMENDATIONS}/${recommendationId}/restore`, {
+  await clientApiSend(`${API_ROUTES.CONTACTS_MERGE_RECOMMENDATIONS}/${recommendationId}/restore`, {
     method: "PATCH",
   });
 }
 
 export async function declineMergeRecommendation(recommendationId: string): Promise<void> {
-  await clientApiJson(`${API_ROUTES.CONTACTS_MERGE_RECOMMENDATIONS}/${recommendationId}/decline`, {
+  await clientApiSend(`${API_ROUTES.CONTACTS_MERGE_RECOMMENDATIONS}/${recommendationId}/decline`, {
     method: "PATCH",
   });
 }

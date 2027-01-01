@@ -47,6 +47,10 @@ When rows are selectable:
 
 **Count rule:** the count above a list is `pagination.totalCount`, the number of matches. Never show the number of rows loaded so far.
 
+**One-person and two-person actions:** Share needs one selected person and Merge needs two. They stay in the bulk bar and are disabled with a reason at any other count. `ContactsTable` does this, so a page passes only `onShare` and `onMergeSelected`.
+
+**Selection state:** use `useContactsSelection`. It covers one row, a Shift range, all loaded rows and every match.
+
 **Gmail rule:** drag-to-select and shift-range should feel continuous — no per-row tap marathon.
 
 ---

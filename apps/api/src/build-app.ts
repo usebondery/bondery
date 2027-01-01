@@ -24,7 +24,6 @@ import {
   serializerCompiler,
   validatorCompiler,
 } from "fastify-zod-openapi";
-import type { OpenAPIV3 } from "openapi-types";
 import { envSchema } from "./env-schema.js";
 import { redactSensitiveAuthQuery } from "./lib/auth/redact-auth-query.js";
 import { registerExtensionVersionCheck } from "./lib/extension/version-check.js";
@@ -233,7 +232,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<AppFastif
 
   await fastify.register(fastifySwagger, {
     hiddenTag: "Internal",
-    openapi: swaggerOpenApiConfig as unknown as OpenAPIV3.Document,
+    openapi: swaggerOpenApiConfig,
     ...fastifyZodOpenApiTransformers,
   });
 

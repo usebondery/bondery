@@ -5,11 +5,16 @@ import type {
   CreateApiKeyInput,
   UpdateApiKeyLabelInput,
 } from "@bondery/schemas";
-import { clientApiJson } from "@/lib/api/client";
+import {
+  apiKeyCreatedSchema,
+  apiKeyListItemSchema,
+  apiKeysListResponseSchema,
+} from "@bondery/schemas";
+import { clientApiJson, clientApiSend } from "@/lib/api/client";
 import { API_KEYS_API_PATH, parseApiKeysList } from "@/lib/api/resources/apiKeys";
 
 export async function getApiKeys(): Promise<ApiKeyListItem[]> {
-  const raw = await clientApiJson<{ apiKeys?: ApiKeyListItem[] }>(API_KEYS_API_PATH);
+  const raw = await clientApiJson(API_KEYS_API_PATH, apiKeysListResponseSchema);
   return parseApiKeysList(raw);
 }
 
@@ -17,7 +22,7 @@ export async function createApiKey(
   body: CreateApiKeyInput,
   stepUpToken: string,
 ): Promise<ApiKeyCreated> {
-  return clientApiJson<ApiKeyCreated>(API_KEYS_API_PATH, {
+  return clientApiJson(API_KEYS_API_PATH, apiKeyCreatedSchema, {
     body: JSON.stringify(body),
     headers: {
       "Content-Type": "application/json",
@@ -31,7 +36,7 @@ export async function updateApiKeyLabel(
   id: string,
   patch: UpdateApiKeyLabelInput,
 ): Promise<ApiKeyListItem> {
-  return clientApiJson<ApiKeyListItem>(`${API_KEYS_API_PATH}/${id}`, {
+  return clientApiJson(`${API_KEYS_API_PATH}/${id}`, apiKeyListItemSchema, {
     body: JSON.stringify(patch),
     headers: { "Content-Type": "application/json" },
     method: "PATCH",
@@ -39,7 +44,7 @@ export async function updateApiKeyLabel(
 }
 
 export async function deleteApiKey(id: string, stepUpToken: string): Promise<void> {
-  await clientApiJson(`${API_KEYS_API_PATH}/${id}`, {
+  await clientApiSend(`${API_KEYS_API_PATH}/${id}`, {
     headers: { [BONDERY_STEP_UP_HEADER]: stepUpToken },
     method: "DELETE",
   });

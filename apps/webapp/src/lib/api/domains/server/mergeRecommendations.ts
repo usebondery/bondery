@@ -1,6 +1,10 @@
 import "server-only";
 
-import type { MergeRecommendation, MergeRecommendationsResponse } from "@bondery/schemas";
+import type { MergeRecommendation } from "@bondery/schemas";
+import {
+  mergeRecommendationsCountResponseSchema,
+  mergeRecommendationsResponseSchema,
+} from "@bondery/schemas";
 import {
   buildMergeRecommendationsPath,
   MERGE_RECOMMENDATIONS_COUNT_PATH,
@@ -18,8 +22,9 @@ export async function getMergeRecommendationsServer(
   params?: MergeRecommendationsParams,
   options: ReadOptions = {},
 ): Promise<MergeRecommendation[]> {
-  const raw = await serverApiJson<MergeRecommendationsResponse>(
+  const raw = await serverApiJson(
     buildMergeRecommendationsPath(params),
+    mergeRecommendationsResponseSchema,
     undefined,
     { ...MERGE_TAG, ...options },
   );
@@ -29,8 +34,9 @@ export async function getMergeRecommendationsServer(
 export async function getMergeRecommendationsCountServer(
   options: ReadOptions = {},
 ): Promise<number> {
-  const raw = await serverApiJson<{ activeCount: number }>(
+  const raw = await serverApiJson(
     MERGE_RECOMMENDATIONS_COUNT_PATH,
+    mergeRecommendationsCountResponseSchema,
     undefined,
     { ...MERGE_TAG, ...options },
   );

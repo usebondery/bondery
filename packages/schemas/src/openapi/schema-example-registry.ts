@@ -61,6 +61,7 @@ import {
   enrichQueueNextBatchResponseSchema,
   enrichQueuePatchBodySchema,
   enrichQueueStatusCountsSchema,
+  exportContactsVcardRequestSchema,
   keepInTouchCountResponseSchema,
   linkedInDataResponseSchema,
   linkedInDataUpsertResponseSchema,
@@ -128,6 +129,10 @@ import {
   userSettingsResponseSchema,
 } from "#entities/settings/index.js";
 import { stepUpTokenResponseSchema } from "#entities/step-up/index.js";
+import {
+  checkoutResponseSchema,
+  subscriptionStatusResponseSchema,
+} from "#entities/subscription/index.js";
 import {
   addContactsToTagResponseSchema,
   contactTagBodySchema,
@@ -223,6 +228,8 @@ const RESPONSE_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "addContactsToTagResponseSchema", schema: addContactsToTagResponseSchema },
   { name: "removeContactsFromTagResponseSchema", schema: removeContactsFromTagResponseSchema },
   { name: "tagMembersListResponseSchema", schema: tagMembersListResponseSchema },
+  { name: "checkoutResponseSchema", schema: checkoutResponseSchema },
+  { name: "subscriptionStatusResponseSchema", schema: subscriptionStatusResponseSchema },
   { name: "contactTagListResponseSchema", schema: contactTagListResponseSchema },
   { name: "interactionsListResponseSchema", schema: interactionsListResponseSchema },
   { name: "interactionResponseSchema", schema: interactionResponseSchema },
@@ -265,6 +272,7 @@ const REQUEST_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "createContactBodySchema", schema: createContactBodySchema },
   { name: "updateContactInputSchema", schema: updateContactInputSchema },
   { name: "deleteContactsRequestSchema", schema: deleteContactsRequestSchema },
+  { name: "exportContactsVcardRequestSchema", schema: exportContactsVcardRequestSchema },
   { name: "createContactRelationshipInputSchema", schema: createContactRelationshipInputSchema },
   { name: "updateContactRelationshipInputSchema", schema: updateContactRelationshipInputSchema },
   { name: "enrichQueueInitBodySchema", schema: enrichQueueInitBodySchema },

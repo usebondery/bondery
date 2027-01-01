@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Valitse kaikki {count} henkilöä",
   "SelectedCountTemplate": "{count} henkilöä valittu",
   "SelectedSingularCountTemplate": "1 henkilö valittu",
+  "ShareBulk": "Jaa",
+  "ShareSelectPersonTooltip": "Valitse henkilö",
   "SortButton": "Lajittele",
   "SortCreatedAsc": "Lisätyt ensin",
   "SortCreatedDesc": "Lisätyt viimeksi",

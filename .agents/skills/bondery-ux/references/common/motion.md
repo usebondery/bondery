@@ -24,6 +24,7 @@ Do not write a new `transition:` list per component. Use `var(--control-transiti
 - Put the transition on the control in every state. When it sits only on `:not(:disabled)`, the disabled look snaps.
 - Gate the movement on the enabled state: `:hover:not(:disabled)`, `:active:not(:disabled)`. A disabled control does not scale.
 - Use `var(--disabled-opacity)` for the disabled opacity. Do not hardcode `0.45`, `0.5`, or `0.6`.
+- A selected row fades too: its color, and the check over the photo. Keep both layers in the DOM and change their opacity. A layer that mounts on selection cannot fade out.
 - Do not animate `cursor` or `pointer-events`. They are not visual.
 
 ---

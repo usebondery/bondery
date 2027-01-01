@@ -3,15 +3,27 @@ import "server-only";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import type {
   Activity,
-  AddressPin,
   Contact,
   ContactRelationshipWithPeople,
   ContactSharePreviewResponse,
   GroupWithCount,
   ImportantDate,
   LinkedInDataResponse,
-  MapPin,
   Tag,
+} from "@bondery/schemas";
+import {
+  contactGroupsResponseSchema,
+  contactRelationshipsResponseSchema,
+  contactResponseSchema,
+  contactSharePreviewResponseSchema,
+  contactsListResponseSchema,
+  contactsSelectableListResponseSchema,
+  contactTagListResponseSchema,
+  importantDatesListResponseSchema,
+  interactionsListResponseSchema,
+  linkedInDataResponseSchema,
+  mapAddressPinsResponseSchema,
+  mapPinsResponseSchema,
 } from "@bondery/schemas";
 import {
   buildContactDetailPath,
@@ -25,10 +37,8 @@ import {
   buildContactTagsPath,
   buildMapPinsPath,
   type ContactInteractionsParams,
-  type ContactsApiResponse,
   type ContactsDataResult,
   type ContactsListParams,
-  type ContactsSelectableApiResponse,
   type ContactsSelectableDataResult,
   type MapAddressPinsResult,
   type MapContactPinsResult,
@@ -56,10 +66,15 @@ export async function getContactsListServer(
   params: ContactsListParams,
   options: ContactReadOptions = {},
 ): Promise<ContactsDataResult> {
-  const raw = await serverApiJson<ContactsApiResponse>(buildContactsListPath(params), undefined, {
-    ...CONTACTS_TAG,
-    ...options,
-  });
+  const raw = await serverApiJson(
+    buildContactsListPath(params),
+    contactsListResponseSchema,
+    undefined,
+    {
+      ...CONTACTS_TAG,
+      ...options,
+    },
+  );
   return normalizeContactsList(raw, params.limit ?? 50);
 }
 
@@ -67,8 +82,9 @@ export async function getContactsSelectableListServer(
   params: ContactsListParams,
   options: ContactReadOptions = {},
 ): Promise<ContactsSelectableDataResult> {
-  const raw = await serverApiJson<ContactsSelectableApiResponse>(
+  const raw = await serverApiJson(
     buildContactsSelectPath(params),
+    contactsSelectableListResponseSchema,
     undefined,
     {
       ...CONTACTS_TAG,
@@ -83,8 +99,9 @@ export async function getContactDetailServer(
   avatarPreset: AvatarPreset = "large",
   options: ContactReadOptions = {},
 ): Promise<Contact> {
-  const raw = await serverApiJson<{ contact?: Contact }>(
+  const raw = await serverApiJson(
     buildContactDetailPath(id, avatarPreset),
+    contactResponseSchema,
     undefined,
     { ...CONTACTS_TAG, ...options },
   );
@@ -96,8 +113,9 @@ export async function getContactRelationshipsServer(
   avatarPreset: AvatarPreset = "small",
   options: ContactReadOptions = {},
 ): Promise<ContactRelationshipWithPeople[]> {
-  const raw = await serverApiJson<{ relationships?: ContactRelationshipWithPeople[] }>(
+  const raw = await serverApiJson(
     buildContactRelationshipsPath(id, avatarPreset),
+    contactRelationshipsResponseSchema,
     undefined,
     { next: { tags: ["relationships", "contacts"] }, ...options },
   );
@@ -108,8 +126,9 @@ export async function getContactImportantDatesServer(
   id: string,
   options: ContactReadOptions = {},
 ): Promise<ImportantDate[]> {
-  const raw = await serverApiJson<{ dates?: ImportantDate[] }>(
+  const raw = await serverApiJson(
     buildContactImportantDatesPath(id),
+    importantDatesListResponseSchema,
     undefined,
     { next: { tags: ["important-dates", "contacts"] }, ...options },
   );
@@ -120,7 +139,7 @@ export async function getContactLinkedInDataServer(
   id: string,
   options: ContactReadOptions = {},
 ): Promise<LinkedInDataResponse> {
-  return serverApiJson<LinkedInDataResponse>(buildContactLinkedInDataPath(id), undefined, {
+  return serverApiJson(buildContactLinkedInDataPath(id), linkedInDataResponseSchema, undefined, {
     ...CONTACTS_TAG,
     ...options,
   });
@@ -130,10 +149,15 @@ export async function getContactTagsServer(
   id: string,
   options: ContactReadOptions = {},
 ): Promise<Tag[]> {
-  const raw = await serverApiJson<{ tags?: Tag[] }>(buildContactTagsPath(id), undefined, {
-    next: { tags: ["tags", "contacts"] },
-    ...options,
-  });
+  const raw = await serverApiJson(
+    buildContactTagsPath(id),
+    contactTagListResponseSchema,
+    undefined,
+    {
+      next: { tags: ["tags", "contacts"] },
+      ...options,
+    },
+  );
   return parseContactTags(raw);
 }
 
@@ -142,8 +166,9 @@ export async function getContactInteractionsServer(
   params: ContactInteractionsParams = {},
   options: ContactReadOptions = {},
 ): Promise<Activity[]> {
-  const raw = await serverApiJson<Record<string, unknown>>(
+  const raw = await serverApiJson(
     buildContactInteractionsPath(contactId, params),
+    interactionsListResponseSchema,
     undefined,
     { next: { tags: ["interactions", "contacts"] }, ...options },
   );
@@ -165,22 +190,24 @@ export async function getMapPinsServer(
   bounds: MapPinsBounds,
   options: ContactReadOptions = {},
 ): Promise<MapContactPinsResult | MapAddressPinsResult> {
-  const raw = await serverApiJson<{ pins?: MapPin[] | AddressPin[] }>(
-    buildMapPinsPath(mode, bounds),
-    undefined,
-    { ...CONTACTS_TAG, ...options },
-  );
+  const path = buildMapPinsPath(mode, bounds);
+  const serverOptions = { ...CONTACTS_TAG, ...options };
   return mode === "contact"
-    ? parseMapContactPins(raw as { pins?: MapPin[] })
-    : parseMapAddressPins(raw as { pins?: AddressPin[] });
+    ? parseMapContactPins(
+        await serverApiJson(path, mapPinsResponseSchema, undefined, serverOptions),
+      )
+    : parseMapAddressPins(
+        await serverApiJson(path, mapAddressPinsResponseSchema, undefined, serverOptions),
+      );
 }
 
 export async function getContactGroupsServer(
   contactId: string,
   options: ContactReadOptions = {},
 ): Promise<GroupWithCount[]> {
-  const raw = await serverApiJson<{ groups?: GroupWithCount[] }>(
+  const raw = await serverApiJson(
     buildContactGroupsPath(contactId),
+    contactGroupsResponseSchema,
     undefined,
     { next: { tags: ["groups", "contacts"] }, ...options },
   );
@@ -191,8 +218,9 @@ export async function getContactSharePreviewServer(
   id: string,
   options: ContactReadOptions = {},
 ): Promise<ContactSharePreviewResponse> {
-  return serverApiJson<ContactSharePreviewResponse>(
+  return serverApiJson(
     `${API_ROUTES.CONTACTS}/${id}/share-preview`,
+    contactSharePreviewResponseSchema,
     undefined,
     { ...CONTACTS_TAG, ...options },
   );

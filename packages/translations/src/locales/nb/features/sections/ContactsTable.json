@@ -31,6 +31,8 @@
   "SelectAllTotalTemplate": "Velg alle {count} personer",
   "SelectedCountTemplate": "{count} personer valgt",
   "SelectedSingularCountTemplate": "1 person valgt",
+  "ShareBulk": "Del",
+  "ShareSelectPersonTooltip": "Velg person",
   "SortButton": "Sorter",
   "SortCreatedAsc": "Eldst lagt til",
   "SortCreatedDesc": "Nyest lagt til",
