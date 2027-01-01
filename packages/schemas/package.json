@@ -75,6 +75,14 @@
       "node": "./dist/entities/address/index.js",
       "types": "./src/entities/address/index.ts"
     },
+    "./entities/address-pin": {
+      "@bondery/source": "./src/entities/address-pin/index.ts",
+      "development": "./src/entities/address-pin/index.ts",
+      "default": "./dist/entities/address-pin/index.js",
+      "import": "./dist/entities/address-pin/index.js",
+      "node": "./dist/entities/address-pin/index.js",
+      "types": "./src/entities/address-pin/index.ts"
+    },
     "./entities/api": {
       "@bondery/source": "./src/entities/api/index.ts",
       "development": "./src/entities/api/index.ts",
@@ -506,6 +514,30 @@
       "import": "./dist/entities/activity/types.js",
       "node": "./dist/entities/activity/types.js",
       "types": "./src/entities/activity/types.ts"
+    },
+    "./entities/address-pin/contract": {
+      "@bondery/source": "./src/entities/address-pin/contract.ts",
+      "development": "./src/entities/address-pin/contract.ts",
+      "default": "./dist/entities/address-pin/contract.js",
+      "import": "./dist/entities/address-pin/contract.js",
+      "node": "./dist/entities/address-pin/contract.js",
+      "types": "./src/entities/address-pin/contract.ts"
+    },
+    "./entities/address-pin/schema": {
+      "@bondery/source": "./src/entities/address-pin/schema.ts",
+      "development": "./src/entities/address-pin/schema.ts",
+      "default": "./dist/entities/address-pin/schema.js",
+      "import": "./dist/entities/address-pin/schema.js",
+      "node": "./dist/entities/address-pin/schema.js",
+      "types": "./src/entities/address-pin/schema.ts"
+    },
+    "./entities/address-pin/types": {
+      "@bondery/source": "./src/entities/address-pin/types.ts",
+      "development": "./src/entities/address-pin/types.ts",
+      "default": "./dist/entities/address-pin/types.js",
+      "import": "./dist/entities/address-pin/types.js",
+      "node": "./dist/entities/address-pin/types.js",
+      "types": "./src/entities/address-pin/types.ts"
     },
     "./entities/address/contract": {
       "@bondery/source": "./src/entities/address/contract.ts",
