@@ -104,7 +104,7 @@ export async function deleteAccount(ctx: DomainContext): Promise<{ success: true
 
   try {
     const profile = await prisma.user.findUnique({
-      select: { email: true, id: true, name: true },
+      select: { email: true, id: true },
       where: { id: user.id },
     });
 
@@ -114,14 +114,7 @@ export async function deleteAccount(ctx: DomainContext): Promise<{ success: true
 
     await captureProductEvent(ctx, "account_settings:account_delete");
 
-    await deleteUserWithTeardown(
-      {
-        email: profile.email,
-        id: profile.id,
-        name: profile.name,
-      },
-      log,
-    );
+    await deleteUserWithTeardown(profile, log);
 
     log?.info({ userId: user.id }, "Account deleted");
     return { success: true };

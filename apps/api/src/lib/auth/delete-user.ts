@@ -1,14 +1,10 @@
 import { prisma } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
+import { enqueueAccountCleanup } from "../jobs/account-cleanup-jobs.js";
 import { accountDeleted } from "../platform/errors/http-errors.js";
 import logger from "../platform/logger.js";
 import { runInTransaction } from "../sync/run-in-transaction.js";
-import {
-  deleteOAuthArtifactsForUser,
-  prepareUserDeletion,
-  runUserDeleteAfter,
-  type UserDeletionSnapshot,
-} from "./teardown-user.js";
+import { prepareUserDeletion, type UserToDelete } from "./teardown-user.js";
 
 /**
  * Redis holds a copy of each Better Auth session, and the API trusts that copy without a look at
@@ -29,25 +25,25 @@ async function revokeCachedSessions(userId: string, log?: FastifyBaseLogger): Pr
 }
 
 /**
- * Delete the user and their login tokens in one step. No request can find the tokens gone and the
- * user still there, and a deletion that fails leaves the person signed in.
+ * Delete the user, their login tokens and everything they own, and write the jobs for what is left
+ * outside Postgres, all in one transaction. So a deletion that fails leaves the person signed in
+ * with all their data, and one that works never forgets its files, subscription or email.
  */
 export async function deleteUserWithTeardown(
-  user: UserDeletionSnapshot,
+  user: UserToDelete,
   log?: FastifyBaseLogger,
 ): Promise<void> {
-  await prepareUserDeletion(user, log);
-
   try {
     await runInTransaction(
       prisma,
       async (tx) => {
-        await deleteOAuthArtifactsForUser(user.id, tx);
+        const cleanup = await prepareUserDeletion(user, tx);
         const { count } = await tx.user.deleteMany({ where: { id: user.id } });
         if (count === 0) {
           // A second request, for example from another tab, deleted the account first.
           throw accountDeleted();
         }
+        await enqueueAccountCleanup(cleanup, tx);
       },
       { timeoutMs: 15_000 },
     );
@@ -57,5 +53,4 @@ export async function deleteUserWithTeardown(
   }
 
   await revokeCachedSessions(user.id, log);
-  await runUserDeleteAfter(user, log);
 }

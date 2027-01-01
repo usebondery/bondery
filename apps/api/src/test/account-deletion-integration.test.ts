@@ -12,6 +12,9 @@ loadTestEnv();
 const { createTestApp } = await import("./create-test-app.js");
 const { prisma } = await import("@bondery/db");
 const { auth } = await import("../lib/auth/index.js");
+const { requireDatabaseUrl } = await import("../lib/data/database-url.js");
+const { startBoss, stopBoss } = await import("../lib/jobs/boss.js");
+const { ensureJobQueues } = await import("../lib/jobs/schedules.js");
 const { deleteUserWithTeardown } = await import("../lib/auth/delete-user.js");
 const { resolveResourceId, provisionWebappClient } = await import(
   "../lib/bootstrap/provision-oauth-clients.js"
@@ -32,11 +35,14 @@ describe("credentials of a deleted account", () => {
 
   before(async () => {
     await provisionWebappClient(await resolveResourceId());
+    await startBoss(requireDatabaseUrl());
+    await ensureJobQueues({ isCarddavEnabled: false });
     app = await createTestApp();
   });
 
   after(async () => {
     await app.close();
+    await stopBoss();
   });
 
   /** Status and error code of a request with this bearer token. */

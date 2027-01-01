@@ -214,18 +214,10 @@ export function createBonderyAuth() {
         },
         delete: {
           after: async (user) => {
-            await runUserDeleteAfter({
-              email: user.email,
-              id: user.id,
-              name: user.name,
-            });
+            await runUserDeleteAfter({ email: user.email, id: user.id });
           },
           before: async (user) => {
-            await runUserDeleteBefore({
-              email: user.email,
-              id: user.id,
-              name: user.name,
-            });
+            await runUserDeleteBefore({ email: user.email, id: user.id });
           },
         },
       },
