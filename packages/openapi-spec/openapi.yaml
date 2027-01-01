@@ -269,10 +269,6 @@ components:
               value:
                 type: string
                 description: Display value of the address
-              id:
-                type: string
-                format: uuid
-                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
             required:
               - addressCity
               - addressCountry
@@ -292,7 +288,6 @@ components:
               - timezone
               - type
               - value
-              - id
             additionalProperties: false
         avatar:
           nullable: true
@@ -305,10 +300,6 @@ components:
           items:
             type: object
             properties:
-              id:
-                type: string
-                format: uuid
-                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
               preferred:
                 type: boolean
                 description: True when this is the contact's primary email address
@@ -323,7 +314,6 @@ components:
                 minLength: 1
                 description: Email address
             required:
-              - id
               - preferred
               - type
               - value
@@ -471,10 +461,6 @@ components:
           items:
             type: object
             properties:
-              id:
-                type: string
-                format: uuid
-                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
               preferred:
                 type: boolean
                 description: True when this is the contact's primary phone number
@@ -494,7 +480,6 @@ components:
                 minLength: 1
                 description: Phone number in local or international form
             required:
-              - id
               - preferred
               - prefix
               - type
@@ -2484,10 +2469,6 @@ paths:
                           items:
                             type: object
                             properties:
-                              id:
-                                type: string
-                                format: uuid
-                                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary email address
@@ -2502,7 +2483,6 @@ paths:
                                 minLength: 1
                                 description: Email address
                             required:
-                              - id
                               - preferred
                               - type
                               - value
@@ -2589,10 +2569,6 @@ paths:
                           items:
                             type: object
                             properties:
-                              id:
-                                type: string
-                                format: uuid
-                                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary phone number
@@ -2612,7 +2588,6 @@ paths:
                                 minLength: 1
                                 description: Phone number in local or international form
                             required:
-                              - id
                               - preferred
                               - prefix
                               - type
@@ -2731,10 +2706,6 @@ paths:
                               value:
                                 type: string
                                 description: Display value of the address
-                              id:
-                                type: string
-                                format: uuid
-                                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                             required:
                               - addressCity
                               - addressCountry
@@ -2754,7 +2725,6 @@ paths:
                               - timezone
                               - type
                               - value
-                              - id
                             additionalProperties: false
                       required:
                         - avatar
@@ -3044,10 +3014,6 @@ paths:
                       value:
                         type: string
                         description: Display value of the address
-                      id:
-                        type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                     required:
                       - addressCity
                       - addressCountry
@@ -3067,7 +3033,6 @@ paths:
                       - timezone
                       - type
                       - value
-                      - id
                 emails:
                   description: Email addresses. Replaces the full set when present.
                   nullable: true
@@ -3075,10 +3040,6 @@ paths:
                   items:
                     type: object
                     properties:
-                      id:
-                        type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary email address
@@ -3093,7 +3054,6 @@ paths:
                         minLength: 1
                         description: Email address
                     required:
-                      - id
                       - preferred
                       - type
                       - value
@@ -3169,10 +3129,6 @@ paths:
                   items:
                     type: object
                     properties:
-                      id:
-                        type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary phone number
@@ -3192,7 +3148,6 @@ paths:
                         minLength: 1
                         description: Phone number in local or international form
                     required:
-                      - id
                       - preferred
                       - prefix
                       - type
@@ -5763,10 +5718,6 @@ paths:
                       value:
                         type: string
                         description: Display value of the address
-                      id:
-                        type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                     required:
                       - addressCity
                       - addressCountry
@@ -5786,7 +5737,6 @@ paths:
                       - timezone
                       - type
                       - value
-                      - id
                 emails:
                   description: Email addresses. Replaces the full set when present.
                   nullable: true
@@ -5794,10 +5744,6 @@ paths:
                   items:
                     type: object
                     properties:
-                      id:
-                        type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary email address
@@ -5812,7 +5758,6 @@ paths:
                         minLength: 1
                         description: Email address
                     required:
-                      - id
                       - preferred
                       - type
                       - value
@@ -5887,10 +5832,6 @@ paths:
                   items:
                     type: object
                     properties:
-                      id:
-                        type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                       preferred:
                         type: boolean
                         description: True when this is the contact's primary phone number
@@ -5910,7 +5851,6 @@ paths:
                         minLength: 1
                         description: Phone number in local or international form
                     required:
-                      - id
                       - preferred
                       - prefix
                       - type
@@ -9150,9 +9090,8 @@ paths:
                     type: object
                     properties:
                       id:
+                        description: Existing date identifier. Omit to create a new date.
                         type: string
-                        format: uuid
-                        description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                       date:
                         description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                         type: string
@@ -9188,7 +9127,6 @@ paths:
                             enum:
                               - null
                     required:
-                      - id
                       - date
                       - type
                   description: Important dates to store. Replaces the full set.
@@ -9197,7 +9135,6 @@ paths:
             example:
               dates:
                 - date: 2026-01-15
-                  id: 01970a4e-6d2b-7c31-9f4a-2b8c5d7e9f10
                   note: null
                   notifyDaysBefore: 7
                   type: birthday
@@ -17220,10 +17157,6 @@ paths:
                           items:
                             type: object
                             properties:
-                              id:
-                                type: string
-                                format: uuid
-                                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary email address
@@ -17238,7 +17171,6 @@ paths:
                                 minLength: 1
                                 description: Email address
                             required:
-                              - id
                               - preferred
                               - type
                               - value
@@ -17325,10 +17257,6 @@ paths:
                           items:
                             type: object
                             properties:
-                              id:
-                                type: string
-                                format: uuid
-                                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                               preferred:
                                 type: boolean
                                 description: True when this is the contact's primary phone number
@@ -17348,7 +17276,6 @@ paths:
                                 minLength: 1
                                 description: Phone number in local or international form
                             required:
-                              - id
                               - preferred
                               - prefix
                               - type
@@ -17467,10 +17394,6 @@ paths:
                               value:
                                 type: string
                                 description: Display value of the address
-                              id:
-                                type: string
-                                format: uuid
-                                description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                             required:
                               - addressCity
                               - addressCountry
@@ -17490,7 +17413,6 @@ paths:
                               - timezone
                               - type
                               - value
-                              - id
                             additionalProperties: false
                       required:
                         - avatar
@@ -28601,10 +28523,6 @@ paths:
                                     value:
                                       type: string
                                       description: Display value of the address
-                                    id:
-                                      type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                   required:
                                     - addressCity
                                     - addressCountry
@@ -28624,7 +28542,6 @@ paths:
                                     - timezone
                                     - type
                                     - value
-                                    - id
                               emails:
                                 description: Email addresses. Replaces the full set when present.
                                 nullable: true
@@ -28632,10 +28549,6 @@ paths:
                                 items:
                                   type: object
                                   properties:
-                                    id:
-                                      type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary email address
@@ -28650,7 +28563,6 @@ paths:
                                       minLength: 1
                                       description: Email address
                                   required:
-                                    - id
                                     - preferred
                                     - type
                                     - value
@@ -28726,10 +28638,6 @@ paths:
                                 items:
                                   type: object
                                   properties:
-                                    id:
-                                      type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary phone number
@@ -28749,7 +28657,6 @@ paths:
                                       minLength: 1
                                       description: Phone number in local or international form
                                   required:
-                                    - id
                                     - preferred
                                     - prefix
                                     - type
@@ -28901,10 +28808,6 @@ paths:
                                     value:
                                       type: string
                                       description: Display value of the address
-                                    id:
-                                      type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                   required:
                                     - addressCity
                                     - addressCountry
@@ -28924,7 +28827,6 @@ paths:
                                     - timezone
                                     - type
                                     - value
-                                    - id
                               emails:
                                 description: Email addresses. Replaces the full set when present.
                                 nullable: true
@@ -28932,10 +28834,6 @@ paths:
                                 items:
                                   type: object
                                   properties:
-                                    id:
-                                      type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary email address
@@ -28950,7 +28848,6 @@ paths:
                                       minLength: 1
                                       description: Email address
                                   required:
-                                    - id
                                     - preferred
                                     - type
                                     - value
@@ -29025,10 +28922,6 @@ paths:
                                 items:
                                   type: object
                                   properties:
-                                    id:
-                                      type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                     preferred:
                                       type: boolean
                                       description: True when this is the contact's primary phone number
@@ -29048,7 +28941,6 @@ paths:
                                       minLength: 1
                                       description: Phone number in local or international form
                                   required:
-                                    - id
                                     - preferred
                                     - prefix
                                     - type
@@ -29227,9 +29119,8 @@ paths:
                                   type: object
                                   properties:
                                     id:
+                                      description: Existing date identifier. Omit to create a new date.
                                       type: string
-                                      format: uuid
-                                      description: Entry identifier. Send the stored one to keep an entry, or a new UUID to add one.
                                     date:
                                       description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                                       type: string
@@ -29265,7 +29156,6 @@ paths:
                                           enum:
                                             - null
                                   required:
-                                    - id
                                     - date
                                     - type
                                 description: Important dates to store. Replaces the full set.
