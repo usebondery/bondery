@@ -33,6 +33,7 @@ function Work({
   return (
     <StatusNotificationContent
       count={`${done} / ${total}`}
+      isWorking={color !== "gray"}
       progress={{ color, percent: (done / total) * 100 }}
     >
       {text}

@@ -29,7 +29,11 @@ function render(kit) {
       "Blue. Needs the Chrome extension.",
       kit.row(
         card("linkedin-working", "Working", "No close button."),
-        card("linkedin-stopped", "Interrupted", "Shows after a reload in the middle of the work."),
+        card(
+          "linkedin-stopped",
+          "Paused",
+          "After Pause, or a reload in the middle of the work. The bar gets narrower.",
+        ),
       ),
     ),
     kit.section(

@@ -1,0 +1,91 @@
+/*
+  The footer of a card at the bottom right: the progress bar takes the room that the buttons leave.
+  While the work runs, the buttons have no size. When it pauses, they grow in and the bar gets
+  narrower.
+*/
+.statusContent {
+  container-type: inline-size;
+}
+
+.statusFooter {
+  display: flex;
+  align-items: center;
+}
+
+.statusProgress {
+  flex: 1 1 3rem;
+  min-inline-size: 3rem;
+}
+
+.statusActions {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  transition:
+    grid-template-columns var(--transition-time) var(--transition-ease),
+    grid-template-rows var(--transition-time) var(--transition-ease),
+    opacity var(--transition-time) var(--transition-ease);
+}
+
+.statusActions[data-hidden] {
+  grid-template-rows: 0fr;
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+/* The padding leaves room for the focus ring of a button. The margin takes the same size away. */
+.statusActionsClip {
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 4px;
+  margin: -4px;
+  overflow: hidden;
+}
+
+/* One line at every width. Buttons that wrap while they grow make the card jump. */
+.statusActions .statusActionsRow {
+  flex-wrap: nowrap;
+}
+
+.statusActionsRow > * {
+  flex-shrink: 0;
+}
+
+/* Inside the clip, so the gap shrinks with the buttons. */
+.statusProgress + .statusActions .statusActionsRow {
+  padding-inline-start: var(--mantine-spacing-md);
+}
+
+/* A phone has no room for both in one row. The bar keeps its width, and the buttons open below. */
+@container (max-width: 22rem) {
+  .statusFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .statusProgress {
+    flex: none;
+  }
+
+  .statusActions[data-hidden] {
+    grid-template-columns: 1fr;
+  }
+
+  .statusActions .statusActionsRow {
+    flex-wrap: wrap;
+  }
+
+  .statusProgress + .statusActions .statusActionsRow {
+    padding-block-start: var(--mantine-spacing-xs);
+    padding-inline-start: 0;
+  }
+}
+
+/* Without motion, the change only fades. */
+@media (prefers-reduced-motion: reduce) {
+  .statusActions {
+    transition: opacity var(--transition-time) var(--transition-ease);
+  }
+}

@@ -74,6 +74,18 @@ function Finish({ progress }: { progress: AddressPinProgress }) {
   return null;
 }
 
+/** Pauses a run that works, as the Pause button does. */
+function Pause() {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setState({ currentPerson: null, isRunning: false });
+      setPendingQueueStatus({ completed: 7, failed: 0, pending: 25 });
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
+  return null;
+}
+
 interface Scene {
   height: number;
   node?: ReactNode;
@@ -101,7 +113,8 @@ const enrich = () =>
 const SCENES: Record<string, Scene> = {
   "linkedin-stopped": {
     height: 160,
-    prepare: () => setPendingQueueStatus({ completed: 7, failed: 0, pending: 25 }),
+    node: <Pause />,
+    prepare: enrich,
   },
   "linkedin-working": { height: 130, prepare: enrich },
   "pins-all-found": finished(done(0), 160),

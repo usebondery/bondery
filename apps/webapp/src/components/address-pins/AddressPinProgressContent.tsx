@@ -18,6 +18,7 @@ export function AddressPinProgressContent({ isDelayed }: AddressPinProgressConte
   return (
     <StatusNotificationContent
       count={t("ProgressCount", { completed: completedCount, total: totalCount })}
+      isWorking={!isDelayed}
       progress={{
         color: isDelayed ? "gray" : "green",
         label: isDelayed ? t("DelayedTitle") : t("WorkingTitle"),

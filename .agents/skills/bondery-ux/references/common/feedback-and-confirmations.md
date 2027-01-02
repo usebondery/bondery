@@ -83,7 +83,7 @@ The place tells the user what kind it is. The two look slightly different on pur
 | Button at | The end of the row. On a phone, under the text      | A footer under the text, at the bottom right. Never in the text row, never full width |
 | Closes    | By itself                                           | Stays, except a result (`isResult`)                                                   |
 
-`StatusNotificationContent` owns the layout of every card in the corner: description with the count at its end, progress bar, then a footer with the buttons at the end. Do not build a second layout. The board `design/flows/status-tray.mjs` shows every card, so add a new one there.
+`StatusNotificationContent` owns the layout of every card in the corner: description with the count at its end, then a footer with the progress bar and the buttons at the end. Do not build a second layout. The board `design/flows/status-tray.mjs` shows every card, so add a new one there.
 
 ---
 
@@ -93,6 +93,7 @@ Work on the server that lasts longer than the page shows one card at the bottom 
 
 - While it works, the card has no close button and no icon. It shows a count and a progress bar, and says that the user can leave.
 - When the work waits, for example because a service is down, the card turns gray and can be closed.
+- Work that can pause keeps its one card. Change `isWorking` with `notifications.update`: the count goes away, the buttons grow in at the end of the footer, and the progress bar gets narrower. On a phone the bar keeps its width and the buttons open below it. Resume plays it backward. Do not replace the card with a second one.
 - When it ends, a card with `isResult` replaces it, only in a tab that saw the work. It closes by itself and keeps the color of the topic.
 - The color names the topic: blue is LinkedIn, green is the map. `RecommendationCard` uses the same colors, and yellow is duplicates.
 

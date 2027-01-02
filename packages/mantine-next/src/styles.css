@@ -18,6 +18,7 @@
 @import "./StoreBadgeButton/storeBadgeButton.css";
 @import "./ToolbarMenuButton/phoneIconButton.css";
 @import "./Notifications/NotificationMessage.css";
+@import "./Notifications/StatusNotificationContent.css";
 @import "./Loader/loader.css";
 @import "./ButtonStack/buttonStack.css";
 

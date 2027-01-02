@@ -6,22 +6,15 @@ import { useEffect, useSyncExternalStore } from "react";
 import { defaultState, getState, subscribe } from "@/lib/extension/enrichBatchStore";
 import { statusNotificationsStore } from "@/lib/extension/statusNotificationsStore";
 import { useEnrichFromLinkedInTranslations } from "@/lib/i18n/generated/hooks";
-import { EnrichResumeNotificationContent } from "./EnrichResumeNotificationContent";
 import { EnrichStatusNotificationContent } from "./EnrichStatusNotificationContent";
 
-const ENRICH_RUNNING_ID = "enrich-status";
-const ENRICH_RESUME_ID = "enrich-resume";
+const ENRICH_ID = "enrich-status";
 
 /**
- * Renders the bottom-right status notifications portal and manages the
- * lifecycle of two persistent notifications:
+ * Renders the corner for every status card, and manages the card of LinkedIn enrichment.
  *
- * 1. `enrich-status` — shown while `isRunning` is true (live progress content)
- * 2. `enrich-resume` — shown when `pendingQueueStatus` is set and not running
- *    (interrupted run detected on mount, prompts Resume/Discard)
- *
- * The two notifications never overlap — resuming clears pendingQueueStatus and
- * sets isRunning, so the resume notification is hidden before the running one appears.
+ * The run has one card. It shows the work, and after a pause, or a reload in the middle of the
+ * work, it offers Resume and Skip. The card stays the same one, so it moves between the two.
  *
  * Mount once in the authenticated app layout.
  */
@@ -33,38 +26,24 @@ export function EnrichStatusNotificationManager() {
     () => defaultState,
   );
 
-  // Running notification.
-  useEffect(() => {
-    if (isRunning) {
-      notifications.hide(ENRICH_RESUME_ID, statusNotificationsStore);
-      notifications.show(
-        statusNotificationTemplate({
-          id: ENRICH_RUNNING_ID,
-          message: <EnrichStatusNotificationContent />,
-          title: t("EnrichingTitle"),
-        }),
-        statusNotificationsStore,
-      );
-    } else {
-      notifications.hide(ENRICH_RUNNING_ID, statusNotificationsStore);
-    }
-  }, [isRunning, t]);
+  const pausedQueue =
+    !isRunning && pendingQueueStatus && pendingQueueStatus.pending > 0 ? pendingQueueStatus : null;
+  const isOpen = isRunning || pausedQueue !== null;
 
-  // Resume notification.
   useEffect(() => {
-    if (!isRunning && pendingQueueStatus && pendingQueueStatus.pending > 0) {
-      notifications.show(
-        statusNotificationTemplate({
-          id: ENRICH_RESUME_ID,
-          message: <EnrichResumeNotificationContent />,
-          title: t("ResumeNotificationTitle"),
-        }),
-        statusNotificationsStore,
-      );
-    } else {
-      notifications.hide(ENRICH_RESUME_ID, statusNotificationsStore);
+    if (!isOpen) {
+      notifications.hide(ENRICH_ID, statusNotificationsStore);
+      return;
     }
-  }, [isRunning, pendingQueueStatus, t]);
+    const card = statusNotificationTemplate({
+      id: ENRICH_ID,
+      message: <EnrichStatusNotificationContent pausedQueue={pausedQueue} />,
+      title: pausedQueue ? t("ResumeNotificationTitle") : t("EnrichingTitle"),
+    });
+    // `show` skips a card that is open, and `update` skips one that is not.
+    notifications.show(card, statusNotificationsStore);
+    notifications.update(card, statusNotificationsStore);
+  }, [isOpen, pausedQueue, t]);
 
   return (
     <Notifications
