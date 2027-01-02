@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Das Profilbild hat ein ungültiges Format.",
+      "account_deleted": "Dieses Konto wurde gelöscht.",
       "account_failed_to_delete_account": "Das Löschen des Kontos ist fehlgeschlagen.",
       "account_failed_to_generate_avatar_url": "Das Konto konnte keine Avatar-URL generieren.",
       "account_failed_to_update_account": "Das Konto konnte nicht aktualisiert werden.",

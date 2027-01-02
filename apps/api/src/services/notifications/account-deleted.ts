@@ -13,9 +13,10 @@ import {
 } from "../../lib/notifications/transporter.js";
 
 export type SendAccountDeletedEmailInput = {
+  /** The same for each try, so that a mail client can fold a repeated email into one. */
+  deletionId: string;
   email: string;
-  language?: SupportedLocale | null;
-  userName?: string | null;
+  language: SupportedLocale | null;
 };
 
 export async function sendAccountDeletedEmail(
@@ -44,6 +45,7 @@ export async function sendAccountDeletedEmail(
     {
       from: formatEmailFrom(config.fromAddress),
       html,
+      messageId: `<account-deleted.${input.deletionId}@${config.fromAddress.slice(config.fromAddress.lastIndexOf("@") + 1)}>`,
       replyTo: config.replyToAddress,
       subject,
       text,

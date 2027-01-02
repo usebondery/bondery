@@ -1,6 +1,10 @@
 "use client";
 
-import { getAuthUserFacingError, getUserFacingError } from "@bondery/helpers/api";
+import {
+  getAuthUserFacingError,
+  getUserFacingError,
+  sessionEndReasonFromError,
+} from "@bondery/helpers/api";
 import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
@@ -141,13 +145,14 @@ export function openDeleteAccountConfirm(options: {
           }),
         );
 
-        const token = await mintStepUpNonce();
-        await options.deleteAccount(token);
-
-        notifications.hide("delete-account");
-
+        await options.deleteAccount(await mintStepUpNonce());
+        // Ending the session also closes the loading notification.
         await endSession({ reason: "account_deleted" });
       } catch (error) {
+        // The transport already ends the session, for example after a deletion in another tab.
+        if (sessionEndReasonFromError(error)) {
+          return;
+        }
         notifications.update(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),

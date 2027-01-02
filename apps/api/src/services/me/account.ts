@@ -2,13 +2,13 @@ import { prisma } from "@bondery/db";
 import type { DomainContext } from "../../domains/_shared/context.js";
 import { DomainError } from "../../domains/_shared/context.js";
 import { domainDb } from "../../domains/_shared/domain-db.js";
-import { deleteUserWithTeardown } from "../../lib/auth/teardown-user.js";
+import { deleteUserWithTeardown } from "../../lib/auth/delete-user.js";
 import {
   deleteContactAvatarAndClearFlag,
   uploadContactAvatarAndSetFlag,
 } from "../../lib/contacts/avatar-storage.js";
 import { validateImageMagicBytes, validateImageUpload } from "../../lib/platform/config.js";
-import { internal } from "../../lib/platform/errors/http-errors.js";
+import { accountDeleted, internal } from "../../lib/platform/errors/http-errors.js";
 import { resolveContactAvatarUrl } from "../../lib/storage/avatar-urls.js";
 import { withSyncedWrite } from "../../lib/sync/synced-write.js";
 import { captureProductEvent } from "../analytics/posthog-capture.js";
@@ -104,24 +104,17 @@ export async function deleteAccount(ctx: DomainContext): Promise<{ success: true
 
   try {
     const profile = await prisma.user.findUnique({
-      select: { email: true, id: true, name: true },
+      select: { email: true, id: true },
       where: { id: user.id },
     });
 
     if (!profile) {
-      throw internal("account_failed_to_delete_account");
+      throw accountDeleted();
     }
 
     await captureProductEvent(ctx, "account_settings:account_delete");
 
-    await deleteUserWithTeardown(
-      {
-        email: profile.email,
-        id: profile.id,
-        name: profile.name,
-      },
-      log,
-    );
+    await deleteUserWithTeardown(profile, log);
 
     log?.info({ userId: user.id }, "Account deleted");
     return { success: true };

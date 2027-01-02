@@ -1,8 +1,7 @@
-import { isApiError } from "@bondery/helpers/api";
+import { isApiError, isUnauthorizedApiError } from "@bondery/helpers/api";
 import { isApiUnavailableError } from "@/lib/api/availability";
 import { isForbiddenApiError } from "@/lib/api/forbidden";
 import { isMissingContactError } from "@/lib/api/isMissingContactError";
-import { isUnauthorizedApiError } from "@/lib/auth/unauthorized";
 
 /**
  * True when a page-defining query should hit `(shell)/error.tsx`.

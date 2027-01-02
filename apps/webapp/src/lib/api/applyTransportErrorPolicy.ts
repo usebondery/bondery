@@ -1,16 +1,18 @@
 "use client";
 
+import { sessionEndReasonFromError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
-import { isSessionExpiredApiError, isSessionExpiredResponse } from "@/lib/auth/unauthorized";
+import { endSession } from "@/lib/auth/endSession";
+import { sessionEndReasonFromResponse } from "@/lib/auth/unauthorized";
 
 /**
  * Apply global session policy for thrown transport errors.
  * Hop-down (502/503/504 / network) stays silent here — product queries own skeleton/error UI.
  */
 export function applyTransportErrorPolicy(error: unknown): void {
-  if (isSessionExpiredApiError(error)) {
-    detachPromise(handleUnauthorizedSession());
+  const reason = sessionEndReasonFromError(error);
+  if (reason) {
+    detachPromise(endSession({ reason }));
   }
 }
 
@@ -19,7 +21,8 @@ export function applyTransportErrorPolicy(error: unknown): void {
  * Hop-down statuses do not change the URL or show app-wide chrome.
  */
 export async function applyTransportResponsePolicy(response: Response): Promise<void> {
-  if (await isSessionExpiredResponse(response)) {
-    detachPromise(handleUnauthorizedSession());
+  const reason = await sessionEndReasonFromResponse(response);
+  if (reason) {
+    detachPromise(endSession({ reason }));
   }
 }

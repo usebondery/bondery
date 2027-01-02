@@ -6,7 +6,7 @@
 | --------------- | --------------------------------------------- | -------------------------------------------------------------------- |
 | Reminder digest | pg-boss `reminder-digest-user`                | `services/notifications/reminder-dispatch.ts` → `reminder-digest.ts` |
 | Trial ending    | Stripe `customer.subscription.trial_will_end` | `webhook-handlers/trial-ending.ts` → `sendTrialEndingEmail`          |
-| Account deleted | User teardown                                 | `lib/auth/teardown-user.ts` → `sendAccountDeletedEmail`              |
+| Account deleted | pg-boss job, written with the deletion        | `services/me/account-cleanup.ts` → `sendAccountDeletedEmail`         |
 | Share contact   | User API                                      | `domains/contacts/share.ts`                                          |
 | Feedback        | User API                                      | `routes/me/feedback/` → `sendFeedbackEmail`                          |
 
@@ -33,7 +33,7 @@ See [reminder-jobs.md](./reminder-jobs.md).
 
 ### Account deleted
 
-Best-effort send during teardown — user may already be deleted from DB; failure should not block deletion. Locale is snapshotted before teardown when possible.
+The user row is gone when the email goes out, so the job holds the address and the language. The job is written in the transaction that deletes the user (ADR 0050). A failed send repeats for about a day, each try with the same `Message-ID`. pg-boss removes the job one hour after it ends. Do not log the address.
 
 ## Jobs vs HTTP
 

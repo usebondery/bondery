@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Account photo invalid format.",
+      "account_deleted": "This account was deleted.",
       "account_failed_to_delete_account": "Account failed to delete account.",
       "account_failed_to_generate_avatar_url": "Account failed to generate avatar url.",
       "account_failed_to_update_account": "Account failed to update account.",

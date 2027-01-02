@@ -1,10 +1,14 @@
-import { buildApiErrorFromResponse } from "@bondery/helpers/api";
+import {
+  buildApiErrorFromResponse,
+  type SessionEndReason,
+  sessionEndReasonFromError,
+} from "@bondery/helpers/api";
 import { WEBAPP_ROUTES, WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
 import { headers } from "next/headers";
 import { isApiUnavailableError, isApiUnavailableResponseStatus } from "@/lib/api/availability";
-import { handleServerUnauthorizedSession } from "@/lib/auth/handleServerUnauthorizedSession";
+import { endServerSession } from "@/lib/auth/endServerSession";
 import { getRequestReturnPathForLogin, parseReturnIntent } from "@/lib/auth/returnIntent";
-import { isSessionExpiredApiError, isSessionExpiredResponse } from "@/lib/auth/unauthorized";
+import { sessionEndReasonFromResponse } from "@/lib/auth/unauthorized";
 import { redirectRoute } from "@/lib/navigation/redirect/route";
 import { routeAssert } from "@/lib/navigation/route/assert";
 
@@ -21,13 +25,20 @@ function isOnUnavailableRoute(pathname: string): boolean {
   return pathname.startsWith(WEBAPP_ROUTES.UNAVAILABLE);
 }
 
-async function applyUnauthorizedPolicy(errorToRethrow?: unknown): Promise<never> {
+async function applySessionEndPolicy(
+  reason: SessionEndReason,
+  errorToRethrow?: unknown,
+): Promise<never> {
   const pathname = await getPathname();
   if (isOnLoginRoute(pathname)) {
     if (errorToRethrow !== undefined) {
       throw errorToRethrow;
     }
     redirectRoute(routeAssert(WEBAPP_ROUTES.LOGIN));
+  }
+
+  if (reason === "account_deleted") {
+    return endServerSession(reason);
   }
 
   const headersList = await headers();
@@ -38,11 +49,11 @@ async function applyUnauthorizedPolicy(errorToRethrow?: unknown): Promise<never>
       new URLSearchParams(search.startsWith("?") ? search.slice(1) : search),
     );
     if (forwardedRedirect) {
-      return handleServerUnauthorizedSession(forwardedRedirect);
+      return endServerSession(reason, forwardedRedirect);
     }
   }
 
-  return handleServerUnauthorizedSession(getRequestReturnPathForLogin(headersList) ?? undefined);
+  return endServerSession(reason, getRequestReturnPathForLogin(headersList) ?? undefined);
 }
 
 async function applyUnavailablePolicy(error: unknown): Promise<never> {
@@ -54,8 +65,9 @@ async function applyUnavailablePolicy(error: unknown): Promise<never> {
 
 /** Apply global session/outage policy for thrown transport errors (server RSC). */
 export async function applyServerTransportErrorPolicy(error: unknown): Promise<never> {
-  if (isSessionExpiredApiError(error)) {
-    return applyUnauthorizedPolicy(error);
+  const reason = sessionEndReasonFromError(error);
+  if (reason) {
+    return applySessionEndPolicy(reason, error);
   }
 
   if (isApiUnavailableError(error)) {
@@ -67,8 +79,9 @@ export async function applyServerTransportErrorPolicy(error: unknown): Promise<n
 
 /** Apply global session/outage policy for raw fetch Response objects (server RSC). */
 export async function applyServerTransportResponsePolicy(response: Response): Promise<void> {
-  if (await isSessionExpiredResponse(response)) {
-    await applyUnauthorizedPolicy();
+  const reason = await sessionEndReasonFromResponse(response);
+  if (reason) {
+    await applySessionEndPolicy(reason);
     return;
   }
 

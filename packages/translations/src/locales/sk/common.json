@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Fotografia účtu má neplatný formát.",
+      "account_deleted": "Tento účet bol vymazaný.",
       "account_failed_to_delete_account": "Účet sa nepodarilo odstrániť.",
       "account_failed_to_generate_avatar_url": "Nepodarilo sa vygenerovať URL avatara účtu.",
       "account_failed_to_update_account": "Účet sa nepodarilo aktualizovať.",

@@ -47,6 +47,7 @@
   "errors": {
     "api": {
       "account": "Формат фотографії профілю не відповідає вимогам.",
+      "account_deleted": "Цей обліковий запис було видалено.",
       "account_failed_to_delete_account": "Не вдалося видалити обліковий запис.",
       "account_failed_to_generate_avatar_url": "Не вдалося створити URL-адресу аватара для облікового запису.",
       "account_failed_to_update_account": "Не вдалося оновити обліковий запис.",

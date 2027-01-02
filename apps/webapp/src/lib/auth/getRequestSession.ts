@@ -9,15 +9,17 @@ import {
   fetchBetterAuthSession,
 } from "@/lib/auth/server";
 
+export type AuthenticatedRequestSession = {
+  accessToken: string;
+  api: "ok" | "unavailable";
+  kind: "authenticated";
+  shell: MeSessionData | null;
+  user: BetterAuthUser;
+};
+
+/** `account_deleted`: the cookie is readable, but the API says that its account is gone. */
 export type RequestSession =
-  | { kind: "anonymous" }
-  | {
-      accessToken: string;
-      api: "ok" | "unavailable";
-      kind: "authenticated";
-      shell: MeSessionData | null;
-      user: BetterAuthUser;
-    };
+  { kind: "account_deleted" } | { kind: "anonymous" } | AuthenticatedRequestSession;
 
 /**
  * Single server-side session primitive for layouts, BFF, and transport.
@@ -46,6 +48,10 @@ export const getRequestSession = cache(async (): Promise<RequestSession> => {
       shell: probe.session,
       user: auth.user,
     };
+  }
+
+  if (probe.status === "account_deleted") {
+    return { kind: "account_deleted" };
   }
 
   if (probe.status === "unauthorized") {

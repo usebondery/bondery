@@ -2,14 +2,22 @@ import type { ApiErrorType } from "@bondery/schemas/errors";
 import { isApiErrorCode } from "@bondery/schemas/errors";
 import type { ApiErrorTranslateFn } from "#api/types.js";
 
+/** Why the server says a session ended. It decides which page the person sees last. */
+type SessionEndReason = "account_deleted" | "session_expired";
+
 /**
- * Codes that mean a Bondery session ended.
+ * Codes that mean a Bondery session ended, each with its reason.
  *
  * Status alone is not enough. An outside provider can answer a Bondery request with its own 401,
  * and a client that reads every 401 as its own session ending signs the user out over a failure
  * they did not cause (GitHub issue #182). Only these codes end a session.
  */
-const SESSION_EXPIRED_CODES = new Set(["auth_required"]);
+const SESSION_END_REASONS = new Map<string, SessionEndReason>([
+  ["account_deleted", "account_deleted"],
+  ["auth_required", "session_expired"],
+]);
+
+export type { SessionEndReason };
 
 export class ApiError extends Error {
   readonly status: number;
@@ -68,12 +76,12 @@ export function isUnauthorizedApiError(error: unknown): boolean {
   return isApiError(error) && error.status === 401;
 }
 
-/** True when an error body code reports an ended Bondery session. */
-export function isSessionExpiredErrorCode(code: string | null | undefined): boolean {
-  return typeof code === "string" && SESSION_EXPIRED_CODES.has(code);
+/** The reason an error body code gives for an ended session, or null when it reports none. */
+export function sessionEndReasonFromCode(code: string | null | undefined): SessionEndReason | null {
+  return SESSION_END_REASONS.get(code ?? "") ?? null;
 }
 
-/** True when a thrown transport error reports an ended Bondery session. */
-export function isSessionExpiredApiError(error: unknown): boolean {
-  return isApiError(error) && error.status === 401 && isSessionExpiredErrorCode(error.code);
+/** The reason a thrown transport error gives for an ended session, or null when it reports none. */
+export function sessionEndReasonFromError(error: unknown): SessionEndReason | null {
+  return isApiError(error) && error.status === 401 ? sessionEndReasonFromCode(error.code) : null;
 }

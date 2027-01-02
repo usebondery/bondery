@@ -21,6 +21,7 @@ import { registerNotFoundRateLimit, registerRateLimit } from "./lib/platform/rat
 import { shutdownPosthogLogs } from "./lib/platform/telemetry/posthog-logs.js";
 import { shutdownSyncWakeRuntime } from "./lib/sync/wake/index.js";
 import { shutdownPosthog } from "./services/analytics/posthog-client.js";
+import { registerAccountCleanupJob } from "./services/me/account-cleanup.js";
 import { registerReminderDigestJob } from "./services/notifications/register-reminder-job.js";
 
 export type ApiServer = {
@@ -47,6 +48,7 @@ export async function buildServer(): Promise<ApiServer> {
 
   fastify.addHook("onReady", async () => {
     await registerReminderDigestJob(fastify.log);
+    await registerAccountCleanupJob(fastify.log);
   });
 
   fastify.addHook("onClose", async () => {

@@ -1,9 +1,11 @@
-import { extractApiErrorFields, isSessionExpiredErrorCode } from "@bondery/helpers/api";
-
-export { isSessionExpiredApiError, isUnauthorizedApiError } from "@bondery/helpers/api";
+import {
+  extractApiErrorFields,
+  type SessionEndReason,
+  sessionEndReasonFromCode,
+} from "@bondery/helpers/api";
 
 /**
- * True when a raw response reports that this app's own session ended.
+ * Why a raw response says that this app's own session ended, or null when it does not say so.
  *
  * The status is not the whole answer. An upstream provider can make the API answer 401, and
  * signing the user out over that is wrong: they are still signed in, the request failed. So the
@@ -11,16 +13,17 @@ export { isSessionExpiredApiError, isUnauthorizedApiError } from "@bondery/helpe
  *
  * Reads a clone, so the caller still owns the body.
  */
-export async function isSessionExpiredResponse(response: Response): Promise<boolean> {
+export async function sessionEndReasonFromResponse(
+  response: Response,
+): Promise<SessionEndReason | null> {
   if (response.status !== 401) {
-    return false;
+    return null;
   }
 
   try {
-    const { code } = extractApiErrorFields(await response.clone().text());
-    return isSessionExpiredErrorCode(code);
+    return sessionEndReasonFromCode(extractApiErrorFields(await response.clone().text()).code);
   } catch {
     // An unreadable body names no code, so it reports no ended session.
-    return false;
+    return null;
   }
 }

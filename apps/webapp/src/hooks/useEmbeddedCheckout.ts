@@ -1,5 +1,6 @@
 "use client";
 
+import { isUnauthorizedApiError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { API_ROUTES, IDEMPOTENCY_KEY_HEADER } from "@bondery/helpers/globals/paths";
 import { generateId } from "@bondery/helpers/ids/generate-id";
@@ -17,7 +18,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ApiError, clientApiJson } from "@/lib/api/client";
 import { getSubscriptionStatus } from "@/lib/api/domains/subscription";
-import { isUnauthorizedApiError } from "@/lib/auth/handleUnauthorizedSession";
 import { useCheckoutTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 import { invalidateSubscription } from "@/lib/query/invalidation";

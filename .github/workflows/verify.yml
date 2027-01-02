@@ -422,6 +422,9 @@ jobs:
       - name: Website discovery CORS tests
         run: pnpm --filter website run test:cors
 
+      - name: Website API catalog tests
+        run: pnpm --filter website run test:api-catalog
+
       - name: Website message formatter tests
         run: pnpm --filter website run test:i18n
 

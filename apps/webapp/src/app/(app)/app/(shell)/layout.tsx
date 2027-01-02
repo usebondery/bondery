@@ -17,15 +17,13 @@ import { ShellSessionRecovery } from "@/components/shell/ShellSessionRecovery";
 import { SyncWakeRegistrar } from "@/components/shell/SyncWakeRegistrar";
 import { UserSessionProvider } from "@/components/shell/UserSessionProvider";
 import { BYPASS_ONBOARDING_ONCE_COOKIE } from "@/lib/auth/constants";
-import { getRequestSession } from "@/lib/auth/getRequestSession";
-import { getRequestReturnPathForLogin } from "@/lib/auth/returnIntent";
+import { requireRequestSession } from "@/lib/auth/requireRequestSession";
 import {
   SIDEBAR_LAST_EXPANDED_COOKIE_NAME,
   SIDEBAR_WIDTH_COOKIE_NAME,
 } from "@/lib/cookies/constants";
 import { redirectRoute } from "@/lib/navigation/redirect/route";
 import { routeAssert } from "@/lib/navigation/route/assert";
-import { routeLogin } from "@/lib/navigation/route/login";
 import { parseStoredLastExpandedWidth, parseStoredSidebarWidth } from "@/lib/shell/sidebarWidth";
 
 function resolveShellDisplayName(
@@ -50,11 +48,7 @@ export const metadata: Metadata = {
 export default async function AppShellLayout({ children }: { children: React.ReactNode }) {
   const [cookieStore, headersList] = await Promise.all([cookies(), headers()]);
   const pathname = headersList.get("x-pathname") ?? "";
-  const session = await getRequestSession();
-
-  if (session.kind !== "authenticated") {
-    redirectRoute(routeLogin(getRequestReturnPathForLogin(headersList)));
-  }
+  const session = await requireRequestSession();
 
   const shellReady = session.api === "ok" && session.shell !== null;
   const userSession = session.shell;

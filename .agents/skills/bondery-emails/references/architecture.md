@@ -35,7 +35,7 @@ Plunk SMTP (BONDERY_PRIVATE_EMAIL_*)
 | Sync (user request) | User action in API handler | Share contact, feedback       |
 | Webhook             | External event             | Stripe trial ending           |
 | Job                 | pg-boss schedule           | Reminder digest hourly        |
-| Teardown            | Account deletion flow      | Account deleted (best-effort) |
+| Teardown            | Account deletion flow      | Account deleted (pg-boss job) |
 
 Reminder digests run via **pg-boss**: `reminder-digest-hourly` (`0 * * * *` UTC) queues one `reminder-digest-user` job per due user. See [reminder-jobs.md](./reminder-jobs.md).
 

@@ -83,6 +83,7 @@
     "predev": "node ../../scripts/dev/kill-website-dev.mjs && cross-env NODE_ENV=development NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons && cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate:api-docs",
     "predev:classic": "node ../../scripts/dev/kill-website-dev.mjs && cross-env NODE_ENV=development NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons && cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate:api-docs",
     "start": "next start",
+    "test:api-catalog": "tsx --test src/lib/api-catalog.test.ts src/lib/llms-api-links.test.ts",
     "test:api-samples": "tsx --test src/components/docs/api/api-sample-request.test.ts",
     "test:cors": "tsx --test src/lib/discovery-cors.test.ts",
     "test:docs-icons": "tsx --test src/lib/docs-icon.test.ts",
