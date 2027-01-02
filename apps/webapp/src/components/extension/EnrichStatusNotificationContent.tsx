@@ -1,7 +1,7 @@
 "use client";
 
-import { PersonChip } from "@bondery/mantine-next";
-import { Group, Progress, Stack, Text } from "@mantine/core";
+import { PersonChip, StatusNotificationContent } from "@bondery/mantine-next";
+import { Group } from "@mantine/core";
 import { useSyncExternalStore } from "react";
 import { defaultState, getState, subscribe } from "@/lib/extension/enrichBatchStore";
 import { useEnrichFromLinkedInTranslations } from "@/lib/i18n/generated/hooks";
@@ -25,25 +25,20 @@ export function EnrichStatusNotificationContent() {
   const progress = totalEligible > 0 ? ((completed + failed) / totalEligible) * 100 : 0;
 
   return (
-    <Stack gap="xs" mt={4}>
-      <Group align="center" justify="space-between" wrap="nowrap">
-        {currentPerson ? (
-          <Group align="center" gap="xs" wrap="nowrap">
-            <Text c="dimmed" size="xs" style={{ whiteSpace: "nowrap" }}>
-              {t("CurrentlyEnriching")}
-            </Text>
-            <PersonChip isClickable openInNewTab person={currentPerson} size="sm" />
-          </Group>
-        ) : (
-          <span />
-        )}
-        {totalEligible > 0 && (
-          <Text c="dimmed" size="xs" style={{ whiteSpace: "nowrap" }}>
-            {t("ProgressCount", { completed, totalEligible })}
-          </Text>
-        )}
-      </Group>
-      {totalEligible > 0 && <Progress color="blue" size="md" value={progress} />}
-    </Stack>
+    <StatusNotificationContent
+      count={totalEligible > 0 ? t("ProgressCount", { completed, totalEligible }) : undefined}
+      progress={
+        totalEligible > 0
+          ? { color: "blue", label: t("EnrichingTitle"), percent: progress }
+          : undefined
+      }
+    >
+      {currentPerson ? (
+        <Group align="center" gap="xs" wrap="nowrap">
+          <span style={{ whiteSpace: "nowrap" }}>{t("CurrentlyEnriching")}</span>
+          <PersonChip isClickable openInNewTab person={currentPerson} size="sm" />
+        </Group>
+      ) : null}
+    </StatusNotificationContent>
   );
 }

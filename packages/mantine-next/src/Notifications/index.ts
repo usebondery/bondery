@@ -19,6 +19,7 @@ export {
   ACTION_NOTIFICATION_AUTO_CLOSE_MS,
   BONDERY_NOTIFICATIONS_PROPS,
 } from "#Notifications/notificationsProps.js";
+export { StatusNotificationContent } from "#Notifications/StatusNotificationContent.js";
 export {
   type StatusNotificationTemplateProps,
   statusNotificationTemplate,

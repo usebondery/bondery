@@ -72,6 +72,7 @@ export function EnrichStatusNotificationManager() {
       limit={2}
       position="bottom-right"
       store={statusNotificationsStore}
+      withAutoCloseProgress
     />
   );
 }

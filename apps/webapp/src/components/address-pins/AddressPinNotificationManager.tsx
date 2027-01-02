@@ -2,10 +2,13 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { statusNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { StatusNotificationContent, statusNotificationTemplate } from "@bondery/mantine-next";
 import type { AddressPinProgress } from "@bondery/schemas";
+import { Button } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { IconMap2, IconMapPinQuestion } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
+import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { statusNotificationsStore } from "@/lib/extension/statusNotificationsStore";
@@ -81,27 +84,46 @@ export function AddressPinNotificationManager() {
     if (found === 0 && notFoundCount === 0) {
       return;
     }
-    const open = (action: () => void) => () => {
-      action();
+    const open = (route: Route) => () => {
+      router.push(route);
       notifications.hide(DONE_ID, statusNotificationsStore);
     };
-    const notFoundTitle = t("NotFoundTitle", { count: notFoundCount });
+    const action =
+      notFoundCount > 0 ? (
+        <Button
+          color="green.8"
+          leftSection={<IconMapPinQuestion size={12} />}
+          onClick={open(routeAssert(WEBAPP_ROUTES.FIX_CONTACTS))}
+          size="xs"
+        >
+          {t("ReviewAddresses")}
+        </Button>
+      ) : (
+        <Button
+          color="green.8"
+          leftSection={<IconMap2 size={12} />}
+          onClick={open(routeMapAddresses())}
+          size="xs"
+        >
+          {t("OpenMap")}
+        </Button>
+      );
     notifications.show(
-      successNotificationTemplate({
-        action:
-          notFoundCount > 0
-            ? {
-                label: t("ReviewAddresses"),
-                onClick: open(() => router.push(routeAssert(WEBAPP_ROUTES.FIX_CONTACTS))),
-              }
-            : { label: t("OpenMap"), onClick: open(() => router.push(routeMapAddresses())) },
-        description:
-          found > 0 && notFoundCount > 0
-            ? t("NotFoundDescription", { count: notFoundCount })
-            : undefined,
+      statusNotificationTemplate({
+        color: "green",
         id: DONE_ID,
-        reason: "long-running",
-        title: found > 0 ? t("DoneTitle", { count: found }) : notFoundTitle,
+        isResult: true,
+        message: (
+          <StatusNotificationContent actions={action}>
+            {found > 0 && notFoundCount > 0
+              ? t("NotFoundDescription", { count: notFoundCount })
+              : null}
+          </StatusNotificationContent>
+        ),
+        title:
+          found > 0
+            ? t("DoneTitle", { count: found })
+            : t("NotFoundTitle", { count: notFoundCount }),
       }),
       statusNotificationsStore,
     );

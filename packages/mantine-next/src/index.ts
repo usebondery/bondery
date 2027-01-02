@@ -152,6 +152,7 @@ export {
   informationNotificationTemplate,
   type LoadingNotificationTemplateProps,
   loadingNotificationTemplate,
+  StatusNotificationContent,
   type StatusNotificationTemplateProps,
   type SuccessNotificationTemplateProps,
   statusNotificationTemplate,

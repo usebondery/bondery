@@ -1,7 +1,8 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { Button, Group, Text } from "@mantine/core";
+import { StatusNotificationContent } from "@bondery/mantine-next";
+import { Button } from "@mantine/core";
 import { IconPlayerPlayFilled, IconTrash } from "@tabler/icons-react";
 import { useSyncExternalStore } from "react";
 import { defaultState, getState, subscribe } from "@/lib/extension/enrichBatchStore";
@@ -29,31 +30,32 @@ export function EnrichResumeNotificationContent() {
   };
 
   return (
-    <Group align="center" justify="space-between" mt={4} wrap="nowrap">
-      <Text c="dimmed" size="xs">
-        {t("ResumeCount", {
-          completed: pendingQueueStatus.completed,
-          pending: pendingQueueStatus.pending,
-        })}
-      </Text>
-      <Group gap="xs" wrap="nowrap">
-        <Button
-          leftSection={<IconTrash size={12} />}
-          onClick={handleDiscard}
-          size="xs"
-          variant="default"
-        >
-          {t("SkipRemaining")}
-        </Button>
-        <Button
-          color="blue"
-          leftSection={<IconPlayerPlayFilled size={12} />}
-          onClick={handleResume}
-          size="xs"
-        >
-          {t("Resume")}
-        </Button>
-      </Group>
-    </Group>
+    <StatusNotificationContent
+      actions={
+        <>
+          <Button
+            leftSection={<IconTrash size={12} />}
+            onClick={handleDiscard}
+            size="xs"
+            variant="default"
+          >
+            {t("SkipRemaining")}
+          </Button>
+          <Button
+            color="blue"
+            leftSection={<IconPlayerPlayFilled size={12} />}
+            onClick={handleResume}
+            size="xs"
+          >
+            {t("Resume")}
+          </Button>
+        </>
+      }
+    >
+      {t("ResumeCount", {
+        completed: pendingQueueStatus.completed,
+        pending: pendingQueueStatus.pending,
+      })}
+    </StatusNotificationContent>
   );
 }

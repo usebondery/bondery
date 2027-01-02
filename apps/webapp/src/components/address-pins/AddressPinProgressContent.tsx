@@ -1,6 +1,6 @@
 "use client";
 
-import { Group, Progress, Stack, Text } from "@mantine/core";
+import { StatusNotificationContent } from "@bondery/mantine-next";
 import { useAddressPinsTranslations } from "@/lib/i18n/generated/hooks";
 import { useAddressPinProgressQuery } from "@/lib/query/hooks/useAddressPins";
 
@@ -16,21 +16,15 @@ export function AddressPinProgressContent({ isDelayed }: AddressPinProgressConte
   const { completedCount = 0, totalCount = 0 } = progress ?? {};
 
   return (
-    <Stack gap="xs" mt={4}>
-      <Group align="center" justify="space-between" wrap="nowrap">
-        <Text c="dimmed" size="xs">
-          {isDelayed ? t("DelayedHint") : t("WorkingHint")}
-        </Text>
-        <Text c="dimmed" size="xs" style={{ whiteSpace: "nowrap" }}>
-          {t("ProgressCount", { completed: completedCount, total: totalCount })}
-        </Text>
-      </Group>
-      <Progress
-        aria-label={isDelayed ? t("DelayedTitle") : t("WorkingTitle")}
-        color={isDelayed ? "gray" : "green"}
-        size="md"
-        value={totalCount > 0 ? (completedCount / totalCount) * 100 : 0}
-      />
-    </Stack>
+    <StatusNotificationContent
+      count={t("ProgressCount", { completed: completedCount, total: totalCount })}
+      progress={{
+        color: isDelayed ? "gray" : "green",
+        label: isDelayed ? t("DelayedTitle") : t("WorkingTitle"),
+        percent: totalCount > 0 ? (completedCount / totalCount) * 100 : 0,
+      }}
+    >
+      {isDelayed ? t("DelayedHint") : t("WorkingHint")}
+    </StatusNotificationContent>
   );
 }

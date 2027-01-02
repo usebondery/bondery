@@ -66,13 +66,33 @@ A notification must never just vanish. The user should see that it will close an
 
 ---
 
+## Two kinds of notification
+
+The place tells the user what kind it is. The two look slightly different on purpose. Do not mix them: no top-center template in the corner, and no status card at the top.
+
+|           | Result of an action                                 | Status or tip                                                                       |
+| --------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Place     | Top center                                          | Bottom right                                                                        |
+| Says      | What happened to the thing the user just changed    | What the app does by itself, its result, or a tip such as an extension update       |
+| Template  | `successNotificationTemplate`, `error…`, `loading…` | `statusNotificationTemplate` with `StatusNotificationContent` as its `message`      |
+| Store     | The default store                                   | `statusNotificationsStore`                                                          |
+| Mark      | A round icon in the color of the result             | A color bar at the start, and no icon                                               |
+| Corners   | `xl`                                                | `md`                                                                                |
+| Button    | White, a label and no icon                          | Filled in the color of the card, `size="xs"`, a label and a small icon              |
+| Button at | The end of the row. On a phone, under the text      | The bottom right, never full width. On a phone, under the text and still at the end |
+| Closes    | By itself                                           | Stays, except a result (`isResult`)                                                 |
+
+`StatusNotificationContent` owns the layout of every card in the corner: text at the start, count or buttons at the end, progress bar below. Do not build a second layout. The board `design/flows/status-tray.mjs` shows every card, so add a new one there.
+
+---
+
 ## Work in the background
 
-Work on the server that lasts longer than the page shows one card at the bottom right, made with `statusNotificationTemplate` in `statusNotificationsStore`.
+Work on the server that lasts longer than the page shows one card at the bottom right, a status card.
 
 - While it works, the card has no close button and no icon. It shows a count and a progress bar, and says that the user can leave.
 - When the work waits, for example because a service is down, the card turns gray and can be closed.
-- When it ends, a `long-running` success notification replaces it, only in a tab that saw the work.
+- When it ends, a card with `isResult` replaces it, only in a tab that saw the work. It closes by itself and keeps the color of the topic.
 - The color names the topic: blue is LinkedIn, green is the map. `RecommendationCard` uses the same colors, and yellow is duplicates.
 
 Examples: `AddressPinNotificationManager`, `EnrichStatusNotificationManager`.

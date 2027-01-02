@@ -1114,6 +1114,14 @@
       "node": "./dist/Notifications/NotificationMessage.js",
       "types": "./src/Notifications/NotificationMessage.tsx"
     },
+    "./Notifications/StatusNotificationContent": {
+      "@bondery/source": "./src/Notifications/StatusNotificationContent.tsx",
+      "development": "./src/Notifications/StatusNotificationContent.tsx",
+      "default": "./dist/Notifications/StatusNotificationContent.js",
+      "import": "./dist/Notifications/StatusNotificationContent.js",
+      "node": "./dist/Notifications/StatusNotificationContent.js",
+      "types": "./src/Notifications/StatusNotificationContent.tsx"
+    },
     "./Notifications/buildNotificationPayload": {
       "@bondery/source": "./src/Notifications/buildNotificationPayload.tsx",
       "development": "./src/Notifications/buildNotificationPayload.tsx",
@@ -2047,6 +2055,14 @@
       "default": [
         "./dist/Notifications/NotificationMessage.js",
         "./src/Notifications/NotificationMessage.tsx"
+      ]
+    },
+    "#Notifications/StatusNotificationContent.js": {
+      "@bondery/source": "./src/Notifications/StatusNotificationContent.tsx",
+      "development": "./src/Notifications/StatusNotificationContent.tsx",
+      "default": [
+        "./dist/Notifications/StatusNotificationContent.js",
+        "./src/Notifications/StatusNotificationContent.tsx"
       ]
     },
     "#Notifications/buildNotificationPayload.js": {

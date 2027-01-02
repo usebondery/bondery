@@ -2,103 +2,79 @@
 
 import {
   ACTION_NOTIFICATION_AUTO_CLOSE_MS,
+  StatusNotificationContent,
   statusNotificationTemplate,
-  successNotificationTemplate,
 } from "@bondery/mantine-next/Notifications";
 import { PersonChip } from "@bondery/mantine-next/PersonChip";
-import { Group, Progress, Stack, Text } from "@mantine/core";
+import { Button, Group } from "@mantine/core";
 import {
   createNotificationsStore,
   type NotificationData,
   Notifications,
   notifications,
 } from "@mantine/notifications";
+import { IconMap2, IconMapPinQuestion } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useState } from "react";
 
 const TOTAL = 430;
 const DONE = 128;
-const noop = () => undefined;
 
-/** The body of `EnrichStatusNotificationContent`, with the text and the color of this job. */
-function StatusBody({
+function Work({
   color,
-  count,
   done,
   text,
   total,
 }: {
   color: "blue" | "gray" | "green";
-  count: string;
   done: number;
   text: ReactNode;
   total: number;
 }) {
   return (
-    <Stack gap="xs" mt={4}>
-      <Group align="center" justify="space-between" wrap="nowrap">
-        {text}
-        <Text c="dimmed" size="xs" style={{ whiteSpace: "nowrap" }}>
-          {count}
-        </Text>
-      </Group>
-      <Progress color={color} size="md" value={(done / total) * 100} />
-    </Stack>
+    <StatusNotificationContent
+      count={`${done} / ${total}`}
+      progress={{ color, percent: (done / total) * 100 }}
+    >
+      {text}
+    </StatusNotificationContent>
   );
 }
 
-const small = (text: string) => (
-  <Text c="dimmed" size="xs">
-    {text}
-  </Text>
-);
-
 /** No close button: `statusNotificationTemplate` hides it. */
-const WORKING: NotificationData = {
-  ...statusNotificationTemplate({
-    id: "pins",
-    message: (
-      <StatusBody
-        color="green"
-        count={`${DONE} / ${TOTAL}`}
-        done={DONE}
-        text={small("You can keep working or close Bondery.")}
-        total={TOTAL}
-      />
-    ),
-    title: "Adding map pins to addresses",
-  }),
+const WORKING: NotificationData = statusNotificationTemplate({
   color: "green",
-};
+  id: "pins",
+  message: (
+    <Work color="green" done={DONE} text="You can keep working or close Bondery." total={TOTAL} />
+  ),
+  title: "Adding map pins to addresses",
+});
 
 /** Nothing runs now, so the person can close it. */
-const WAITING: NotificationData = {
-  ...statusNotificationTemplate({
-    id: "pins",
-    message: (
-      <StatusBody
-        color="gray"
-        count={`${DONE} / ${TOTAL}`}
-        done={DONE}
-        text={small("The map service doesn't answer. We'll try again later.")}
-        total={TOTAL}
-      />
-    ),
-    title: "The other map pins will come later",
-  }),
+const WAITING: NotificationData = statusNotificationTemplate({
   color: "gray",
-  withCloseButton: true,
-};
+  id: "pins",
+  isClosable: true,
+  message: (
+    <Work
+      color="gray"
+      done={DONE}
+      text="The map service doesn't answer. We'll try again later."
+      total={TOTAL}
+    />
+  ),
+  title: "The other map pins will come later",
+});
 
 const LINKEDIN: NotificationData = statusNotificationTemplate({
   id: "linkedin",
   message: (
-    <StatusBody
+    <Work
       color="blue"
-      count="7 / 32"
       done={7}
       text={
         <Group gap="xs" wrap="nowrap">
-          {small("Currently enriching:")}
+          <span>Currently enriching:</span>
           <PersonChip firstName="Charles" lastName="Babbage" size="sm" />
         </Group>
       }
@@ -108,18 +84,37 @@ const LINKEDIN: NotificationData = statusNotificationTemplate({
   title: "Enriching from LinkedIn",
 });
 
-const ALL_FOUND: NotificationData = successNotificationTemplate({
-  action: { label: "Open map", onClick: noop },
+const ALL_FOUND: NotificationData = statusNotificationTemplate({
+  color: "green",
   id: "pins",
-  reason: "long-running",
+  isResult: true,
+  message: (
+    <StatusNotificationContent
+      actions={
+        <Button color="green.8" leftSection={<IconMap2 size={12} />} size="xs">
+          Open map
+        </Button>
+      }
+    />
+  ),
   title: `Added ${TOTAL} map pins`,
 });
 
-const SOME_MISSING: NotificationData = successNotificationTemplate({
-  action: { label: "Review addresses", onClick: noop },
-  description: "We couldn't find 14 addresses. They are saved as you wrote them.",
+const SOME_MISSING: NotificationData = statusNotificationTemplate({
+  color: "green",
   id: "pins",
-  reason: "long-running",
+  isResult: true,
+  message: (
+    <StatusNotificationContent
+      actions={
+        <Button color="green.8" leftSection={<IconMapPinQuestion size={12} />} size="xs">
+          Review addresses
+        </Button>
+      }
+    >
+      We couldn't find 14 addresses. They are saved as you wrote them.
+    </StatusNotificationContent>
+  ),
   title: "Added 416 map pins",
 });
 

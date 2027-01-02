@@ -52,6 +52,17 @@ describe("notification templates and auto-close", () => {
     assert.equal(waiting.autoClose, false);
   });
 
+  it("closes a status notification by itself only when the work ended", () => {
+    const result = statusNotificationTemplate({
+      id: "pins",
+      isResult: true,
+      message: "",
+      title: "Added 430 map pins",
+    });
+    assert.equal(result.withCloseButton, true);
+    assert.equal(result.autoClose, ACTION_NOTIFICATION_AUTO_CLOSE_MS);
+  });
+
   it("gives an elsewhere success notification a longer time", () => {
     const payload = successNotificationTemplate(ELSEWHERE);
     assert.equal(payload.autoClose, ACTION_NOTIFICATION_AUTO_CLOSE_MS);

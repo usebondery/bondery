@@ -3,8 +3,8 @@
 import { CHROME_EXTENSION_URL, isVersionBelow } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
 import { readJson } from "@bondery/helpers/boundary";
-import { statusNotificationTemplate } from "@bondery/mantine-next";
-import { Button, Stack, Text } from "@mantine/core";
+import { StatusNotificationContent, statusNotificationTemplate } from "@bondery/mantine-next";
+import { Button } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconPuzzle } from "@tabler/icons-react";
 import { useEffect } from "react";
@@ -101,19 +101,20 @@ export function ExtensionUpdateNotificationManager() {
               color: "red",
               id: EXTENSION_UPDATE_ID,
               message: (
-                <Stack gap="xs" mt={4}>
-                  <Text c="dimmed" size="xs">
-                    {t("WebappNotificationDescription")}
-                  </Text>
-                  <Button
-                    color="red"
-                    leftSection={<IconPuzzle size={12} />}
-                    onClick={openExtensionsPage}
-                    size="xs"
-                  >
-                    {t("UpdateButton")}
-                  </Button>
-                </Stack>
+                <StatusNotificationContent
+                  actions={
+                    <Button
+                      color="red"
+                      leftSection={<IconPuzzle size={12} />}
+                      onClick={openExtensionsPage}
+                      size="xs"
+                    >
+                      {t("UpdateButton")}
+                    </Button>
+                  }
+                >
+                  {t("WebappNotificationDescription")}
+                </StatusNotificationContent>
               ),
               title: t("WebappNotificationTitle"),
             }),
