@@ -357,7 +357,7 @@ export default interface Resources {
     }
   },
   "features/modals/ShareContactModal": {
-    "ActionLabelMenu": "Share…",
+    "ActionLabelMenu": "Share by email…",
     "AvatarDescription": "{name}'s avatar",
     "AvatarRequiredTooltip": "The avatar makes the contact more personal and memorable to the recipient.",
     "CancelButton": "Cancel",
@@ -2343,7 +2343,7 @@ export default interface Resources {
     "SelectAllTotalTemplate": "Select all {count} people",
     "SelectedCountTemplate": "{count} people selected",
     "SelectedSingularCountTemplate": "1 person selected",
-    "ShareBulk": "Share",
+    "ShareBulk": "Share by email",
     "ShareSelectPersonTooltip": "Exactly one contact must be selected.",
     "SortButton": "Sort",
     "SortCreatedAsc": "Oldest added",
