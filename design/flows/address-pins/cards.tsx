@@ -152,7 +152,7 @@ function MissCards() {
   );
 }
 
-/** On the map page, below the map. */
+/** On the map page, above the map. */
 function MapCard({ isWorking }: { isWorking: boolean }) {
   return (
     <AccentCard

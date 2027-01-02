@@ -62,7 +62,11 @@ async function bundle(entry) {
     alias: { "@": join(WEBAPP_DIR, "src") },
     bundle: true,
     conditions: ["@bondery/source"],
-    define: { "process.env.NODE_ENV": '"production"' },
+    define: {
+      // A scene is one inline script, so it has no address. `AnthropicIcon` builds a URL from it.
+      "import.meta.url": '"https://scene.test/scene.js"',
+      "process.env.NODE_ENV": '"production"',
+    },
     entryPoints: [entry],
     format: "iife",
     jsx: "automatic",
