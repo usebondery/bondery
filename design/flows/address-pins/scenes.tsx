@@ -203,7 +203,7 @@ const mapCard = (isWorking: boolean, height: number) => ({
 });
 
 const SCENES: Record<string, Scene> = {
-  "all-found": state(ALL_FOUND),
+  "all-found": { ...state(ALL_FOUND), height: 170 },
   "both-jobs": { ...state(LINKEDIN, WORKING), height: 250 },
   "desk-fix": {
     height: 720,
@@ -279,7 +279,7 @@ const SCENES: Record<string, Scene> = {
     ),
     width: 390,
   },
-  "some-missing": { ...state(SOME_MISSING), height: 190 },
+  "some-missing": { ...state(SOME_MISSING), height: 200 },
   waiting: state(WAITING),
   working: state(WORKING),
   "working-dark": { ...state(WORKING), theme: "dark" },

@@ -27,7 +27,7 @@
   "PausingTitle": "Peatan pärast praegust kontakti",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Jätka",
-  "ResumeCount": "{completed} valmis, {pending} jäänud",
+  "ResumeDescription": "Töö peatus enne lõppu. Võid jätkata sealt, kus see pooleli jäi.",
   "ResumeNotificationTitle": "Rikastamine katkes",
   "SkipRemaining": "Jäta ülejäänud vahele",
   "SuccessDescription": "Kontakt uuendati LinkedIni värskeimate andmetega.",

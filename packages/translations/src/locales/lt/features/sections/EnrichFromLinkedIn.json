@@ -28,7 +28,7 @@
   "PausingTitle": "Pristabdoma po dabartinio kontakto",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Tęsti",
-  "ResumeCount": "{completed} atlikta, {pending} liko",
+  "ResumeDescription": "Darbas sustojo nepasibaigęs. Gali tęsti nuo tos vietos, kur jis sustojo.",
   "ResumeNotificationTitle": "Papildymas nutrauktas",
   "SkipRemaining": "Praleisti likusius",
   "SuccessDescription": "Kontaktas atnaujintas naujausiais LinkedIn duomenimis.",

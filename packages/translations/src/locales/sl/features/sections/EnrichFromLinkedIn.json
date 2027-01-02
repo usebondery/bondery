@@ -29,7 +29,7 @@
   "PausingTitle": "Premor po trenutnem stiku",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Nadaljuj",
-  "ResumeCount": "{completed} končanih, {pending} preostalih",
+  "ResumeDescription": "Delo se je ustavilo pred koncem. Nadaljuješ lahko tam, kjer se je ustavilo.",
   "ResumeNotificationTitle": "Obogatitev prekinjena",
   "SkipRemaining": "Preskoči preostale",
   "SuccessDescription": "Stik je posodobljen z najnovejšimi podatki iz LinkedIna.",

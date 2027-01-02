@@ -29,7 +29,7 @@
   "PausingTitle": "Zatrzymanie po aktualnym kontakcie",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Wznów",
-  "ResumeCount": "{completed} zrobione, {pending} pozostałe",
+  "ResumeDescription": "Przetwarzanie zatrzymało się przed końcem. Możesz kontynuować od miejsca, w którym się zatrzymało.",
   "ResumeNotificationTitle": "Wzbogacanie przerwane",
   "SkipRemaining": "Pomiń resztę",
   "SuccessDescription": "Dane kontaktu zostały zaktualizowane na podstawie najnowszych informacji z LinkedIn.",

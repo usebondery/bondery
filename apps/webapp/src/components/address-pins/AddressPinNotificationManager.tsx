@@ -84,6 +84,14 @@ export function AddressPinNotificationManager() {
     if (found === 0 && notFoundCount === 0) {
       return;
     }
+    const describeResult = () => {
+      if (notFoundCount === 0) {
+        return t("DoneDescription");
+      }
+      return found > 0
+        ? t("NotFoundDescription", { count: notFoundCount })
+        : t("NoneFoundDescription");
+    };
     const open = (route: Route) => () => {
       router.push(route);
       notifications.hide(DONE_ID, statusNotificationsStore);
@@ -114,11 +122,7 @@ export function AddressPinNotificationManager() {
         id: DONE_ID,
         isResult: true,
         message: (
-          <StatusNotificationContent actions={action}>
-            {found > 0 && notFoundCount > 0
-              ? t("NotFoundDescription", { count: notFoundCount })
-              : null}
-          </StatusNotificationContent>
+          <StatusNotificationContent actions={action}>{describeResult()}</StatusNotificationContent>
         ),
         title:
           found > 0

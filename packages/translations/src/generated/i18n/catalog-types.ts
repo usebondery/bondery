@@ -81,6 +81,7 @@ export type AddressPinsCatalog = {
   CouldNotRestore: string;
   DelayedHint: string;
   DelayedTitle: string;
+  DoneDescription: string;
   DoneTitle_one: string;
   DoneTitle_other: string;
   FindIt: string;
@@ -91,6 +92,7 @@ export type AddressPinsCatalog = {
   KeepAsIs: string;
   MapWorkingBadge: string;
   MissingBadge: string;
+  NoneFoundDescription: string;
   NotFoundDescription_one: string;
   NotFoundDescription_other: string;
   NotFoundTitle_one: string;
@@ -746,7 +748,7 @@ export type EnrichFromLinkedInCatalog = {
   PausingTitle: string;
   ProgressCount: string;
   Resume: string;
-  ResumeCount: string;
+  ResumeDescription: string;
   ResumeNotificationTitle: string;
   SkipRemaining: string;
   SuccessDescription: string;

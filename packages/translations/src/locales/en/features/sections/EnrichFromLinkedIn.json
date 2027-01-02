@@ -27,7 +27,7 @@
   "PausingTitle": "Pausing after current contact",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Resume",
-  "ResumeCount": "{completed} done, {pending} remaining",
+  "ResumeDescription": "The work stopped before the end. You can continue where it stopped.",
   "ResumeNotificationTitle": "Enrichment interrupted",
   "SkipRemaining": "Skip remaining",
   "SuccessDescription": "The contact was updated with the latest LinkedIn data.",

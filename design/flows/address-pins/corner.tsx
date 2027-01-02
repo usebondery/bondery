@@ -95,7 +95,9 @@ const ALL_FOUND: NotificationData = statusNotificationTemplate({
           Open map
         </Button>
       }
-    />
+    >
+      Your contacts' addresses are on the map now.
+    </StatusNotificationContent>
   ),
   title: `Added ${TOTAL} map pins`,
 });

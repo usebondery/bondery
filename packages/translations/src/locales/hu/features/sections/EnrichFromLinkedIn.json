@@ -27,7 +27,7 @@
   "PausingTitle": "Szünet az aktuális kapcsolat után",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Folytatás",
-  "ResumeCount": "{completed} kész, {pending} hátra",
+  "ResumeDescription": "A munka a vége előtt leállt. Onnan folytathatod, ahol megállt.",
   "ResumeNotificationTitle": "A kiegészítés megszakadt",
   "SkipRemaining": "Maradék kihagyása",
   "SuccessDescription": "A kapcsolat a legfrissebb LinkedIn-adatokkal frissült.",

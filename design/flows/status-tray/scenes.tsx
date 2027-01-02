@@ -100,14 +100,14 @@ const enrich = () =>
 
 const SCENES: Record<string, Scene> = {
   "linkedin-stopped": {
-    height: 130,
+    height: 160,
     prepare: () => setPendingQueueStatus({ completed: 7, failed: 0, pending: 25 }),
   },
   "linkedin-working": { height: 130, prepare: enrich },
-  "pins-all-found": finished(done(0), 130),
+  "pins-all-found": finished(done(0), 160),
   "pins-delayed": pins({ ...WORKING, state: "delayed" }),
-  "pins-none-found": finished(done(3, 0), 130),
-  "pins-some-missing": finished(done(14), 150),
+  "pins-none-found": finished(done(3, 0), 160),
+  "pins-some-missing": finished(done(14), 160),
   "pins-working": pins(WORKING),
   "pins-working-dark": { ...pins(WORKING), theme: "dark" },
   two: {
@@ -118,7 +118,7 @@ const SCENES: Record<string, Scene> = {
     },
   },
   update: {
-    height: 170,
+    height: 180,
     node: <ExtensionUpdateNotificationManager />,
     prepare: () => undefined,
   },

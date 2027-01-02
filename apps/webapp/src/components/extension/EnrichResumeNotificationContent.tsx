@@ -22,6 +22,8 @@ export function EnrichResumeNotificationContent() {
     return null;
   }
 
+  const { completed, failed, pending } = pendingQueueStatus;
+
   const handleResume = () => {
     detachPromise(resume(pendingQueueStatus));
   };
@@ -51,11 +53,9 @@ export function EnrichResumeNotificationContent() {
           </Button>
         </>
       }
+      count={t("ProgressCount", { completed, totalEligible: completed + failed + pending })}
     >
-      {t("ResumeCount", {
-        completed: pendingQueueStatus.completed,
-        pending: pendingQueueStatus.pending,
-      })}
+      {t("ResumeDescription")}
     </StatusNotificationContent>
   );
 }

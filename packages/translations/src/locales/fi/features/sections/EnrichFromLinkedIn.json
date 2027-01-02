@@ -27,7 +27,7 @@
   "PausingTitle": "Keskeytetään nykyisen yhteystiedon jälkeen",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Jatka",
-  "ResumeCount": "{completed} valmis, {pending} odottaa",
+  "ResumeDescription": "Työ pysähtyi ennen loppua. Voit jatkaa siitä, mihin se jäi.",
   "ResumeNotificationTitle": "Rikastus keskeytetty",
   "SkipRemaining": "Ohita loput",
   "SuccessDescription": "Yhteystieto päivitettiin uusimmilla LinkedIn-tiedoilla.",

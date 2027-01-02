@@ -27,7 +27,7 @@
   "PausingTitle": "Wird nach aktuellem Kontakt pausiert",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Fortsetzen",
-  "ResumeCount": "{completed} erledigt, {pending} ausstehend",
+  "ResumeDescription": "Der Vorgang wurde vor dem Ende unterbrochen. Du kannst dort weitermachen, wo er aufgehört hat.",
   "ResumeNotificationTitle": "Anreicherung unterbrochen",
   "SkipRemaining": "Restliche überspringen",
   "SuccessDescription": "Der Kontakt wurde mit den neuesten LinkedIn-Daten aktualisiert.",

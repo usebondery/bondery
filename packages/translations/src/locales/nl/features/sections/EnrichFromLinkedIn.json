@@ -27,7 +27,7 @@
   "PausingTitle": "Pauzeren na huidig contact",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Hervatten",
-  "ResumeCount": "{completed} klaar, {pending} resterend",
+  "ResumeDescription": "Het proces is gestopt voordat het klaar was. Je kunt verdergaan waar het gestopt is.",
   "ResumeNotificationTitle": "Verrijking onderbroken",
   "SkipRemaining": "Resterende overslaan",
   "SuccessDescription": "Het contact is bijgewerkt met de nieuwste LinkedIn-gegevens.",

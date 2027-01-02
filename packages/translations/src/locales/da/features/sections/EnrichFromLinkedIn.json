@@ -27,7 +27,7 @@
   "PausingTitle": "Pause efter den aktuelle kontakt",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Fortsæt",
-  "ResumeCount": "{completed} færdig, {pending} mangler",
+  "ResumeDescription": "Arbejdet stoppede før tid. Du kan fortsætte, hvor det slap.",
   "ResumeNotificationTitle": "Berigelse afbrudt",
   "SkipRemaining": "Spring resten over",
   "SuccessDescription": "Kontakten blev opdateret med de seneste LinkedIn-data.",

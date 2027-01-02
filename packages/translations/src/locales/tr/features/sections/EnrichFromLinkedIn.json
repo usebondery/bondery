@@ -27,7 +27,7 @@
   "PausingTitle": "Mevcut kişiden sonra duraklat",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Sürdür",
-  "ResumeCount": "{completed} tamam, {pending} kaldı",
+  "ResumeDescription": "İşlem bitmeden durdu. Kaldığı yerden devam edebilirsin.",
   "ResumeNotificationTitle": "Zenginleştirme durdu",
   "SkipRemaining": "Kalanı atla",
   "SuccessDescription": "Kişi en güncel LinkedIn verileriyle güncellendi.",

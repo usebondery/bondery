@@ -27,7 +27,7 @@
   "PausingTitle": "Paus efter aktuell kontakt",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Fortsätt",
-  "ResumeCount": "{completed} klart, {pending} återstår",
+  "ResumeDescription": "Arbetet stannade före slutet. Du kan fortsätta där det stannade.",
   "ResumeNotificationTitle": "Berikningen avbröts",
   "SkipRemaining": "Hoppa över återstående",
   "SuccessDescription": "Kontakten har uppdaterats med de senaste LinkedIn-uppgifterna.",

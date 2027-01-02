@@ -27,7 +27,7 @@
   "PausingTitle": "Pause après le contact en cours",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Reprendre",
-  "ResumeCount": "{completed} fait(s), {pending} en attente",
+  "ResumeDescription": "Le traitement s’est arrêté avant la fin. Vous pouvez reprendre là où il s’est arrêté.",
   "ResumeNotificationTitle": "Enrichissement interrompu",
   "SkipRemaining": "Ignorer le reste",
   "SuccessDescription": "Le contact a été mis à jour avec les dernières données LinkedIn.",

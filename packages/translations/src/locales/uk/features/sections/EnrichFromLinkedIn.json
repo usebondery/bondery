@@ -29,7 +29,7 @@
   "PausingTitle": "Пауза після поточного контакту",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Повернутися",
-  "ResumeCount": "{completed} завершено, залишилося {pending}",
+  "ResumeDescription": "Робота зупинилася до завершення. Ви можете продовжити з того місця, де вона зупинилася.",
   "ResumeNotificationTitle": "Збагачення перервано",
   "SkipRemaining": "Пропустити решту",
   "SuccessDescription": "Контакт було оновлено з урахуванням останніх даних LinkedIn.",

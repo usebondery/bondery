@@ -28,7 +28,7 @@
   "PausingTitle": "Pauzira se nakon trenutnog kontakta",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Nastavi",
-  "ResumeCount": "{completed}□ urađeno{pending}Neobrađeni",
+  "ResumeDescription": "Rad je stao pre kraja. Možeš da nastaviš tamo gde je stao.",
   "ResumeNotificationTitle": "Obogaćivanje je prekinuto",
   "SkipRemaining": "Preskoči preostale",
   "SuccessDescription": "Kontakt je ažuriran najnovijim podacima sa LinkedIn-a.",

@@ -28,7 +28,7 @@
   "PausingTitle": "Pozastavení po aktuálním kontaktu",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Pokračovat",
-  "ResumeCount": "{completed} hotovo, {pending} zbývá",
+  "ResumeDescription": "Práce se zastavila před koncem. Můžete pokračovat tam, kde skončila.",
   "ResumeNotificationTitle": "Obohacování přerušeno",
   "SkipRemaining": "Přeskočit zbytek",
   "SuccessDescription": "Kontakt byl aktualizován nejnovějšími daty z LinkedIn.",

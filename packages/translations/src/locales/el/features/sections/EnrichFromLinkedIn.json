@@ -27,7 +27,7 @@
   "PausingTitle": "Παύση μετά την τρέχουσα επαφή",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Συνέχιση",
-  "ResumeCount": "{completed} ολοκληρώθηκαν, {pending} απομένουν",
+  "ResumeDescription": "Η εργασία σταμάτησε πριν το τέλος. Μπορείς να συνεχίσεις από εκεί που σταμάτησε.",
   "ResumeNotificationTitle": "Ο εμπλουτισμός διακόπηκε",
   "SkipRemaining": "Παράλειψη υπολοίπων",
   "SuccessDescription": "Η επαφή ενημερώθηκε με τα πιο πρόσφατα δεδομένα του LinkedIn.",

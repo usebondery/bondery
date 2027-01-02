@@ -28,7 +28,7 @@
   "PausingTitle": "Pauză după contactul curent",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Reia",
-  "ResumeCount": "{completed} gata, {pending} în așteptare",
+  "ResumeDescription": "Procesul s-a oprit înainte de final. Poți continua de unde s-a oprit.",
   "ResumeNotificationTitle": "Îmbogățire întreruptă",
   "SkipRemaining": "Omite restul",
   "SuccessDescription": "Contactul a fost actualizat cu ultimele date LinkedIn.",

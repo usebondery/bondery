@@ -28,7 +28,7 @@
   "PausingTitle": "Apturēšana pēc pašreizējā kontakta",
   "ProgressCount": "{completed} / {totalEligible}",
   "Resume": "Atsākt",
-  "ResumeCount": "{completed} pabeigts, {pending} atlikuši",
+  "ResumeDescription": "Darbs apstājās pirms beigām. Vari turpināt no vietas, kur tas apstājās.",
   "ResumeNotificationTitle": "Bagātināšana pārtraukta",
   "SkipRemaining": "Izlaist atlikušo",
   "SuccessDescription": "Kontakts tika atjaunināta ar jaunākajiem LinkedIn datiem.",

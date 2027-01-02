@@ -70,19 +70,20 @@ A notification must never just vanish. The user should see that it will close an
 
 The place tells the user what kind it is. The two look slightly different on purpose. Do not mix them: no top-center template in the corner, and no status card at the top.
 
-|           | Result of an action                                 | Status or tip                                                                       |
-| --------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Place     | Top center                                          | Bottom right                                                                        |
-| Says      | What happened to the thing the user just changed    | What the app does by itself, its result, or a tip such as an extension update       |
-| Template  | `successNotificationTemplate`, `error…`, `loading…` | `statusNotificationTemplate` with `StatusNotificationContent` as its `message`      |
-| Store     | The default store                                   | `statusNotificationsStore`                                                          |
-| Mark      | A round icon in the color of the result             | A color bar at the start, and no icon                                               |
-| Corners   | `xl`                                                | `md`                                                                                |
-| Button    | White, a label and no icon                          | Filled in the color of the card, `size="xs"`, a label and a small icon              |
-| Button at | The end of the row. On a phone, under the text      | The bottom right, never full width. On a phone, under the text and still at the end |
-| Closes    | By itself                                           | Stays, except a result (`isResult`)                                                 |
+|           | Result of an action                                 | Status or tip                                                                         |
+| --------- | --------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Place     | Top center                                          | Bottom right                                                                          |
+| Says      | What happened to the thing the user just changed    | What the app does by itself, its result, or a tip such as an extension update         |
+| Template  | `successNotificationTemplate`, `error…`, `loading…` | `statusNotificationTemplate` with `StatusNotificationContent` as its `message`        |
+| Store     | The default store                                   | `statusNotificationsStore`                                                            |
+| Mark      | A round icon in the color of the result             | A color bar at the start, and no icon                                                 |
+| Corners   | `xl`                                                | `md`                                                                                  |
+| Button    | White, a label and no icon                          | Filled in the color of the card, `size="xs"`, a label and a small icon                |
+| Text      | A title. A description only for a second fact       | A title and always a description                                                      |
+| Button at | The end of the row. On a phone, under the text      | A footer under the text, at the bottom right. Never in the text row, never full width |
+| Closes    | By itself                                           | Stays, except a result (`isResult`)                                                   |
 
-`StatusNotificationContent` owns the layout of every card in the corner: text at the start, count or buttons at the end, progress bar below. Do not build a second layout. The board `design/flows/status-tray.mjs` shows every card, so add a new one there.
+`StatusNotificationContent` owns the layout of every card in the corner: description with the count at its end, progress bar, then a footer with the buttons at the end. Do not build a second layout. The board `design/flows/status-tray.mjs` shows every card, so add a new one there.
 
 ---
 
